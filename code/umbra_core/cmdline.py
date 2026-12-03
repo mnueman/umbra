@@ -59,13 +59,16 @@ def normalised(cmd: str) -> str:
     return strip_carets(canonical_argv0(cmd))
 
 
-def cmdline_views(cmd: str) -> tuple[str, ...]:
+def cmdline_views(cmd: str, decode: bool = True) -> tuple[str, ...]:
     """Distinct non-empty views, in fixed order: raw, normalised, decoded,
-    normalised(decoded). Empty tuple for an empty command line."""
+    normalised(decoded). Empty tuple for an empty command line.
+    decode=False omits the decoded views (the onboarding rule pass uses it
+    to attribute a hit to the plain text or to the decoded text, never
+    both)."""
     if not cmd:
         return ()
     out: list[str] = []
-    dec = decoded_powershell(cmd)
+    dec = decoded_powershell(cmd) if decode else ""
     for v in (cmd, normalised(cmd), dec, normalised(dec) if dec else ""):
         if v and v not in out:
             out.append(v)

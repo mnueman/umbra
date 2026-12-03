@@ -861,8 +861,9 @@ def rule_pass(events: list) -> list:
     tables the scored pipeline uses (imported, not copied). The lsass
     tool rule needs the lsass_access event too; on a cmdline-only source
     it is reported as a cmdline-only match, not an anchor."""
-    from .exec_cred import cred_subs, exec_subs
-    from .impair import impair_subs
+    from .exec_cred import CRED_RULES, EXEC_RULES
+    from .exec_cred import match_subs as ec_match
+    from .impair import impair_match
     from .lsass_tool import tool_variant
     from .depth4 import DETECTOR_OF_TACTIC, TACTIC_TABLES, match_subs
     # lsass_access is a per (user, day) fact, as in DayRecord: any
@@ -883,20 +884,23 @@ def rule_pass(events: list) -> list:
             for text, tag in ((canon, ""), (dec, " (decoded -enc)")):
                 if not text:
                     continue
-                r = SimpleNamespace(cmdline=text, process=e.get("process", ""), lsass_access=la)
-                found += [("rule_impair_defense" + tag, s) for s in impair_subs(r)]
-                found += [("rule_exec" + tag, s) for s in exec_subs(r)]
-                found += [("rule_cred" + tag, s) for s in cred_subs(r)]
+                # v14: the matchers see the shared views; the plain pass
+                # does not decode, so a hit is attributed to the plain text
+                # or to the decoded text, never to both.
+                dc = bool(tag)
+                found += [("rule_impair_defense" + tag, s) for s in impair_match(text, dc)]
+                found += [("rule_exec" + tag, s) for s in ec_match(EXEC_RULES, text, dc)]
+                found += [("rule_cred" + tag, s) for s in ec_match(CRED_RULES, text, dc)]
                 for t4 in sorted(TACTIC_TABLES):          # v14 P-DEPTH4
                     found += [(DETECTOR_OF_TACTIC[t4] + tag, s)
-                              for s in match_subs(t4, text)]
+                              for s in match_subs(t4, text, dc)]
                 # v10 late probes, measured on real captures only (not in the
                 # scored tables until the next run's pre-registration):
                 if re.search(r"(?i)cachedGroupPolicySettings|EnableScriptBlockLogging", text):
                     found.append(("probe_ps_logging_bypass" + tag, "T1685.001?"))
                 if re.search(r"(?i)\b(outflank-)?dumpert(\.exe)?\b", text) and la:
                     found.append(("probe_lsass_dumpert" + tag, "T1003.001"))
-                if tool_variant(text):
+                if tool_variant(text, dc):
                     found.append(("rule_lsass_tool" + tag if la else
                                   "rule_lsass_tool(cmdline only)" + tag, "T1003.001"))
         if e["class_uid"] == 6003:

@@ -955,7 +955,7 @@ def main(skip_range: bool = False) -> dict:
           f"benign fires {cw['twin_test']['benign_fires']}; cross-fire {cw['cross_fire']}; identical rerun "
           f"{det_checks['cov_identical_rerun']}")
     d4 = depth4
-    print(f"  depth4 world (Discovery/Lateral/Collection/Impact, seed {d4['depth4_seed']}): "
+    print(f"  depth4 world (Discovery, Lateral Movement, Collection, Impact, Command and Control; first seed {d4['depth4_seed']}): "
           f"variants {d4['variants_injected']}/{d4['variants_defined']} fired {d4['variant_fired']} "
           f"surfaced {d4['variant_surfaced']} C3 {d4['variant_c3']}; claims "
           f"{len(d4['claims'])}/{len(d4['per_sub'])} {{{', '.join(f'{t}: {len(v)}' for t, v in d4['claims_by_tactic'].items())}}}; "

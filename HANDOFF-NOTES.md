@@ -434,3 +434,9 @@ tests, tools (132 files) compiles with SyntaxWarning as an error and has
 no CR byte and no control byte except tab and newline. Three silent bugs
 this session (a backspace byte for \b, "\net.exe" turning into a newline,
 CRLF from pathlib on Windows) are this class; all 132 files pass.
+P-CMDNORM follow-up: once the matchers decoded -enc themselves, the
+onboarding rule pass reported an encoded lsass dump twice (once untagged,
+losing its provenance). A decode flag on the shared views (default True,
+so the scored path is unchanged) lets the rule pass attribute each hit to
+the plain text or to the decoded text, never both. The v10 onboarding test
+that pins this (exactly one "(decoded -enc)" hit) caught it.

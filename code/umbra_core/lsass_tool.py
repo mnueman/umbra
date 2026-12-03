@@ -62,12 +62,12 @@ def normalise(cmdline: str) -> str:
     return cmdline.replace("^", "").replace('"', "")
 
 
-def tool_variant(cmdline: str) -> str:
+def tool_variant(cmdline: str, decode: bool = True) -> str:
     """The first anchor pattern that matches, or ''."""
     if not cmdline:
         return ""
     from .cmdline import cmdline_views          # v14 P-CMDNORM
-    views = [normalise(v) for v in cmdline_views(cmdline)]
+    views = [normalise(v) for v in cmdline_views(cmdline, decode)]
     for vid, rx in LSASS_TOOL_RULES:
         if any(rx.search(s) for s in views):
             return vid
