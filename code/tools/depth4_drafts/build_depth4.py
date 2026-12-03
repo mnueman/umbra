@@ -1,0 +1,45 @@
+"""Assemble umbra_core/depth4.py from the reviewed per-tactic tables."""
+import pprint, runpy, sys, pathlib
+TL = pathlib.Path(r"C:\Users\okori\umbra\tools_local")
+out_path = pathlib.Path(sys.argv[1])
+tabs = {}
+for key, fn in (("DISCOVERY", "depth4_discovery.py"), ("LATERAL", "depth4_lateral.py"),
+                ("COLLECTION", "depth4_collection.py"), ("IMPACT", "depth4_impact.py")):
+    d = runpy.run_path(str(TL / fn))
+    tabs[key] = {"V": dict(d["VARIANTS"]), "T": dict(d["TWINS"]), "S": dict(d["SKIPPED"])}
+# --- review decisions (pre-measurement, recorded in HANDOFF-NOTES) ---
+# 1. anchor the T1518.002 vendor-sweep regex to PowerShell
+v = tabs["DISCOVERY"]["V"]["T1518.002"]
+v[0] = (v[0][0], v[0][1],
+        r"^(powershell|pwsh)(\.exe)?\s.*\b(veeam|acronis|backup ?exec|commvault|arcserve)\|(veeam|acronis|backup ?exec|commvault|arcserve)\b",
+        v[0][3])
+# 2. T1496.004: the bedrock logging deletion is defense impairment, not
+#    resource hijacking; the GPU-fleet variant alone is < 2 variants.
+tabs["IMPACT"]["V"].pop("T1496.004"); tabs["IMPACT"]["T"].pop("T1496.004")
+tabs["IMPACT"]["S"]["T1496.004"] = ("review: the Bedrock invocation-logging deletion "
+    "variant is defense impairment, not resource hijacking, and the remaining GPU-fleet "
+    "launch variant alone is below the 2-variant minimum (and is closer to T1496.001)")
+# 3. order-independence fixes and new twins (depth4_fixes.py)
+fx = runpy.run_path(str(TL / "depth4_fixes.py"))
+n_fixed = 0
+for (key, sub, vid), rx in fx["FIXES"].items():
+    rows = tabs[key]["V"][sub]
+    idx = [i for i, r in enumerate(rows) if r[0] == vid]
+    assert len(idx) == 1, (key, sub, vid)
+    i = idx[0]
+    rows[i] = (rows[i][0], rows[i][1], rx, rows[i][3])
+    n_fixed += 1
+for (key, sub), new_twins in fx["NEW_TWINS"].items():
+    tabs[key]["T"][sub] = list(tabs[key]["T"][sub]) + new_twins
+print("regex fixes applied", n_fixed)
+blocks = []
+for key in ("DISCOVERY", "LATERAL", "COLLECTION", "IMPACT"):
+    for suffix, k in (("VARIANTS", "V"), ("TWINS", "T"), ("SKIPPED", "S")):
+        body = pprint.pformat(dict(sorted(tabs[key][k].items())), width=100, sort_dicts=True)
+        blocks.append(f"{key}_{suffix} = {body}\n")
+tmpl = (TL / "depth4_core_template.py").read_text(encoding="utf-8")
+assert tmpl.count("# @@TABLES@@") == 1
+code = tmpl.replace("# @@TABLES@@", "# --- content tables (reviewed; see module docstring) ---\n" + "\n".join(blocks)
+                    + "\nSKIPPED = {**DISCOVERY_SKIPPED, **LATERAL_SKIPPED, **COLLECTION_SKIPPED, **IMPACT_SKIPPED}\n")
+out_path.write_text(code, encoding="utf-8")
+print({k: (len(t["V"]), sum(map(len, t["V"].values())), sum(map(len, t["T"].values())), len(t["S"])) for k, t in tabs.items()})
