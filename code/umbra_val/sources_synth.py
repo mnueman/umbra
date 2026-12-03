@@ -215,9 +215,9 @@ def gen_netdev(seed: int) -> tuple:
         labels.append({"entity": ent, "day": _day(d), "sub": sub, "tactic": tac, "variant": var,
                        "evasive": ev})
     attacks = [
-        (7, "netops3", "edge-rtr1", "no logging host 10.0.9.50", "T1562.004", "Impair Defenses", "no_logging_host"),
-        (7, "netops3", "edge-rtr1", "no ip access-group MGMT-IN in", "T1562.004", "Impair Defenses", "remove_acl"),
-        (8, "netops1", "core-sw1", "logging buffered 4096 informational ; no logging trap", "T1562.004",
+        (7, "netops3", "edge-rtr1", "no logging host 10.0.9.50", "T1686", "Impair Defenses", "no_logging_host"),
+        (7, "netops3", "edge-rtr1", "no ip access-group MGMT-IN in", "T1686", "Impair Defenses", "remove_acl"),
+        (8, "netops1", "core-sw1", "logging buffered 4096 informational ; no logging trap", "T1686",
          "Impair Defenses", "no_logging_trap"),
         (8, "netops1", "core-sw1", "copy tftp://198.51.100.23/c2960-implant.bin flash:", "T1601.001",
          "Stealth", "tftp_image_copy"),
@@ -322,13 +322,14 @@ def gen_github(seed: int) -> tuple:
         e(9, 9 * 3600 + k * 3000, "git.clone", "dev14", repo=f"{org}/{repos[50 - k]}", transport_protocol_name="ssh",
           op="access")
     lab("dev14", 9, "T1213.003", "Collection", "slow_clone_9", evv=True)
-    # T1562.008 Disable or modify cloud logs; T1562.001 disable tools.
+    # Disable or modify cloud logs (v19.2 T1685.002, was T1562.008) and
+    # disable security tools (v19.2 T1685, was T1562.001); v14 P-ATTACKIDS-2.
     e(9, 22 * 3600, "audit_log_streaming.destroy", "dev07", op="remove")
-    lab("dev07", 9, "T1562.008", "Impair Defenses", "audit_stream_destroy")
+    lab("dev07", 9, "T1685.002", "Impair Defenses", "audit_stream_destroy")
     e(9, 22 * 3600 + 60, "hook.destroy", "dev07", repo=f"{org}/svc-01", op="remove")
-    lab("dev07", 9, "T1562.008", "Impair Defenses", "siem_webhook_destroy")
+    lab("dev07", 9, "T1685.002", "Impair Defenses", "siem_webhook_destroy")
     e(8, 5 * 3600, "secret_scanning.disable", "dev12", op="modify")
-    lab("dev12", 8, "T1562.001", "Impair Defenses", "secret_scanning_disable")
+    lab("dev12", 8, "T1685", "Impair Defenses", "secret_scanning_disable")
     # T1485 Data destruction and T1531 account access removal (no subs).
     for k in range(12):
         e(9, 23 * 3600 + k * 10, "repo.destroy", "dev21", repo=f"{org}/{repos[k]}", op="remove")

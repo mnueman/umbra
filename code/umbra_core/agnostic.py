@@ -84,8 +84,12 @@ def _p95(xs):
 # ------------------------------------------------- RULE tables (frozen)
 
 DEVICE_CMD_RULES = [
-    (re.compile(r"(?i)\bno\s+logging\b|\bno\s+logging\s+(host|trap|on)\b"), "T1562.004", "Impair Defenses"),
-    (re.compile(r"(?i)\bno\s+(ip\s+)?access-(group|list)\b"), "T1562.004", "Impair Defenses"),
+    # v14 P-ATTACKIDS (PREREG-v14-ADDENDUM-5): T1562.004 is revoked in ATT&CK
+    # v19.2; its successor from the bundle's revoked-by map is T1686
+    # (technique level). Likewise below: T1562.008 -> T1685.002 and
+    # T1562.001 -> T1685. tests/test_v14_attack_ids_live.py guards this.
+    (re.compile(r"(?i)\bno\s+logging\b|\bno\s+logging\s+(host|trap|on)\b"), "T1686", "Impair Defenses"),
+    (re.compile(r"(?i)\bno\s+(ip\s+)?access-(group|list)\b"), "T1686", "Impair Defenses"),
     (re.compile(r"(?i)\bcopy\s+(tftp|ftp|scp|http)s?:"), "T1601.001", "Stealth"),
     (re.compile(r"(?i)\bboot\s+system\b"), "T1601.001", "Stealth"),
     (re.compile(r"(?i)\bmonitor\s+session\s+\d+\s+destination\b"), "T1020.001", "Exfiltration"),
@@ -102,9 +106,9 @@ API_SENSITIVE = [
     (re.compile(r"^(personal_access_token\.(request_created|create)|public_key\.create|oauth_access\.create|"
                 r"deploy_key\.create)$"), lambda e: True, "T1098.001", "Persistence"),
     (re.compile(r"^(audit_log_streaming\.(destroy|disable)|hook\.destroy|org\.audit_log_stream_destroy)$"),
-     lambda e: True, "T1562.008", "Impair Defenses"),
+     lambda e: True, "T1685.002", "Impair Defenses"),
     (re.compile(r"^(secret_scanning\.disable|dependabot_alerts\.disable|code_scanning\.disable)$"),
-     lambda e: True, "T1562.001", "Impair Defenses"),
+     lambda e: True, "T1685", "Impair Defenses"),
     (re.compile(r"(?i)^create\s+clusterrolebindings?$"), lambda e: True, "T1098.006", "Persistence"),
     (re.compile(r"(?i)^(get|list)\s+secrets$"), lambda e: True, "T1552.007", "Credential Access"),
     (re.compile(r"(?i)^create\s+pods/exec$"), lambda e: True, "T1609", "Execution"),
