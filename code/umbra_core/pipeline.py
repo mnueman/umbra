@@ -32,7 +32,8 @@ def score_all(records, registries, cfg: Config = DEFAULT,
               train_days: int | None = None, train_start: int | None = None,
               prior: Baselines | None = None, quarantine=AUTO,
               warm_start: bool = False,
-              confirmed_bad: frozenset = frozenset()) -> dict:
+              confirmed_bad: frozenset = frozenset(),
+              llm=None) -> dict:
     """Fit baselines + detectors on the train window, score the test window,
     build cases, triage them. Returns everything the harness needs.
     warm_start (v5): only the retrain path passes True, for the challenger
@@ -130,7 +131,7 @@ def score_all(records, registries, cfg: Config = DEFAULT,
         ctx["open_cases"] = {case.user_id: sum(
             1 for d in by_user_days[case.user_id]
             if case.day - 7 < d <= case.day)}
-        verdicts.append(triage_case(case, rec, registries, ctx, cfg_fit))
+        verdicts.append(triage_case(case, rec, registries, ctx, cfg_fit, llm=llm))
     # v4 shadow triage: near misses that did NOT surface are triaged in
     # shadow (own context, own caps), never shown to an analyst. This is
     # what exercises the auto-clear path under min_channels 3 and lets
@@ -143,7 +144,7 @@ def score_all(records, registries, cfg: Config = DEFAULT,
         sctx["open_cases"] = {case.user_id: sum(
             1 for d in by_user_days[case.user_id]
             if case.day - 7 < d <= case.day)}
-        shadow_verdicts.append(triage_case(case, rec, registries, sctx, cfg_fit))
+        shadow_verdicts.append(triage_case(case, rec, registries, sctx, cfg_fit, llm=llm))
     # v5: benign fast-path re-evaluation. Runs after the analyst verdicts
     # so the triage clears share the analyst queue's per-day per-pack
     # cap counter (same Counter object, same key shape).

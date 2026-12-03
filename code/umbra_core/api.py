@@ -30,7 +30,7 @@ from .schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, RubricItem,
                       content_id, sorted_unique)
 
 DEFAULT_BASE_DATE = "2026-11-01"   # day index 0 (the synthetic worlds' epoch)
-TRIAGE_PROMPT_VERSION = "triage-rubric-v3"
+from .triage import TRIAGE_PROMPT_VERSION  # noqa: E402
 EXPLAIN_PROMPT_VERSION = "explain-v1"
 
 
@@ -144,17 +144,21 @@ def detect_records(records, registries: dict, cfg: Config = DEFAULT,
                    confirmed_bad: frozenset = frozenset(),
                    base_date: str = DEFAULT_BASE_DATE,
                    train_days: int | None = None,
-                   train_start: int | None = None) -> RunOutputV1:
+                   train_start: int | None = None,
+                   llm=None) -> RunOutputV1:
     """Run the endpoint engine on DayRecords and return versioned output.
 
     records: every DayRecord for the baseline window AND the scored days
     (cfg.train_start <= day < cfg.train_days trains; train_days <= day <
     cfg.n_days is scored). registries: the verification registries
     triage reads (see umbra_core.triage). confirmed_bad: analyst-confirmed
-    malicious (entity, day) keys, excluded from every baseline."""
+    malicious (entity, day) keys, excluded from every baseline. llm: an
+    adapters.LLMProvider for the triage call (wrap it in RecordReplayLLM
+    for replayable runs); None uses the deterministic stand-in."""
     from .pipeline import score_all
     run = score_all(records, registries, cfg, train_days=train_days,
-                    train_start=train_start, confirmed_bad=confirmed_bad)
+                    train_start=train_start, confirmed_bad=confirmed_bad,
+                    llm=llm)
     findings = []
     for key in sorted(run["findings_by_key"]):
         for f in run["findings_by_key"][key]:
