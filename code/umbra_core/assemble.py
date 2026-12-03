@@ -69,6 +69,14 @@ LOGGING channel
   come from ocsf.receipt_metrics streams, mapped to an entity only
   through an explicit stream_owner map; unmapped entities get 0.
 
+Source health (PREREG-v14-ADDENDUM-3 P-ASSEMBLE-2)
+  health={(entity, day): {field: value}} carries the LOGGING-channel
+  fields (HEALTH_FIELDS) from collector / agent / forwarder monitoring.
+  A health value overrides the event-derived value for that field. The
+  endpoint engine's recall depends on this feed: measured on the scored
+  world, without it recall_entity fell 0.855 -> 0.770 (the logging
+  channel is the third corroborating channel on many attack days).
+
 NOT derivable from today's parsers (always the neutral default, listed
 in NOT_DERIVED, never guessed): new_country (no geo attribute),
 heartbeat_missed, auditd_lost_delta, tamper_104, tamper_1100,
@@ -91,6 +99,11 @@ NOT_DERIVED = ("new_country", "heartbeat_missed", "auditd_lost_delta",
                "tamper_104", "tamper_1100", "tamper_7036",
                "tamper_6006_no_6005", "log_full_event", "recon_missing_head",
                "parent_process", "auth_dll_load")
+HEALTH_FIELDS = ("vol_log_events", "seq_gap_max", "heartbeat_missed",
+                 "auditd_lost_delta", "tamper_event", "tamper_1102", "tamper_104",
+                 "tamper_1100", "tamper_7036", "tamper_6006_no_6005",
+                 "clear_tombstone_written", "log_full_event", "fwd_log_events",
+                 "recon_missing_interior", "recon_missing_head")
 _TCC = re.compile(r"(?i)tcc\.db$")
 _AUTH_KEYS = re.compile(r"(?i)authorized_keys2?$")
 
@@ -127,7 +140,8 @@ def _pick(values, history: dict, prefer=None) -> str:
 
 def assemble(events: list, base_date: str, context=None, registries: dict | None = None,
              claims: dict | None = None, stream_owner: dict | None = None,
-             receipt: dict | None = None) -> list[DayRecord]:
+             receipt: dict | None = None,
+             health: dict | None = None) -> list[DayRecord]:
     """Build DayRecords, sorted by (day, entity), from OCSF events.
 
     events: normalised OCSF events (ocsf.normalise(...)["events"] or
@@ -137,7 +151,12 @@ def assemble(events: list, base_date: str, context=None, registries: dict | None
     approved_tools {process}, intel_dests {ip}. claims: {(entity, day):
     reason} from a change system. stream_owner / receipt:
     ocsf.receipt_metrics output keyed "stream|ISO date" and the
-    stream -> entity map that attributes it."""
+    stream -> entity map that attributes it. health: {(entity, day):
+    {field: value}} for HEALTH_FIELDS from pipeline monitoring."""
+    health = health or {}
+    bad = sorted({f for v in health.values() for f in v} - set(HEALTH_FIELDS))
+    if bad:
+        raise ValueError(f"not source-health fields: {bad}")
     b = date.fromisoformat(base_date)
     if b.weekday() != 0:
         raise ValueError(f"base_date {base_date} is not a Monday")
@@ -248,6 +267,10 @@ def assemble(events: list, base_date: str, context=None, registries: dict | None
             authorized_keys_write=sum(1 for e in files_w if _AUTH_KEYS.search(e.get("file_name", "") or "")),
             cmdline_seen_before=(H("cmdline").get(cmdline, 0) > 0) if cmdline else None,
         )
+        hv = health.get((ent, day))
+        if hv:
+            import dataclasses as _dc
+            rec = _dc.replace(rec, **hv)
         out.append(rec)
         # history update AFTER the record: today's values count from tomorrow
         for f, vals in (("process", {e.get("process", "") for e in procs}),
