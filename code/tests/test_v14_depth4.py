@@ -87,11 +87,23 @@ def test_synthetic_baseline_never_fires():
                 assert D.match_subs(t, f"{p} --user {u}") == []
 
 
+# Known, justified dual attributions: one command that genuinely evidences
+# techniques in two tactics. Any other cross-tactic match fails.
+DUAL_ATTRIBUTION = {
+    # plink with an inline password AND a -R reverse forward is SSH lateral
+    # movement (T1021.004) and an external proxy (T1090.002). Visible since
+    # P-CMDNORM reduced the variant's full-path argv0 to plink.exe.
+    ("Command and Control", "T1090.002", "plink_reverse_rdp_forward"):
+        {"Lateral Movement": ["T1021.004"]},
+}
+
+
 def test_no_cross_tactic_variant_matches():
     for tactic, sub, vid, cmd, _tag in D.variant_rows():
+        allowed = DUAL_ATTRIBUTION.get((tactic, sub, vid), {})
         for t2 in D.TACTIC_TABLES:
             if t2 != tactic:
-                assert D.match_subs(t2, cmd) == [], (sub, vid, t2)
+                assert D.match_subs(t2, cmd) == allowed.get(t2, []), (sub, vid, t2)
 
 
 def test_network_literals_are_documentation_or_private_ranges():

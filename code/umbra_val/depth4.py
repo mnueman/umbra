@@ -293,7 +293,10 @@ def measure(cfg, bundle: bool = True, worlds=None) -> dict:
 # documented evasions (measured limits), not bugs to be tuned away.
 EVASION_CASES = [
     ("net_user_domain_extra_flag", "Discovery", "net.exe user /domain /y", False),
-    ("net_user_domain_caret", "Discovery", "net.exe us^er /domain", False),
+    # closed by v14 P-CMDNORM (cmd.exe carets stripped in a shared view)
+    ("net_user_domain_caret", "Discovery", "net.exe us^er /domain", True),
+    ("net_user_domain_quoted_full_path", "Discovery",
+     r'"C:\Windows\System32\net.exe" user /domain', True),
     ("net_group_da_upper", "Discovery", "NET GROUP \"DOMAIN ADMINS\" /DOMAIN", True),
     ("adfind_renamed", "Discovery", "ad.exe -f (objectcategory=person)", False),
     ("aws_iam_list_users_profile", "Discovery", "aws iam list-users --profile prod", True),

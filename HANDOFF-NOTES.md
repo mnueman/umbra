@@ -402,3 +402,35 @@ tests/test_validation.py passes the confirmed set explicitly. The
 label-free "after" hash 1cfa84c2... is superseded; the replay finding
 (196 -> 166 cases under a retrained baseline with unconfirmed attacks in
 the window) stands, it is a production-like path.
+
+## P-CMDNORM (PREREG-v14-ADDENDUM-9, sha256 f66d5c4b...)
+
+Finding (code reading): rules anchored at an executable name miss real
+Windows telemetry, which writes argv0 as a quoted full path; only the
+onboarding rule pass canonicalised it, and the v14 assembler stored the
+raw cmd_line, so detect_events would have missed most anchored rules on
+real 4688 / Sysmon 1 logs. Caret escapes were removed only inside impair.
+Change: umbra_core/cmdline.py; exec_cred, depth4, impair, the lsass tool
+pattern and the onboarding rule pass match the union over raw,
+normalised (bare argv0, carets removed) and decoded (-EncodedCommand)
+views. Raw is always included, so no existing match can be lost.
+Measured (tools/cmdnorm_world_check.py, tools/cmdnorm_match_diff.py):
+41 records across all worlds have a non-raw view (attack days only:
+"powershell -enc ..." fileless variants and C:\Users\...\svchost.exe
+masquerade); exactly 1 record changes any rule output: the C2 depth
+world's planted plink -pw -R day now also fires Lateral Movement
+T1021.004 (correct dual attribution, allow-listed in the content test).
+No benign record changes in any world. Criterion 2 (identical hash)
+therefore FAILS narrowly (that one depth-world section moves); per the
+falsifier clause the change ships because no twin fires anywhere.
+Criterion 1: 373 content and view tests pass; the evasion table now
+shows caret and quoted-full-path forms FIRE (net us^er /domain was a
+documented evasion, now closed).
+
+## Source hygiene guard
+
+tests/test_v14_source_hygiene.py: every .py in umbra_core, umbra_val,
+tests, tools (132 files) compiles with SyntaxWarning as an error and has
+no CR byte and no control byte except tab and newline. Three silent bugs
+this session (a backspace byte for \b, "\net.exe" turning into a newline,
+CRLF from pathlib on Windows) are this class; all 132 files pass.
