@@ -66,9 +66,10 @@ def tool_variant(cmdline: str) -> str:
     """The first anchor pattern that matches, or ''."""
     if not cmdline:
         return ""
-    s = normalise(cmdline)
+    from .cmdline import cmdline_views          # v14 P-CMDNORM
+    views = [normalise(v) for v in cmdline_views(cmdline)]
     for vid, rx in LSASS_TOOL_RULES:
-        if rx.search(s):
+        if any(rx.search(s) for s in views):
             return vid
     return ""
 

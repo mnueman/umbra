@@ -216,10 +216,15 @@ TACTIC_OF_DEPTH = {**{s: "Execution" for s in EXEC_SUBS},
 
 
 def match_subs(rules: list, cmdline: str) -> list[str]:
-    """Subs whose variant regex matches the cmdline (sorted, unique)."""
-    if not cmdline:
+    """Subs whose variant regex matches any view of the cmdline (raw,
+    normalised argv0 and carets, decoded -EncodedCommand; v14 P-CMDNORM),
+    sorted and unique."""
+    from .cmdline import cmdline_views
+    views = cmdline_views(cmdline)
+    if not views:
         return []
-    return sorted({sub for sub, _vid, rx, _tag in rules if rx.search(cmdline)})
+    return sorted({sub for sub, _vid, rx, _tag in rules
+                   if any(rx.search(v) for v in views)})
 
 
 def exec_subs(rec) -> list[str]:

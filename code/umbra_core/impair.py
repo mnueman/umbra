@@ -220,16 +220,25 @@ def _compile(table: dict) -> list:
 IMPAIR_RULES = _compile(IMPAIR_VARIANTS)
 
 
+def _impair_views(cmdline: str) -> list[str]:
+    """impair's own normalise (carets and quotes removed) applied to every
+    shared view (v14 P-CMDNORM: adds bare argv0 and decoded -enc)."""
+    from .cmdline import cmdline_views
+    return sorted({normalise(v) for v in cmdline_views(cmdline)})
+
+
 def impair_subs(rec) -> list[str]:
     if not rec.cmdline:
         return []
-    s = normalise(rec.cmdline)
-    return sorted({sub for sub, _v, rx, _t in IMPAIR_RULES if rx.search(s)})
+    views = _impair_views(rec.cmdline)
+    return sorted({sub for sub, _v, rx, _t in IMPAIR_RULES
+                   if any(rx.search(s) for s in views)})
 
 
 def impair_variant(cmdline: str) -> list[str]:
-    s = normalise(cmdline)
-    return sorted(f"{sub}:{vid}" for sub, vid, rx, _t in IMPAIR_RULES if rx.search(s))
+    views = _impair_views(cmdline)
+    return sorted(f"{sub}:{vid}" for sub, vid, rx, _t in IMPAIR_RULES
+                  if any(rx.search(s) for s in views))
 
 
 def variant_rows() -> list[tuple]:

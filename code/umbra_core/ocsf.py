@@ -838,12 +838,10 @@ def canonical_cmd(cmd: str) -> str:
     path; measured on the OTRF reg-dump capture,
     '"C:\\windows\\system32\\reg.exe" save HKLM\\sam sam' missed the scored
     T1003.002 rule (anchored at ^reg). The scored generator already
-    writes bare names, so this changes nothing in scoring."""
-    m = _ARGV0.match(cmd or "")
-    if not m:
-        return cmd or ""
-    argv0 = (m.group(1) or m.group(2)).replace("/", "\\").rsplit("\\", 1)[-1]
-    return argv0 + cmd[m.end():]
+    writes bare names, so this changes nothing in scoring.
+    v14: delegates to umbra_core.cmdline (one implementation)."""
+    from .cmdline import canonical_argv0
+    return canonical_argv0(cmd)
 
 
 _ENC = re.compile(r"(?i)\s-e(?:nc(?:odedcommand)?|c)?\s+([A-Za-z0-9+/=]{16,})")
@@ -852,16 +850,10 @@ _ENC = re.compile(r"(?i)\s-e(?:nc(?:odedcommand)?|c)?\s+([A-Za-z0-9+/=]{16,})")
 def decoded_command(cmd: str) -> str:
     """v10: the text behind PowerShell -EncodedCommand (-enc, -e, -ec):
     base64 of UTF-16LE. "" when absent or not decodable. Rules run on the
-    decoded text too, so encoding alone does not hide a known command."""
-    m = _ENC.search(cmd or "")
-    if not m:
-        return ""
-    import base64
-    b = m.group(1)
-    try:
-        return base64.b64decode(b + "=" * (-len(b) % 4)).decode("utf-16le")
-    except (ValueError, UnicodeDecodeError):
-        return ""
+    decoded text too, so encoding alone does not hide a known command.
+    v14: delegates to umbra_core.cmdline (one implementation)."""
+    from .cmdline import decoded_powershell
+    return decoded_powershell(cmd)
 
 
 def rule_pass(events: list) -> list:
