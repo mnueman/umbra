@@ -1,0 +1,69 @@
+adjacency_comparison                          a10d7aee8270 a10d7aee8270
+adversarial                                   79bdf2ca2d91 79bdf2ca2d91
+adversarial_llm_triage_abort                  179b2a825de0 179b2a825de0
+auto_clear_evidence                           bb4561f70005 bb4561f70005
+backtest                                      dc023d4a6b7f dc023d4a6b7f
+baseline_version                              03140991b714 03140991b714
+benign_cover                                  aa3da91083bc aa3da91083bc
+config_version                                9208a1440dc0 9208a1440dc0
+cov_world                                     761fa6b36a06 761fa6b36a06
+cross_process                                 671c8b94f1d3 671c8b94f1d3
+depth4_world                                  992f2984290b 992f2984290b
+depth_world                                   d63965d1713f d63965d1713f
+determinism                                   f108c81e0e16 f108c81e0e16
+drifting_entities_v1_fit                      44136fa355b3 44136fa355b3
+entities                                      27badc983df1 27badc983df1
+fast_path_paused                              fcbcf165908d fcbcf165908d
+fast_path_started_paused                      fcbcf165908d fcbcf165908d
+gap_exception_comparison                      373f293c5305 373f293c5305
+gate_params                                   03add9dce611 03add9dce611
+holdout_robustness                            a1802bbbab32 a1802bbbab32
+impair_world                                  81a4efdd00e9 81a4efdd00e9
+llm_replay                                    d91159b92353 d91159b92353
+onboarding                                    4f23e8a06088 4f23e8a06088
+perimeter                                     255fc20c7d7e 255fc20c7d7e
+range_tuning                                  8d00d48fe716 8d00d48fe716
+records                                       62b92aa65205 62b92aa65205
+replay                                        d6b91c5073a9 f7834d0ab581  <-- DIFF
+retrain_diff                                  960bd935d289 960bd935d289
+retrain_diff_no_quarantine                    f8f08d6733ba f8f08d6733ba
+retrain_gate_v3                               09869cb6fc8b d1b62e3c9141  <-- DIFF
+retrain_gate_v4                               fc5a6b978355 4ea9d9d1fff6  <-- DIFF
+retrain_gate_v4_label_blind                   b03eb6c4c3ce 07307faee4e4  <-- DIFF
+retrain_gate_v4_label_blind_off               4c4c6d6b7ad4 c9eb5ad57e5f  <-- DIFF
+retrain_gate_v4_shipped_scope                 afeced7de917 7435ca00eaa3  <-- DIFF
+retrain_ship_gate                             8dda96cc06ec 8dda96cc06ec
+retrain_ship_gate_v3                          8dda96cc06ec 8dda96cc06ec
+retrain_ship_gate_v4                          8dda96cc06ec 8dda96cc06ec
+retrain_ship_gate_v4_label_blind              8dda96cc06ec 8dda96cc06ec
+retrain_ship_gate_v4_label_blind_off          8dda96cc06ec 8dda96cc06ec
+retrain_ship_gate_v4_shipped_scope            8dda96cc06ec 8dda96cc06ec
+scorecard                                     34309cf466dc 34309cf466dc
+seed                                          b7720f485fe8 b7720f485fe8
+seed_pinning                                  c389beee64a9 c389beee64a9
+signal_bus                                    5e60c09fe9ff 5e60c09fe9ff
+soar_dry_run                                  cfd8fb954c09 cfd8fb954c09
+stability                                     ee2fd9700be6 ee2fd9700be6
+triage_queue_report                           077f9ee87e42 077f9ee87e42
+warm_start_comparison                         3b12ca699734 3b12ca699734
+warm_start_ship                               8715f26d0d6e 8715f26d0d6e
+
+== replay: 3 differing leaves
+   ('/cases_gained_by_version_change', 24, 11)
+   ('/cases_lost_by_version_change', 43, 60)
+   ('/cases_under_new_baseline_days40_59', 196, 166)
+
+== retrain_gate_v3: 1 differing leaves
+   ('/checks/5_quarantine_coverage/measured/required', 741, 683)
+
+== retrain_gate_v4: 1 differing leaves
+   ('/checks/5_quarantine_coverage/measured/required', 741, 683)
+
+== retrain_gate_v4_label_blind: 1 differing leaves
+   ('/checks/5_quarantine_coverage/measured/required', 741, 683)
+
+== retrain_gate_v4_label_blind_off: 1 differing leaves
+   ('/checks/5_quarantine_coverage/measured/required', 741, 683)
+
+== retrain_gate_v4_shipped_scope: 1 differing leaves
+   ('/checks/5_quarantine_coverage/measured/required', 741, 683)

@@ -219,3 +219,47 @@ FOR MOSES: auto-isolation of workstations on a mass-encryption signal is a
 policy decision; confirm it or remove it from STANDING_PRE_APPROVALS.
 P3 matches the detector rule_log_clear (technique read from the registry),
 because technique alone (T1685) would also match rule_impair_defense.
+
+## P-LABELFREE stage B (PREREG-v14.md): FALSIFIER FIRED, label-free ships
+
+Harness default switched to label-free (umbra_val/labels.ORACLE_BY_DEFAULT
+= False); oracle labels passed explicitly only to validate._retrain_runs
+(the gate's oracle row) and the generator's own canary re-pass. Before
+(tree 9296f8c) results hash 6318bacc..., after (5f12e4b) 1cfa84c2...:
+the hash MOVED, so the falsifier fired. Localised (tools/labelfree/
+section_diff.txt): every scored number, the holdouts, every depth world
+and the whole scorecard are IDENTICAL (overall 71.5 both). Only
+label-dependent sections moved:
+- replay (retrain on days 10-39, which contain attack days 30-39):
+  cases under the new baseline 196 -> 166, cases lost by the version
+  change 43 -> 60, gained 24 -> 11. With oracle labels the attacks were
+  silently excluded from the new baseline; label-free, as in production,
+  the baseline absorbs unconfirmed attacks and loses detections. This is
+  the poisoning risk the quarantine and the label-blind retrain gate
+  exist for, and why retrain promotion needs a recorded human approval.
+- retrain gates, check 5 "required" quarantine set 741 -> 683 (without
+  labels it can only hold analyst-known days); verdicts unchanged.
+Per the prereg the label-free version ships; these are the honest numbers.
+
+## P-WATCHLIST (PREREG-v14-ADDENDUM-7, sha256 165a2a4e...): criteria 1-3 PASS
+
+RunOutputV1.watchlist (schema 1.1.0) exports the near-miss shadow queue.
+Scored world through the API: cases identical (canonical sha 76a3b52b...
+before and after, schema string normalised, disclosed); watchlist 178
+entity-days, 5.93/day, 60 known-bad, precision 0.337 (above the 0.30
+target), 60 of the 96 attack days that never became a case; 0 overlap
+with cases, 0 actions, 0 invalid. Why those days do not surface
+(tools/diag/surfacing_diag.py): the gate needs >= 3 INDEPENDENT channels
+at pct >= 0.99, and "multi" (Isolation Forest) never counts; e.g. a spray
+day at risk 317 is one signal (failed logons) seen by VOL, PEER, MULTI
+and SEQ, so 2 effective channels. Held back by design; now visible as a
+lower-priority queue instead of being dropped.
+
+## Credential Access depth: NOT ATTEMPTED (safety stop)
+
+The drafting subagent for Credential Access content was stopped by a
+safety classifier while writing the table; nothing was written. Not
+retried in another form (same precedent as v13 COV18). Credential Access
+stays 8/50 pairs. Its ID research is kept: 42 in-scope subs after
+T1003.001-.008 (T1557.x, T1110.x, T1555.x, T1606.x, T1056.x, T1556.x,
+T1558.x, T1552.x).
