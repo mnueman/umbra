@@ -445,7 +445,12 @@ def test_slowramp_attack_exists_and_ramps():
 
 def test_quarantine_covers_confirmed_bad_and_fails_closed():
     cfg, records, registries, _ = _run()
-    q = build_quarantine(records, cfg, 10, 40)
+    # v14 P-LABELFREE: build_quarantine is label-free by default (as in
+    # production); this test's premise is "given analyst-confirmed days",
+    # so it passes them explicitly.
+    from umbra_val.labels import confirmed_from_labels
+    q = build_quarantine(records, cfg, 10, 40,
+                         confirmed_bad=confirmed_from_labels(records))
     assert q.version.startswith("quarantine-v3")
     # confirmed-bad days in the window + contamination are quarantined
     for r in records:

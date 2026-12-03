@@ -388,3 +388,17 @@ the same 6 findings: AUTH_BRUTE on root and AUTH_SPRAY from
 984, inferred 1408 (non-authentication sshd lines); detections agree
 regardless. The inferred mapping flags msg.uid for human review (name and
 values disagree), as designed.
+
+## P-LABELFREE follow-up (correction to my own change)
+
+The label-free default was also applied to required_quarantine_set, which
+is a MEASUREMENT (the set a quarantine must cover, against the truth), not
+a production path. That weakened retrain-gate check 5 (required 741 ->
+683) and broke two tests whose premise is "given confirmed days". Fixed:
+the harness wrapper umbra_val.quarantine.required_quarantine_set defaults
+to the labels again (documented as measurement-only); build_quarantine,
+which the system uses to protect its own retrain, stays label-free;
+tests/test_validation.py passes the confirmed set explicitly. The
+label-free "after" hash 1cfa84c2... is superseded; the replay finding
+(196 -> 166 cases under a retrained baseline with unconfirmed attacks in
+the window) stands, it is a production-like path.
