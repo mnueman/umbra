@@ -275,6 +275,10 @@ RULE_ANCHOR_TWIN_VERDICTS = {
         "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-4 P-DEPTH4 is "
         "a coverage change: the rule corroborates, it never opens a case "
         "alone); planted twins are measured in the depth4 world."),
+    "rule_c2_cmd": (False,
+        "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-8 P-DEPTH5 is "
+        "a coverage change: the rule corroborates, it never opens a case "
+        "alone); planted twins are measured in the depth4 world."),
     "rule_impact_cmd": (False,
         "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-4 P-DEPTH4 is "
         "a coverage change: the rule corroborates, it never opens a case "
