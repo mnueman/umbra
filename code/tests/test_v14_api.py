@@ -82,7 +82,7 @@ def test_manifest_pins_versions(base):
     assert m.schema == schemas.SCHEMA_VERSION
     assert len(m.config_sha256) == 64 and len(m.input_sha256) == 64
     assert m.output_sha256 == schemas.content_hash(
-        {"findings": base.findings, "cases": base.cases})
+        {"findings": base.findings, "cases": base.cases, "watchlist": base.watchlist})
     assert "triage_verdict" in m.prompt_versions
 
 
@@ -200,3 +200,33 @@ def test_triage_bundle_marks_untrusted_strings_and_omits_code_verdict(world, bas
     assert set(b["observed"]["cmdline"]) == {"untrusted"}
     assert "verdict" not in schemas.canonical_json(b)
     assert len(b["observed"]["cmdline"]["untrusted"]) <= 512
+
+
+# ---------------------------------------------------------------- watchlist (schema 1.1.0)
+def test_watchlist_never_overlaps_cases_and_never_acts(base):
+    case_keys = {(c.entity.id, c.day) for c in base.cases}
+    assert base.watchlist, "vacuous: the scored world has near misses"
+    for w in base.watchlist:
+        assert w.surfaced_via == "watchlist"
+        assert w.proposed_actions == ()
+        assert w.case_id.startswith("w_")
+        assert (w.entity.id, w.day) not in case_keys
+        assert schemas.validate_case(w) == []
+
+
+def test_watchlist_is_the_shadow_queue(world, base):
+    from umbra_core.pipeline import score_all
+    recs, regs, cfg = world
+    run = score_all(recs, regs, cfg)
+    case_keys = {(c.user_id, c.day) for c in run["cases"]}
+    shadow = sorted({(c.user_id, c.day) for c in run["shadow"]} - case_keys)
+    assert sorted((w.entity.id, w.day) for w in base.watchlist) == shadow
+
+
+def test_output_hash_covers_the_watchlist(base):
+    assert base.manifest.output_sha256 == schemas.content_hash(
+        {"findings": base.findings, "cases": base.cases, "watchlist": base.watchlist})
+
+
+def test_schema_version_is_1_1():
+    assert schemas.SCHEMA_VERSION.endswith("/1.1.0")
