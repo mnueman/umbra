@@ -29,7 +29,8 @@ from .schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, RubricItem,
                       RunManifestV1, RunOutputV1, VerdictV1, content_hash,
                       content_id, sorted_unique)
 
-DEFAULT_BASE_DATE = "2026-11-01"   # day index 0 (the synthetic worlds' epoch)
+DEFAULT_BASE_DATE = "2026-11-02"   # day index 0: a Monday, so the core's
+# day % 7 < 5 weekday rule matches calendar weekdays (see assemble.py)
 from .triage import TRIAGE_PROMPT_VERSION  # noqa: E402
 EXPLAIN_PROMPT_VERSION = "explain-v1"
 

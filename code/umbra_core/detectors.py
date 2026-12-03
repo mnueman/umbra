@@ -314,7 +314,15 @@ def _cmdline_first_seen(rec: DayRecord) -> bool:
     is exactly "{process} --user {user_id}", so any other shape is a
     cmdline the entity has never produced. The process value itself is a
     known binary for these two patterns, so a process first-seen gate
-    would wrongly block them."""
+    would wrongly block them.
+
+    v14: records built from real events (umbra_core.assemble) carry
+    cmdline_seen_before from the entity's command-line history; the shape
+    rule above only holds for the synthetic generator, and on real
+    command lines it would call every day first-seen."""
+    seen = getattr(rec, "cmdline_seen_before", None)
+    if seen is not None:
+        return not seen
     return rec.cmdline != f"{rec.process} --user {rec.user_id}"
 
 
