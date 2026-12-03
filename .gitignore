@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+code/umbra_val/results.json
+code/umbra_val/ui_data.json
