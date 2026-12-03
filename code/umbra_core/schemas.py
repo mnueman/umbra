@@ -31,7 +31,7 @@ FLOAT_DIGITS = 6
 
 ENGINES = ("endpoint", "perimeter", "agnostic")
 VERDICTS = ("benign_explained", "needs_human", "suspicious", "malicious")
-AUTO_CLEAR = ("pass", "fail", "not_attempted")
+AUTO_CLEAR = ("pass", "fail", "not_attempted", "disabled")
 SURFACED_VIA = ("corroborated", "rule_anchor", "gap_exception", "near_miss",
                 "adjacency", "critical_asset", "agnostic_rule",
                 "agnostic_corroborated", "perimeter_span")

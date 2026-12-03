@@ -109,6 +109,11 @@ class DayRecord:
     parent_process: str = ""
     tcc_modify: bool = False
     authorized_keys_write: int = 0
+    # v14: set by umbra_core.assemble from the entity's own command-line
+    # history (True: this exact command line was seen on an earlier day).
+    # None (the synthetic generator) keeps the v5 shape rule in
+    # detectors._cmdline_first_seen.
+    cmdline_seen_before: bool | None = None
 
     def key(self) -> str:
         return f"{self.user_id}:{self.day}"

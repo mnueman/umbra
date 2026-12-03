@@ -20,6 +20,7 @@ escalate a case, never downgrade one).
 """
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 from . import __version__
@@ -29,8 +30,9 @@ from .schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, RubricItem,
                       RunManifestV1, RunOutputV1, VerdictV1, content_hash,
                       content_id, sorted_unique)
 
-DEFAULT_BASE_DATE = "2026-11-01"   # day index 0 (the synthetic worlds' epoch)
-TRIAGE_PROMPT_VERSION = "triage-rubric-v3"
+DEFAULT_BASE_DATE = "2026-11-02"   # day index 0: a Monday, so the core's
+# day % 7 < 5 weekday rule matches calendar weekdays (see assemble.py)
+from .triage import TRIAGE_PROMPT_VERSION  # noqa: E402
 EXPLAIN_PROMPT_VERSION = "explain-v1"
 
 
@@ -144,17 +146,21 @@ def detect_records(records, registries: dict, cfg: Config = DEFAULT,
                    confirmed_bad: frozenset = frozenset(),
                    base_date: str = DEFAULT_BASE_DATE,
                    train_days: int | None = None,
-                   train_start: int | None = None) -> RunOutputV1:
+                   train_start: int | None = None,
+                   llm=None) -> RunOutputV1:
     """Run the endpoint engine on DayRecords and return versioned output.
 
     records: every DayRecord for the baseline window AND the scored days
     (cfg.train_start <= day < cfg.train_days trains; train_days <= day <
     cfg.n_days is scored). registries: the verification registries
     triage reads (see umbra_core.triage). confirmed_bad: analyst-confirmed
-    malicious (entity, day) keys, excluded from every baseline."""
+    malicious (entity, day) keys, excluded from every baseline. llm: an
+    adapters.LLMProvider for the triage call (wrap it in RecordReplayLLM
+    for replayable runs); None uses the deterministic stand-in."""
     from .pipeline import score_all
     run = score_all(records, registries, cfg, train_days=train_days,
-                    train_start=train_start, confirmed_bad=confirmed_bad)
+                    train_start=train_start, confirmed_bad=confirmed_bad,
+                    llm=llm)
     findings = []
     for key in sorted(run["findings_by_key"]):
         for f in run["findings_by_key"][key]:
@@ -186,3 +192,100 @@ def _record_view(r) -> dict:
     import dataclasses
     from .records import DayRecord
     return {f.name: getattr(r, f.name) for f in dataclasses.fields(DayRecord)}
+
+
+# --------------------------------------------------------------------------
+# events entry point: OCSF events -> endpoint engine + agnostic engine
+# --------------------------------------------------------------------------
+_IP = re.compile(r"^[0-9a-fA-F:.]+$")
+
+
+def entity_kind(entity_id: str) -> str:
+    """user / host / ip from the entity key rule of assemble.entity_of."""
+    if entity_id.startswith("host:"):
+        return "host"
+    if _IP.match(entity_id) and any(ch.isdigit() for ch in entity_id):
+        return "ip"
+    return "user" if entity_id and entity_id != "?" else "unknown"
+
+
+def to_agnostic_finding(f: dict, base_date: str = DEFAULT_BASE_DATE) -> FindingV1:
+    """agnostic engine finding dict -> FindingV1. Agnostic detectors are
+    frozen-threshold rules: pct is 1.0 (the threshold was crossed) and
+    raw carries the detector's own score."""
+    sub = f["sub"] if f["sub"] not in ("none", "multi") else ""
+    tech = sub.split(".")[0] if sub else ""
+    fid = content_id("f", "agnostic", f["detector"], f["entity"], f["day"], sub,
+                     f.get("evidence"))
+    return FindingV1(
+        finding_id=fid, engine="agnostic", detector_id=f["detector"],
+        family=f["family"], channel=f["family"], agent=f["tactic"],
+        technique=tech, sub_technique=sub if "." in sub else "",
+        entity=EntityRef(entity_kind(f["entity"]), f["entity"]),
+        day=date_to_day(f["day"], base_date), date=f["day"], pct=1.0,
+        raw=float(f["score"]), weight=1.0, evidence_ids=())
+
+
+def detect_events(events: list, base_date: str, registries: dict,
+                  context=None, claims: dict | None = None,
+                  health: dict | None = None, cfg: Config = DEFAULT,
+                  confirmed_bad: frozenset = frozenset(), llm=None) -> RunOutputV1:
+    """The full events path. events: normalised OCSF events covering the
+    baseline window and the scored days (day index cfg.train_start to
+    cfg.n_days - 1 counted from base_date, a Monday).
+
+    Runs (1) the endpoint engine on DayRecords built by
+    umbra_core.assemble (context, claims and the source-health feed are
+    passed through; see that module for every rule), and (2) the
+    agnostic engine directly on the events, with only the detectors the
+    events' measured attributes support (agnostic.match). Their findings
+    and cases are merged into one RunOutputV1, endpoint first."""
+    from . import agnostic
+    from .assemble import ASSEMBLE_VERSION, assemble, canonical_order
+    records = assemble(events, base_date, context=context, registries=registries,
+                       claims=claims, health=health)
+    ep = detect_records(records, registries, cfg, confirmed_bad=confirmed_bad,
+                        base_date=base_date, llm=llm)
+    cap = agnostic.match(events)
+    first = day_to_date(cfg.train_days, base_date)
+    last = day_to_date(cfg.n_days - 1, base_date)
+    af = [f for f in agnostic.run(events, first, cap["on"]) if f["day"] <= last]
+    a_findings = tuple(to_agnostic_finding(f, base_date) for f in af)
+    by_ent_day: dict = {}
+    for f, fv in zip(af, a_findings):
+        by_ent_day.setdefault((f["entity"], f["day"]), []).append(fv)
+    a_cases = []
+    for c in agnostic.cases(af):
+        fs = by_ent_day[(c["entity"], c["day"])]
+        ent = EntityRef(entity_kind(c["entity"]), c["entity"])
+        cid = content_id("c", "agnostic", c["entity"], c["day"])
+        acts = propose_actions(cid, ("P0",), ent)
+        a_cases.append(CaseV1(
+            case_id=cid, engine="agnostic", entity=ent,
+            day=date_to_day(c["day"], base_date), date=c["day"],
+            risk=float(sum(f.raw for f in fs)), families=tuple(c["families"]),
+            agents=sorted_unique(f.agent for f in fs),
+            channels=tuple(c["families"]),
+            techniques=sorted_unique(f.sub_technique or f.technique for f in fs
+                                     if f.sub_technique or f.technique),
+            finding_ids=sorted_unique(f.finding_id for f in fs),
+            surfaced_via="agnostic_rule" if c["anchor"] == "rule" else "agnostic_corroborated",
+            verdict=None, proposed_actions=acts))
+    findings = ep.findings + a_findings
+    cases = ep.cases + tuple(a_cases)
+    m = ep.manifest
+    manifest = RunManifestV1(
+        core_version=m.core_version, schema=m.schema,
+        config_version=m.config_version, config_sha256=m.config_sha256,
+        thresholds_sha256=m.thresholds_sha256, baseline_version=m.baseline_version,
+        prompt_versions={**m.prompt_versions, "assemble": ASSEMBLE_VERSION,
+                         "agnostic": cap["version"]},
+        input_sha256=content_hash({"events": [sorted(e.items()) for e in
+                                              canonical_order(events)],
+                                   "registries": registries, "health": sorted(
+                                       (k, sorted(v.items())) for k, v in (health or {}).items()),
+                                   "confirmed_bad": sorted(confirmed_bad)}),
+        output_sha256=content_hash({"findings": findings, "cases": cases}),
+        engines_run=("endpoint", "agnostic"),
+        notes=(f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",))
+    return RunOutputV1(findings=findings, cases=cases, manifest=manifest)

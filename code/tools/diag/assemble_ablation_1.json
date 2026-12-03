@@ -1,0 +1,114 @@
+{
+ "generator": {
+  "cases": 288,
+  "precision_day": 0.538,
+  "recall_entity": 0.855,
+  "recall_day": 0.618,
+  "false_benign": 0
+ },
+ "assembled_all": {
+  "cases": 301,
+  "precision_day": 0.458,
+  "recall_entity": 0.77,
+  "recall_day": 0.55,
+  "false_benign": 0
+ },
+ "gen+asm[notable]": {
+  "cases": 310,
+  "precision_day": 0.513,
+  "recall_entity": 0.879,
+  "recall_day": 0.633,
+  "false_benign": 0
+ },
+ "asm+gen[notable]": {
+  "cases": 285,
+  "precision_day": 0.474,
+  "recall_entity": 0.745,
+  "recall_day": 0.538,
+  "false_benign": 0
+ },
+ "gen+asm[categories]": {
+  "cases": 314,
+  "precision_day": 0.497,
+  "recall_entity": 0.861,
+  "recall_day": 0.622,
+  "false_benign": 0
+ },
+ "asm+gen[categories]": {
+  "cases": 280,
+  "precision_day": 0.496,
+  "recall_entity": 0.764,
+  "recall_day": 0.554,
+  "false_benign": 0
+ },
+ "gen+asm[flags]": {
+  "cases": 288,
+  "precision_day": 0.538,
+  "recall_entity": 0.855,
+  "recall_day": 0.618,
+  "false_benign": 0
+ },
+ "asm+gen[flags]": {
+  "cases": 301,
+  "precision_day": 0.458,
+  "recall_entity": 0.77,
+  "recall_day": 0.55,
+  "false_benign": 0
+ },
+ "gen+asm[distinct]": {
+  "cases": 289,
+  "precision_day": 0.536,
+  "recall_entity": 0.855,
+  "recall_day": 0.618,
+  "false_benign": 0
+ },
+ "asm+gen[distinct]": {
+  "cases": 301,
+  "precision_day": 0.458,
+  "recall_entity": 0.77,
+  "recall_day": 0.55,
+  "false_benign": 0
+ },
+ "gen+asm[logging]": {
+  "cases": 259,
+  "precision_day": 0.517,
+  "recall_entity": 0.733,
+  "recall_day": 0.534,
+  "false_benign": 0
+ },
+ "asm+gen[logging]": {
+  "cases": 330,
+  "precision_day": 0.479,
+  "recall_entity": 0.879,
+  "recall_day": 0.629,
+  "false_benign": 0
+ },
+ "gen+asm[cov]": {
+  "cases": 288,
+  "precision_day": 0.538,
+  "recall_entity": 0.855,
+  "recall_day": 0.618,
+  "false_benign": 0
+ },
+ "asm+gen[cov]": {
+  "cases": 301,
+  "precision_day": 0.458,
+  "recall_entity": 0.77,
+  "recall_day": 0.55,
+  "false_benign": 0
+ },
+ "gen+asm[counts]": {
+  "cases": 288,
+  "precision_day": 0.538,
+  "recall_entity": 0.855,
+  "recall_day": 0.618,
+  "false_benign": 0
+ },
+ "asm+gen[counts]": {
+  "cases": 301,
+  "precision_day": 0.458,
+  "recall_entity": 0.77,
+  "recall_day": 0.55,
+  "false_benign": 0
+ }
+}
