@@ -30,7 +30,7 @@ import itertools
 import json
 from dataclasses import replace
 
-from .config import DEFAULT, Config
+from umbra_core.config import DEFAULT, Config
 from .generate import generate
 from .validate import backtest, score_all
 
@@ -90,7 +90,7 @@ NEAR_MISS_GRID = [0, 1, 2, 3, 5, 7]
 
 
 def tune_near_miss(cfg: Config = DEFAULT) -> dict:
-    from .config import RANGE_TUNED
+    from umbra_core.config import RANGE_TUNED
     range_cfg = replace(cfg, seed=cfg.range_seed, **RANGE_TUNED)
     _, records, registries = generate(range_cfg)
     rows = []
@@ -131,7 +131,7 @@ ADJACENCY_GRID = [0, 1, 2, 3]
 
 
 def tune_adjacency(cfg: Config = DEFAULT) -> dict:
-    from .config import RANGE_TUNED
+    from umbra_core.config import RANGE_TUNED
     range_cfg = replace(cfg, seed=cfg.range_seed, **RANGE_TUNED)
     _, records, registries = generate(range_cfg)
     rows = []
@@ -237,7 +237,7 @@ def tune_gap(cfg: Config = DEFAULT) -> dict:
     from .generate import COLLECTOR_OUTAGE_DAY
     from .logging_channel import (GapModel, clears_last_7d_by_key,
                                   fleet_gap_fractions, fleet_tamper_by_day)
-    from .config import RANGE_TUNED
+    from umbra_core.config import RANGE_TUNED
     range_cfg = replace(cfg, seed=cfg.range_seed, **RANGE_TUNED)
     _, records, _registries = generate(range_cfg)
     test = [r for r in records if range_cfg.train_days <= r.day < range_cfg.n_days]
@@ -401,7 +401,7 @@ def lag_sweep(cfg: Config = DEFAULT) -> dict:
     below 3600 s for any victim (then the lag model itself is wrong for
     this granularity and that is reported, not tuned around)."""
     import copy as _copy
-    from .config import RANGE_TUNED, RECON_INTERIOR_MIN
+    from umbra_core.config import RANGE_TUNED, RECON_INTERIOR_MIN
     from .logging_channel import (GapModel, clears_last_7d_by_key,
                                   fleet_gap_fractions, fleet_tamper_by_day)
     per_lag = []

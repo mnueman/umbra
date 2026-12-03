@@ -25,8 +25,8 @@ from __future__ import annotations
 import hashlib
 import json
 
-from . import agnostic as A
-from . import infer as I
+from umbra_core import agnostic as A
+from umbra_core import infer as I
 from . import sources_synth as S
 
 
@@ -101,7 +101,7 @@ def onboarding_summary(seed: int = 20261205, real_openssh: str | None = None) ->
     stable = all(I.scan(t, n)["mapping"]["sha256"] == r["results"][n]["mapping_sha256"] for n, (t, _l) in src.items())
     agree, nfind = None, 0
     if real_openssh:
-        from . import ocsf as O
+        from umbra_core import ocsf as O
         text = open(real_openssh, errors="replace").read()
         m = I.scan(text, "openssh_unknown")["mapping"]
         inf = I.apply_mapping(text.splitlines(), m, approval=I.mapping_hash(m))["events"]

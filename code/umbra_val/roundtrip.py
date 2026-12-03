@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 
-from .ocsf import aggregate, normalise
+from umbra_core.ocsf import aggregate, normalise
 
 ROUNDTRIP_FIELDS = ("logons", "failed_logons", "proc_execs", "powershell",
                     "distinct_egress_dests", "egress_mb", "file_reads", "file_mods",
@@ -184,7 +184,7 @@ def parity(records) -> dict:
     from types import SimpleNamespace
     from .exec_cred import cred_subs, exec_subs
     from .impair import impair_subs
-    from .ocsf import rule_pass
+    from umbra_core.ocsf import rule_pass
     raw_hits = {}
     for h in rule_pass(norm["events"]):
         if h["detector"] in ("rule_impair_defense", "rule_exec", "rule_cred"):

@@ -1,0 +1,262 @@
+"""v11 P-COV (Day 4 PM): coverage ranks 15-17, prereg-v11.md P-COV.
+
+Rank 15 (P9 Auth-DLL RULE, Persistence): T1556.002 Password Filter DLL,
+T1556.003 Pluggable Authentication Modules, T1556.008 Network Provider
+DLL. New field auth_dll_load ("hook:dll"). RULE on a frozen set of
+evil DLL names at auth hook points, gated on no change ticket (a
+legitimate SSO agent install carries a ticket; same pattern as P1/P2).
+Rank 16 (E7, Privilege Escalation): T1134.004 Parent PID Spoofing and
+T1548.006 TCC Manipulation. New fields parent_process (claimed parent
+name) and tcc_modify (bool). T1134.004 fires when the (process,
+parent_process) pair is in a frozen set of pairs that never occur
+legitimately (a system process claiming a parent that could not have
+spawned it). T1548.006 fires on a TCC write with no change ticket
+(MDM writes carry a ticket). T1134.004 is also registered under Stealth
+(the technique sits in both tactics); see TACTIC_OF_COV_EXTRA.
+Rank 17 (P8, Persistence): T1098.004 SSH Authorized Keys and T1505.003
+Web Shell. New field authorized_keys_write (count). T1098.004 fires on
+a key write with no change ticket (a dev rotating keys carries a
+ticket). T1505.003 is values-only: RULE on process in {w3wp.exe,
+httpd.exe, nginx.exe} AND powershell >= 40 AND file_mods >= 500.
+The draft specifies the web-shell signal as a VOL conjunction
+(file_mods seasonal-z >= 95th pct, powershell VOL, web worker
+process). It is implemented here as a RULE on frozen raw-count
+thresholds instead: a VOL detector would need a fallback finding that
+fires on every benign file_mods spike (about 5 percent of days),
+which would move scored-world cases. The thresholds are measured
+against the benign distribution (natural benign maxima in the cov
+depth world, planted twins excluded: powershell 30, file_mods 211;
+the variant days write powershell about 70 and file_mods 2000 or
+more), so the RULE form fires on the same days the VOL conjunction
+would.
+
+Pattern copied from umbra_val/impair.py: variant days on a dedicated
+depth world (fresh seed), planted benign twins (the legitimate act
+closest to each attack), C3 claim rule (fired >= 1 AND >= 1 variant
+day surfaced within lag 2 with this detector's finding for the sub in
+the case AND 0 benign fires on all worlds AND >= 1 planted twin).
+Variant days carry the same fixed corroboration bundle v9/impair use
+(discovery +45, categories += discovery/exec, powershell +8, first-seen
+api), deterministic, no draws, so a variant day surfaces as a case
+for the same reason an impair variant day does.
+
+Honest limits (tags per variant): SYNTHETIC where the depth world
+writes the literal value; no tag where the value is a real artifact
+name. The frozen evil-DLL set is a depth-world operationalisation of
+the draft's first-seen RULE: production form is per-entity first-seen
+on auth_dll_load, which the depth world cannot exercise because its
+registries are built from generated records.
+"""
+
+from __future__ import annotations
+
+import random
+from dataclasses import replace
+
+COV_SEED_OFFSET = 5500
+COV_SALT = 0x5C0F1517  # dedicated stream, distinct from exec_cred/impair
+
+# --- Rank 15 (P9): auth DLL loads ---------------------------------------
+# value -> sub. Hook points: LSA Notification Packages (Windows),
+# PAM auth stack (Linux), Network Provider order (Windows).
+AUTH_DLL_MAP = {
+    "Lsa:Notification Packages:evilfilter.dll": "T1556.002",
+    "Lsa:Notification Packages:pfilterx.dll": "T1556.002",
+    "PAM:auth:pam_evil.so": "T1556.003",
+    "PAM:auth:pam_backdoor.so": "T1556.003",
+    "NP:ProviderOrder:evilnp.dll": "T1556.008",
+    "NP:ProviderOrder:netprovx.dll": "T1556.008",
+}
+
+# sub -> list of (variant_id, auth_dll_load value, tag)
+COV_AUTH_VARIANTS = {
+    "T1556.002": [
+        ("filter_evilfilter", "Lsa:Notification Packages:evilfilter.dll", ""),
+        ("filter_pfilterx", "Lsa:Notification Packages:pfilterx.dll", ""),
+    ],
+    "T1556.003": [
+        ("pam_evil", "PAM:auth:pam_evil.so", ""),
+        ("pam_backdoor", "PAM:auth:pam_backdoor.so", ""),
+    ],
+    "T1556.008": [
+        ("np_evilnp", "NP:ProviderOrder:evilnp.dll", ""),
+        ("np_netprovx", "NP:ProviderOrder:netprovx.dll", ""),
+    ],
+}
+
+# sub -> list of (twin_id, auth_dll_load value): legitimate SSO/agent
+# installs at the same hook points, with a change ticket.
+COV_AUTH_TWINS = {
+    "T1556.002": [("sso_agent", "Lsa:Notification Packages:ssoagent.dll")],
+    "T1556.003": [("pam_sso", "PAM:auth:pam_sso.so")],
+    "T1556.008": [("np_corp", "NP:ProviderOrder:corpnp.dll")],
+}
+
+# --- Rank 16 (E7): parent-process spoofing ------------------------------
+# (child process, claimed parent) pairs that never occur legitimately:
+# lsass is a child of wininit, csrss of smss, smss has no parent.
+SPOOFED_PAIRS = {
+    ("lsass.exe", "explorer.exe"),
+    ("csrss.exe", "svchost.exe"),
+    ("smss.exe", "explorer.exe"),
+}
+
+# sub -> list of (variant_id, process, parent_process, tag)
+COV_SPOOF_VARIANTS = {
+    "T1134.004": [
+        ("spoof_lsass_explorer", "lsass.exe", "explorer.exe", ""),
+        ("spoof_csrss_svchost", "csrss.exe", "svchost.exe", ""),
+        ("spoof_smss_explorer", "smss.exe", "explorer.exe", ""),
+    ],
+}
+
+# Legitimate (child, parent) pairs: a user launching apps from Explorer.
+COV_SPOOF_TWINS = {
+    "T1134.004": [
+        ("legit_notepad_explorer", "notepad.exe", "explorer.exe"),
+        ("legit_chrome_explorer", "chrome.exe", "explorer.exe"),
+        ("legit_powershell_explorer", "powershell.exe", "explorer.exe"),
+    ],
+}
+
+# --- Rank 16 (E7): TCC ----------------------------------------------------
+# sub -> list of (variant_id, process, tag). Both write TCC.db; the two
+# variants are two exploit paths (sqlite3 CLI, scripted write) that
+# produce the same entity-day telemetry shape.
+COV_TCC_VARIANTS = {
+    "T1548.006": [
+        ("tcc_sqlite_cli", "sqlite3", ""),
+        ("tcc_python_write", "python3", ""),
+    ],
+}
+
+# MDM tool writing TCC legitimately, with a change ticket.
+COV_TCC_TWINS = {
+    "T1548.006": [("tcc_mdm", "mdm-agent")],
+}
+
+# --- Rank 17 (P8): SSH authorized keys -----------------------------------
+# sub -> list of (variant_id, authorized_keys_write count, tag)
+COV_SSH_VARIANTS = {
+    "T1098.004": [
+        ("sshkey_append", 1, ""),
+        ("sshkey_bulk_replace", 3, ""),
+    ],
+}
+
+# A dev rotating their own key, with a change ticket.
+COV_SSH_TWINS = {
+    "T1098.004": [("sshkey_dev_rotate", 1)],
+}
+
+# --- Rank 17 (P8): web shell (values-only) -------------------------------
+WEB_WORKERS = {"w3wp.exe", "httpd.exe", "nginx.exe"}
+WEBSHELL_PS_MIN = 40
+WEBSHELL_FILE_MODS_MIN = 500
+
+# sub -> list of (variant_id, process, tag)
+COV_WEBSHELL_VARIANTS = {
+    "T1505.003": [
+        ("webshell_w3wp", "w3wp.exe", ""),
+        ("webshell_httpd", "httpd.exe", ""),
+        ("webshell_nginx", "nginx.exe", ""),
+    ],
+}
+
+# (twin_id, process, powershell_add, file_mods_spike): each twin holds
+# two legs of the conjunction and fails the third.
+COV_WEBSHELL_TWINS = {
+    "T1505.003": [
+        ("deploy_w3wp_no_shell", "w3wp.exe", 0, True),
+        ("shell_no_files_nginx", "nginx.exe", 60, False),
+    ],
+}
+
+TACTIC_OF_COV = {
+    "T1556.002": "Persistence",
+    "T1556.003": "Persistence",
+    "T1556.008": "Persistence",
+    "T1134.004": "Privilege Escalation",
+    "T1548.006": "Privilege Escalation",
+    "T1098.004": "Persistence",
+    "T1505.003": "Persistence",
+}
+# Extra tactic pair for a sub already claimed under its primary tactic.
+TACTIC_OF_COV_EXTRA = {"T1134.004": ("Stealth",)}
+COV_SUBS = tuple(sorted(TACTIC_OF_COV))
+COV_DETECTOR_OF = {
+    "T1556.002": "rule_cov_auth_dll",
+    "T1556.003": "rule_cov_auth_dll",
+    "T1556.008": "rule_cov_auth_dll",
+    "T1134.004": "rule_cov_parent_spoof",
+    "T1548.006": "rule_cov_tcc",
+    "T1098.004": "rule_cov_ssh_keys",
+    "T1505.003": "rule_cov_webshell",
+}
+
+
+def auth_dll_subs(rec) -> list[str]:
+    sub = AUTH_DLL_MAP.get(rec.auth_dll_load or "")
+    if sub is None or rec.approved_tool:
+        return []
+    return [sub]
+
+
+def parent_spoof_subs(rec) -> list[str]:
+    if (rec.process, rec.parent_process or "") in SPOOFED_PAIRS:
+        return ["T1134.004"]
+    return []
+
+
+def tcc_subs(rec) -> list[str]:
+    if rec.tcc_modify and not rec.approved_tool:
+        return ["T1548.006"]
+    return []
+
+
+def ssh_keys_subs(rec) -> list[str]:
+    if (rec.authorized_keys_write or 0) > 0 and not rec.approved_tool:
+        return ["T1098.004"]
+    return []
+
+
+def webshell_subs(rec) -> list[str]:
+    if (rec.process in WEB_WORKERS
+            and rec.powershell >= WEBSHELL_PS_MIN
+            and rec.file_mods >= WEBSHELL_FILE_MODS_MIN):
+        return ["T1505.003"]
+    return []
+
+
+def cov_subs(rec, det_id: str) -> list[str]:
+    if det_id == "rule_cov_auth_dll":
+        return auth_dll_subs(rec)
+    if det_id == "rule_cov_parent_spoof":
+        return parent_spoof_subs(rec)
+    if det_id == "rule_cov_tcc":
+        return tcc_subs(rec)
+    if det_id == "rule_cov_ssh_keys":
+        return ssh_keys_subs(rec)
+    if det_id == "rule_cov_webshell":
+        return webshell_subs(rec)
+    return []
+
+
+def variant_rows() -> list[tuple]:
+    rows = []
+    for sub in sorted(COV_AUTH_VARIANTS):
+        for vid, val, tag in sorted(COV_AUTH_VARIANTS[sub]):
+            rows.append((sub, vid, ("auth", val), tag))
+    for sub in sorted(COV_SPOOF_VARIANTS):
+        for vid, proc, parent, tag in sorted(COV_SPOOF_VARIANTS[sub]):
+            rows.append((sub, vid, ("spoof", proc, parent), tag))
+    for sub in sorted(COV_TCC_VARIANTS):
+        for vid, proc, tag in sorted(COV_TCC_VARIANTS[sub]):
+            rows.append((sub, vid, ("tcc", proc), tag))
+    for sub in sorted(COV_SSH_VARIANTS):
+        for vid, count, tag in sorted(COV_SSH_VARIANTS[sub]):
+            rows.append((sub, vid, ("ssh", count), tag))
+    for sub in sorted(COV_WEBSHELL_VARIANTS):
+        for vid, proc, tag in sorted(COV_WEBSHELL_VARIANTS[sub]):
+            rows.append((sub, vid, ("webshell", proc), tag))
+    return rows

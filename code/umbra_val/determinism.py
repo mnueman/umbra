@@ -55,7 +55,7 @@ import json
 
 import numpy as np
 
-from .config import DEFAULT, Config
+from umbra_core.config import DEFAULT, Config
 from .detectors import DetectorBank
 from .features import Baselines, feature_vector
 from .validate import _cfg_with_train, score_all

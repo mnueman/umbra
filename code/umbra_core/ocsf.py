@@ -17,7 +17,7 @@ LINES to that contract:
             --aggregate()--> per (user, day) DayRecord field counts
 
 Six parsers, all real public log formats (the sample lines in
-umbra_val/samples are synthetic, written in those exact formats):
+umbra_core/samples are synthetic, written in those exact formats):
   k8s_audit   Kubernetes audit.k8s.io/v1 Event JSON (API server audit log)
   cloudtrail  AWS CloudTrail record JSON (single record or {"Records": []})
   auditd      Linux auditd raw records (SYSCALL / EXECVE / USER_LOGIN),

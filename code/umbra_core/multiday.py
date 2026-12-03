@@ -82,7 +82,7 @@ from __future__ import annotations
 import numpy as np
 
 from .config import DEFAULT, Config
-from .generate import DayRecord
+from .records import DayRecord
 
 # Detector ids, shared with detectors.py.
 EXFIL_DETECTOR = "multiday_exfil"

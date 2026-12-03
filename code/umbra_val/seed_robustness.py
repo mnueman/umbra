@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from .config import DEFAULT, Config
+from umbra_core.config import DEFAULT, Config
 
 HOLDOUT_SEEDS = (20261201, 20261202, 20261203)
 FLOORS = {"precision_day": 0.30, "recall_entity": 0.75}

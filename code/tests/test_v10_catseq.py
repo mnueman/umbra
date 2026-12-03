@@ -4,7 +4,7 @@ from umbra_val.generate import CATEGORIES
 
 
 def _samples():
-    return "\n".join(open(f"umbra_val/samples/{f}").read().rstrip("\n") for f in ocsf.SAMPLES)
+    return "\n".join(open(f"umbra_core/samples/{f}").read().rstrip("\n") for f in ocsf.SAMPLES)
 
 
 def test_every_sample_log_line_has_a_time():

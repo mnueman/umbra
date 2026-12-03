@@ -262,7 +262,7 @@ def test_win_json_and_lsass_read_mask():
     with 0x1000 (svchost, no VM_READ) is not credential access; 0x1010
     is. Sysmon 10 has no user, so it is keyed to its host."""
     from umbra_val import ocsf
-    n = ocsf.normalise(open("umbra_val/samples/win_json.json").read())
+    n = ocsf.normalise(open("umbra_core/samples/win_json.json").read())
     assert n["formats"] == {"win_json": 4} and n["unparsed_lines"] == [5]
     agg = ocsf.aggregate(n["events"])
     # the powershell process (Sysmon 1 ProcessGuid) owns the 0x1010 read
@@ -316,7 +316,7 @@ def test_guid_join_any_order_in_batch():
     started the process; the batch aggregate still joins them."""
     import json
     from umbra_val import ocsf
-    rows = [json.loads(l) for l in open("umbra_val/samples/win_json.json")]
+    rows = [json.loads(l) for l in open("umbra_core/samples/win_json.json")]
     text = "\n".join(json.dumps(r) for r in reversed(rows))
     agg = ocsf.aggregate(ocsf.normalise(text)["events"])
     assert agg["rio|2026-12-01"]["lsass_access"] == 1

@@ -28,7 +28,7 @@ shown next to it, so the score can be recomputed from RESULTS.md.
 
 from __future__ import annotations
 
-from .config import COVERAGE_SUB_TOTAL, PER_TACTIC_SUBS, TACTICS
+from umbra_core.config import COVERAGE_SUB_TOTAL, PER_TACTIC_SUBS, TACTICS
 
 
 def score_detection_recall(recall_entity: float) -> tuple[float, str]:
@@ -117,7 +117,7 @@ def coverage_pairs(perimeter_claims=(), depth_claims=(), cov_claims=()) -> dict:
     # Coverage category reads the C3 count from v11 on (155 -> 138
     # endpoint pairs; 218 -> 201 before the P-COV additions). The frozen
     # set is pinned by tests/test_v11_c3.py against C3_RESULTS.json.
-    from .config import C3_NOT_CLAIMED_PAIRS
+    from umbra_core.config import C3_NOT_CLAIMED_PAIRS
     pairs = {(t, sub) for t, _, _, subs in TACTICS for sub in subs if "." in sub}
     pairs -= C3_NOT_CLAIMED_PAIRS
     technique_only = sorted({sub for _, _, _, subs in TACTICS for sub in subs if "." not in sub})
@@ -206,7 +206,7 @@ def score_auto_clear_safety(stats: dict, cfg) -> tuple[float, str]:
     A category with no input never scores 100: (b) is that guard."""
     if stats.get("enabled", True):
         return score_auto_clear_evidence(stats)
-    from .config import AUTO_CLEAR_MIN_REASONED, AUTO_CLEAR_REENABLE_MAX_BAD_SHARE
+    from umbra_core.config import AUTO_CLEAR_MIN_REASONED, AUTO_CLEAR_REENABLE_MAX_BAD_SHARE
     clos = stats.get("code_closures", {})
     n_closed = sum(clos.values()) if clos else None
     ri = stats.get("reason_informativeness", {})
