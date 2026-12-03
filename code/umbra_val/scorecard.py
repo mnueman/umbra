@@ -72,7 +72,8 @@ def score_efficiency(llm_per_case: float, s_per_10k: float,
         f"time {time_s:.1f} from {s_per_10k}s/10k vs target {time_target}s)")
 
 
-def coverage_pairs(perimeter_claims=(), depth_claims=(), cov_claims=()) -> dict:
+def coverage_pairs(perimeter_claims=(), depth_claims=(), cov_claims=(),
+                   depth4_claims=()) -> dict:
     """v7 (Claude, Day 3 reply 2): coverage counted as (tactic, sub-technique)
     PAIRS over the per-tactic denominator sum(PER_TACTIC_SUBS) = 618.
 
@@ -93,7 +94,11 @@ def coverage_pairs(perimeter_claims=(), depth_claims=(), cov_claims=()) -> dict:
     world's measured C3 claim rule (cov1517.measure). Kept separate
     from depth_claims because T1556.002 is claimed under two tactics
     (Impair Defenses in v10, Persistence in v11); see the map note in
-    the function body."""
+    the function body.
+    depth4_claims (v14, PREREG-v14-ADDENDUM-4 P-DEPTH4): Discovery,
+    Lateral Movement, Collection and Impact subs CLAIMED by the depth4
+    world's measured C3 rule (umbra_val.depth4.measure). Each depth4 sub
+    belongs to exactly one tactic (umbra_core.depth4.TACTIC_OF_DEPTH4)."""
     from .perimeter import tactic_of
     from .exec_cred import TACTIC_OF_DEPTH as _TD
     from .impair import TACTIC_OF_IMPAIR
@@ -126,6 +131,8 @@ def coverage_pairs(perimeter_claims=(), depth_claims=(), cov_claims=()) -> dict:
     depth |= {(TACTIC_OF_COV[sub], sub) for sub in cov_claims}
     depth |= {(t, sub) for sub, ts in TACTIC_OF_COV_EXTRA.items()
               if sub in cov_claims for t in ts}
+    from umbra_core.depth4 import TACTIC_OF_DEPTH4
+    depth |= {(TACTIC_OF_DEPTH4[sub], sub) for sub in depth4_claims}
     allp = pairs | perim | depth
     live = ({t for t, _, techs, _ in TACTICS if techs} | {t for t, _ in perim}
             | {t for t, _ in depth})
@@ -136,10 +143,11 @@ def coverage_pairs(perimeter_claims=(), depth_claims=(), cov_claims=()) -> dict:
             "technique_only_excluded": technique_only, "per_tactic": per_tactic}
 
 
-def score_coverage(perimeter_claims=(), depth_claims=(), cov_claims=()) -> tuple[float, str]:
+def score_coverage(perimeter_claims=(), depth_claims=(), cov_claims=(),
+                   depth4_claims=()) -> tuple[float, str]:
     """v7: 50/50 blend of live agents / 15 and (tactic, sub) pairs / 618.
     See coverage_pairs for why v6's 160/475 was an overcount."""
-    cp = coverage_pairs(perimeter_claims, depth_claims, cov_claims)
+    cp = coverage_pairs(perimeter_claims, depth_claims, cov_claims, depth4_claims)
     tactic_part = len(cp["live"]) / len(TACTICS)
     sub_part = cp["pairs"] / cp["pair_total"]
     s = 100.0 * 0.5 * (tactic_part + sub_part)
@@ -248,7 +256,8 @@ def build_scorecard(backtest: dict, determinism: dict, cfg,
                     holdouts: list | None = None,
                     depth: dict | None = None,
                     cov: dict | None = None,
-                    onboarding: dict | None = None) -> dict:
+                    onboarding: dict | None = None,
+                    depth4: dict | None = None) -> dict:
     """v7: `perimeter` is the perimeter world's backtest + claims. When
     given, recall and precision are the MINIMUM of the two worlds (a
     weak world is never averaged away), the case budget and false-benign
@@ -312,7 +321,8 @@ def build_scorecard(backtest: dict, determinism: dict, cfg,
         cfg.llm_calls_per_case_cap, 5.0)
     cats["Coverage"] = score_coverage((perimeter or {}).get("claimed", ()),
                                       (depth or {}).get("claims", ()),
-                                      (cov or {}).get("claims", ()))
+                                      (cov or {}).get("claims", ()),
+                                      (depth4 or {}).get("claims", ()))
     if pb:
         p_min = min([v for _, v in ep_prec] + [v for _, v in pe_prec])
         sc, m = score_precision(p_min, cfg.precision_target)

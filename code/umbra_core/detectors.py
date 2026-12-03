@@ -50,6 +50,7 @@ from .coverage_maps import (ACCESSIBILITY_BINARIES, API_MAP,
                             OBFUSCATION_TOKENS, PERSIST_MAP)
 from .exec_cred import cred_subs, exec_subs
 from .impair import impair_subs
+from .depth4 import TACTIC_OF_DETECTOR as _D4_TACTIC, depth4_subs
 from .cov1517 import (auth_dll_subs, cov_subs, parent_spoof_subs,
                       ssh_keys_subs, tcc_subs, webshell_subs)
 from .lsass_tool import lsass_tool_hit
@@ -128,6 +129,13 @@ DETECTORS = {
     "rule_cov_tcc": ("RULE", "Privilege Escalation", "T1548", 1.5),
     "rule_cov_ssh_keys": ("RULE", "Persistence", "T1098", 1.5),
     "rule_cov_webshell": ("RULE", "Persistence", "T1505", 1.5),
+    # v14 P-DEPTH4 (PREREG-v14-ADDENDUM-4): one cmdline RULE per tactic
+    # that claimed 0 sub-technique pairs in v13. The technique here is a
+    # placeholder; the emission step sets technique and sub per match.
+    "rule_discovery_cmd": ("RULE", "Discovery", "T1087", 1.5),
+    "rule_lateral_cmd": ("RULE", "Lateral Movement", "T1021", 1.5),
+    "rule_collection_cmd": ("RULE", "Collection", "T1560", 1.5),
+    "rule_impact_cmd": ("RULE", "Impact", "T1561", 1.5),
     # P-MULTIDAY (Day 5 AM, prereg-v13, research D11): cumulative-volume
     # multi-day detectors. TREND family (long-window trend), emitted by
     # DetectorBank.multiday_findings, never by score_day (they read the
@@ -184,6 +192,11 @@ CHANNEL = {
     "rule_cov_tcc": "tcc",
     "rule_cov_ssh_keys": "ssh_keys",
     "rule_cov_webshell": "files",
+    # v14 P-DEPTH4: command-line rules read process-creation telemetry.
+    "rule_discovery_cmd": "exec",
+    "rule_lateral_cmd": "exec",
+    "rule_collection_cmd": "exec",
+    "rule_impact_cmd": "exec",
     # P-MULTIDAY: each multi-day finding shares its channel with the
     # daily volume finding on the same evidence, so it can never be a
     # second channel (the ancestry rule, research D11). It adds risk
@@ -264,6 +277,11 @@ DETECTOR_ROOT_EVIDENCE = {
     "rule_cov_tcc": frozenset({"tcc_modify"}),
     "rule_cov_ssh_keys": frozenset({"authorized_keys_write"}),
     "rule_cov_webshell": frozenset({"file_mods", "powershell", "process"}),
+    # v14 P-DEPTH4
+    "rule_discovery_cmd": frozenset({"cmdline", "process"}),
+    "rule_lateral_cmd": frozenset({"cmdline", "process"}),
+    "rule_collection_cmd": frozenset({"cmdline", "process"}),
+    "rule_impact_cmd": frozenset({"cmdline", "process"}),
     # P-MULTIDAY: the multi-day finding shares its root evidence field
     # with the daily volume finding (egress_mb / discovery_queries /
     # file_reads), so the two can never corroborate each other. The
@@ -362,6 +380,11 @@ RULES = {
     "rule_cov_tcc": lambda r: bool(tcc_subs(r)),
     "rule_cov_ssh_keys": lambda r: bool(ssh_keys_subs(r)),
     "rule_cov_webshell": lambda r: bool(webshell_subs(r)),
+    # v14 P-DEPTH4
+    "rule_discovery_cmd": lambda r: bool(depth4_subs(r, "Discovery")),
+    "rule_lateral_cmd": lambda r: bool(depth4_subs(r, "Lateral Movement")),
+    "rule_collection_cmd": lambda r: bool(depth4_subs(r, "Collection")),
+    "rule_impact_cmd": lambda r: bool(depth4_subs(r, "Impact")),
 }
 TREND_FEATURE = {"trend_failed_logons": "failed_logons", "trend_egress": "egress_mb"}
 # v3: disagreement detector reads failed_logons (same feature as the ramp).
@@ -882,6 +905,14 @@ class DetectorBank:
                 det_id, family, _tactic, tech, pct, weight, rec,
                 ev_counter, raw[det_id], CHANNEL[det_id],
                 sub_technique="T1003.001")]
+        if det_id in _D4_TACTIC:
+            # v14 P-DEPTH4: one finding per matched sub, under the
+            # detector's tactic, technique = the sub's parent.
+            tactic4 = _D4_TACTIC[det_id]
+            return [self._make_finding(
+                det_id, family, tactic4, sub.split(".")[0],
+                pct, weight, rec, ev_counter, raw[det_id], CHANNEL[det_id],
+                sub_technique=sub) for sub in depth4_subs(rec, tactic4)]
         if det_id == "rule_impair_defense":
             from .impair import TACTIC_OF_IMPAIR
             return [self._make_finding(

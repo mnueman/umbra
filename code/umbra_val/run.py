@@ -128,12 +128,14 @@ ATTACK_TYPE_TACTIC = {
 }
 
 
-def agent_table(bt, perim, run=None, depth=None, impair=None, cov=None) -> list:
+def agent_table(bt, perim, run=None, depth=None, impair=None, cov=None,
+                depth4=None) -> list:
     from umbra_val.perimeter import tactic_of
     from umbra_val.scorecard import coverage_pairs
     cp = coverage_pairs(perim["claimed"], sorted(set((depth or {}).get("claims", ()))
                                                  | set((impair or {}).get("claims", ()))),
-                        (cov or {}).get("claims", ()))
+                        (cov or {}).get("claims", ()),
+                        (depth4 or {}).get("claims", ()))
     rows = {t: {"tactic": t, "id": i, "variants": 0, "hit": 0, "inj": 0,
                 "cases": 0, "bad_cases": 0, "false_benign": 0, "weak": None}
             for t, i, _, _ in TACTICS}
@@ -637,6 +639,16 @@ def main(skip_range: bool = False) -> dict:
     cov2 = cov_measure(cfg, worlds=_worlds)
     cov["hash"] = _dj(cov)
     det_checks["cov_identical_rerun"] = cov["hash"] == _dj(cov2)
+    # v14 P-DEPTH4 (PREREG-v14-ADDENDUM-4): Discovery / Lateral Movement /
+    # Collection / Impact depth world, measured twice (the canonical dumps
+    # must match), plus the evasion table. Its claims travel separately.
+    from umbra_val.depth4 import evasion_table as d4_evasion
+    from umbra_val.depth4 import measure as d4_measure
+    depth4 = d4_measure(cfg, worlds=_worlds)
+    depth4_2 = d4_measure(cfg, worlds=_worlds)
+    depth4["hash"] = _dj(depth4)
+    det_checks["depth4_identical_rerun"] = depth4["hash"] == _dj(depth4_2)
+    depth4["evasion"] = d4_evasion()
     depth_scored = dict(depth)
     depth_scored["claims"] = sorted(set(depth["claims"]) | set(impair["claims"]))
     # depth_scored stays the v10 union (exec/cred + impair). The cov
@@ -683,7 +695,8 @@ def main(skip_range: bool = False) -> dict:
                            holdouts=holdouts["rows"],
                            depth=depth_scored,
                            cov=cov,
-                           onboarding=onboarding)
+                           onboarding=onboarding,
+                           depth4=depth4)
 
     results = {
         "config_version": cfg.version,
@@ -714,6 +727,7 @@ def main(skip_range: bool = False) -> dict:
         "depth_world": depth,
         "impair_world": impair,
         "cov_world": cov,
+        "depth4_world": depth4,
         "perimeter": {k: v for k, v in perim.items() if k != "cases_ui"},
         "retrain_gate_v4_label_blind": gate_v4_blind,
         "retrain_ship_gate_v4_label_blind": "PASS" if gate_v4_blind["ship"] else "FAIL",
@@ -815,7 +829,7 @@ def main(skip_range: bool = False) -> dict:
             "detectors": perim["detectors"],
             "determinism": perim["determinism"]["identical"],
             "ct_lead_range_check": perim.get("ct_lead_range_check")},
-        "agents": agent_table(bt, perim, run, depth, impair, cov),
+        "agents": agent_table(bt, perim, run, depth, impair, cov, depth4),
         "sources": _scenarios(),
         "onboarding": _onboarding(),
         "roundtrip": _roundtrip(cfg, records),
@@ -940,6 +954,16 @@ def main(skip_range: bool = False) -> dict:
           f"{cw['twin_test']['planted_twins']} non-vacuous {cw['twin_test']['non_vacuous']} "
           f"benign fires {cw['twin_test']['benign_fires']}; cross-fire {cw['cross_fire']}; identical rerun "
           f"{det_checks['cov_identical_rerun']}")
+    d4 = depth4
+    print(f"  depth4 world (Discovery/Lateral/Collection/Impact, seed {d4['depth4_seed']}): "
+          f"variants {d4['variants_injected']}/{d4['variants_defined']} fired {d4['variant_fired']} "
+          f"surfaced {d4['variant_surfaced']} C3 {d4['variant_c3']}; claims "
+          f"{len(d4['claims'])}/{len(d4['per_sub'])} {{{', '.join(f'{t}: {len(v)}' for t, v in d4['claims_by_tactic'].items())}}}; "
+          f"dropped by rule {d4['dropped_by_rule']}; twins planted "
+          f"{d4['twin_test']['planted_twins']} non-vacuous {d4['twin_test']['non_vacuous']} "
+          f"benign fires {d4['twin_test']['benign_fires']}; cross-fire {len(d4['cross_fire'])} "
+          f"reverse {len(d4['reverse_cross_fire'])}; evasions {d4['evasion']['evades']}; "
+          f"twins {d4['twins_planted']}/{d4['twins_defined']}; backtest {d4['backtest']}; identical rerun {det_checks['depth4_identical_rerun']}")
     ab = abort_res["totals"]
     print(f"  ADV:llm_triage_abort (T1685.007): checked {ab['cases_checked']} "
           f"auto-closed {ab['auto_closed']} downgraded {ab['downgraded']} "

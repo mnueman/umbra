@@ -263,6 +263,22 @@ RULE_ANCHOR_TWIN_VERDICTS = {
     "rule_cov_webshell": (False,
         "Not pre-registered as an anchor this run (P-COV is a coverage "
         "change); planted twins pass, anchoring is a Day 5 decision."),
+    "rule_discovery_cmd": (False,
+        "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-4 P-DEPTH4 is "
+        "a coverage change: the rule corroborates, it never opens a case "
+        "alone); planted twins are measured in the depth4 world."),
+    "rule_lateral_cmd": (False,
+        "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-4 P-DEPTH4 is "
+        "a coverage change: the rule corroborates, it never opens a case "
+        "alone); planted twins are measured in the depth4 world."),
+    "rule_collection_cmd": (False,
+        "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-4 P-DEPTH4 is "
+        "a coverage change: the rule corroborates, it never opens a case "
+        "alone); planted twins are measured in the depth4 world."),
+    "rule_impact_cmd": (False,
+        "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-4 P-DEPTH4 is "
+        "a coverage change: the rule corroborates, it never opens a case "
+        "alone); planted twins are measured in the depth4 world."),
 }
 RULE_ANCHOR_QUALIFYING = frozenset(
     d for d, (q, _r) in RULE_ANCHOR_TWIN_VERDICTS.items() if q)

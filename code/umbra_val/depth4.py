@@ -37,13 +37,47 @@ def _shape(rec, cmdline: str, tactic: str, sub: str, vid: str, bundle: bool = Tr
             rec.api_name = "ec2:RunInstances"
 
 
-def depth4_world(cfg, bundle: bool = True, drop: frozenset = frozenset()):
-    """The depth4 world. One variant day per variant (subs in `drop`
-    excluded) on a clean entity, then one twin day per twin (all twins,
-    dropped subs included: the twin test must still see them). Fixed draw
-    order: one shuffle, one day draw per variant row, one per twin row."""
+WORLD_ROW_CAP = 40   # variant + twin rows per world: ~35 clean entities, 8-day spacing, random days (59 rows failed to place)
+
+
+def world_plan() -> list[tuple]:
+    """[(tactic, part, subs)]: each tactic's subs, in sorted order, chunked
+    so a world never carries more than WORLD_ROW_CAP variant + twin rows."""
+    plan = []
+    for tactic in sorted(TACTIC_TABLES):
+        variants, twins = TACTIC_TABLES[tactic]
+        part, cur, load = 0, [], 0
+        for sub in sorted(variants):
+            n = len(variants[sub]) + len(twins.get(sub, ()))
+            if cur and load + n > WORLD_ROW_CAP:
+                plan.append((tactic, part, tuple(cur)))
+                part, cur, load = part + 1, [], 0
+            cur.append(sub)
+            load += n
+        if cur:
+            plan.append((tactic, part, tuple(cur)))
+    return plan
+
+
+def depth4_world(cfg, tactic: str, part: int = 0, subs=None, bundle: bool = True,
+                 drop: frozenset = frozenset()):
+    """The depth4 world for one (tactic, part) of world_plan() (seed offset
+    DEPTH4_SEED_OFFSET + 10 x the tactic's sorted index + part). One
+    variant day per variant of `subs` (subs in `drop` excluded) on a clean
+    entity, then one twin day per twin (dropped subs' twins included: the
+    twin test must still see them). Fixed draw order: one shuffle, one day
+    draw per variant row, one per twin row.
+
+    v14 trial-1 finding: a single world for all four tactics could not
+    place 139 variants and 111 twins on ~35 clean entities with the 8-day
+    spacing (87 variants and 4 twins were placed, silently). One world per
+    tactic fits, and any row that cannot be placed now raises."""
     from .generate import COLLECTOR_OUTAGE_DAY, generate
-    dcfg = replace(cfg, seed=cfg.seed + DEPTH4_SEED_OFFSET)
+    k = sorted(TACTIC_TABLES).index(tactic)
+    if subs is None:
+        subs = tuple(sorted(TACTIC_TABLES[tactic][0]))
+    subs = set(subs)
+    dcfg = replace(cfg, seed=cfg.seed + DEPTH4_SEED_OFFSET + 10 * k + part)
     _ents, records, registries = generate(dcfg)
     bad_users = {r.user_id for r in records if r.known_bad}
     clean = sorted({r.user_id for r in records} - bad_users)
@@ -52,7 +86,7 @@ def depth4_world(cfg, bundle: bool = True, drop: frozenset = frozenset()):
     rng.shuffle(order)
     by_key = {(r.user_id, r.day): r for r in records}
     used: dict = {}
-    injected, twins = [], []
+    injected, twins, unplaced = [], [], []
 
     def _pick(i, d):
         for j in range(len(order)):
@@ -61,32 +95,38 @@ def depth4_world(cfg, bundle: bool = True, drop: frozenset = frozenset()):
                 return cand
         return None
 
-    rows = variant_rows()
-    for i, (tactic, sub, vid, cmd, tag) in enumerate(rows):
+    def _day():
         d = rng.randint(32, 58)
-        if d == COLLECTOR_OUTAGE_DAY:
-            d += 1
+        return d + 1 if d == COLLECTOR_OUTAGE_DAY else d
+
+    rows = [r for r in variant_rows() if r[0] == tactic and r[1] in subs]
+    for i, (_t, sub, vid, cmd, tag) in enumerate(rows):
+        d = _day()
         if sub in drop:
             continue           # the draw is still made: positions of others do not move
         u = _pick(i, d)
         if u is None:
+            unplaced.append(("variant", sub, vid, d))
             continue
         _shape(by_key[(u, d)], cmd, tactic, sub, vid, bundle=bundle)
         used.setdefault(u, []).append(d)
         injected.append((u, d, tactic, sub, vid, tag))
     base = len(rows)
-    for k, (tactic, sub, tid, cmd) in enumerate(twin_rows()):
-        d = rng.randint(32, 58)
-        if d == COLLECTOR_OUTAGE_DAY:
-            d += 1
-        u = _pick(base + k, d)
+    for j, (_t, sub, tid, cmd) in enumerate(r for r in twin_rows()
+                                            if r[0] == tactic and r[1] in subs):
+        d = _day()
+        u = _pick(base + j, d)
         if u is None:
+            unplaced.append(("twin", sub, tid, d))
             continue
         r = by_key[(u, d)]
         r.process = cmd.split()[0]
         r.cmdline = cmd
         used.setdefault(u, []).append(d)
         twins.append((u, d, tactic, sub, tid))
+    if unplaced:
+        raise RuntimeError(f"depth4 {tactic} part {part}: could not place {len(unplaced)} rows "
+                           f"on {len(clean)} clean entities: {unplaced[:5]}")
     return records, registries, sorted(injected), sorted(twins), dcfg
 
 
@@ -153,31 +193,43 @@ def reverse_cross_fire() -> dict:
 
 
 def _measure_once(cfg, bundle, worlds, drop):
+    """Every tactic's world through the shipped endpoint pipeline. Returns
+    {tactic: records}, per-variant rows, the twin test over the 5 shared
+    worlds plus the 4 depth4 worlds, and per-world backtests."""
     from .validate import backtest, score_all
-    records, registries, injected, planted, dcfg = depth4_world(cfg, bundle, drop)
-    run = score_all(records, registries, dcfg)
-    bt = backtest(run, records, dcfg)
-    fbk = run["findings_by_key"]
-    case_at: dict = {}
-    for c in run["cases"]:
-        case_at.setdefault((c.user_id, c.day), []).append(c)
-    per_variant = []
-    for (u, d, tactic, sub, vid, tag) in injected:
+    per_variant, planted, recs_by_tactic, bts = [], [], {}, {}
+    for tactic, part, subs in world_plan():
+        records, registries, injected, twins, dcfg = depth4_world(
+            cfg, tactic, part, subs, bundle, drop)
+        wname = f"{tactic}#{part}"
+        recs_by_tactic[wname] = records
+        planted += twins
+        run = score_all(records, registries, dcfg)
+        bt = backtest(run, records, dcfg)
+        bts[wname] = {"seed": dcfg.seed, "subs": list(subs), **{k: bt[k] for k in (
+            "cases", "cases_per_day", "precision_day", "recall_entity", "recall_day",
+            "false_benign")}}
+        fbk = run["findings_by_key"]
+        case_at: dict = {}
+        for c in run["cases"]:
+            case_at.setdefault((c.user_id, c.day), []).append(c)
         det = DETECTOR_OF_TACTIC[tactic]
-        fired = any(f.detector_id == det and f.sub_technique == sub
-                    for f in fbk.get((u, d), []))
-        surfaced = c3 = False
-        for k in range(3):
-            for c in case_at.get((u, d + k), []):
-                surfaced = True
-                if any(f.detector_id == det and f.sub_technique == sub
-                       for f in (list(c.window) + list(c.findings))):
-                    c3 = True
-        per_variant.append({"user": u, "day": d, "tactic": tactic, "sub": sub,
-                            "variant": vid, "tag": tag, "fired": fired,
-                            "surfaced": surfaced, "c3": c3})
-    twins = twin_test(worlds + [("depth4", records)], planted, drop)
-    return records, per_variant, twins, bt
+        for (u, d, _t, sub, vid, tag) in injected:
+            fired = any(f.detector_id == det and f.sub_technique == sub
+                        for f in fbk.get((u, d), []))
+            surfaced = c3 = False
+            for k in range(3):
+                for c in case_at.get((u, d + k), []):
+                    surfaced = True
+                    if any(f.detector_id == det and f.sub_technique == sub
+                           for f in (list(c.window) + list(c.findings))):
+                        c3 = True
+            per_variant.append({"user": u, "day": d, "tactic": tactic, "sub": sub,
+                                "variant": vid, "tag": tag, "fired": fired,
+                                "surfaced": surfaced, "c3": c3})
+    all_worlds = worlds + [(f"depth4:{t}", r) for t, r in sorted(recs_by_tactic.items())]
+    twin = twin_test(all_worlds, planted, drop)
+    return recs_by_tactic, per_variant, twin, bts
 
 
 def measure(cfg, bundle: bool = True, worlds=None) -> dict:
@@ -187,12 +239,12 @@ def measure(cfg, bundle: bool = True, worlds=None) -> dict:
     from .exec_cred import twin_worlds
     if worlds is None:
         worlds = twin_worlds(cfg)
-    _r, _pv, first, _bt = _measure_once(cfg, bundle, worlds, frozenset())
+    first_recs, first_pv, first, first_bts = _measure_once(cfg, bundle, worlds, frozenset())
     drop = frozenset(s for h in first["benign_fires_by_sub"].values() for s in h)
     if drop:
-        records, per_variant, twins, bt = _measure_once(cfg, bundle, worlds, drop)
+        recs, per_variant, twins, bts = _measure_once(cfg, bundle, worlds, drop)
     else:
-        records, per_variant, twins, bt = _r, _pv, first, _bt
+        recs, per_variant, twins, bts = first_recs, first_pv, first, first_bts
     per_sub = {}
     for sub in DEPTH4_SUBS:
         vs = [v for v in per_variant if v["sub"] == sub]
@@ -206,10 +258,15 @@ def measure(cfg, bundle: bool = True, worlds=None) -> dict:
         row["claimed"] = bool(not row["dropped"] and row["fired"] >= 1 and row["c3"] >= 1
                               and twins["pass"] and row["twins"] >= 1)
         per_sub[sub] = row
+    cross = {}
+    for t, r in sorted(recs.items()):
+        cross.update(cross_fire(r))
     return {
         "depth4_seed": cfg.seed + DEPTH4_SEED_OFFSET, "bundle": bundle,
         "version": DEPTH4_VERSION,
+        "worlds": {t: b["seed"] for t, b in sorted(bts.items())},
         "variants_defined": len(variant_rows()), "variants_injected": len(per_variant),
+        "twins_defined": len(twin_rows()), "twins_planted": twins["planted_twins"],
         "variant_fired": sum(v["fired"] for v in per_variant),
         "variant_surfaced": sum(v["surfaced"] for v in per_variant),
         "variant_c3": sum(v["c3"] for v in per_variant),
@@ -221,14 +278,14 @@ def measure(cfg, bundle: bool = True, worlds=None) -> dict:
                                        if v["claimed"] and v["tactic"] == t)
                              for t in sorted(TACTIC_TABLES)},
         "skipped": dict(sorted(SKIPPED.items())),
-        "twin_test": twins, "cross_fire": cross_fire(records),
+        "twin_test": twins, "cross_fire": cross,
         "reverse_cross_fire": reverse_cross_fire(),
-        "backtest": {k: bt[k] for k in ("cases", "cases_per_day", "precision_day",
-                                         "recall_entity", "recall_day", "false_benign")},
+        "backtest": bts,
         "claim_rule": ("fired>=1 AND C3 surfaced>=1 (lag<=2, the tactic's depth4 RULE "
-                       "finding for the sub in the case) AND 0 benign fires in all 6 "
-                       "worlds AND planted twins>=1; subs with any benign fire on the "
-                       "first pass are dropped and the world re-measured once"),
+                       "finding for the sub in the case) AND 0 benign fires in every "
+                       "world (scored, 3 holdouts, range, every depth4 world) AND planted "
+                       "twins>=1; subs with any benign fire on the first pass are "
+                       "dropped and the worlds re-measured once"),
     }
 
 

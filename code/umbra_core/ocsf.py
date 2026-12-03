@@ -775,6 +775,9 @@ def sub_pairs_by_detector() -> dict:
     for sub, t in TACTIC_OF_IMPAIR.items():
         put("rule_impair_defense", t, sub)
     put("rule_lsass_tool", "Credential Access", "T1003.001")  # detectors.py emits this sub
+    from .depth4 import DETECTOR_OF_TACTIC, TACTIC_OF_DEPTH4
+    for sub, t in TACTIC_OF_DEPTH4.items():      # v14 P-DEPTH4
+        put(DETECTOR_OF_TACTIC[t], t, sub)
     return {d: sorted(v) for d, v in sorted(out.items())}
 
 
@@ -869,6 +872,7 @@ def rule_pass(events: list) -> list:
     from .exec_cred import cred_subs, exec_subs
     from .impair import impair_subs
     from .lsass_tool import tool_variant
+    from .depth4 import DETECTOR_OF_TACTIC, TACTIC_TABLES, match_subs
     # lsass_access is a per (user, day) fact, as in DayRecord: any
     # process-access event whose target is lsass.exe (Sysmon EID 10).
     # v10: same join and access-mask rule as the Aggregator, so a rule
@@ -891,6 +895,9 @@ def rule_pass(events: list) -> list:
                 found += [("rule_impair_defense" + tag, s) for s in impair_subs(r)]
                 found += [("rule_exec" + tag, s) for s in exec_subs(r)]
                 found += [("rule_cred" + tag, s) for s in cred_subs(r)]
+                for t4 in sorted(TACTIC_TABLES):          # v14 P-DEPTH4
+                    found += [(DETECTOR_OF_TACTIC[t4] + tag, s)
+                              for s in match_subs(t4, text)]
                 # v10 late probes, measured on real captures only (not in the
                 # scored tables until the next run's pre-registration):
                 if re.search(r"(?i)cachedGroupPolicySettings|EnableScriptBlockLogging", text):
