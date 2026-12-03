@@ -1,0 +1,14 @@
+{
+ "cases_canonical_sha256": "76a3b52b327745f4e4cf9c4fbc5103865a9f5347901d3d744216d739f40b289c",
+ "n_cases": 288,
+ "n_watchlist": 178,
+ "per_day": 5.93,
+ "watchlist_known_bad": 60,
+ "precision": 0.337,
+ "missed_attack_days": 96,
+ "missed_in_watchlist": 60,
+ "overlap_with_cases": 0,
+ "with_actions": 0,
+ "invalid": [],
+ "all_surfaced_via_watchlist": true
+}

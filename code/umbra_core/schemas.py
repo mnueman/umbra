@@ -26,7 +26,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
-SCHEMA_VERSION = "umbra.schema/1.0.0"
+SCHEMA_VERSION = "umbra.schema/1.1.0"   # 1.1.0: RunOutputV1.watchlist added
 FLOAT_DIGITS = 6
 
 ENGINES = ("endpoint", "perimeter", "agnostic")
@@ -34,7 +34,7 @@ VERDICTS = ("benign_explained", "needs_human", "suspicious", "malicious")
 AUTO_CLEAR = ("pass", "fail", "not_attempted", "disabled")
 SURFACED_VIA = ("corroborated", "rule_anchor", "gap_exception", "near_miss",
                 "adjacency", "critical_asset", "agnostic_rule",
-                "agnostic_corroborated", "perimeter_span")
+                "agnostic_corroborated", "perimeter_span", "watchlist")
 ENTITY_KINDS = ("user", "host", "ip", "account", "domain", "network",
                 "service", "sender", "unknown")
 
@@ -269,10 +269,20 @@ class RunManifestV1:
 
 @dataclass(frozen=True)
 class RunOutputV1:
-    """The complete result of one run."""
+    """The complete result of one run.
+
+    cases: what surfaced through the corroboration gate (the analyst
+    queue, inside the daily case budget, playbooks proposed).
+    watchlist (schema 1.1.0): entity-days whose risk cleared the bar but
+    whose evidence came from too few INDEPENDENT channels to surface (the
+    near-miss shadow queue). Lower priority, no proposed actions, never a
+    playbook. Measured on the synthetic scored world: 5.9 per day,
+    precision 0.337, holding 60 of the 96 attack days that never became a
+    case (see INTEGRATION.md, measured limits)."""
     findings: tuple[FindingV1, ...]
     cases: tuple[CaseV1, ...]
     manifest: RunManifestV1
+    watchlist: tuple[CaseV1, ...] = ()
     schema: str = SCHEMA_VERSION
 
 

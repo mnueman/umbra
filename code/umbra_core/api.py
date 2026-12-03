@@ -97,10 +97,12 @@ def surfaced_via(c) -> str:
 
 
 def to_case(c, v=None, base_date: str = DEFAULT_BASE_DATE,
-            engine: str = "endpoint", entity_kind: str = "user") -> CaseV1:
+            engine: str = "endpoint", entity_kind: str = "user",
+            watchlist: bool = False) -> CaseV1:
     """risk.EntityCase (+ triage.Verdict) -> CaseV1 with its playbooks'
-    proposed actions attached."""
-    case_id = content_id("c", engine, c.user_id, c.day)
+    proposed actions attached. watchlist=True: a near-miss shadow entry
+    (surfaced_via "watchlist", its own id prefix, NO proposed actions)."""
+    case_id = content_id("w" if watchlist else "c", engine, c.user_id, c.day)
     window = list(c.window or c.findings)
     fids = sorted_unique(finding_id(engine, f) for f in c.findings)
     techniques = sorted_unique(
@@ -111,14 +113,15 @@ def to_case(c, v=None, base_date: str = DEFAULT_BASE_DATE,
     auto_clear = v.auto_clear if v is not None else "not_attempted"
     pbs = select_playbooks(window, c.channels, bool(c.privileged),
                            verdict_s, auto_clear)
-    actions = propose_actions(case_id, pbs, entity, verdict_s, auto_clear,
-                              v.completion_record if v is not None else None)
+    actions = () if watchlist else propose_actions(
+        case_id, pbs, entity, verdict_s, auto_clear,
+        v.completion_record if v is not None else None)
     return CaseV1(
         case_id=case_id, engine=engine, entity=entity, day=c.day,
         date=day_to_date(c.day, base_date), risk=float(c.risk),
         families=sorted_unique(c.families), agents=sorted_unique(c.tactics),
         channels=sorted_unique(c.channels), techniques=techniques,
-        finding_ids=fids, surfaced_via=surfaced_via(c),
+        finding_ids=fids, surfaced_via="watchlist" if watchlist else surfaced_via(c),
         privileged=bool(c.privileged), critical=bool(c.critical),
         verdict=verdict_v, proposed_actions=actions)
 
@@ -166,12 +169,18 @@ def detect_records(records, registries: dict, cfg: Config = DEFAULT,
         for f in run["findings_by_key"][key]:
             findings.append(to_finding(f, base_date=base_date))
     cases = tuple(to_case(c, v, base_date) for c, v in zip(run["cases"], run["verdicts"]))
+    # schema 1.1.0 watchlist: the near-miss shadow queue (risk over the bar,
+    # too few independent channels), never a case, never a playbook.
+    case_keys = {(c.user_id, c.day) for c in run["cases"]}
+    watch = tuple(to_case(c, v, base_date, watchlist=True)
+                  for c, v in zip(run["shadow"], run["shadow_verdicts"])
+                  if (c.user_id, c.day) not in case_keys)
     findings_t = tuple(findings)
     in_hash = content_hash({"records": [_record_view(r) for r in
                                         sorted(records, key=lambda r: (r.day, r.user_id))],
                             "registries": registries,
                             "confirmed_bad": sorted(confirmed_bad)})
-    out_hash = content_hash({"findings": findings_t, "cases": cases})
+    out_hash = content_hash({"findings": findings_t, "cases": cases, "watchlist": watch})
     cfg_fit = run["cfg"]
     manifest = RunManifestV1(
         core_version=__version__, schema=SCHEMA_VERSION,
@@ -183,7 +192,8 @@ def detect_records(records, registries: dict, cfg: Config = DEFAULT,
                          "response": RESPONSE_VERSION},
         input_sha256=in_hash, output_sha256=out_hash,
         engines_run=("endpoint",))
-    return RunOutputV1(findings=findings_t, cases=cases, manifest=manifest)
+    return RunOutputV1(findings=findings_t, cases=cases, manifest=manifest,
+                       watchlist=watch)
 
 
 def _record_view(r) -> dict:
@@ -285,10 +295,12 @@ def detect_events(events: list, base_date: str, registries: dict,
                                    "registries": registries, "health": sorted(
                                        (k, sorted(v.items())) for k, v in (health or {}).items()),
                                    "confirmed_bad": sorted(confirmed_bad)}),
-        output_sha256=content_hash({"findings": findings, "cases": cases}),
+        output_sha256=content_hash({"findings": findings, "cases": cases,
+                                    "watchlist": ep.watchlist}),
         engines_run=("endpoint", "agnostic"),
         notes=(f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",))
-    return RunOutputV1(findings=findings, cases=cases, manifest=manifest)
+    return RunOutputV1(findings=findings, cases=cases, manifest=manifest,
+                       watchlist=ep.watchlist)
 
 
 # --------------------------------------------------------------------------
