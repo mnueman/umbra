@@ -1,0 +1,3 @@
+{"ts": 1796205800.0, "uid": "D1", "id.orig_h": "10.0.0.21", "id.orig_p": 53000, "id.resp_h": "10.0.0.2", "id.resp_p": 53, "proto": "udp", "query": "intranet.umbracorp.com", "qtype_name": "A", "rcode_name": "NOERROR"}
+{"ts": 1796205801.0, "uid": "D2", "id.orig_h": "10.0.0.21", "id.orig_p": 53001, "id.resp_h": "10.0.0.2", "id.resp_p": 53, "proto": "udp", "query": "x7kq2v9zt1.example", "qtype_name": "A", "rcode_name": "NXDOMAIN"}
+{"ts": 1796205802.0, "uid": "D3", "id.orig_h": "10.0.0.21", "id.orig_p": 53002, "id.resp_h": "10.0.0.2", "id.resp_p": 53, "proto": "udp", "query": "aGVsbG8gd29ybGQ.t.example", "qtype_name": "TXT", "rcode_name": "NOERROR"}

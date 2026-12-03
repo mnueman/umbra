@@ -1,0 +1,3 @@
+Dec  1 10:00:00 vpn01 LEEF:2.0|Cisco|ASA|9.18|113015|^|devTime=Dec 01 2026 10:00:00^src=198.51.100.23^usrName=kim^cat=VPN user authentication^outcome=Failure
+Dec  1 10:00:09 vpn01 LEEF:2.0|Cisco|ASA|9.18|113004|^|devTime=Dec 01 2026 10:00:09^src=198.51.100.23^usrName=kim^cat=VPN user authentication^outcome=Success
+Dec  1 10:05:00 vpn01 LEEF:2.0|Cisco|ASA|9.18|302013|^|devTime=Dec 01 2026 10:05:00^src=10.30.0.8^dst=203.0.113.200^srcBytes=900122^usrName=kim

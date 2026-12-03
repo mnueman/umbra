@@ -1,0 +1,4 @@
+{"@timestamp": "2026-12-01T19:00:00.000Z", "event": {"category": ["authentication"], "type": ["start"], "outcome": "success"}, "user": {"name": "lee"}, "host": {"name": "wks-14"}}
+{"@timestamp": "2026-12-01T19:01:10.000Z", "event": {"category": ["process"], "type": ["start"]}, "user": {"name": "lee"}, "process": {"name": "wevtutil.exe", "command_line": "wevtutil.exe qe Security /c:5 /f:text"}, "host": {"name": "wks-14"}}
+{"@timestamp": "2026-12-01T19:03:42.000Z", "event": {"category": ["process"], "type": ["start"]}, "user": {"name": "lee"}, "process": {"name": "wevtutil.exe", "command_line": "wevtutil.exe sl Security /e:false"}, "host": {"name": "wks-14"}}
+{"@timestamp": "2026-12-01T19:04:05.000Z", "event": {"category": ["network"], "type": ["connection"]}, "user": {"name": "lee"}, "source": {"ip": "10.20.3.14", "bytes": 48211}, "destination": {"ip": "203.0.113.77", "port": 443}, "host": {"name": "wks-14"}}

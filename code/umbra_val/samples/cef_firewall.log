@@ -1,0 +1,5 @@
+Dec  1 09:00:01 fw01 CEF:0|Palo Alto Networks|PAN-OS|11.1|traffic|TRAFFIC|1|rt=Dec 01 2026 09:00:01 src=10.20.3.14 dst=203.0.113.77 spt=51522 dpt=443 proto=TCP act=allow out=48211 in=5120 suser=corp\\lee cat=end
+Dec  1 09:01:12 fw01 CEF:0|Palo Alto Networks|PAN-OS|11.1|traffic|TRAFFIC|1|rt=Dec 01 2026 09:01:12 src=10.20.3.14 dst=198.51.100.9 spt=51530 dpt=8443 proto=TCP act=deny out=0 in=0 suser=corp\\lee cat=drop
+Dec  1 09:02:40 waf01 CEF:0|F5|ASM|17.1|200021|SQL injection attempt|8|rt=1796144560000 src=203.0.113.50 requestMethod=GET request=/products.php?id\=1%27%20OR%201\=1-- cn1=403 act=blocked
+Dec  1 09:03:00 fw01 CEF:0|Palo Alto Networks|PAN-OS|11.1|system|GlobalProtect portal auth fail|3|rt=Dec 01 2026 09:03:00 src=198.51.100.23 suser=kim outcome=failure cat=globalprotect
+Dec  1 09:04:00 fw01 CEF:0|Vendor|Product|1.0|x|unknown thing|1|foo=bar

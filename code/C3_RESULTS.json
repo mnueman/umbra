@@ -1,0 +1,4719 @@
+{
+  "base": "v10-pristine, hash 43510156..., V10 SURFACING RULE (R7 did not ship)",
+  "coverage_formula": "100 * 0.5 * (live/15 + pairs/618); live from registered techniques plus C3 perimeter/depth tactics, pairs = union of C3 endpoint + perimeter + depth (tactic, sub) pairs",
+  "coverage_measured_cross_check_mismatches": [],
+  "coverage_score_after": 66.3,
+  "depth_c3_claims": [
+    "T1003.002",
+    "T1003.003",
+    "T1003.004",
+    "T1003.005",
+    "T1003.006",
+    "T1003.007",
+    "T1003.008",
+    "T1059.002",
+    "T1059.003",
+    "T1059.004",
+    "T1059.005",
+    "T1059.006",
+    "T1059.007",
+    "T1059.008",
+    "T1059.009",
+    "T1059.010",
+    "T1059.011",
+    "T1059.012",
+    "T1059.013"
+  ],
+  "depth_per_sub": {
+    "T1003.002": {
+      "c3": 3,
+      "claimed_c3": true,
+      "fired": 3,
+      "surfaced": 3,
+      "tactic": "Credential Access",
+      "variants": 3
+    },
+    "T1003.003": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variants": 2
+    },
+    "T1003.004": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variants": 2
+    },
+    "T1003.005": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variants": 2
+    },
+    "T1003.006": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variants": 2
+    },
+    "T1003.007": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variants": 2
+    },
+    "T1003.008": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variants": 2
+    },
+    "T1059.002": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.003": {
+      "c3": 3,
+      "claimed_c3": true,
+      "fired": 3,
+      "surfaced": 3,
+      "tactic": "Execution",
+      "variants": 3
+    },
+    "T1059.004": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.005": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.006": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.007": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.008": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.009": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.010": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.011": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.012": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    },
+    "T1059.013": {
+      "c3": 2,
+      "claimed_c3": true,
+      "fired": 2,
+      "surfaced": 2,
+      "tactic": "Execution",
+      "variants": 2
+    }
+  },
+  "depth_per_variant": [
+    {
+      "c3": true,
+      "day": 38,
+      "fired": true,
+      "sub": "T1059.002",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u003",
+      "variant": "applescript_jxa_run"
+    },
+    {
+      "c3": true,
+      "day": 38,
+      "fired": true,
+      "sub": "T1003.007",
+      "surfaced": true,
+      "tag": "",
+      "user": "u005",
+      "variant": "mimipenguin"
+    },
+    {
+      "c3": true,
+      "day": 54,
+      "fired": true,
+      "sub": "T1059.004",
+      "surfaced": true,
+      "tag": "",
+      "user": "u005",
+      "variant": "sh_curl_pipe"
+    },
+    {
+      "c3": true,
+      "day": 35,
+      "fired": true,
+      "sub": "T1059.007",
+      "surfaced": true,
+      "tag": "",
+      "user": "u012",
+      "variant": "cscript_jscript"
+    },
+    {
+      "c3": true,
+      "day": 57,
+      "fired": true,
+      "sub": "T1059.007",
+      "surfaced": true,
+      "tag": "",
+      "user": "u012",
+      "variant": "node_child_process"
+    },
+    {
+      "c3": true,
+      "day": 34,
+      "fired": true,
+      "sub": "T1059.006",
+      "surfaced": true,
+      "tag": "",
+      "user": "u029",
+      "variant": "python_socket_revshell"
+    },
+    {
+      "c3": true,
+      "day": 45,
+      "fired": true,
+      "sub": "T1003.008",
+      "surfaced": true,
+      "tag": "",
+      "user": "u029",
+      "variant": "unshadow_combine"
+    },
+    {
+      "c3": true,
+      "day": 39,
+      "fired": true,
+      "sub": "T1059.009",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u033",
+      "variant": "az_vm_runcommand"
+    },
+    {
+      "c3": true,
+      "day": 53,
+      "fired": true,
+      "sub": "T1059.010",
+      "surfaced": true,
+      "tag": "",
+      "user": "u033",
+      "variant": "autohotkey_script"
+    },
+    {
+      "c3": true,
+      "day": 37,
+      "fired": true,
+      "sub": "T1003.004",
+      "surfaced": true,
+      "tag": "",
+      "user": "u047",
+      "variant": "mimikatz_lsadump_secrets"
+    },
+    {
+      "c3": true,
+      "day": 45,
+      "fired": true,
+      "sub": "T1059.003",
+      "surfaced": true,
+      "tag": "",
+      "user": "u076",
+      "variant": "cmd_certutil_cradle"
+    },
+    {
+      "c3": true,
+      "day": 55,
+      "fired": true,
+      "sub": "T1059.003",
+      "surfaced": true,
+      "tag": "",
+      "user": "u076",
+      "variant": "cmd_chained_recon"
+    },
+    {
+      "c3": true,
+      "day": 39,
+      "fired": true,
+      "sub": "T1003.007",
+      "surfaced": true,
+      "tag": "",
+      "user": "u078",
+      "variant": "proc_mem_grep"
+    },
+    {
+      "c3": true,
+      "day": 55,
+      "fired": true,
+      "sub": "T1059.005",
+      "surfaced": true,
+      "tag": "",
+      "user": "u078",
+      "variant": "wscript_vbs_temp"
+    },
+    {
+      "c3": true,
+      "day": 58,
+      "fired": true,
+      "sub": "T1003.004",
+      "surfaced": true,
+      "tag": "",
+      "user": "u082",
+      "variant": "reg_save_security"
+    },
+    {
+      "c3": true,
+      "day": 45,
+      "fired": true,
+      "sub": "T1059.013",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u087",
+      "variant": "docker_priv_hostmount"
+    },
+    {
+      "c3": true,
+      "day": 39,
+      "fired": true,
+      "sub": "T1059.006",
+      "surfaced": true,
+      "tag": "",
+      "user": "u092",
+      "variant": "python_pty_spawn"
+    },
+    {
+      "c3": true,
+      "day": 36,
+      "fired": true,
+      "sub": "T1003.003",
+      "surfaced": true,
+      "tag": "",
+      "user": "u100",
+      "variant": "ntdsutil_ifm"
+    },
+    {
+      "c3": true,
+      "day": 38,
+      "fired": true,
+      "sub": "T1059.009",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u111",
+      "variant": "aws_ssm_runshell"
+    },
+    {
+      "c3": true,
+      "day": 37,
+      "fired": true,
+      "sub": "T1059.012",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u112",
+      "variant": "vimcmd_poweroff_all"
+    },
+    {
+      "c3": true,
+      "day": 58,
+      "fired": true,
+      "sub": "T1003.005",
+      "surfaced": true,
+      "tag": "",
+      "user": "u121",
+      "variant": "reg_query_cache"
+    },
+    {
+      "c3": true,
+      "day": 42,
+      "fired": true,
+      "sub": "T1059.008",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u127",
+      "variant": "netcli_show_secrets"
+    },
+    {
+      "c3": true,
+      "day": 45,
+      "fired": true,
+      "sub": "T1059.008",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u141",
+      "variant": "netcli_config_exfil"
+    },
+    {
+      "c3": true,
+      "day": 43,
+      "fired": true,
+      "sub": "T1059.013",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u150",
+      "variant": "kubectl_exec_shell"
+    },
+    {
+      "c3": true,
+      "day": 51,
+      "fired": true,
+      "sub": "T1003.003",
+      "surfaced": true,
+      "tag": "",
+      "user": "u162",
+      "variant": "vss_copy_ntds"
+    },
+    {
+      "c3": true,
+      "day": 38,
+      "fired": true,
+      "sub": "T1003.002",
+      "surfaced": true,
+      "tag": "",
+      "user": "u163",
+      "variant": "esentutl_vss_sam"
+    },
+    {
+      "c3": true,
+      "day": 36,
+      "fired": true,
+      "sub": "T1059.010",
+      "surfaced": true,
+      "tag": "",
+      "user": "u168",
+      "variant": "autoit_script"
+    },
+    {
+      "c3": true,
+      "day": 38,
+      "fired": true,
+      "sub": "T1059.004",
+      "surfaced": true,
+      "tag": "",
+      "user": "u174",
+      "variant": "bash_devtcp_revshell"
+    },
+    {
+      "c3": true,
+      "day": 48,
+      "fired": true,
+      "sub": "T1003.008",
+      "surfaced": true,
+      "tag": "",
+      "user": "u174",
+      "variant": "cat_shadow"
+    },
+    {
+      "c3": true,
+      "day": 36,
+      "fired": true,
+      "sub": "T1003.002",
+      "surfaced": true,
+      "tag": "",
+      "user": "u180",
+      "variant": "reg_save_system_bootkey"
+    },
+    {
+      "c3": true,
+      "day": 47,
+      "fired": true,
+      "sub": "T1003.002",
+      "surfaced": true,
+      "tag": "",
+      "user": "u186",
+      "variant": "reg_save_sam"
+    },
+    {
+      "c3": true,
+      "day": 32,
+      "fired": true,
+      "sub": "T1003.005",
+      "surfaced": true,
+      "tag": "",
+      "user": "u189",
+      "variant": "mimikatz_lsadump_cache"
+    },
+    {
+      "c3": true,
+      "day": 51,
+      "fired": true,
+      "sub": "T1059.002",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u191",
+      "variant": "applescript_shell"
+    },
+    {
+      "c3": true,
+      "day": 51,
+      "fired": true,
+      "sub": "T1059.003",
+      "surfaced": true,
+      "tag": "",
+      "user": "u192",
+      "variant": "cmd_pipe_echo"
+    },
+    {
+      "c3": true,
+      "day": 50,
+      "fired": true,
+      "sub": "T1059.005",
+      "surfaced": true,
+      "tag": "",
+      "user": "u193",
+      "variant": "cscript_vbe"
+    },
+    {
+      "c3": true,
+      "day": 49,
+      "fired": true,
+      "sub": "T1059.012",
+      "surfaced": true,
+      "tag": "SYNTHETIC",
+      "user": "u195",
+      "variant": "esxcli_add_account"
+    },
+    {
+      "c3": true,
+      "day": 52,
+      "fired": true,
+      "sub": "T1003.006",
+      "surfaced": true,
+      "tag": "WEAK",
+      "user": "u196",
+      "variant": "secretsdump_justdc"
+    },
+    {
+      "c3": true,
+      "day": 48,
+      "fired": true,
+      "sub": "T1059.011",
+      "surfaced": true,
+      "tag": "",
+      "user": "u197",
+      "variant": "lua_os_execute"
+    },
+    {
+      "c3": true,
+      "day": 47,
+      "fired": true,
+      "sub": "T1059.011",
+      "surfaced": true,
+      "tag": "",
+      "user": "u198",
+      "variant": "luajit_payload"
+    },
+    {
+      "c3": true,
+      "day": 46,
+      "fired": true,
+      "sub": "T1003.006",
+      "surfaced": true,
+      "tag": "WEAK",
+      "user": "u200",
+      "variant": "mimikatz_dcsync"
+    }
+  ],
+  "depth_twin_test": {
+    "benign_days_checked": {
+      "depth": 11259,
+      "holdout_20261201": 11299,
+      "holdout_20261202": 11299,
+      "holdout_20261203": 11299,
+      "range": 11299,
+      "scored": 11299
+    },
+    "benign_fires": {
+      "depth": 0,
+      "holdout_20261201": 0,
+      "holdout_20261202": 0,
+      "holdout_20261203": 0,
+      "range": 0,
+      "scored": 0
+    },
+    "pass": true
+  },
+  "elapsed_s": 58.5,
+  "endpoint_c3_count": 138,
+  "endpoint_c3_pairs": [
+    "Credential Access:T1003.001",
+    "Persistence:T1037.001",
+    "Persistence:T1037.005",
+    "Persistence:T1053.002",
+    "Persistence:T1053.003",
+    "Persistence:T1053.005",
+    "Persistence:T1053.006",
+    "Persistence:T1053.007",
+    "Persistence:T1098.001",
+    "Persistence:T1098.002",
+    "Persistence:T1098.003",
+    "Persistence:T1098.005",
+    "Persistence:T1098.006",
+    "Persistence:T1137.001",
+    "Persistence:T1137.003",
+    "Persistence:T1137.005",
+    "Persistence:T1137.006",
+    "Persistence:T1176.001",
+    "Persistence:T1176.002",
+    "Persistence:T1543.001",
+    "Persistence:T1543.002",
+    "Persistence:T1543.003",
+    "Persistence:T1543.004",
+    "Persistence:T1543.005",
+    "Persistence:T1546.001",
+    "Persistence:T1546.002",
+    "Persistence:T1546.003",
+    "Persistence:T1546.007",
+    "Persistence:T1546.008",
+    "Persistence:T1546.009",
+    "Persistence:T1546.010",
+    "Persistence:T1546.011",
+    "Persistence:T1546.012",
+    "Persistence:T1546.013",
+    "Persistence:T1546.015",
+    "Persistence:T1546.016",
+    "Persistence:T1547.001",
+    "Persistence:T1547.002",
+    "Persistence:T1547.003",
+    "Persistence:T1547.004",
+    "Persistence:T1547.005",
+    "Persistence:T1547.006",
+    "Persistence:T1547.007",
+    "Persistence:T1547.008",
+    "Persistence:T1547.009",
+    "Persistence:T1547.010",
+    "Persistence:T1547.012",
+    "Persistence:T1547.013",
+    "Persistence:T1547.014",
+    "Persistence:T1547.015",
+    "Persistence:T1556.007",
+    "Persistence:T1556.009",
+    "Privilege Escalation:T1037.001",
+    "Privilege Escalation:T1037.005",
+    "Privilege Escalation:T1053.002",
+    "Privilege Escalation:T1053.003",
+    "Privilege Escalation:T1053.006",
+    "Privilege Escalation:T1053.007",
+    "Privilege Escalation:T1098.001",
+    "Privilege Escalation:T1098.002",
+    "Privilege Escalation:T1098.003",
+    "Privilege Escalation:T1098.005",
+    "Privilege Escalation:T1098.006",
+    "Privilege Escalation:T1134.001",
+    "Privilege Escalation:T1134.002",
+    "Privilege Escalation:T1134.003",
+    "Privilege Escalation:T1543.001",
+    "Privilege Escalation:T1543.002",
+    "Privilege Escalation:T1543.003",
+    "Privilege Escalation:T1543.004",
+    "Privilege Escalation:T1543.005",
+    "Privilege Escalation:T1546.001",
+    "Privilege Escalation:T1546.002",
+    "Privilege Escalation:T1546.003",
+    "Privilege Escalation:T1546.007",
+    "Privilege Escalation:T1546.008",
+    "Privilege Escalation:T1546.009",
+    "Privilege Escalation:T1546.010",
+    "Privilege Escalation:T1546.011",
+    "Privilege Escalation:T1546.012",
+    "Privilege Escalation:T1546.013",
+    "Privilege Escalation:T1546.015",
+    "Privilege Escalation:T1546.016",
+    "Privilege Escalation:T1547.002",
+    "Privilege Escalation:T1547.003",
+    "Privilege Escalation:T1547.004",
+    "Privilege Escalation:T1547.005",
+    "Privilege Escalation:T1547.006",
+    "Privilege Escalation:T1547.007",
+    "Privilege Escalation:T1547.008",
+    "Privilege Escalation:T1547.009",
+    "Privilege Escalation:T1547.010",
+    "Privilege Escalation:T1547.012",
+    "Privilege Escalation:T1547.013",
+    "Privilege Escalation:T1547.014",
+    "Privilege Escalation:T1547.015",
+    "Privilege Escalation:T1548.001",
+    "Privilege Escalation:T1548.002",
+    "Privilege Escalation:T1548.003",
+    "Privilege Escalation:T1548.004",
+    "Privilege Escalation:T1548.005",
+    "Stealth:T1027.004",
+    "Stealth:T1027.010",
+    "Stealth:T1027.011",
+    "Stealth:T1036.002",
+    "Stealth:T1036.003",
+    "Stealth:T1036.004",
+    "Stealth:T1036.005",
+    "Stealth:T1036.006",
+    "Stealth:T1036.007",
+    "Stealth:T1036.008",
+    "Stealth:T1036.011",
+    "Stealth:T1127.001",
+    "Stealth:T1127.002",
+    "Stealth:T1127.003",
+    "Stealth:T1134.001",
+    "Stealth:T1134.002",
+    "Stealth:T1134.003",
+    "Stealth:T1216.001",
+    "Stealth:T1216.002",
+    "Stealth:T1218.001",
+    "Stealth:T1218.002",
+    "Stealth:T1218.003",
+    "Stealth:T1218.004",
+    "Stealth:T1218.005",
+    "Stealth:T1218.007",
+    "Stealth:T1218.008",
+    "Stealth:T1218.009",
+    "Stealth:T1218.010",
+    "Stealth:T1218.011",
+    "Stealth:T1218.012",
+    "Stealth:T1218.013",
+    "Stealth:T1218.014",
+    "Stealth:T1218.015",
+    "Stealth:T1497.001",
+    "Stealth:T1574.007",
+    "Stealth:T1574.008",
+    "Stealth:T1574.009"
+  ],
+  "endpoint_per_pair": {
+    "Collection:T1560.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 2,
+      "claimed": false,
+      "fired": 0,
+      "note": "Collection; collect days",
+      "surfaced": 2,
+      "tactic": "Collection",
+      "variant_days": 4
+    },
+    "Command and Control:T1071.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Command and Control; no attack type evidences it",
+      "surfaced": 0,
+      "tactic": "Command and Control",
+      "variant_days": 0
+    },
+    "Credential Access:T1003.001": {
+      "c3": 2,
+      "c3_technique_level_sensitivity": 2,
+      "claimed": true,
+      "fired": 5,
+      "note": "Credential Access; lsass days",
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variant_days": 5
+    },
+    "Credential Access:T1078.002": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Stealth + Credential Access; spray days",
+      "surfaced": 0,
+      "tactic": "Credential Access",
+      "variant_days": 6
+    },
+    "Discovery:T1087.002": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Discovery; chain2 days",
+      "surfaced": 2,
+      "tactic": "Discovery",
+      "variant_days": 2
+    },
+    "Execution:T1059.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 3,
+      "claimed": false,
+      "fired": 0,
+      "note": "Execution; chain days",
+      "surfaced": 3,
+      "tactic": "Execution",
+      "variant_days": 3
+    },
+    "Exfiltration:T1048.003": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 4,
+      "claimed": false,
+      "fired": 0,
+      "note": "Exfiltration; exfil/ramp days",
+      "surfaced": 31,
+      "tactic": "Exfiltration",
+      "variant_days": 85
+    },
+    "Impair Defenses:T1685.005": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 3,
+      "claimed": false,
+      "fired": 0,
+      "note": "Impair Defenses; quiet log-silence days",
+      "surfaced": 15,
+      "tactic": "Impair Defenses",
+      "variant_days": 18
+    },
+    "Initial Access:T1110.003": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Initial Access; spray days",
+      "surfaced": 0,
+      "tactic": "Initial Access",
+      "variant_days": 6
+    },
+    "Lateral Movement:T1021.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 2,
+      "claimed": false,
+      "fired": 0,
+      "note": "Lateral Movement; rdp days",
+      "surfaced": 2,
+      "tactic": "Lateral Movement",
+      "variant_days": 5
+    },
+    "Persistence:T1037.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1037.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1053.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1053.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1053.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 4,
+      "surfaced": 1,
+      "variant_days": 4
+    },
+    "Persistence:T1053.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1053.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1078.004": {
+      "c3": 0,
+      "c3_day_restricted": 0,
+      "claimed": false,
+      "fired": 1,
+      "surfaced": 0,
+      "variant_days": 1
+    },
+    "Persistence:T1098.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1098.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1098.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1098.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1098.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1137.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1137.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1137.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1137.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1176.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1176.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1543.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1543.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1543.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1543.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1543.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.008": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.009": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.010": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.011": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.012": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.013": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.015": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1546.016": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 4,
+      "surfaced": 1,
+      "variant_days": 4
+    },
+    "Persistence:T1547.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.008": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.009": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.010": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.012": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.013": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.014": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1547.015": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1556.006": {
+      "c3": 0,
+      "c3_day_restricted": 0,
+      "claimed": false,
+      "fired": 1,
+      "surfaced": 0,
+      "variant_days": 1
+    },
+    "Persistence:T1556.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Persistence:T1556.009": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1037.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1037.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1053.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1053.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1053.005": {
+      "c3": 0,
+      "c3_day_restricted": 0,
+      "claimed": false,
+      "fired": 0,
+      "surfaced": 1,
+      "variant_days": 4
+    },
+    "Privilege Escalation:T1053.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1053.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1078.004": {
+      "c3": 0,
+      "c3_day_restricted": 0,
+      "claimed": false,
+      "fired": 1,
+      "surfaced": 0,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1098.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1098.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1098.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1098.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1098.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1134.001": {
+      "c3": 3,
+      "c3_day_restricted": 3,
+      "claimed": true,
+      "fired": 3,
+      "surfaced": 3,
+      "variant_days": 3
+    },
+    "Privilege Escalation:T1134.002": {
+      "c3": 3,
+      "c3_day_restricted": 3,
+      "claimed": true,
+      "fired": 3,
+      "surfaced": 3,
+      "variant_days": 3
+    },
+    "Privilege Escalation:T1134.003": {
+      "c3": 3,
+      "c3_day_restricted": 3,
+      "claimed": true,
+      "fired": 3,
+      "surfaced": 3,
+      "variant_days": 3
+    },
+    "Privilege Escalation:T1484.002": {
+      "c3": 0,
+      "c3_day_restricted": 0,
+      "claimed": false,
+      "fired": 1,
+      "surfaced": 0,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1543.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1543.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1543.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1543.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1543.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.008": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.009": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.010": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.011": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.012": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.013": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.015": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1546.016": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.001": {
+      "c3": 0,
+      "c3_day_restricted": 0,
+      "claimed": false,
+      "fired": 0,
+      "surfaced": 1,
+      "variant_days": 4
+    },
+    "Privilege Escalation:T1547.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.008": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.009": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.010": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.012": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.013": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.014": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1547.015": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1548.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1548.002": {
+      "c3": 4,
+      "c3_day_restricted": 4,
+      "claimed": true,
+      "fired": 4,
+      "surfaced": 4,
+      "variant_days": 4
+    },
+    "Privilege Escalation:T1548.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1548.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Privilege Escalation:T1548.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1027.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1027.010": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1027.011": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.006": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.008": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1036.011": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1078.002": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Stealth + Credential Access; spray days",
+      "surfaced": 0,
+      "tactic": "Stealth",
+      "variant_days": 6
+    },
+    "Stealth:T1078.004": {
+      "c3": 0,
+      "c3_day_restricted": 0,
+      "claimed": false,
+      "fired": 1,
+      "surfaced": 0,
+      "variant_days": 1
+    },
+    "Stealth:T1127.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1127.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1127.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1134.001": {
+      "c3": 3,
+      "c3_day_restricted": 3,
+      "claimed": true,
+      "fired": 3,
+      "surfaced": 3,
+      "variant_days": 3
+    },
+    "Stealth:T1134.002": {
+      "c3": 3,
+      "c3_day_restricted": 3,
+      "claimed": true,
+      "fired": 3,
+      "surfaced": 3,
+      "variant_days": 3
+    },
+    "Stealth:T1134.003": {
+      "c3": 3,
+      "c3_day_restricted": 3,
+      "claimed": true,
+      "fired": 3,
+      "surfaced": 3,
+      "variant_days": 3
+    },
+    "Stealth:T1216.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1216.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.002": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.003": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.004": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.005": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.008": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.009": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.010": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.011": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.012": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.013": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.014": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1218.015": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1497.001": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1574.007": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1574.008": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    },
+    "Stealth:T1574.009": {
+      "c3": 1,
+      "c3_day_restricted": 1,
+      "claimed": true,
+      "fired": 1,
+      "surfaced": 1,
+      "variant_days": 1
+    }
+  },
+  "endpoint_per_sub": {
+    "T1027.004": {
+      "detectors": [
+        "rule_cmdline_obfuscation"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1027.010": {
+      "detectors": [
+        "rule_cmdline_obfuscation"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1027.011": {
+      "detectors": [
+        "multi_fileless"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.002": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.003": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.004": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.005": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.006": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.007": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.008": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1036.011": {
+      "detectors": [
+        "rule_masquerade"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1037.001": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1037.005": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1053.002": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1053.003": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1053.005": {
+      "detectors": [],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 4,
+          "surfaced": 1,
+          "variant_days": 4
+        },
+        "Privilege Escalation": {
+          "c3": 0,
+          "c3_day_restricted": 0,
+          "claimed": false,
+          "fired": 0,
+          "surfaced": 1,
+          "variant_days": 4
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 4
+    },
+    "T1053.006": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1053.007": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1078.004": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 0,
+          "c3_day_restricted": 0,
+          "claimed": false,
+          "fired": 1,
+          "surfaced": 0,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 0,
+          "c3_day_restricted": 0,
+          "claimed": false,
+          "fired": 1,
+          "surfaced": 0,
+          "variant_days": 1
+        },
+        "Stealth": {
+          "c3": 0,
+          "c3_day_restricted": 0,
+          "claimed": false,
+          "fired": 1,
+          "surfaced": 0,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation",
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1098.001": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1098.002": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1098.003": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1098.005": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1098.006": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1127.001": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1127.002": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1127.003": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1134.001": {
+      "detectors": [
+        "seq_token_manip"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 3,
+          "c3_day_restricted": 3,
+          "claimed": true,
+          "fired": 3,
+          "surfaced": 3,
+          "variant_days": 3
+        },
+        "Stealth": {
+          "c3": 3,
+          "c3_day_restricted": 3,
+          "claimed": true,
+          "fired": 3,
+          "surfaced": 3,
+          "variant_days": 3
+        }
+      },
+      "tactics": [
+        "Privilege Escalation",
+        "Stealth"
+      ],
+      "variant_days": 3
+    },
+    "T1134.002": {
+      "detectors": [
+        "seq_token_manip"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 3,
+          "c3_day_restricted": 3,
+          "claimed": true,
+          "fired": 3,
+          "surfaced": 3,
+          "variant_days": 3
+        },
+        "Stealth": {
+          "c3": 3,
+          "c3_day_restricted": 3,
+          "claimed": true,
+          "fired": 3,
+          "surfaced": 3,
+          "variant_days": 3
+        }
+      },
+      "tactics": [
+        "Privilege Escalation",
+        "Stealth"
+      ],
+      "variant_days": 3
+    },
+    "T1134.003": {
+      "detectors": [
+        "seq_token_manip"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 3,
+          "c3_day_restricted": 3,
+          "claimed": true,
+          "fired": 3,
+          "surfaced": 3,
+          "variant_days": 3
+        },
+        "Stealth": {
+          "c3": 3,
+          "c3_day_restricted": 3,
+          "claimed": true,
+          "fired": 3,
+          "surfaced": 3,
+          "variant_days": 3
+        }
+      },
+      "tactics": [
+        "Privilege Escalation",
+        "Stealth"
+      ],
+      "variant_days": 3
+    },
+    "T1137.001": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1137.003": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1137.005": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1137.006": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1176.001": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1176.002": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1216.001": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1216.002": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.001": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.002": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.003": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.004": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.005": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.007": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.008": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.009": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.010": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.011": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.012": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.013": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.014": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1218.015": {
+      "detectors": [
+        "rule_lolbin"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1484.002": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 0,
+          "c3_day_restricted": 0,
+          "claimed": false,
+          "fired": 1,
+          "surfaced": 0,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1497.001": {
+      "detectors": [
+        "vol_system_checks"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1543.001": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1543.002": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1543.003": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1543.004": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1543.005": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.001": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.002": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.003": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.007": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.008": {
+      "detectors": [
+        "rare_persist_artifact",
+        "rule_accessibility_binary"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.009": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.010": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.011": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.012": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.013": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.015": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1546.016": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.001": {
+      "detectors": [],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 4,
+          "surfaced": 1,
+          "variant_days": 4
+        },
+        "Privilege Escalation": {
+          "c3": 0,
+          "c3_day_restricted": 0,
+          "claimed": false,
+          "fired": 0,
+          "surfaced": 1,
+          "variant_days": 4
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 4
+    },
+    "T1547.002": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.003": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.004": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.005": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.006": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.007": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.008": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.009": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.010": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.012": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.013": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.014": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1547.015": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        },
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1548.001": {
+      "detectors": [
+        "rare_elev_process"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1548.002": {
+      "detectors": [],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 4,
+          "c3_day_restricted": 4,
+          "claimed": true,
+          "fired": 4,
+          "surfaced": 4,
+          "variant_days": 4
+        }
+      },
+      "tactics": [
+        "Privilege Escalation"
+      ],
+      "variant_days": 4
+    },
+    "T1548.003": {
+      "detectors": [
+        "rare_elev_process"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1548.004": {
+      "detectors": [
+        "vol_uac"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1548.005": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Privilege Escalation": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Privilege Escalation"
+      ],
+      "variant_days": 1
+    },
+    "T1556.006": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 0,
+          "c3_day_restricted": 0,
+          "claimed": false,
+          "fired": 1,
+          "surfaced": 0,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1556.007": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1556.009": {
+      "detectors": [
+        "rare_api"
+      ],
+      "pairs": {
+        "Persistence": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Persistence"
+      ],
+      "variant_days": 1
+    },
+    "T1574.007": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1574.008": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    },
+    "T1574.009": {
+      "detectors": [
+        "rare_persist_artifact"
+      ],
+      "pairs": {
+        "Stealth": {
+          "c3": 1,
+          "c3_day_restricted": 1,
+          "claimed": true,
+          "fired": 1,
+          "surfaced": 1,
+          "variant_days": 1
+        }
+      },
+      "tactics": [
+        "Stealth"
+      ],
+      "variant_days": 1
+    }
+  },
+  "endpoint_singletons": {
+    "Collection:T1560.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 2,
+      "claimed": false,
+      "fired": 0,
+      "note": "Collection; collect days",
+      "surfaced": 2,
+      "tactic": "Collection",
+      "variant_days": 4
+    },
+    "Command and Control:T1071.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Command and Control; no attack type evidences it",
+      "surfaced": 0,
+      "tactic": "Command and Control",
+      "variant_days": 0
+    },
+    "Credential Access:T1003.001": {
+      "c3": 2,
+      "c3_technique_level_sensitivity": 2,
+      "claimed": true,
+      "fired": 5,
+      "note": "Credential Access; lsass days",
+      "surfaced": 2,
+      "tactic": "Credential Access",
+      "variant_days": 5
+    },
+    "Credential Access:T1078.002": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Stealth + Credential Access; spray days",
+      "surfaced": 0,
+      "tactic": "Credential Access",
+      "variant_days": 6
+    },
+    "Discovery:T1087.002": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Discovery; chain2 days",
+      "surfaced": 2,
+      "tactic": "Discovery",
+      "variant_days": 2
+    },
+    "Execution:T1059.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 3,
+      "claimed": false,
+      "fired": 0,
+      "note": "Execution; chain days",
+      "surfaced": 3,
+      "tactic": "Execution",
+      "variant_days": 3
+    },
+    "Exfiltration:T1048.003": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 4,
+      "claimed": false,
+      "fired": 0,
+      "note": "Exfiltration; exfil/ramp days",
+      "surfaced": 31,
+      "tactic": "Exfiltration",
+      "variant_days": 85
+    },
+    "Impair Defenses:T1685.005": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 3,
+      "claimed": false,
+      "fired": 0,
+      "note": "Impair Defenses; quiet log-silence days",
+      "surfaced": 15,
+      "tactic": "Impair Defenses",
+      "variant_days": 18
+    },
+    "Initial Access:T1110.003": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Initial Access; spray days",
+      "surfaced": 0,
+      "tactic": "Initial Access",
+      "variant_days": 6
+    },
+    "Lateral Movement:T1021.001": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 2,
+      "claimed": false,
+      "fired": 0,
+      "note": "Lateral Movement; rdp days",
+      "surfaced": 2,
+      "tactic": "Lateral Movement",
+      "variant_days": 5
+    },
+    "Stealth:T1078.002": {
+      "c3": 0,
+      "c3_technique_level_sensitivity": 0,
+      "claimed": false,
+      "fired": 0,
+      "note": "Stealth + Credential Access; spray days",
+      "surfaced": 0,
+      "tactic": "Stealth",
+      "variant_days": 6
+    }
+  },
+  "impair_bundle_off": {
+    "claims": [
+      "T1553.004",
+      "T1685.001",
+      "T1685.002",
+      "T1686.001",
+      "T1686.002"
+    ],
+    "variant_c3": 5,
+    "variant_fired": 39,
+    "variant_surfaced": 6
+  },
+  "impair_bundle_on": {
+    "claim_rule": "fired>=1 AND C3 surfaced>=1 (lag<=2, rule_impair_defense finding for the sub in the case) AND 0 benign fires in all 6 worlds AND planted twins>=1",
+    "claims": [
+      "T1222.001",
+      "T1222.002",
+      "T1553.004",
+      "T1553.005",
+      "T1556.002",
+      "T1685.001",
+      "T1685.002",
+      "T1685.003",
+      "T1685.004",
+      "T1685.006",
+      "T1686.001",
+      "T1686.002"
+    ],
+    "twin_pass": true,
+    "variant_c3": 38,
+    "variant_fired": 39,
+    "variant_surfaced": 38
+  },
+  "live_after": [
+    "Collection",
+    "Command and Control",
+    "Credential Access",
+    "Discovery",
+    "Execution",
+    "Exfiltration",
+    "Impact",
+    "Impair Defenses",
+    "Initial Access",
+    "Lateral Movement",
+    "Persistence",
+    "Privilege Escalation",
+    "Reconnaissance",
+    "Resource Development",
+    "Stealth"
+  ],
+  "multi_detector_subs": {
+    "T1546.008": [
+      "rare_persist_artifact",
+      "rule_accessibility_binary"
+    ]
+  },
+  "no_detector_three_tactic_subs": [
+    "T1053.005",
+    "T1547.001",
+    "T1548.002"
+  ],
+  "pairs_after": 201,
+  "pairs_before": 218,
+  "per_tactic_after": {
+    "Collection": 0,
+    "Command and Control": 4,
+    "Credential Access": 8,
+    "Discovery": 0,
+    "Execution": 12,
+    "Exfiltration": 3,
+    "Impact": 0,
+    "Impair Defenses": 12,
+    "Initial Access": 3,
+    "Lateral Movement": 0,
+    "Persistence": 51,
+    "Privilege Escalation": 49,
+    "Reconnaissance": 11,
+    "Resource Development": 11,
+    "Stealth": 37
+  },
+  "per_tactic_before": {
+    "Collection": 1,
+    "Command and Control": 5,
+    "Credential Access": 9,
+    "Discovery": 1,
+    "Execution": 13,
+    "Exfiltration": 4,
+    "Impact": 0,
+    "Impair Defenses": 13,
+    "Initial Access": 4,
+    "Lateral Movement": 1,
+    "Persistence": 53,
+    "Privilege Escalation": 53,
+    "Reconnaissance": 11,
+    "Resource Development": 11,
+    "Stealth": 39
+  },
+  "perimeter": {
+    "backtest": {
+      "cases": 90,
+      "cases_per_day": 3.0,
+      "false_benign": 0,
+      "precision_day": 0.889,
+      "recall_campaign": 0.651
+    },
+    "claim_detectors": {
+      "T1048.002": [
+        "P_EGRESS_NEW",
+        "P_EXFIL_VOL"
+      ],
+      "T1071.004": [
+        "P_BEACON",
+        "P_DNS_TUNNEL",
+        "P_EGRESS_NEW"
+      ],
+      "T1090.003": [
+        "P_EXFIL_NEWDEST",
+        "P_TOR"
+      ],
+      "T1102.002": [
+        "P_BEACON",
+        "P_EGRESS_NEW",
+        "P_WEBSVC_NEWACCT"
+      ],
+      "T1566.001": [
+        "P_MAIL_INTENT",
+        "P_MAIL_LOOK",
+        "P_MAIL_NRD"
+      ],
+      "T1566.002": [
+        "P_MAIL_INTENT",
+        "P_MAIL_LOOK",
+        "P_MAIL_NRD"
+      ],
+      "T1566.003": [
+        "P_MAIL_LOOK",
+        "P_MAIL_NRD"
+      ],
+      "T1567.002": [
+        "P_EGRESS_NEW",
+        "P_EXFIL_NEWDEST",
+        "P_EXFIL_VOL"
+      ],
+      "T1567.004": [
+        "P_BEACON",
+        "P_EGRESS_NEW",
+        "P_EXFIL_NEWDEST",
+        "P_EXFIL_VOL"
+      ],
+      "T1568.002": [
+        "P_BEACON",
+        "P_DGA",
+        "P_EGRESS_NEW"
+      ],
+      "T1583.001": [
+        "P_CT_NRD",
+        "P_MAIL_LOOK",
+        "P_MAIL_NRD",
+        "P_PX_LOOK",
+        "P_PX_NRD",
+        "P_PX_PAYLOAD"
+      ],
+      "T1583.006": [
+        "P_ACCT_MAILLINK",
+        "P_ACCT_NEW",
+        "P_PX_PAYLOAD"
+      ],
+      "T1583.008": [
+        "P_PX_LOOK",
+        "P_PX_NRD",
+        "P_PX_PAYLOAD"
+      ],
+      "T1584.001": [
+        "P_CT_ISSUER",
+        "P_DANGLING",
+        "P_PX_DANGLING_SERVED"
+      ],
+      "T1588.004": [
+        "P_CT_LOOK"
+      ],
+      "T1589.002": [
+        "P_NET_FIRSTSEEN",
+        "P_SMTP_DHA",
+        "P_SMTP_HARVEST",
+        "P_SMTP_VRFY"
+      ],
+      "T1590.002": [
+        "P_AXFR",
+        "P_DNS_NX",
+        "P_NET_FIRSTSEEN"
+      ],
+      "T1590.004": [
+        "P_NET_FIRSTSEEN",
+        "P_TTL"
+      ],
+      "T1590.005": [
+        "P_NET_FIRSTSEEN",
+        "P_PTR"
+      ],
+      "T1592.002": [
+        "P_HOSTHDR_NEW",
+        "P_SEQ_SIBLING",
+        "P_WAF_FP"
+      ],
+      "T1595.001": [
+        "P_NET_FIRSTSEEN",
+        "P_NET_SWEEP"
+      ],
+      "T1595.002": [
+        "P_HOSTHDR_NEW",
+        "P_WAF_VULN"
+      ],
+      "T1595.003": [
+        "P_HOSTHDR_NEW",
+        "P_NET_FIRSTSEEN",
+        "P_WAF_404"
+      ],
+      "T1598.001": [
+        "P_MAIL_INTENT",
+        "P_MAIL_LOOK",
+        "P_MAIL_NRD"
+      ],
+      "T1598.002": [
+        "P_MAIL_INTENT",
+        "P_MAIL_LOOK",
+        "P_MAIL_NRD"
+      ],
+      "T1598.003": [
+        "P_MAIL_INTENT",
+        "P_MAIL_LOOK",
+        "P_MAIL_NRD"
+      ],
+      "T1608.001": [
+        "P_PX_LOOK",
+        "P_PX_NRD",
+        "P_PX_PAYLOAD"
+      ],
+      "T1608.002": [
+        "P_PX_LOOK",
+        "P_PX_NRD",
+        "P_PX_PAYLOAD"
+      ],
+      "T1608.003": [
+        "P_PX_LOOK",
+        "P_PX_NRD"
+      ],
+      "T1608.004": [
+        "P_PX_LOOK",
+        "P_PX_NRD",
+        "P_PX_PAYLOAD"
+      ],
+      "T1608.005": [
+        "P_PX_LOOK",
+        "P_PX_NRD",
+        "P_PX_PAYLOAD"
+      ],
+      "T1608.006": [
+        "P_PX_LOOK",
+        "P_PX_NRD"
+      ]
+    },
+    "claimed": [
+      "T1048.002",
+      "T1071.004",
+      "T1090.003",
+      "T1102.002",
+      "T1566.001",
+      "T1566.002",
+      "T1566.003",
+      "T1567.002",
+      "T1567.004",
+      "T1568.002",
+      "T1583.001",
+      "T1583.006",
+      "T1583.008",
+      "T1584.001",
+      "T1588.004",
+      "T1589.002",
+      "T1590.002",
+      "T1590.004",
+      "T1590.005",
+      "T1592.002",
+      "T1595.001",
+      "T1595.002",
+      "T1595.003",
+      "T1598.001",
+      "T1598.002",
+      "T1598.003",
+      "T1608.001",
+      "T1608.002",
+      "T1608.003",
+      "T1608.004",
+      "T1608.005",
+      "T1608.006"
+    ],
+    "claimed_equals_v10": true,
+    "robust": [
+      "T1048.002",
+      "T1071.004",
+      "T1090.003",
+      "T1102.002",
+      "T1566.001",
+      "T1566.002",
+      "T1566.003",
+      "T1567.002",
+      "T1567.004",
+      "T1568.002",
+      "T1583.001",
+      "T1583.006",
+      "T1583.008",
+      "T1584.001",
+      "T1588.004",
+      "T1589.002",
+      "T1590.002",
+      "T1590.004",
+      "T1590.005",
+      "T1592.002",
+      "T1595.001",
+      "T1595.002",
+      "T1595.003",
+      "T1598.001",
+      "T1598.002",
+      "T1598.003",
+      "T1608.001",
+      "T1608.002",
+      "T1608.003",
+      "T1608.004",
+      "T1608.005",
+      "T1608.006"
+    ],
+    "unclaimed": [
+      "T1585.002",
+      "T1586.002",
+      "T1587.003"
+    ]
+  },
+  "scored_backtest": {
+    "cases": 258,
+    "cases_per_day": 8.6,
+    "false_benign": 0,
+    "precision_day": 0.601,
+    "recall_day": 0.618,
+    "recall_entity": 0.855
+  },
+  "scored_backtest_matches_v10_results_json": true,
+  "seed": 20261130
+}

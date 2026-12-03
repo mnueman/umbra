@@ -1,0 +1,2044 @@
+{
+  "best": 1,
+  "elapsed_seconds": 8.0,
+  "gate": {
+    "channel_min_pct": 0.95,
+    "min_channels": 2,
+    "t_surface": 20.0
+  },
+  "grid_hash": "ca6e84c5680c24e9f8a8c9265de008b122c891817712626eed0e06cbcb52fd18",
+  "perimeter_seed": 20265431,
+  "range_seed": 20261131,
+  "rows": [
+    {
+      "cases": 107,
+      "cases_per_day": 3.57,
+      "dropped_by_budget": 0,
+      "false_benign": 0,
+      "fp_by_tag": {
+        "org_owned_lag": 1,
+        "pentest": 1,
+        "untagged": 19
+      },
+      "fp_total": 21,
+      "known_bad_cases": 86,
+      "precision_day": 0.804,
+      "recall_campaign": 0.661,
+      "recall_campaign_non_lone": 0.893,
+      "scanner_fp": 19,
+      "span_days": null
+    },
+    {
+      "cases": 88,
+      "cases_per_day": 2.93,
+      "dropped_by_budget": 0,
+      "false_benign": 0,
+      "fp_by_tag": {
+        "org_owned_lag": 1,
+        "pentest": 1,
+        "untagged": 5
+      },
+      "fp_total": 7,
+      "known_bad_cases": 81,
+      "precision_day": 0.92,
+      "recall_campaign": 0.624,
+      "recall_campaign_non_lone": 0.853,
+      "scanner_fp": 5,
+      "span_days": 1
+    },
+    {
+      "cases": 92,
+      "cases_per_day": 3.07,
+      "dropped_by_budget": 0,
+      "false_benign": 0,
+      "fp_by_tag": {
+        "org_owned_lag": 1,
+        "pentest": 1,
+        "untagged": 6
+      },
+      "fp_total": 8,
+      "known_bad_cases": 84,
+      "precision_day": 0.913,
+      "recall_campaign": 0.642,
+      "recall_campaign_non_lone": 0.867,
+      "scanner_fp": 6,
+      "span_days": 2
+    },
+    {
+      "cases": 101,
+      "cases_per_day": 3.37,
+      "dropped_by_budget": 0,
+      "false_benign": 0,
+      "fp_by_tag": {
+        "org_owned_lag": 1,
+        "pentest": 1,
+        "untagged": 13
+      },
+      "fp_total": 15,
+      "known_bad_cases": 86,
+      "precision_day": 0.851,
+      "recall_campaign": 0.661,
+      "recall_campaign_non_lone": 0.893,
+      "scanner_fp": 13,
+      "span_days": 3
+    },
+    {
+      "cases": 107,
+      "cases_per_day": 3.57,
+      "dropped_by_budget": 0,
+      "false_benign": 0,
+      "fp_by_tag": {
+        "org_owned_lag": 1,
+        "pentest": 1,
+        "untagged": 19
+      },
+      "fp_total": 21,
+      "known_bad_cases": 86,
+      "precision_day": 0.804,
+      "recall_campaign": 0.661,
+      "recall_campaign_non_lone": 0.893,
+      "scanner_fp": 19,
+      "span_days": 7
+    }
+  ],
+  "scanner_fp_cases": {
+    "1": [
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 45,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            41
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            45
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            45
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            45
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            45
+          ]
+        ],
+        "key": "net:43.227.125.0/24",
+        "risk": 44.334
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 46,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ]
+        ],
+        "key": "net:65.250.172.0/24",
+        "risk": 46.67
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:64.209.23.0/24",
+        "risk": 43.34
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            54
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            54
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            54
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            54
+          ]
+        ],
+        "key": "net:90.179.168.0/24",
+        "risk": 35.995
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 59,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            58
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            58
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            58
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            59
+          ]
+        ],
+        "key": "net:46.78.215.0/24",
+        "risk": 42.432
+      }
+    ],
+    "2": [
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 39,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            37
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            39
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            39
+          ]
+        ],
+        "key": "net:126.183.69.0/24",
+        "risk": 33.322
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 45,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            41
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            45
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            45
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            45
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            45
+          ]
+        ],
+        "key": "net:43.227.125.0/24",
+        "risk": 44.334
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 46,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ]
+        ],
+        "key": "net:65.250.172.0/24",
+        "risk": 46.67
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:64.209.23.0/24",
+        "risk": 43.34
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            54
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            54
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            54
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            54
+          ]
+        ],
+        "key": "net:90.179.168.0/24",
+        "risk": 35.995
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 59,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            58
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            58
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            58
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            59
+          ]
+        ],
+        "key": "net:46.78.215.0/24",
+        "risk": 42.432
+      }
+    ],
+    "3": [
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 39,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            37
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            39
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            39
+          ]
+        ],
+        "key": "net:126.183.69.0/24",
+        "risk": 33.322
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 40,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            37
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            40
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            40
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            40
+          ]
+        ],
+        "key": "net:55.127.71.0/24",
+        "risk": 43.28
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 42,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            39
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            42
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            42
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            42
+          ]
+        ],
+        "key": "net:98.205.109.0/24",
+        "risk": 49.476
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 43,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            40
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            43
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            43
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            43
+          ]
+        ],
+        "key": "net:69.173.7.0/24",
+        "risk": 44.493
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 45,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            41
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            45
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            45
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            45
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            45
+          ]
+        ],
+        "key": "net:43.227.125.0/24",
+        "risk": 44.334
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 46,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ]
+        ],
+        "key": "net:65.250.172.0/24",
+        "risk": 46.67
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            44
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:59.166.1.0/24",
+        "risk": 45.663
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:64.209.23.0/24",
+        "risk": 43.34
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 49,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            49
+          ]
+        ],
+        "key": "net:177.87.183.0/24",
+        "risk": 22.109
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 50,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            47
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            50
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            50
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            50
+          ]
+        ],
+        "key": "net:150.85.82.0/24",
+        "risk": 38.944
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            54
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            54
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            54
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            54
+          ]
+        ],
+        "key": "net:90.179.168.0/24",
+        "risk": 35.995
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 56,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            53
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            56
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            56
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            56
+          ]
+        ],
+        "key": "net:140.18.70.0/24",
+        "risk": 39.563
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 59,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            58
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            58
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            58
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            59
+          ]
+        ],
+        "key": "net:46.78.215.0/24",
+        "risk": 42.432
+      }
+    ],
+    "7": [
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 34,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            29
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            34
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            34
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            34
+          ]
+        ],
+        "key": "net:15.29.139.0/24",
+        "risk": 38.409
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 35,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            30
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            35
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            35
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            35
+          ]
+        ],
+        "key": "net:46.107.131.0/24",
+        "risk": 41.413
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 39,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            37
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            39
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            39
+          ]
+        ],
+        "key": "net:126.183.69.0/24",
+        "risk": 33.322
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 40,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            37
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            40
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            40
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            40
+          ]
+        ],
+        "key": "net:55.127.71.0/24",
+        "risk": 43.28
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 41,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            36
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            41
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            41
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            41
+          ]
+        ],
+        "key": "net:186.163.48.0/24",
+        "risk": 44.604
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 42,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            39
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            42
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            42
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            42
+          ]
+        ],
+        "key": "net:98.205.109.0/24",
+        "risk": 49.476
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 43,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            40
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            43
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            43
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            43
+          ]
+        ],
+        "key": "net:69.173.7.0/24",
+        "risk": 44.493
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 45,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            41
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            45
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            45
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            45
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            45
+          ]
+        ],
+        "key": "net:43.227.125.0/24",
+        "risk": 44.334
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 46,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ]
+        ],
+        "key": "net:65.250.172.0/24",
+        "risk": 46.67
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            44
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:59.166.1.0/24",
+        "risk": 45.663
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:64.209.23.0/24",
+        "risk": 43.34
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 49,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            49
+          ]
+        ],
+        "key": "net:177.87.183.0/24",
+        "risk": 22.109
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 50,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            46
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            50
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            50
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            50
+          ]
+        ],
+        "key": "net:62.9.237.0/24",
+        "risk": 44.533
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 50,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            47
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            50
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            50
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            50
+          ]
+        ],
+        "key": "net:150.85.82.0/24",
+        "risk": 38.944
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            54
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            54
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            54
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            54
+          ]
+        ],
+        "key": "net:90.179.168.0/24",
+        "risk": 35.995
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            50
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            50
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            50
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            54
+          ]
+        ],
+        "key": "net:142.4.190.0/24",
+        "risk": 24.225
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            49
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            49
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            49
+          ],
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            54
+          ]
+        ],
+        "key": "net:139.222.126.0/24",
+        "risk": 20.147
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 56,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            53
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            56
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            56
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            56
+          ]
+        ],
+        "key": "net:140.18.70.0/24",
+        "risk": 39.563
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 59,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            58
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            58
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            58
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            59
+          ]
+        ],
+        "key": "net:46.78.215.0/24",
+        "risk": 42.432
+      }
+    ],
+    "None": [
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 34,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            29
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            34
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            34
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            34
+          ]
+        ],
+        "key": "net:15.29.139.0/24",
+        "risk": 38.409
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 35,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            30
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            35
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            35
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            35
+          ]
+        ],
+        "key": "net:46.107.131.0/24",
+        "risk": 41.413
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 39,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            37
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            39
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            39
+          ]
+        ],
+        "key": "net:126.183.69.0/24",
+        "risk": 33.322
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 40,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            37
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            40
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            40
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            40
+          ]
+        ],
+        "key": "net:55.127.71.0/24",
+        "risk": 43.28
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 41,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            36
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            41
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            41
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            41
+          ]
+        ],
+        "key": "net:186.163.48.0/24",
+        "risk": 44.604
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 42,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            39
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            42
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            42
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            42
+          ]
+        ],
+        "key": "net:98.205.109.0/24",
+        "risk": 49.476
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 43,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            40
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            43
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            43
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            43
+          ]
+        ],
+        "key": "net:69.173.7.0/24",
+        "risk": 44.493
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 45,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            41
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            45
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            45
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            45
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            45
+          ]
+        ],
+        "key": "net:43.227.125.0/24",
+        "risk": 44.334
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 46,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ]
+        ],
+        "key": "net:65.250.172.0/24",
+        "risk": 46.67
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            44
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:59.166.1.0/24",
+        "risk": 45.663
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 47,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            47
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            47
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            47
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            47
+          ]
+        ],
+        "key": "net:64.209.23.0/24",
+        "risk": 43.34
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 49,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            46
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            46
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            46
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            49
+          ]
+        ],
+        "key": "net:177.87.183.0/24",
+        "risk": 22.109
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 50,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            46
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            50
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            50
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            50
+          ]
+        ],
+        "key": "net:62.9.237.0/24",
+        "risk": 44.533
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 50,
+        "findings": [
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            47
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            50
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            50
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            50
+          ]
+        ],
+        "key": "net:150.85.82.0/24",
+        "risk": 38.944
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            54
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            54
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            54
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            54
+          ]
+        ],
+        "key": "net:90.179.168.0/24",
+        "risk": 35.995
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            50
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            50
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            50
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            54
+          ]
+        ],
+        "key": "net:142.4.190.0/24",
+        "risk": 24.225
+      },
+      {
+        "channels": [
+          "dns_auth",
+          "net"
+        ],
+        "day": 54,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            49
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            49
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            49
+          ],
+          [
+            "P_DNS_NX",
+            "T1590.002",
+            54
+          ]
+        ],
+        "key": "net:139.222.126.0/24",
+        "risk": 20.147
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 56,
+        "findings": [
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            53
+          ],
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            56
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            56
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            56
+          ]
+        ],
+        "key": "net:140.18.70.0/24",
+        "risk": 39.563
+      },
+      {
+        "channels": [
+          "mail",
+          "net"
+        ],
+        "day": 59,
+        "findings": [
+          [
+            "P_NET_SWEEP",
+            "T1595.001",
+            58
+          ],
+          [
+            "P_WAF_404",
+            "T1595.003",
+            58
+          ],
+          [
+            "P_WAF_VULN",
+            "T1595.002",
+            58
+          ],
+          [
+            "P_SMTP_HARVEST",
+            "T1589.002",
+            59
+          ]
+        ],
+        "key": "net:46.78.215.0/24",
+        "risk": 42.432
+      }
+    ]
+  },
+  "span7_equals_no_limit": true
+}

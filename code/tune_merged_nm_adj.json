@@ -1,0 +1,141 @@
+{
+  "adjacency": {
+    "best": {
+      "adjacency_cases": 0,
+      "adjacency_cases_bad": 0,
+      "adjacency_window": 0,
+      "cases_per_day": 9.6,
+      "feasible": true,
+      "precision_day": 0.597,
+      "recall_day": 0.685,
+      "recall_entity": 0.867
+    },
+    "grid": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "grid_hash": "46b87a9ff3bee801a95c56ff0810205d93b5cb6b39daae71304d65ffe64b6d9a",
+    "n_feasible": 4,
+    "rows": [
+      {
+        "adjacency_cases": 0,
+        "adjacency_cases_bad": 0,
+        "adjacency_window": 0,
+        "cases_per_day": 9.6,
+        "feasible": true,
+        "precision_day": 0.597,
+        "recall_day": 0.685,
+        "recall_entity": 0.867
+      },
+      {
+        "adjacency_cases": 8,
+        "adjacency_cases_bad": 1,
+        "adjacency_window": 1,
+        "cases_per_day": 9.8,
+        "feasible": true,
+        "precision_day": 0.588,
+        "recall_day": 0.689,
+        "recall_entity": 0.867
+      },
+      {
+        "adjacency_cases": 8,
+        "adjacency_cases_bad": 1,
+        "adjacency_window": 2,
+        "cases_per_day": 9.8,
+        "feasible": true,
+        "precision_day": 0.588,
+        "recall_day": 0.689,
+        "recall_entity": 0.867
+      },
+      {
+        "adjacency_cases": 9,
+        "adjacency_cases_bad": 1,
+        "adjacency_window": 3,
+        "cases_per_day": 9.8,
+        "feasible": true,
+        "precision_day": 0.588,
+        "recall_day": 0.689,
+        "recall_entity": 0.867
+      }
+    ]
+  },
+  "near_miss": {
+    "best": {
+      "cases_per_day": 9.6,
+      "feasible": true,
+      "near_miss_cases": 49,
+      "near_miss_window": 5,
+      "precision_day": 0.597,
+      "recall_day": 0.685,
+      "recall_entity": 0.867
+    },
+    "grid": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "grid_hash": "3c7b3ab12927cae0bb834536e90199be63ce739c44fdc728ae71e9ef0556c8d5",
+    "n_feasible": 6,
+    "rows": [
+      {
+        "cases_per_day": 7.97,
+        "feasible": true,
+        "near_miss_cases": 0,
+        "near_miss_window": 0,
+        "precision_day": 0.619,
+        "recall_day": 0.59,
+        "recall_entity": 0.855
+      },
+      {
+        "cases_per_day": 8.6,
+        "feasible": true,
+        "near_miss_cases": 19,
+        "near_miss_window": 1,
+        "precision_day": 0.609,
+        "recall_day": 0.625,
+        "recall_entity": 0.861
+      },
+      {
+        "cases_per_day": 9.07,
+        "feasible": true,
+        "near_miss_cases": 33,
+        "near_miss_window": 2,
+        "precision_day": 0.607,
+        "recall_day": 0.657,
+        "recall_entity": 0.861
+      },
+      {
+        "cases_per_day": 9.3,
+        "feasible": true,
+        "near_miss_cases": 40,
+        "near_miss_window": 3,
+        "precision_day": 0.602,
+        "recall_day": 0.669,
+        "recall_entity": 0.861
+      },
+      {
+        "cases_per_day": 9.6,
+        "feasible": true,
+        "near_miss_cases": 49,
+        "near_miss_window": 5,
+        "precision_day": 0.597,
+        "recall_day": 0.685,
+        "recall_entity": 0.867
+      },
+      {
+        "cases_per_day": 9.83,
+        "feasible": true,
+        "near_miss_cases": 56,
+        "near_miss_window": 7,
+        "precision_day": 0.586,
+        "recall_day": 0.689,
+        "recall_entity": 0.867
+      }
+    ]
+  }
+}

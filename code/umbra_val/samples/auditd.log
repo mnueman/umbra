@@ -1,0 +1,10 @@
+type=SYSCALL msg=audit(1796205600.101:4101): arch=c000003e syscall=59 success=yes exit=0 ppid=901 pid=902 auid=1001 uid=1001 comm="ls" exe="/usr/bin/ls" AUID="dana"
+type=EXECVE msg=audit(1796205600.101:4101): argc=2 a0="ls" a1="-la"
+type=SYSCALL msg=audit(1796209200.220:4150): arch=c000003e syscall=59 success=yes exit=0 ppid=911 pid=912 auid=1002 uid=0 comm="auditctl" exe="/usr/sbin/auditctl" AUID="svc_web"
+type=EXECVE msg=audit(1796209200.220:4150): argc=3 a0="auditctl" a1="-e" a2="0"
+type=SYSCALL msg=audit(1796209260.300:4151): arch=c000003e syscall=59 success=yes exit=0 ppid=911 pid=913 auid=1002 uid=0 comm="cat" exe="/usr/bin/cat" AUID="svc_web"
+type=EXECVE msg=audit(1796209260.300:4151): argc=2 a0="cat" a1="/etc/shadow"
+type=SYSCALL msg=audit(1796209320.400:4152): arch=c000003e syscall=59 success=yes exit=0 ppid=911 pid=914 auid=1002 uid=1002 comm="bash" exe="/usr/bin/bash" AUID="svc_web"
+type=EXECVE msg=audit(1796209320.400:4152): argc=3 a0="bash" a1="-c" a2=62617368202D69203E26202F6465762F7463702F3139382E35312E3130302E32332F3434343420303E2631
+type=USER_LOGIN msg=audit(1796205000.010:4090): pid=880 uid=0 auid=4294967295 msg='op=login acct="root" exe="/usr/sbin/sshd" addr=203.0.113.9 terminal=ssh res=failed'
+type=USER_LOGIN msg=audit(1796205010.010:4091): pid=881 uid=0 auid=1001 msg='op=login acct="dana" exe="/usr/sbin/sshd" addr=10.0.0.21 terminal=ssh res=success'

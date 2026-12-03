@@ -1,0 +1,5 @@
+<189>1201: Dec  1 18:10:01.123: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 203.0.113.9] [localport: 22] [Reason: Login Authentication Failed] at 18:10:01 UTC Tue Dec 1 2026
+<189>1202: Dec  1 18:10:04.456: %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 203.0.113.9] [localport: 22] [Reason: Login Authentication Failed] at 18:10:04 UTC Tue Dec 1 2026
+<189>1203: Dec  1 18:12:00.000: %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: netops] [Source: 10.0.0.5] [localport: 22] at 18:12:00 UTC Tue Dec 1 2026
+<189>1204: Dec  1 18:13:30.000: %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.0.0.5)
+<190>1205: Dec  1 18:14:00.000: %SEC-6-IPACCESSLOGP: list OUTSIDE-IN denied tcp 203.0.113.9(51514) -> 10.0.0.1(22), 1 packet

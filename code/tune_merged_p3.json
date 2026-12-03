@@ -1,0 +1,570 @@
+{
+  "best": {
+    "cases_per_day": 9.6,
+    "channel_min_pct": 0.99,
+    "feasible": true,
+    "min_channels": 3,
+    "precision_day": 0.597,
+    "recall_day": 0.685,
+    "recall_entity": 0.867,
+    "t_critical": 25.0,
+    "t_surface": 35.0
+  },
+  "grid": {
+    "channel_min_pct": [
+      0.95,
+      0.99
+    ],
+    "min_channels": [
+      2,
+      3
+    ],
+    "t_critical": [
+      15.0,
+      25.0
+    ],
+    "t_surface": [
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      45.0
+    ]
+  },
+  "grid_hash": "bd3c493ece3fb9c43a701d453f13390ae697edcc4821f46301f6d6921f0e1a7c",
+  "n_configs": 48,
+  "n_feasible": 46,
+  "range_seed": 20261131,
+  "recall_floor": 0.85,
+  "rows": [
+    {
+      "cases_per_day": 24.63,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.321,
+      "recall_day": 0.944,
+      "recall_entity": 0.988,
+      "t_critical": 15.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 24.3,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.325,
+      "recall_day": 0.944,
+      "recall_entity": 0.988,
+      "t_critical": 15.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 22.83,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.343,
+      "recall_day": 0.936,
+      "recall_entity": 0.988,
+      "t_critical": 15.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 20.97,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.364,
+      "recall_day": 0.912,
+      "recall_entity": 0.97,
+      "t_critical": 15.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 19.97,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.369,
+      "recall_day": 0.88,
+      "recall_entity": 0.952,
+      "t_critical": 15.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 18.37,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.365,
+      "recall_day": 0.801,
+      "recall_entity": 0.903,
+      "t_critical": 15.0,
+      "t_surface": 45.0
+    },
+    {
+      "cases_per_day": 24.47,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.323,
+      "recall_day": 0.944,
+      "recall_entity": 0.982,
+      "t_critical": 25.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 23.57,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.335,
+      "recall_day": 0.944,
+      "recall_entity": 0.982,
+      "t_critical": 25.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 21.33,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.367,
+      "recall_day": 0.936,
+      "recall_entity": 0.982,
+      "t_critical": 25.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 18.9,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.404,
+      "recall_day": 0.912,
+      "recall_entity": 0.964,
+      "t_critical": 25.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 17.7,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.416,
+      "recall_day": 0.88,
+      "recall_entity": 0.945,
+      "t_critical": 25.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 15.8,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.424,
+      "recall_day": 0.801,
+      "recall_entity": 0.903,
+      "t_critical": 25.0,
+      "t_surface": 45.0
+    },
+    {
+      "cases_per_day": 23.63,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.33,
+      "recall_day": 0.932,
+      "recall_entity": 0.976,
+      "t_critical": 15.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 22.2,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.351,
+      "recall_day": 0.932,
+      "recall_entity": 0.97,
+      "t_critical": 15.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 20.47,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.378,
+      "recall_day": 0.924,
+      "recall_entity": 0.952,
+      "t_critical": 15.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 18.47,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.404,
+      "recall_day": 0.892,
+      "recall_entity": 0.952,
+      "t_critical": 15.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 17.43,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.413,
+      "recall_day": 0.861,
+      "recall_entity": 0.933,
+      "t_critical": 15.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 15.8,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.416,
+      "recall_day": 0.785,
+      "recall_entity": 0.897,
+      "t_critical": 15.0,
+      "t_surface": 45.0
+    },
+    {
+      "cases_per_day": 23.0,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.338,
+      "recall_day": 0.928,
+      "recall_entity": 0.976,
+      "t_critical": 25.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 20.9,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.372,
+      "recall_day": 0.928,
+      "recall_entity": 0.97,
+      "t_critical": 25.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 18.83,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.409,
+      "recall_day": 0.92,
+      "recall_entity": 0.952,
+      "t_critical": 25.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 16.8,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.442,
+      "recall_day": 0.888,
+      "recall_entity": 0.952,
+      "t_critical": 25.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 15.7,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.456,
+      "recall_day": 0.857,
+      "recall_entity": 0.933,
+      "t_critical": 25.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 13.87,
+      "channel_min_pct": 0.95,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.471,
+      "recall_day": 0.781,
+      "recall_entity": 0.897,
+      "t_critical": 25.0,
+      "t_surface": 45.0
+    },
+    {
+      "cases_per_day": 21.83,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.36,
+      "recall_day": 0.94,
+      "recall_entity": 0.964,
+      "t_critical": 15.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 20.27,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.39,
+      "recall_day": 0.944,
+      "recall_entity": 0.964,
+      "t_critical": 15.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 18.93,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.408,
+      "recall_day": 0.924,
+      "recall_entity": 0.952,
+      "t_critical": 15.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 17.63,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.425,
+      "recall_day": 0.896,
+      "recall_entity": 0.952,
+      "t_critical": 15.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 16.93,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.429,
+      "recall_day": 0.869,
+      "recall_entity": 0.945,
+      "t_critical": 15.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 15.3,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.431,
+      "recall_day": 0.789,
+      "recall_entity": 0.903,
+      "t_critical": 15.0,
+      "t_surface": 45.0
+    },
+    {
+      "cases_per_day": 20.97,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.375,
+      "recall_day": 0.94,
+      "recall_entity": 0.964,
+      "t_critical": 25.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 19.27,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.41,
+      "recall_day": 0.944,
+      "recall_entity": 0.964,
+      "t_critical": 25.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 17.8,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.434,
+      "recall_day": 0.924,
+      "recall_entity": 0.952,
+      "t_critical": 25.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 16.37,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.458,
+      "recall_day": 0.896,
+      "recall_entity": 0.945,
+      "t_critical": 25.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 15.63,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.465,
+      "recall_day": 0.869,
+      "recall_entity": 0.939,
+      "t_critical": 25.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 13.97,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 2,
+      "precision_day": 0.473,
+      "recall_day": 0.789,
+      "recall_entity": 0.897,
+      "t_critical": 25.0,
+      "t_surface": 45.0
+    },
+    {
+      "cases_per_day": 10.37,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.563,
+      "recall_day": 0.697,
+      "recall_entity": 0.879,
+      "t_critical": 15.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 10.2,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.572,
+      "recall_day": 0.697,
+      "recall_entity": 0.873,
+      "t_critical": 15.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 10.07,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.579,
+      "recall_day": 0.697,
+      "recall_entity": 0.873,
+      "t_critical": 15.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 9.87,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.584,
+      "recall_day": 0.689,
+      "recall_entity": 0.873,
+      "t_critical": 15.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 9.73,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.589,
+      "recall_day": 0.685,
+      "recall_entity": 0.873,
+      "t_critical": 15.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 8.9,
+      "channel_min_pct": 0.99,
+      "feasible": false,
+      "min_channels": 3,
+      "precision_day": 0.596,
+      "recall_day": 0.633,
+      "recall_entity": 0.836,
+      "t_critical": 15.0,
+      "t_surface": 45.0
+    },
+    {
+      "cases_per_day": 10.23,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.57,
+      "recall_day": 0.697,
+      "recall_entity": 0.873,
+      "t_critical": 25.0,
+      "t_surface": 15.0
+    },
+    {
+      "cases_per_day": 10.07,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.579,
+      "recall_day": 0.697,
+      "recall_entity": 0.867,
+      "t_critical": 25.0,
+      "t_surface": 20.0
+    },
+    {
+      "cases_per_day": 9.93,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.587,
+      "recall_day": 0.697,
+      "recall_entity": 0.867,
+      "t_critical": 25.0,
+      "t_surface": 25.0
+    },
+    {
+      "cases_per_day": 9.73,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.592,
+      "recall_day": 0.689,
+      "recall_entity": 0.867,
+      "t_critical": 25.0,
+      "t_surface": 30.0
+    },
+    {
+      "cases_per_day": 9.6,
+      "channel_min_pct": 0.99,
+      "feasible": true,
+      "min_channels": 3,
+      "precision_day": 0.597,
+      "recall_day": 0.685,
+      "recall_entity": 0.867,
+      "t_critical": 25.0,
+      "t_surface": 35.0
+    },
+    {
+      "cases_per_day": 8.77,
+      "channel_min_pct": 0.99,
+      "feasible": false,
+      "min_channels": 3,
+      "precision_day": 0.605,
+      "recall_day": 0.633,
+      "recall_entity": 0.83,
+      "t_critical": 25.0,
+      "t_surface": 45.0
+    }
+  ]
+}
