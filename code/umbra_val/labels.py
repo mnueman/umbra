@@ -7,6 +7,19 @@ the generator's labels here and passes it to the core explicitly.
 """
 from __future__ import annotations
 
+# v14 P-LABELFREE (PREREG-v14.md): what a harness call that names no
+# confirmed_bad set gets. False = label-free, as a deployment: nothing is
+# analyst-confirmed unless the caller says so. The oracle arms (the retrain
+# gate's oracle row in validate._retrain_runs, and the generator's own
+# canary quarantine re-pass that builds the world) pass
+# confirmed_from_labels(...) explicitly.
+ORACLE_BY_DEFAULT = False
+
+
+def default_confirmed(records) -> frozenset:
+    """confirmed_bad for a harness call that passed none."""
+    return confirmed_from_labels(records) if ORACLE_BY_DEFAULT else frozenset()
+
 
 def confirmed_from_labels(records) -> frozenset:
     """(entity, day) keys of every labelled known-bad record: the oracle

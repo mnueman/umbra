@@ -115,15 +115,14 @@ def score_all(records, registries, cfg: Config = DEFAULT,
               warm_start: bool = False, confirmed_bad=None):
     """Harness wrapper around umbra_core.pipeline.score_all.
 
-    confirmed_bad None (every pre-v14 caller) means the oracle arm: every
-    labelled known-bad record counts as analyst-confirmed, exactly the
-    pre-v14 behaviour. Returned cases (and the shadow and triage-queue
+    confirmed_bad None means labels.default_confirmed: label-free since
+    v14 P-LABELFREE (the oracle arms pass the label set explicitly). Returned cases (and the shadow and triage-queue
     lists) carry known_bad / attack_type for the scorers."""
     from umbra_core import pipeline as _pipeline
-    from .labels import confirmed_from_labels
+    from .labels import default_confirmed
     from .risk import label_case
     if confirmed_bad is None:
-        confirmed_bad = confirmed_from_labels(records)
+        confirmed_bad = default_confirmed(records)
     run = _pipeline.score_all(records, registries, cfg, train_days=train_days,
                               train_start=train_start, prior=prior,
                               quarantine=quarantine, warm_start=warm_start,
@@ -561,20 +560,28 @@ def _retrain_runs(records, registries, cfg: Config = DEFAULT,
     champion's cases (open cases) + champion baselines (long-z
     reference), and gets the champion as prior; without it, no
     quarantine and no prior (the no-control comparison). warm_start
-    (v5): passed to the challenger run only; the champion keeps False."""
-    run_v1 = score_all(records, registries, cfg, train_days=30, train_start=0)
+    (v5): passed to the challenger run only; the champion keeps False.
+
+    v14 P-LABELFREE: this is the ORACLE arm (every labelled attack day is
+    treated as analyst-confirmed); the labels are passed explicitly."""
+    from .labels import confirmed_from_labels
+    oracle = confirmed_from_labels(records)
+    run_v1 = score_all(records, registries, cfg, train_days=30, train_start=0,
+                       confirmed_bad=oracle)
     if quarantine:
         q = build_quarantine(records, cfg, v2_start, 40,
                              champion_cases=run_v1["cases"],
                              baselines=run_v1["baselines"],
-                             champion_run=run_v1)
+                             champion_run=run_v1, confirmed_bad=oracle)
         run_v2 = score_all(records, registries, cfg, train_days=40,
                            train_start=v2_start, prior=run_v1["baselines"],
-                           quarantine=q, warm_start=warm_start)
+                           quarantine=q, warm_start=warm_start,
+                           confirmed_bad=oracle)
     else:
         q = None
         run_v2 = score_all(records, registries, cfg, train_days=40,
-                           train_start=v2_start, quarantine=None)
+                           train_start=v2_start, quarantine=None,
+                           confirmed_bad=oracle)
     return {"champion": run_v1, "challenger": run_v2, "quarantine": q,
             "v2_start": v2_start}
 

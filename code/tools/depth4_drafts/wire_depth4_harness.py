@@ -9,7 +9,7 @@ def edit(path, pairs):
         c = s.count(old)
         assert c == n, (path, old[:80], c)
         s = s.replace(old, new)
-    p.write_text(s, encoding="utf-8")
+    p.write_text(s, encoding="utf-8", newline="\n")
 
 
 edit("umbra_val/scorecard.py", [

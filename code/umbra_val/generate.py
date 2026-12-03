@@ -655,8 +655,12 @@ def _fully_quarantined_entities(records, cfg: Config) -> frozenset:
         return cached
     from collections import defaultdict as _dd
 
+    from .labels import confirmed_from_labels
     from .quarantine import build_quarantine
-    q = build_quarantine(records, cfg, cfg.train_start, cfg.train_days)
+    # World construction, not the system under test: keeps the labels
+    # explicitly (v14 P-LABELFREE), so the generated world is unchanged.
+    q = build_quarantine(records, cfg, cfg.train_start, cfg.train_days,
+                         confirmed_bad=confirmed_from_labels(records))
     by_user: dict = _dd(set)
     for (u, d) in q.keys():
         by_user[u].add(d)

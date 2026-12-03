@@ -78,5 +78,5 @@ rep('''                       "finding for the sub in the case) AND 0 benign fir
                        "worlds (scored, 3 holdouts, range, 4 depth4 worlds) AND planted "''',
     '''                       "finding for the sub in the case) AND 0 benign fires in every "
                        "world (scored, 3 holdouts, range, every depth4 world) AND planted "''')
-p.write_text(s, encoding="utf-8")
+p.write_text(s, encoding="utf-8", newline="\n")
 print("plan patch applied")

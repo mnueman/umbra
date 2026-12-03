@@ -41,5 +41,5 @@ tmpl = (TL / "depth4_core_template.py").read_text(encoding="utf-8")
 assert tmpl.count("# @@TABLES@@") == 1
 code = tmpl.replace("# @@TABLES@@", "# --- content tables (reviewed; see module docstring) ---\n" + "\n".join(blocks)
                     + "\nSKIPPED = {**DISCOVERY_SKIPPED, **LATERAL_SKIPPED, **COLLECTION_SKIPPED, **IMPACT_SKIPPED}\n")
-out_path.write_text(code, encoding="utf-8")
+out_path.write_text(code, encoding="utf-8", newline="\n")
 print({k: (len(t["V"]), sum(map(len, t["V"].values())), sum(map(len, t["T"].values())), len(t["S"])) for k, t in tabs.items()})
