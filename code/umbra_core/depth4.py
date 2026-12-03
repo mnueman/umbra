@@ -1327,10 +1327,15 @@ RULES = {t: _compile(v) for t, (v, _tw) in TACTIC_TABLES.items()}
 
 
 def match_subs(tactic: str, cmdline: str) -> list[str]:
-    """Sorted distinct sub-techniques of `tactic` whose patterns match."""
-    if not cmdline:
+    """Sorted distinct sub-techniques of `tactic` whose patterns match any
+    view of the command line (raw, normalised argv0 and carets, decoded
+    -EncodedCommand; v14 P-CMDNORM, umbra_core.cmdline)."""
+    from .cmdline import cmdline_views
+    views = cmdline_views(cmdline)
+    if not views:
         return []
-    return sorted({sub for sub, _vid, rx in RULES[tactic] if rx.search(cmdline)})
+    return sorted({sub for sub, _vid, rx in RULES[tactic]
+                   if any(rx.search(v) for v in views)})
 
 
 def depth4_subs(rec, tactic: str) -> list[str]:
