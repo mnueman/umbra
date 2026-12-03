@@ -212,11 +212,15 @@ def test_p3_freeze_values_unchanged_and_hashes_pinned():
     recorded in tune_merged_p3.json / tune_merged_nm_adj.json."""
     # v10 (Claude): hashes re-frozen after a live re-run with the two
     # new RULE detectors; frozen values still win all three grids.
+    # v14 (PREREG-v14-ADDENDUM-2 P-REFREEZE-2): re-pinned after live
+    # re-runs on 5 runs (Windows / Python 3.12 and Linux / Python 3.13);
+    # the v13 multiday layer moved all three grids' measured outputs and
+    # the frozen values still win. v13 pins: b76b463e / 2b04babb / 2962b475.
     assert RANGE_TUNED == {"t_surface": 35.0, "min_channels": 3,
                            "channel_min_pct": 0.99, "t_critical": 25.0}
     assert RANGE_GRID_HASH == \
-        "b76b463e43e2f2ea9c7c86cfdd1ba3c31645a7ab6287d87557d5d9933917f27e"
+        "acce7c940874730a1534e6402a8e0292d9e82c2829ab5e5745c5aab96f5a4a27"
     assert NEAR_MISS_GRID_HASH == \
-        "2b04babb26e7fe771ce8e80f0bb468182aca7907797ff3bd7676ead677f692f9"
+        "0893dffd16253075e25540d64a02e63ba656fb05a55b797047b8b67618c02445"
     assert ADJACENCY_GRID_HASH == \
-        "2962b475bb6349c2fe534d557094b06b3d7573fb3439b8dcf7b42259e33907a0"
+        "9f1e92ce9ae0755c6ea3cc9d272b1b88f2d51cdadfd9947de937ed812c5aa56e"

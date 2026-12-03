@@ -170,7 +170,11 @@ NEAR_MISS_WINDOW = 5
 # move; window 5 STILL wins (precision 0.596, recall_entity 0.867,
 # recall_day 0.693, cases/day 9.73, 49 near-miss cases). v9 hash was
 # 3c7b3ab12927cae0bb834536e90199be63ce739c44fdc728ae71e9ef0556c8d5.
-NEAR_MISS_GRID_HASH = "2b04babb26e7fe771ce8e80f0bb468182aca7907797ff3bd7676ead677f692f9"
+# v14 re-pin (PREREG-v14-ADDENDUM-2 P-REFREEZE-2, sha256 98ceb4f3...): the v13
+# multiday layer moves this grid's measured outputs; the frozen value still
+# wins on 5 independent runs (Windows / Python 3.12 and Linux / Python 3.13).
+# v13 pin was 2b04babb26e7fe771ce8e80f0bb468182aca7907797ff3bd7676ead677f692f9.
+NEAR_MISS_GRID_HASH = "0893dffd16253075e25540d64a02e63ba656fb05a55b797047b8b67618c02445"
 
 # --- v5: kill-chain adjacency ledger (Claude ask 2) ----------------------
 # A Credential Access finding followed within ADJACENCY_WINDOW days by a
@@ -202,7 +206,11 @@ ADJACENCY_WINDOW = 0
 # v10 re-freeze: window 0 still wins (precision 0.596, recall_entity
 # 0.867, recall_day 0.693, cases/day 9.73). v9 hash was
 # 46b87a9ff3bee801a95c56ff0810205d93b5cb6b39daae71304d65ffe64b6d9a.
-ADJACENCY_GRID_HASH = "2962b475bb6349c2fe534d557094b06b3d7573fb3439b8dcf7b42259e33907a0"
+# v14 re-pin (PREREG-v14-ADDENDUM-2 P-REFREEZE-2, sha256 98ceb4f3...): the v13
+# multiday layer moves this grid's measured outputs; the frozen value still
+# wins on 5 independent runs (Windows / Python 3.12 and Linux / Python 3.13).
+# v13 pin was 2962b475bb6349c2fe534d557094b06b3d7573fb3439b8dcf7b42259e33907a0.
+ADJACENCY_GRID_HASH = "9f1e92ce9ae0755c6ea3cc9d272b1b88f2d51cdadfd9947de937ed812c5aa56e"
 
 # --- v5: decayed risk carryover (measured, OFF in v5) --------------------
 # A near-miss day contributes CARRYOVER_FRACTION of its undecayed risk to
@@ -402,7 +410,11 @@ RANGE_TUNED = {"t_surface": 35.0, "min_channels": 3,
 # recall_entity 0.867, recall_day 0.693, cases/day 9.73, 46 feasible
 # rows), so RANGE_TUNED does not move. v9 hash was
 # bd3c493ece3fb9c43a701d453f13390ae697edcc4821f46301f6d6921f0e1a7c.
-RANGE_GRID_HASH = "b76b463e43e2f2ea9c7c86cfdd1ba3c31645a7ab6287d87557d5d9933917f27e"
+# v14 re-pin (PREREG-v14-ADDENDUM-2 P-REFREEZE-2, sha256 98ceb4f3...): the v13
+# multiday layer moves this grid's measured outputs; the frozen value still
+# wins on 5 independent runs (Windows / Python 3.12 and Linux / Python 3.13).
+# v13 pin was b76b463e43e2f2ea9c7c86cfdd1ba3c31645a7ab6287d87557d5d9933917f27e.
+RANGE_GRID_HASH = "acce7c940874730a1534e6402a8e0292d9e82c2829ab5e5745c5aab96f5a4a27"
 
 # --- v8: signal bus (Day 4, comms-spec.md) ---------------------------------
 # Frozen per-kind TTLs (days). CORROBORATE 2 matches the 2-day risk window:
