@@ -1,0 +1,114 @@
+{
+ "prereg": "PREREG-PLATFORM-P6.md",
+ "pack_version": "network-0.1.0",
+ "frozen_commit": "f30992c",
+ "seeds": [
+  {
+   "seed": 20261411,
+   "incidents": 12,
+   "cases": 12,
+   "recall": 1.0,
+   "missed": [],
+   "precision": 1.0,
+   "false_cases": [],
+   "twin_cases": 0,
+   "twins_planted": 141,
+   "alert_max_non_malicious_per_day": 3,
+   "deterministic": true,
+   "layouts": {
+    "json": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    },
+    "csv": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    },
+    "kv": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    }
+   }
+  },
+  {
+   "seed": 20261412,
+   "incidents": 12,
+   "cases": 12,
+   "recall": 1.0,
+   "missed": [],
+   "precision": 1.0,
+   "false_cases": [],
+   "twin_cases": 0,
+   "twins_planted": 117,
+   "alert_max_non_malicious_per_day": 2,
+   "deterministic": true,
+   "layouts": {
+    "json": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    },
+    "csv": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    },
+    "kv": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    }
+   }
+  },
+  {
+   "seed": 20261413,
+   "incidents": 12,
+   "cases": 12,
+   "recall": 1.0,
+   "missed": [],
+   "precision": 1.0,
+   "false_cases": [],
+   "twin_cases": 0,
+   "twins_planted": 117,
+   "alert_max_non_malicious_per_day": 2,
+   "deterministic": true,
+   "layouts": {
+    "json": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    },
+    "csv": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    },
+    "kv": {
+     "auto_mapping": true,
+     "refused": [],
+     "field_mismatches": 0,
+     "cases_identical": true
+    }
+   }
+  }
+ ],
+ "criteria": {
+  "c1_recall_ge_0.90": true,
+  "recall": 1.0,
+  "c2_precision_ge_0.80_and_no_twin_cases": true,
+  "precision": 1.0,
+  "c3_cap_and_determinism": true,
+  "c4_log_source_agnostic": true
+ }
+}

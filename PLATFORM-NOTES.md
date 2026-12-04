@@ -228,3 +228,19 @@ platform_bench/code_p4b_result.json):
    days later on weak new evidence, counted because a minified-vendor twin
    fell on that day. The shared alert layer would fold it into the same
    incident; the pack-level resurface rule is the place to fix it (open).
+
+## P6 / P-NET: the network (NetOps) health pack (PREREG-PLATFORM-P6)
+
+packs/network: device-day records (errors, discards, utilisation,
+conntrack, flaps, routing adjacency drops, DNS SERVFAIL ratio, latency,
+unplanned config changes), change-calendar context, log-source agnostic
+intake (telemetry in any container, Cisco / Juniper / Arista style syslog
+events, scientific-notation numbers). Dev-seed changes (frozen f30992c):
+flapping needs >= 2 transitions; engine GateSpec.fresh_evidence (default
+off: stale evidence in the risk window cannot resurface a case alone).
+TEST seeds 20261411-13 (platform_bench/net_test_result.json): recall 1.0
+(36/36), precision 1.0, 0 cases from 375 benign look-alikes, cap and
+determinism, intake parity exact on 3 layouts x 3 seeds: ALL PASS.
+Caveat, said plainly: a perfect score on a synthetic world I designed
+mostly shows the benchmark is easy; network health still needs a public
+real-data benchmark (to do).
