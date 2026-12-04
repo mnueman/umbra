@@ -400,7 +400,8 @@ def detect_events(events: list, base_date: str, registries: dict,
     perimeter_events may be a fed PerimeterAssembler for inputs too large
     to hold in memory. Their findings and cases are merged into one
     RunOutputV1: endpoint, agnostic, perimeter. Without perimeter the
-    output is byte-identical to v14 before the perimeter wiring. When the
+    perimeter engine adds nothing. Agnostic cases carry the code verdict
+    of agnostic.verdict (v14.1; PREREG-v14-ADDENDUM-12). When the
     events build no endpoint record the endpoint engine does not run (an
     empty input used to crash it)."""
     from . import agnostic
@@ -425,18 +426,25 @@ def detect_events(events: list, base_date: str, registries: dict,
         fs = by_ent_day[(c["entity"], c["day"])]
         ent = EntityRef(entity_kind(c["entity"]), c["entity"])
         cid = content_id("c", "agnostic", c["entity"], c["day"])
-        acts = propose_actions(cid, ("P0",), ent)
+        day_idx = date_to_day(c["day"], base_date)
+        risk = float(sum(f.raw for f in fs))
+        av = agnostic.verdict(c, (registries or {}).get("change_tickets", frozenset()), day_idx)
+        a_verdict = VerdictV1(
+            verdict=av["verdict"], confidence=av["confidence"], rubric=(),
+            reason_code=av["reason"], injection_flag=False, residual_risk=risk,
+            auto_clear="disabled", explanation=av["reason"])
+        acts = propose_actions(cid, ("P0",), ent, av["verdict"], "disabled")
         a_cases.append(CaseV1(
             case_id=cid, engine="agnostic", entity=ent,
-            day=date_to_day(c["day"], base_date), date=c["day"],
-            risk=float(sum(f.raw for f in fs)), families=tuple(c["families"]),
+            day=day_idx, date=c["day"],
+            risk=risk, families=tuple(c["families"]),
             agents=sorted_unique(f.agent for f in fs),
             channels=tuple(c["families"]),
             techniques=sorted_unique(f.sub_technique or f.technique for f in fs
                                      if f.sub_technique or f.technique),
             finding_ids=sorted_unique(f.finding_id for f in fs),
             surfaced_via="agnostic_rule" if c["anchor"] == "rule" else "agnostic_corroborated",
-            verdict=None, proposed_actions=acts))
+            verdict=a_verdict, proposed_actions=acts))
     findings = ep.findings + a_findings
     cases = ep.cases + tuple(a_cases)
     m = ep.manifest
@@ -444,7 +452,8 @@ def detect_events(events: list, base_date: str, registries: dict,
                             "registries": registries, "health": sorted(
                                 (k, sorted(v.items())) for k, v in (health or {}).items()),
                             "confirmed_bad": sorted(confirmed_bad)})
-    prompts = {**m.prompt_versions, "assemble": ASSEMBLE_VERSION, "agnostic": cap["version"]}
+    prompts = {**m.prompt_versions, "assemble": ASSEMBLE_VERSION, "agnostic": cap["version"],
+               "agnostic_verdict": agnostic.AGNOSTIC_VERDICT_VERSION}
     thresholds = dict(m.thresholds_sha256)
     engines = (("endpoint",) if records else ()) + ("agnostic",)
     notes = (f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",)

@@ -626,6 +626,35 @@ def run(events: list, first_scored_day: str, enabled: list) -> list:
     return out
 
 
+AGNOSTIC_VERDICT_VERSION = "agnostic-verdict-1.0.0"
+
+
+def verdict(case: dict, change_tickets=frozenset(), day_index: int | None = None) -> dict:
+    """v14 P-AGNVERDICT (PREREG-v14-ADDENDUM-12): the code verdict for one
+    agnostic case, a fixed decision table evaluated in order:
+    1. benign_explained / change_ticket: the entity is a host ("host:X" or
+       a bare name) and (X, day_index) is in change_tickets (registry-bound
+       only; auto-clear stays disabled, so nothing is closed by code);
+    2. malicious / rule_corroborated: a frozen rule anchored the case and
+       2+ families fired;
+    3. suspicious / rule_anchor: a frozen rule anchored the case;
+    4. suspicious / three_families: 3+ families;
+    5. needs_human / corroborated: otherwise.
+    Returns {"verdict", "reason", "confidence"}."""
+    ent = case["entity"]
+    host = ent[5:] if ent.startswith("host:") else ent
+    if day_index is not None and (host, day_index) in change_tickets:
+        return {"verdict": "benign_explained", "reason": "change_ticket", "confidence": "high"}
+    fams = case["families"]
+    if case["anchor"] == "rule" and len(fams) >= 2:
+        return {"verdict": "malicious", "reason": "rule_corroborated", "confidence": "high"}
+    if case["anchor"] == "rule":
+        return {"verdict": "suspicious", "reason": "rule_anchor", "confidence": "medium"}
+    if len(fams) >= 3:
+        return {"verdict": "suspicious", "reason": "three_families", "confidence": "medium"}
+    return {"verdict": "needs_human", "reason": "corroborated", "confidence": "medium"}
+
+
 def cases(findings: list) -> list:
     """Umbra surfacing rule: an entity-day becomes a case when a RULE
     family finding fires, or 2+ independent families fire."""
