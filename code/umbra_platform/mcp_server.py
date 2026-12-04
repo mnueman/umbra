@@ -35,6 +35,7 @@ from pydantic import Field
 
 from mcp.server import MCPServer
 from mcp.types import ToolAnnotations
+from umbra_core import alerting
 from umbra_core import api as tool_api
 from umbra_core.schemas import canonical_json, content_id
 
@@ -127,12 +128,21 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
         """Run packs (security on normalised events; reliability on
         metrics_rows, one dict per service per day) over the baseline window
         and scored days, day 0 = base_date, a Monday. Returns a run_id
-        handle and a case summary; read a case in full with get_case."""
+        handle, "alerts" (the deduplicated incidents that should reach a
+        human, inside one global daily cap; ACT ON THESE, not on raw
+        cases), an alert summary, and a case summary; read a case in full
+        with get_case."""
         limit.check()
         out = api.run(packs, events, base_date, {}, metrics_rows=metrics_rows)
         run_id = store.put_run(out)
         return {"run_id": run_id, "schema": out.schema, "engines_run": list(out.manifest.engines_run),
                 "findings": len(out.findings), "watchlist": len(out.watchlist),
+                "alerts": [{"incident_id": i.incident_id, "entities": [_plain(e) for e in i.entities],
+                            "alert_date": i.alert_date, "escalation_days": list(i.escalation_days),
+                            "severity": i.severity, "max_risk": i.max_risk, "techniques": list(i.techniques),
+                            "engines": list(i.engines), "case_ids": list(i.case_ids)}
+                           for i in out.incidents if i.status == "alert"],
+                "alert_summary": alerting.alert_summary(out.incidents),
                 "cases": [{"case_id": c.case_id, "engine": c.engine, "entity": _plain(c.entity), "date": c.date,
                            "risk": round(c.risk, 3), "verdict": c.verdict.verdict if c.verdict else None,
                            "techniques": list(c.techniques)} for c in out.cases]}

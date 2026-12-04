@@ -91,3 +91,7 @@ def test_mcp_runs_the_reliability_pack():
     s = r.structured_content
     assert not r.is_error and s["engines_run"] == ["reliability"]
     assert len(s["cases"]) == 14 and all(c["engine"] == "reliability" for c in s["cases"])
+    # P-ALERTECON: the caller gets the capped, deduplicated alert queue
+    assert s["alerts"] and len(s["alerts"]) <= len(s["cases"])
+    assert {c for a in s["alerts"] for c in a["case_ids"]} <= {c["case_id"] for c in s["cases"]}
+    assert s["alert_summary"]["max_non_malicious_per_day"] <= 10
