@@ -26,7 +26,7 @@ def test_list_packs_names_security_reliability_and_code():
     assert [x["id"] for x in p] == ["security", "reliability", "code", "network"]   # P4, P6
     assert {x["id"] for x in p[0]["parts"]} == {"endpoint", "agnostic", "security.perimeter"}
     assert p[1]["parts"][0]["detectors"] == 10
-    assert p[2]["parts"][0]["detectors"] == 13
+    assert p[2]["parts"][0]["detectors"] == 14   # P4D adds C_BIDI
 
 
 def test_unknown_pack_and_missing_rows_are_refused():

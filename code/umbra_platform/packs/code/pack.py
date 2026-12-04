@@ -18,7 +18,7 @@ from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 from . import sarif as SARIF
 from . import scanner as S
 
-PACK_VERSION = "code-0.3.0"   # 0.2.0 (dev seeds): egress and supply vs the author's own baseline; behaviour split context/action; 0.3.0: fresh_evidence (P4C)
+PACK_VERSION = "code-0.4.0"   # 0.2.0 (dev seeds): egress and supply vs the author's own baseline; behaviour split context/action; 0.3.0: fresh_evidence (P4C); 0.4.0: Trojan Source anchors alone (P4D)
 MIN_HISTORY_DAYS = 5          # behaviour baselines need this many active days
 MASS_DELETE_MIN = 500         # lines, and 10x the author's p90 daily deletions
 ODD_HOUR_WINDOW = 2           # hours either side of any hour seen before
@@ -30,6 +30,9 @@ EGRESS = "danger.network_egress_added"
 # Touching a CI file is WHERE someone worked, not supply-chain evidence (the
 # risky CI content, e.g. curl | bash, is supply.ci_risky_construct).
 LOCATION_ONLY = ("supply.ci_pipeline_edit",)
+# Trojan Source (CVE-2021-42574): bidi control characters in source are
+# almost never legitimate; counted once, in their own anchor family (P4D).
+BIDI = "obf.bidi_control_chars"
 # Folders every developer touches are never a "new area" for anyone.
 SHARED_AREAS = ("docs", "doc", "tests", "test", "spec", "vendor", "third_party", ".github", ".gitlab",
                 ".circleci", "ci", "examples")
@@ -73,7 +76,8 @@ def assemble(changes: list, base_date: str, *, languages: dict | None = None, sa
         f = acc[(a, d)]
         for fam in FAMILIES + ("SCANNER",):
             f[fam] += len({h["signal"] for h in hits if h["family"] == fam and h["signal"] != EGRESS
-                           and h["signal"] not in LOCATION_ONLY})
+                           and h["signal"] not in LOCATION_ONLY and h["signal"] != BIDI})
+        f["BIDI"] += len({h["path"] for h in hits if h["signal"] == BIDI})
         f["EGRESS"] += len({h["path"] for h in hits if h["signal"] == EGRESS})
         f["BEHAV_RULE"] += len({h["signal"] for h in hits if h["family"] == "BEHAVIOUR"})
         h = hist[a]
@@ -117,6 +121,7 @@ DETECTORS = (
     _det("C_SUPPLY", "SUPPLY_CHAIN", "content", "SUPPLY_CHAIN", "supply_chain_change", weight=2.5,
          novelty=True),   # an anchor family: weighted to clear t_surface alone, like C_SECRET
     _det("C_OBF", "OBFUSCATION", "content", "OBFUSCATION", "obfuscated_content"),
+    _det("C_BIDI", "TROJAN_SOURCE", "content", "BIDI", "trojan_source_bidi", weight=2.5),
     _det("C_DANGER", "DANGEROUS_CALL", "content", "DANGEROUS_CALL", "dangerous_call_added"),
     _det("C_EGRESS", "EGRESS", "content", "EGRESS", "network_egress_added", weight=1.0, novelty=True),
     _det("S_SARIF", "SCANNER", "scanner", "SCANNER", "scanner_finding"),
@@ -149,7 +154,7 @@ def pack() -> PackSpec:
                       rule_anchor=True, anchor_family="SECRET",
                       # a committed credential, or supply-chain signals beyond anything the
                       # fleet did in training, is actionable on its own (PREREG-PLATFORM-P4 gate)
-                      anchor_families=("SUPPLY_CHAIN",), anchor_waives_families=True,
+                      anchor_families=("SUPPLY_CHAIN", "TROJAN_SOURCE"), anchor_waives_families=True,
                       fresh_evidence=True),   # P4C: stale evidence cannot resurface a case alone
         scoring=ScoringSpec(daily_budget=8), context=lambda w: {},
         group_of=lambda label: "Code review", verdict=verdict, entity_kinds=("author",))
