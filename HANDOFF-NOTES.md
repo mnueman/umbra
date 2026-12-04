@@ -810,3 +810,13 @@ Next fixes from the dev diagnosis, not yet built: parse service installs
 (7045 / 4697), PowerShell 4103 Payload and 800 text, Sysmon 8 remote
 threads, WMI subscriptions (5861, Sysmon 19-21), parent process; test-set
 gaps point the same way (T1033, T1082, T1204.002, T1055, T1543.003).
+
+## REAL-3 verdict (PREREG-REAL-3, code 237ac72): FAIL, nothing parsed
+
+Splunk attack_data (120 datasets, 144 files; 2 refused by the local
+antivirus): 0 events from all 118 available datasets. The parser
+recognises the Windows XML format but its namespace stripper only matched
+xmlns="..." (double quotes); Splunk and many shippers write xmlns='...',
+so root.find("System") was None on every line. A whole class of Windows
+exports was invisible. Criterion 1 (Splunk recall >= 0.30) FAIL; the run
+revealed parse counts only (0), no detection result. Fix: REAL-4.
