@@ -23,7 +23,7 @@ from statistics import median
 
 from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 
-PACK_VERSION = "reliability-0.1.2"
+PACK_VERSION = "reliability-0.1.3"
 RESTART_MIN_HISTORY = 3       # earlier days of the same kind needed before restarts are judged
 GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
 LEAK_MIN_DAYS = 4             # consecutive growth days before the leak detector reads
@@ -99,6 +99,13 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
                     if x < d and bool(days[x]["deploys"]) == bool(r["deploys"]) and x % 7 == d % 7]
             f["restarts_excess"] = (max(0, int(r["restarts"]) - int(median(same)))
                                     if len(same) >= RESTART_MIN_HISTORY else 0)
+            # v0.1.3 (PREREG-PLATFORM-P2C): when the source reports the
+            # termination reason, only failure restarts (non-zero exit, OOM
+            # kill) are evidence; planned restarts (rollouts, scheduled
+            # jobs) are not. Rows without the field keep the rule above.
+            if "crash_restarts" in r:
+                f["crash_restarts"] = int(r["crash_restarts"])
+                f["has_crash_field"] = 1
             f["deploy_diffdiff"] = round(max(0.0, change[d].get(s, 1.0) - peer_med.get(d, 1.0)
                                              - DEPLOY_MIN_DELTA), 6) \
                 if r["deploys"] and s in change[d] else 0.0
@@ -121,7 +128,8 @@ DETECTORS = (
          lambda r, c: F(r, "mem_growth_pct_7d") if F(r, "mem_growth_days") >= LEAK_MIN_DAYS else 0.0,
          "memory_leak"),
     _det("R_OOM", "LIFE", "orchestrator", lambda r, c: float(F(r, "oom_kills")), "oom_kill"),
-    _det("R_RESTARTS", "LIFE", "orchestrator", lambda r, c: float(F(r, "restarts_excess")), "crash_loop", novelty=True),
+    _det("R_RESTARTS", "LIFE", "orchestrator", lambda r, c: float(F(r, "crash_restarts") if F(r, "has_crash_field") else F(r, "restarts_excess")),
+         "crash_loop", novelty=True),
     _det("R_DISK_FORECAST", "CAP", "metrics",
          lambda r, c: max(0.0, (FORECAST_HORIZON_DAYS - F(r, "disk_days_to_full")) / FORECAST_HORIZON_DAYS),
          "disk_fill_forecast"),

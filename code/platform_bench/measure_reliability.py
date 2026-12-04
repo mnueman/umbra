@@ -13,8 +13,10 @@ from umbra_platform.packs.reliability.pack import assemble, pack
 from platform_bench.reliability_world import CORROBORATED, SINGLE, TEST_SEEDS, generate
 
 
-def measure(seed: int) -> dict:
+def measure(seed: int, drop_crash: bool = False) -> dict:
     rows, labels, twins = generate(seed)
+    if drop_crash:                     # P2c criterion 6: the no-field (v0.1.2) path
+        rows = [{k: v for k, v in r.items() if k != "crash_restarts"} for r in rows]
     pk = pack()
     r1 = engine.run(pk, assemble(rows))
     r2 = engine.run(pk, assemble(rows))
@@ -51,8 +53,10 @@ def measure(seed: int) -> dict:
 
 
 def main(argv):
-    seeds = [int(s) for s in argv[2:]] or list(TEST_SEEDS)
-    res = {"prereg": "PREREG-PLATFORM-P2.md", "runs": [measure(s) for s in seeds]}
+    drop = "--no-crash-field" in argv
+    seeds = [int(s) for s in argv[2:] if not s.startswith("--")] or list(TEST_SEEDS)
+    res = {"prereg": "PREREG-PLATFORM-P2.md / P2B / P2C", "no_crash_field": drop,
+           "runs": [measure(s, drop) for s in seeds]}
     for r in res["runs"]:
         print(json.dumps(r), flush=True)
     Path(argv[1]).write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")

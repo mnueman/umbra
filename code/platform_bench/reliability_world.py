@@ -54,6 +54,7 @@ def generate(seed: int) -> tuple:
             p99 = b["p99"] * rng.uniform(0.92, 1.08)
             mem = b["mem"] * rng.uniform(0.97, 1.03)
             restarts = 0
+            crash = 0          # P2c: restarts whose termination reason is a failure (no rng use)
             oom = 0
             dep = deploy[(s, d)]
             if dep:
@@ -93,6 +94,7 @@ def generate(seed: int) -> tuple:
                     mem = b["mem"] * 1.06 ** (k + 1)
                     if k == 6:
                         oom, restarts = 2, restarts + 2
+                        crash += 2
                 elif t == "slow_burn" and 0 <= k <= 2:
                     err_ratio = (1 - b["slo"]) * rng.uniform(3, 6)
                 elif t == "deploy_regression" and 0 <= k <= 1:
@@ -104,7 +106,9 @@ def generate(seed: int) -> tuple:
                     start = b["free0"] * b["size"]
                     free[s] = start - (start - 0.03 * b["size"]) * (k + 1) / 6
                 elif t == "crash_loop" and 0 <= k <= 1:
-                    restarts += rng.randint(40, 80)
+                    n_crash = rng.randint(40, 80)
+                    restarts += n_crash
+                    crash += n_crash
                     err_ratio *= 4
                 elif t == "cert_expiry" and k == 0:
                     cert[s] = 9
@@ -112,7 +116,7 @@ def generate(seed: int) -> tuple:
                     p99 = b["p99"] * 1.04 ** (k + 1) * rng.uniform(0.98, 1.02)
             rows.append({"service": s, "day": d, "requests": int(req), "errors": int(req * err_ratio),
                          "p99_ms": round(p99, 3), "mem_max_mb": round(mem, 3), "mem_limit_mb": round(b["mem"] * 2, 3),
-                         "restarts": restarts, "oom_kills": oom, "disk_free_gb": round(max(0.0, free[s]), 4),
+                         "restarts": restarts, "crash_restarts": crash, "oom_kills": oom, "disk_free_gb": round(max(0.0, free[s]), 4),
                          "disk_size_gb": b["size"], "cert_days_left": cert[s], "deploys": int(dep), "slo": b["slo"]})
     span = {"memory_leak": (3, 7), "slow_burn": (0, 3), "deploy_regression": (0, 2), "disk_fill": (1, 6),
             "crash_loop": (0, 2), "cert_expiry": (2, 9), "latency_creep": (3, 12)}
