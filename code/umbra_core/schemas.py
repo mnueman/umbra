@@ -292,6 +292,7 @@ class IncidentV1:
     status: str
     alert_day: int | None
     alert_date: str
+    escalation_days: tuple[int, ...] = ()   # alerting-1.1.0: update alerts served
     schema: str = SCHEMA_VERSION
 
 

@@ -15,8 +15,14 @@ the same cases, dispositions and parameters give the same incidents.
    needs_human), then max risk, then id. An incident not served waits up
    to QUEUE_MAX_WAIT days, then expires (status "expired", counted). An
    incident whose every case is benign_explained (a verified registry
-   explanation) is "explained" and uses no budget. An incident alerts once,
-   on its first serving day; later cases join it instead of re-alerting.
+   explanation) is "explained" and uses no budget.
+2b. Escalation (alerting-1.1.0, PREREG-v14-ADDENDUM-17). Cases joining an
+   incident that already alerted are absorbed (deduplicated) unless they
+   bring a technique not seen at the last served alert or a higher verdict
+   severity; then the incident raises an escalation, served through the
+   same cap and queue. alerting-1.0.0 alerted once and absorbed everything
+   after: measured, that hid most attacks (strict retention 0.118 on the
+   endpoint world), so it was replaced.
 3. Suppression from analyst dispositions (an explicit input). A benign
    disposition on an incident suppresses later cases on the same entity
    whose techniques are a SUBSET of the dispositioned incident's, for
@@ -38,7 +44,7 @@ from typing import Iterable, Mapping, Sequence
 
 from .schemas import CaseV1, EntityRef, FindingV1, IncidentV1, content_id, sorted_unique
 
-ALERTING_VERSION = "alerting-1.0.0"
+ALERTING_VERSION = "alerting-1.1.0"   # 1.1.0: escalation (PREREG-v14-ADDENDUM-17)
 WINDOW_DAYS = 7
 CAMPAIGN_MIN_ENTITIES = 3
 CAMPAIGN_START_DAYS = 1
@@ -233,43 +239,75 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
         incidents.append(_make(cs, status, base_date, multi=multi))
     for (status, _k), cs in sorted(held.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
         incidents.append(_make(cs, status, base_date))
-    # 2. one global daily cap with a bounded queue
-    pending = sorted((i for i in incidents if i.status == "pending"), key=lambda i: (i.first_day, i.incident_id))
+    # 2. one global daily cap with a bounded queue, initial alerts and
+    # escalations alike (2b)
     final = {i.incident_id: i for i in incidents if i.status != "pending"}
-    if pending:
-        queue = []
-        day = pending[0].first_day
-        k = 0
-        last_day = max(i.first_day for i in pending) + queue_max_wait
-        while day <= last_day:
-            while k < len(pending) and pending[k].first_day == day:
-                queue.append(pending[k])
-                k += 1
-            alive = []
-            for i in queue:
-                if day - i.first_day > queue_max_wait:
-                    final[i.incident_id] = replace(i, status="expired")
+    pend = sorted((i for i in incidents if i.status == "pending"), key=lambda i: (i.first_day, i.incident_id))
+    if pend:
+        cases_of = {c.case_id: c for c in active}
+        st = {}
+        for inc in pend:
+            by_day = defaultdict(list)
+            for cid in inc.case_ids:
+                by_day[cases_of[cid].day].append(cases_of[cid])
+            st[inc.incident_id] = {"inc": inc, "by_day": by_day, "seen_t": set(), "seen_s": -1,
+                                   "alert": None, "esc": [], "item": None, "upto_t": set(),
+                                   "upto_s": -1, "upto_r": 0.0}
+        d0 = min(i.first_day for i in pend)
+        d1 = max(i.last_day for i in pend) + queue_max_wait
+        for day in range(d0, d1 + 1):
+            for iid in sorted(st):
+                s = st[iid]
+                today = s["by_day"].get(day)
+                if not today:
+                    continue
+                s["upto_t"] |= {x for c in today for x in c.techniques}
+                s["upto_s"] = max(s["upto_s"], max(_sev(c) for c in today))
+                s["upto_r"] = max(s["upto_r"], max(float(c.risk) for c in today))
+                if s["item"] is None and ({x for c in today for x in c.techniques} - s["seen_t"]
+                                          or max(_sev(c) for c in today) > s["seen_s"]
+                                          or s["alert"] is None and s["seen_s"] < 0):
+                    s["item"] = day
+            queue = []
+            for iid in sorted(st):
+                s = st[iid]
+                if s["item"] is None:
+                    continue
+                if day - s["item"] > queue_max_wait:
+                    s["item"] = None
+                    s["expired"] = True
+                    continue
+                queue.append(iid)
+            queue.sort(key=lambda iid: (-st[iid]["upto_s"], -st[iid]["upto_r"], iid))
+            for iid in queue[:daily_budget]:
+                s = st[iid]
+                if s["alert"] is None:
+                    s["alert"] = day
                 else:
-                    alive.append(i)
-            alive.sort(key=lambda i: (-SEVERITY.get(i.severity, 1), -i.max_risk, i.incident_id))
-            for i in alive[:daily_budget]:
-                final[i.incident_id] = replace(i, status="alert", alert_day=day, alert_date=_date(base_date, day))
-            queue = alive[daily_budget:]
-            day += 1
-        for i in queue:
-            final[i.incident_id] = replace(i, status="expired")
+                    s["esc"].append(day)
+                s["seen_t"], s["seen_s"], s["item"] = set(s["upto_t"]), s["upto_s"], None
+        for iid, s in st.items():
+            if s["alert"] is None:
+                final[iid] = replace(s["inc"], status="expired")
+            else:
+                final[iid] = replace(s["inc"], status="alert", alert_day=s["alert"],
+                                     alert_date=_date(base_date, s["alert"]), escalation_days=tuple(s["esc"]))
     return tuple(sorted(final.values(), key=lambda i: (i.first_day, i.incident_id)))
 
 
 def alert_summary(incidents: Sequence[IncidentV1]) -> dict:
-    """Counts by status and alerts per serving day."""
+    """Counts by status; alert events (initial alerts plus escalations) per serving day."""
     by_status = defaultdict(int)
     per_day = defaultdict(int)
+    esc = 0
     for i in incidents:
         by_status[i.status] += 1
         if i.status == "alert":
-            per_day[i.alert_day] += 1
+            for d in (i.alert_day,) + tuple(i.escalation_days):
+                per_day[d] += 1
+            esc += len(i.escalation_days)
     return {"by_status": dict(sorted(by_status.items())),
-            "alerts": by_status.get("alert", 0),
+            "alerts": by_status.get("alert", 0), "escalations": esc,
+            "alert_events": by_status.get("alert", 0) + esc,
             "max_alerts_per_day": max(per_day.values()) if per_day else 0,
             "days_with_alerts": len(per_day)}

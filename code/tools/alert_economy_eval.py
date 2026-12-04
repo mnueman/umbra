@@ -47,16 +47,18 @@ def evaluate(name: str, cases: list, truth: dict, findings: dict, base_date: str
     by_id = {c.case_id: c for c in cases}
     strict, lenient = set(), set()
     for i in alerted:
+        events = (i.alert_day,) + tuple(i.escalation_days)
         for cid in i.case_ids:
+            d = by_id[cid].day
             for e in truth.get(cid, ()):
                 lenient.add(e)
-                if by_id[cid].day <= i.alert_day:
+                if any(d <= ev <= d + AL.QUEUE_MAX_WAIT for ev in events):   # ADDENDUM-17 strict
                     strict.add(e)
     inc_tp = sum(1 for i in alerted if any(truth.get(cid) for cid in i.case_ids))
     dropped = sorted(eps_with_case - strict)
     dropped_rows = []
     for e in dropped:
-        where = [(i.status, i.alert_day, i.first_day) for i in inc
+        where = [(i.status, i.alert_day, i.escalation_days, i.first_day) for i in inc
                  if any(e in truth.get(cid, ()) for cid in i.case_ids)]
         dropped_rows.append({"episode": str(e), "incidents": [list(map(str, w)) for w in where]})
     # ---- feedback simulation: first half dispositioned by ground truth
@@ -81,7 +83,8 @@ def evaluate(name: str, cases: list, truth: dict, findings: dict, base_date: str
                    "case_precision": round(len(attack_cases) / n, 3) if n else None,
                    "attack_episodes_total": len(eps), "attack_episodes_with_case": len(eps_with_case)},
         "after": {"incidents": len(inc), "by_status": summ["by_status"], "alerts": summ["alerts"],
-                  "alerts_per_day": round(summ["alerts"] / n_days, 2),
+                  "escalations": summ["escalations"], "alert_events": summ["alert_events"],
+                  "alerts_per_day": round(summ["alert_events"] / n_days, 2),
                   "max_alerts_per_day": summ["max_alerts_per_day"],
                   "incident_precision": round(inc_tp / len(alerted), 3) if alerted else None,
                   "multi_entity_alerts": sum(1 for i in alerted if i.multi_entity),
@@ -93,8 +96,8 @@ def evaluate(name: str, cases: list, truth: dict, findings: dict, base_date: str
         "feedback": {"dispositioned_incidents": len(disp),
                      "benign": sum(1 for d in disp if d.verdict == "benign"),
                      "suppression_rules": len(rules), "demoted_detectors": sorted(demoted),
-                     "second_half_alerts_without_feedback": a2["alerts"],
-                     "second_half_alerts_with_feedback": f2["alerts"],
+                     "second_half_alerts_without_feedback": a2["alert_events"],
+                     "second_half_alerts_with_feedback": f2["alert_events"],
                      "second_half_cases_held": sum(len(i.case_ids) for i in held),
                      "attack_cases_suppressed_or_demoted": attack_held},
         "deterministic": inc == inc2,

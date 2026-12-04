@@ -1,0 +1,3967 @@
+{
+ "prereg": "PREREG-v14-ADDENDUM-16.md",
+ "worlds": {
+  "endpoint": {
+   "world": "endpoint",
+   "before": {
+    "cases": 288,
+    "cases_per_day": 9.6,
+    "case_precision": 0.538,
+    "attack_episodes_total": 165,
+    "attack_episodes_with_case": 136
+   },
+   "after": {
+    "incidents": 15,
+    "by_status": {
+     "alert": 15
+    },
+    "alerts": 15,
+    "escalations": 24,
+    "alert_events": 39,
+    "alerts_per_day": 1.3,
+    "max_alerts_per_day": 3,
+    "incident_precision": 0.8,
+    "multi_entity_alerts": 2,
+    "retention_strict": 0.9926,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": [
+     {
+      "episode": "u047|privesc|1",
+      "incidents": [
+       [
+        "alert",
+        "55",
+        "(56, 57)",
+        "55"
+       ]
+      ]
+     }
+    ]
+   },
+   "feedback": {
+    "dispositioned_incidents": 9,
+    "benign": 1,
+    "suppression_rules": 1,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 18,
+    "second_half_alerts_with_feedback": 18,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.01,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": true,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 9.8
+  },
+  "perimeter": {
+   "world": "perimeter",
+   "before": {
+    "cases": 118,
+    "cases_per_day": 3.93,
+    "case_precision": 0.839,
+    "attack_episodes_total": 111,
+    "attack_episodes_with_case": 92
+   },
+   "after": {
+    "incidents": 68,
+    "by_status": {
+     "alert": 68
+    },
+    "alerts": 68,
+    "escalations": 16,
+    "alert_events": 84,
+    "alerts_per_day": 2.8,
+    "max_alerts_per_day": 6,
+    "incident_precision": 0.853,
+    "multi_entity_alerts": 8,
+    "retention_strict": 0.9565,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": [
+     {
+      "episode": "T1583.001:idn",
+      "incidents": [
+       [
+        "alert",
+        "33",
+        "(34, 35, 36)",
+        "33"
+       ]
+      ]
+     },
+     {
+      "episode": "T1595.003:dirbust_dns",
+      "incidents": [
+       [
+        "alert",
+        "40",
+        "(41, 42)",
+        "40"
+       ]
+      ]
+     },
+     {
+      "episode": "T1608.003:staged",
+      "incidents": [
+       [
+        "alert",
+        "33",
+        "(34, 35, 36)",
+        "33"
+       ]
+      ]
+     },
+     {
+      "episode": "T1608.006:staged",
+      "incidents": [
+       [
+        "alert",
+        "33",
+        "(34, 35, 36)",
+        "33"
+       ]
+      ]
+     }
+    ]
+   },
+   "feedback": {
+    "dispositioned_incidents": 32,
+    "benign": 3,
+    "suppression_rules": 3,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 43,
+    "second_half_alerts_with_feedback": 43,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.01,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": true,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 4.5
+  },
+  "crawler": {
+   "world": "crawler",
+   "before": {
+    "cases": 242,
+    "cases_per_day": 60.5,
+    "case_precision": 0.855,
+    "attack_episodes_total": 222,
+    "attack_episodes_with_case": 207
+   },
+   "after": {
+    "incidents": 4,
+    "by_status": {
+     "alert": 4
+    },
+    "alerts": 4,
+    "escalations": 1,
+    "alert_events": 5,
+    "alerts_per_day": 1.25,
+    "max_alerts_per_day": 2,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 2,
+    "retention_strict": 0.2512,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": [
+     {
+      "episode": "20261211/csv/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/18",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/21",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/22",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/23",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/25",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/4",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/8",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/9",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/21",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/18",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/21",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/22",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/23",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/25",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/4",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/8",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/9",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/19",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/22",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/23",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/24",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/25",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/26",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/3",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/4",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/7",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/9",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/19",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/26",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/3",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/heritrix/7",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/19",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/22",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/23",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/24",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/25",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/26",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/3",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/4",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/7",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/9",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/10",
+      "incidents": [
+       [
+        "alert",
+        "32",
+        "()",
+        "32"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/18",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/19",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/2",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/21",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/23",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/25",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/27",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/3",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/4",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/6",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/8",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/19",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/2",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/21",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/27",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/3",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/6",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/0",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/1",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/10",
+      "incidents": [
+       [
+        "alert",
+        "32",
+        "()",
+        "32"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/14",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/15",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/16",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/17",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/18",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/19",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/2",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/20",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/21",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/23",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/25",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/27",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/3",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/4",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/5",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/6",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/8",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(30,)",
+        "29"
+       ]
+      ]
+     }
+    ]
+   },
+   "feedback": {
+    "dispositioned_incidents": 0,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 4,
+    "second_half_alerts_with_feedback": 4,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.01,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": false,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 189.2
+  },
+  "reliability": {
+   "world": "reliability",
+   "before": {
+    "cases": 42,
+    "cases_per_day": 1.4,
+    "case_precision": 1.0,
+    "attack_episodes_total": 42,
+    "attack_episodes_with_case": 30
+   },
+   "after": {
+    "incidents": 13,
+    "by_status": {
+     "alert": 13
+    },
+    "alerts": 13,
+    "escalations": 2,
+    "alert_events": 15,
+    "alerts_per_day": 0.5,
+    "max_alerts_per_day": 3,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 3,
+    "retention_strict": 0.7,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": [
+     {
+      "episode": "20261233/1",
+      "incidents": [
+       [
+        "alert",
+        "34",
+        "()",
+        "34"
+       ]
+      ]
+     },
+     {
+      "episode": "20261233/10",
+      "incidents": [
+       [
+        "alert",
+        "41",
+        "(42,)",
+        "41"
+       ]
+      ]
+     },
+     {
+      "episode": "20261233/3",
+      "incidents": [
+       [
+        "alert",
+        "34",
+        "()",
+        "34"
+       ]
+      ]
+     },
+     {
+      "episode": "20261233/4",
+      "incidents": [
+       [
+        "alert",
+        "34",
+        "()",
+        "34"
+       ]
+      ]
+     },
+     {
+      "episode": "20261234/13",
+      "incidents": [
+       [
+        "alert",
+        "41",
+        "(42,)",
+        "41"
+       ]
+      ]
+     },
+     {
+      "episode": "20261234/8",
+      "incidents": [
+       [
+        "alert",
+        "34",
+        "()",
+        "34"
+       ]
+      ]
+     },
+     {
+      "episode": "20261235/11",
+      "incidents": [
+       [
+        "alert",
+        "34",
+        "()",
+        "34"
+       ]
+      ]
+     },
+     {
+      "episode": "20261235/12",
+      "incidents": [
+       [
+        "alert",
+        "41",
+        "(42,)",
+        "41"
+       ]
+      ]
+     },
+     {
+      "episode": "20261235/8",
+      "incidents": [
+       [
+        "alert",
+        "41",
+        "(42,)",
+        "41"
+       ]
+      ]
+     }
+    ]
+   },
+   "feedback": {
+    "dispositioned_incidents": 8,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 4,
+    "second_half_alerts_with_feedback": 4,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.0,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": false,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 1.9
+  }
+ },
+ "combined": {
+  "world": "combined",
+  "before": {
+   "cases": 690,
+   "cases_per_day": 23.0,
+   "case_precision": 0.729,
+   "attack_episodes_total": 465,
+   "attack_episodes_with_case": 465
+  },
+  "after": {
+   "incidents": 100,
+   "by_status": {
+    "alert": 100
+   },
+   "alerts": 100,
+   "escalations": 43,
+   "alert_events": 143,
+   "alerts_per_day": 4.77,
+   "max_alerts_per_day": 10,
+   "incident_precision": 0.87,
+   "multi_entity_alerts": 15,
+   "retention_strict": 0.6366,
+   "retention_lenient": 1.0,
+   "episodes_not_alerted": [
+    {
+     "episode": "crawler:20261211/csv/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/18",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/21",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/22",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/23",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/25",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/4",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/8",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/9",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/21",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/18",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/21",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/22",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/23",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/25",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/4",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/8",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/9",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/19",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/22",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/23",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/24",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/25",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/26",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/3",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/4",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/7",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/9",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/19",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/26",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/3",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/heritrix/7",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/19",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/22",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/23",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/24",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/25",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/26",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/3",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/4",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/7",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/9",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/10",
+     "incidents": [
+      [
+       "alert",
+       "32",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/18",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/19",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/2",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/21",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/23",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/25",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/27",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/3",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/4",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/6",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/8",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/19",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/2",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/21",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/27",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/3",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/6",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/0",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/1",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/10",
+     "incidents": [
+      [
+       "alert",
+       "32",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/14",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/15",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/16",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/17",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/18",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/19",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/2",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/20",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/21",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/23",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/25",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/27",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/3",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/4",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/5",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/6",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/8",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "(30,)",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u047|privesc|1",
+     "incidents": [
+      [
+       "alert",
+       "55",
+       "(56, 57)",
+       "55"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1583.001:idn",
+     "incidents": [
+      [
+       "alert",
+       "33",
+       "(34, 35, 36)",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1595.003:dirbust_dns",
+     "incidents": [
+      [
+       "alert",
+       "40",
+       "(41, 42)",
+       "40"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1608.003:staged",
+     "incidents": [
+      [
+       "alert",
+       "33",
+       "(34, 35, 36)",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1608.006:staged",
+     "incidents": [
+      [
+       "alert",
+       "33",
+       "(34, 35, 36)",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/1",
+     "incidents": [
+      [
+       "alert",
+       "34",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/10",
+     "incidents": [
+      [
+       "alert",
+       "41",
+       "(42,)",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/3",
+     "incidents": [
+      [
+       "alert",
+       "34",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/4",
+     "incidents": [
+      [
+       "alert",
+       "34",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261234/13",
+     "incidents": [
+      [
+       "alert",
+       "41",
+       "(42,)",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261234/8",
+     "incidents": [
+      [
+       "alert",
+       "34",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261235/11",
+     "incidents": [
+      [
+       "alert",
+       "34",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261235/12",
+     "incidents": [
+      [
+       "alert",
+       "41",
+       "(42,)",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261235/8",
+     "incidents": [
+      [
+       "alert",
+       "41",
+       "(42,)",
+       "41"
+      ]
+     ]
+    }
+   ]
+  },
+  "feedback": {
+   "dispositioned_incidents": 52,
+   "benign": 4,
+   "suppression_rules": 4,
+   "demoted_detectors": [],
+   "second_half_alerts_without_feedback": 65,
+   "second_half_alerts_with_feedback": 65,
+   "second_half_cases_held": 0,
+   "attack_cases_suppressed_or_demoted": []
+  },
+  "deterministic": true,
+  "seconds": 0.03,
+  "criteria": {
+   "c1_alerts_reduced_and_capped": true,
+   "c2_retention_ge_0.95": false,
+   "c3_no_attack_suppressed": true,
+   "c4_incident_precision_ge_case": true,
+   "c5_deterministic": true
+  }
+ },
+ "verdict": {
+  "c1_alerts_reduced_and_capped": true,
+  "c2_retention_ge_0.95": false,
+  "c3_no_attack_suppressed": true,
+  "c4_incident_precision_ge_case": true,
+  "c5_deterministic": true
+ },
+ "all_pass": false,
+ "alerting_version": "alerting-1.1.0",
+ "seconds": 205.5
+}

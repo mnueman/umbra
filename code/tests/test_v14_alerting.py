@@ -102,3 +102,34 @@ def test_deterministic_and_order_independent():
     a = A.build_incidents(cs, BD)
     b = A.build_incidents(list(reversed(cs)), BD)
     assert a == b
+
+
+def test_escalation_on_new_technique_or_higher_severity_only():
+    """alerting-1.1.0 (ADDENDUM-17): repeats are absorbed, new evidence re-alerts."""
+    cs = [case("c1", "alice", 30, tech=("T1078",)),
+          case("rep", "alice", 32, tech=("T1078",)),                      # repeat: absorbed
+          case("new", "alice", 34, tech=("T1078", "T1003.001")),          # new technique: escalation
+          case("sev", "alice", 36, tech=("T1078",), verdict="malicious")]  # higher severity: escalation
+    (i,) = A.build_incidents(cs, BD)
+    assert i.status == "alert" and i.alert_day == 30 and i.escalation_days == (34, 36)
+    assert A.alert_summary((i,))["alert_events"] == 3
+
+
+def test_escalations_share_the_global_cap():
+    first = [case(f"a{k}", f"u{k}", 30, tech=(f"T1{k}",)) for k in range(10)]      # distinct: no campaign
+    later = [case(f"b{k}", f"u{k}", 31, tech=(f"T1{k}", f"T9{k}")) for k in range(10)]
+    fresh = [case(f"n{k}", f"v{k}", 31, tech=(f"T5{k}",)) for k in range(5)]
+    incs = A.build_incidents(first + later + fresh, BD, daily_budget=10)
+    per_day = {}
+    for i in incs:
+        for d in (i.alert_day,) + i.escalation_days:
+            per_day[d] = per_day.get(d, 0) + 1
+    assert max(per_day.values()) <= 10 and sum(per_day.values()) == 25
+
+
+def test_expired_item_requeues_on_later_evidence():
+    cs = [case(f"c{k}", f"u{k}", 30, tech=(f"T{k}",), risk=50.0) for k in range(3)] + \
+         [case("low", "z", 30, tech=("T7",), risk=1.0), case("low2", "z", 36, tech=("T7",), risk=1.0)]
+    m = by_case(A.build_incidents(cs, BD, daily_budget=1, queue_max_wait=1))
+    assert m["low"] is m["low2"]                                          # one incident (gap 6 <= 7)
+    assert m["low"].status == "alert" and m["low"].alert_day == 36    # expired on day 32, re-queued on 36
