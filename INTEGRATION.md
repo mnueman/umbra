@@ -536,6 +536,19 @@ Measured (synthetic worlds, tools/alert_economy_eval.py, PREREG-v14-
 ADDENDUM-16 to 20): see HANDOFF-NOTES.md, P-ALERTECON, for every version's
 numbers including the four that failed and why.
 
+## 5h. Sigma export: pre-filter billions of events in your SIEM
+
+    python code/tools/export_sigma.py out/sigma
+
+writes one Sigma rule (https://sigmahq.io) per claimed (tactic,
+sub-technique) of the depth content (98 today): process_creation,
+`CommandLine|re|i` with every public variant regex, the benign twins
+listed as falsepositives, deterministic ids. Convert them with any pySigma
+backend (Splunk, Elastic, Sentinel, Chronicle, ...) to filter at ingest;
+Umbra still scores, corroborates and alerts on what passes.
+tests/test_export_sigma.py checks every exported regex still matches its
+variant's sample command line.
+
 ## 6. Configuration
 
 `umbra_core/config.py` holds every threshold as a frozen, commented
