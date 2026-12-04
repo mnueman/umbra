@@ -956,3 +956,11 @@ Found by an end-to-end test on a never-seen Duo-style format: a 40-account
 spray from one never-seen external IP raised no case (one evidence family
 on the source). NOVEL_SOURCE (support-only, first-seen external source vs
 the org baseline). Criterion 1 PASS. Criteria 2 and 3: see below.
+
+## Network intake on unknown formats (network-intake-1.1.0)
+
+Probe (4 never-seen formats): vendor syslog (Juniper, MikroTik) already
+worked; interface-counter CSV (ifHCInOctetsUtilPct, ifInErrorsRatio, ...)
+and probe JSON (target_device, rtt_avg_ms) yielded nothing. Token fallback
+(only when the exact vocabulary finds nothing; keys with a unit the gauges
+do not take are never guessed): all 4 now yield their measures.

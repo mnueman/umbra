@@ -30,7 +30,7 @@ from umbra_core import infer as I
 
 from ..reliability import intake as R
 
-INTAKE_VERSION = "network-intake-1.0.0"
+INTAKE_VERSION = "network-intake-1.1.0"   # 1.1.0: token fallback for vendor exports
 _LEX = [
     ("time", R._LEX[0][1].pattern),
     ("device", r"^(device|devicename|hostname|host|router|switch|node|sysname|agenthost|observer|"
@@ -59,9 +59,23 @@ EVENT_RULES = (
 )
 
 
+_TOKEN_RULES = (     # v1.0 fallback for vendor exports, only when the exact vocabulary finds nothing
+    ("device", re.compile(r"(device|devicename|hostname|sysname|router|switch)$")),
+    ("util", re.compile(r"util")),
+    ("err_ratio", re.compile(r"err.*(ratio|rate|pct|percent)$")),
+    ("discard_ratio", re.compile(r"(discard|drop).*(ratio|rate|pct|percent)$")),
+    ("latency", re.compile(r"(rtt|latency).*(ms)?$")),
+)
+
+
 def _role_of_key(k: str) -> list:
     full, last = R._keys(k)
-    return [r for r, rx in _LEX if rx.match(full) or rx.match(last)]
+    out = [r for r, rx in _LEX if rx.match(full) or rx.match(last)]
+    if out:
+        return out
+    if re.search(r"(us|micros|sec|seconds|ns)$", last):
+        return []                 # a unit the gauges do not take: never guessed
+    return [r for r, rx in _TOKEN_RULES if rx.search(last)][:1]
 
 
 def scan(text: str, source_name: str) -> dict:

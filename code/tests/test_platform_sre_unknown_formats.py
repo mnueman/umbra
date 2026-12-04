@@ -38,3 +38,25 @@ def test_unknown_sre_formats_map_and_produce_rows():
         got = RI.apply([(text, m, m["sha256"])], "2026-10-26")
         assert not got["refused"] and len(got["rows"]) >= 3, (name, got["refused"])
     assert "duration" in RI.scan(fmts["datadog_json"], "d")["unit_notes"]       # the unit guess is visible
+
+
+# ---- network group (network-intake-1.1.0)
+DEVS = ["core-sw1", "edge-r1", "dist-sw4"]
+NET_FMTS = {
+ "juniper_syslog": "\n".join(f"{t:%b %d %H:%M:%S} {rng.choice(DEVS)} mib2d[1834]: SNMP_TRAP_LINK_DOWN: ifIndex 5{rng.randint(10,99)}, ifAdminStatus up(1), ifOperStatus down(2), ifName ge-0/0/{rng.randint(0,47)}" if rng.random() < 0.2 else f"{t:%b %d %H:%M:%S} {rng.choice(DEVS)} sshd[2211]: Accepted publickey for netops from 10.0.0.5 port 52211 ssh2" for t in ts),
+ "mikrotik_syslog": "\n".join(f"{t:%b %d %H:%M:%S} {rng.choice(DEVS)} interface,info ether{rng.randint(1,24)} link down" if rng.random() < 0.2 else f"{t:%b %d %H:%M:%S} {rng.choice(DEVS)} system,info,account user admin logged in from 10.0.0.9 via ssh" for t in ts),
+ "ifcounters_csv": "timestamp,sysName,ifName,ifHCInOctetsUtilPct,ifInErrorsRatio,ifOutDiscardsRatio\n" + "\n".join(
+     f"{t:%Y-%m-%dT%H:%M:%SZ},{rng.choice(DEVS)},Gi0/{rng.randint(1,48)},{rng.uniform(1,95):.1f},{rng.uniform(0,0.002):.5f},{rng.uniform(0,0.001):.5f}" for t in ts),
+ "probe_json": "\n".join('{"ts": "%s", "target_device": "%s", "rtt_avg_ms": %.2f, "loss_pct": %.1f}' % (t.strftime("%Y-%m-%dT%H:%M:%SZ"), rng.choice(DEVS), rng.uniform(1, 40), rng.choice([0, 0, 0, 2.5])) for t in ts),
+}
+NET_EXPECT = {"juniper_syslog": {"flaps"}, "mikrotik_syslog": {"flaps"},
+              "ifcounters_csv": {"util_p95", "err_ratio", "discard_ratio"}, "probe_json": {"latency_ms"}}
+
+
+def test_unknown_network_formats_yield_measures():
+    from umbra_platform.packs.network import intake as NI
+    for name, text in NET_FMTS.items():
+        m = NI.scan(text, name)
+        rows = NI.apply([(text, m, m["sha256"])], "2026-10-26")["rows"]
+        got = {k for r in rows for k in r if k not in ("device", "day")}
+        assert NET_EXPECT[name] <= got, (name, m["roles"], got)
