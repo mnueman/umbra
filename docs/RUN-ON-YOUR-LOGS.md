@@ -33,6 +33,12 @@ python -m umbra_platform onboard --source raw.log --name mysource --out report.j
   is the user, source IP, time ...), save it as `mapping.json` unchanged
   if it is right. Its `sha256` is your approval: an edited mapping is
   refused, so re-run onboard after fixing the source instead.
+- Dates like 02/11/2026: the day/month order is read from the data (a value
+  over 12, else the order that keeps consecutive lines close in time). If
+  the sample cannot decide, `needs_review` says so: re-run onboard with
+  `--date-order dmy` (or `mdy`).
+- Optional LLM review and explanations of every alert: see INTEGRATION.md
+  section 4.5 (your Claude credentials, on your machine).
 
 ```
 python -m umbra_platform normalise --source raw.log --out events.jsonl [--mapping mapping.json]

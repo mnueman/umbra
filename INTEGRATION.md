@@ -30,6 +30,11 @@ you do not deploy it, but you should keep running it in CI.
   and what your environment must supply (history, context, roles).
 - Large volumes: umbra_core.assemble.EndpointAssembler (one day at a time,
   identical records to batch) + umbra_core.api.detect_records.
+- Unknown log formats: `infer.scan` proposes a field mapping (W3C #Fields,
+  CSV with or without header, JSON, key=value, syslog, free text; slash dates
+  with day/month order from the data, else flagged with `--date-order` to
+  decide). Measured on 16 never-seen formats: docs/STATE.md.
+- The LLM: section 4.5 (every engine, can only escalate).
 - Sources with few kinds of evidence (e.g. authentication only):
   umbra_core.api.capability_gate lowers the channel requirement to what the
   source can produce (never below 2; two families always required).
@@ -279,6 +284,26 @@ Implement these Protocols; the stubs show the contract.
 | `CaseSink.emit(CaseV1)` | `InMemoryCaseSink` | receives only validated cases |
 | `ActionExecutor.execute(ProposedActionV1)` | `DryRunExecutor` | idempotent on `idempotency_key`; tier 2 never reaches it |
 | `ContextSource.context(entity)` | `StaticContextSource` | team, privileged, critical |
+
+### 4.5 The LLM: where it is used and what it may do
+
+- Every engine's cases (security endpoint, event-level, perimeter; SRE;
+  code; network) pass ONE review layer when you pass `llm=` to
+  `umbra_core.api.detect_events` / `detect_records` or
+  `umbra_platform.api.run` (`umbra_core/llm_review.py`, applied before the
+  alert economy). Per case: a triage verdict and an analyst explanation.
+- Code keeps the verdict. A missing, refused, truncated, out-of-schema or
+  LOWER model answer escalates the case to at least needs_human. The model
+  never lowers a verdict, never changes risk, never closes a case, never
+  authorises an action. The explanation is display text only.
+- Budget: 50 cases per run (highest risk first, then case id); the rest are
+  counted in the manifest notes. Without `llm=` nothing changes (same bytes).
+- Ready-made provider: `integrations/claude_llm.py` (`ClaudeLLM`, model
+  `claude-opus-5-5`, strict JSON verdict, server-side refusal fallback,
+  evidence wrapped as untrusted data). Credentials: `ant auth login` (or
+  `ANTHROPIC_API_KEY`) on the machine that runs it; `pip install anthropic`.
+  Always wrap it: `RecordReplayLLM(ClaudeLLM(), mode="record")`, store
+  `dump()` next to the run, replay for audits.
 
 ## 5. Determinism contract
 
