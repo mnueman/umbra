@@ -62,7 +62,8 @@ Event vocabulary (class_uid, direction, fields read)
   CT_CLASS (999001, Umbra extension; OCSF has no Certificate Transparency
        class): domain, issuer, domain_age_days.
   DANGLING_CLASS (999002, Umbra extension: a subdomain-takeover scanner
-       finding, a DNS record pointing at an unclaimed target): domain.
+       finding, a DNS record pointing at an unclaimed target): domain,
+       domain_age_days.
   tags are upstream content verdicts (email gateway, proxy content
   inspection), the vocabulary in MAIL_TAGS / PROXY_TAGS. Umbra does not
   classify mail bodies or web pages itself.
@@ -166,6 +167,13 @@ Context (PerimeterInputs, converted to day indices with base_date)
 
 Statistics are rounded to 0.001 so a platform's last float bit can never
 change a percentile; every other feature is an integer.
+
+Entry points
+  assemble_perimeter(events, base_date, inputs): any order, all in memory.
+  PerimeterAssembler(base_date, inputs).add_day(d, events) per day in
+  increasing order, then .world(): for inputs too large to hold at once
+  (it keeps history and records, never events). The function groups by
+  day and feeds the class, so both give identical records.
 """
 from __future__ import annotations
 
@@ -354,77 +362,79 @@ def canonical_order(events: Iterable[dict]) -> list:
 
 
 # ---------------------------------------------------------------- assemble
-def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: PerimeterInputs,
-                       train_days: int = TRAIN_DAYS, n_days: int = N_DAYS) -> dict:
-    """Events -> the world dict umbra_core.perimeter.score_findings /
-    build_cases / explain read: {"records": [PRec sorted by (day, key)],
-    "inventory", "phish_sim", "secondaries", "tickets", "org",
-    "train_days", "n_days"}. Order independent (see canonical_order)."""
-    org, cat = inputs.org, inputs.catalog
-    org_names = tuple(org.domains)
-    by_day = defaultdict(list)
-    for e in events:
-        try:
-            d = _day(str(e.get("day", "")), base_date)
-        except ValueError:
-            continue
-        if 0 <= d < n_days:
-            by_day[d].append(e)
+class PerimeterAssembler:
+    """Streaming form of assemble_perimeter: feed each day's events with
+    add_day(day_index, events) in increasing day order, then world().
+    Holds only history (first-seen sets) and the records, never the
+    events, so a long input does not have to fit in memory. Within a day
+    the events are put in canonical order first, so any within-day order
+    gives the same records."""
 
-    recs: dict = {}
+    def __init__(self, base_date: str, inputs: PerimeterInputs,
+                 train_days: int = TRAIN_DAYS, n_days: int = N_DAYS):
+        self.base_date, self.inputs = base_date, inputs
+        self.train_days, self.n_days = int(train_days), int(n_days)
+        self.recs: dict = {}
+        self.last_day = -1
+        self.seen_sender: set = set()
+        self.mail_started = False
+        self.host_first_flow: dict = {}
+        self.host_first_proxy: dict = {}
+        self.seen_dst: defaultdict = defaultdict(set)      # host -> dst_ip (non-22, non-tor)
+        self.seen_dst22: defaultdict = defaultdict(set)    # host -> dst_ip on port 22
+        self.seen_hook: defaultdict = defaultdict(set)     # host -> webhook url
+        self.seen_store: defaultdict = defaultdict(set)    # host -> storage account
+        self.seen_websvc: defaultdict = defaultdict(set)   # host -> web-service account path
 
-    def R(key: str, kind: str, d: int) -> PRec:
-        r = recs.get((key, d))
-        if r is None:
-            r = recs[(key, d)] = PRec(key=key, kind=kind, day=d)
-        return r
+    def add_day(self, d: int, day_events: Iterable[dict]) -> None:
+        """Process one day's events. Days must arrive in increasing order
+        (a day may be skipped); events of other days are a caller error."""
+        if d <= self.last_day:
+            raise ValueError(f"day {d} after day {self.last_day}: feed days in increasing order")
+        self.last_day = d
+        if not 0 <= d < self.n_days:
+            return
+        org, cat = self.inputs.org, self.inputs.catalog
+        org_names = tuple(org.domains)
+        recs = self.recs
+        evs = canonical_order(day_events)
 
-    def add(r: PRec, k: str, v):
-        if v:
-            r.f[k] = r.f.get(k, 0) + v
+        def R(key: str, kind: str) -> PRec:
+            r = recs.get((key, d))
+            if r is None:
+                r = recs[(key, d)] = PRec(key=key, kind=kind, day=d)
+            return r
 
-    def flag(r: PRec, k: str):
-        r.f[k] = 1
+        def add(r: PRec, k: str, v):
+            if v:
+                r.f[k] = r.f.get(k, 0) + v
 
-    # history (carried forward in day order)
-    seen_sender: set = set()
-    mail_started = False
-    host_first_flow: dict = {}
-    host_first_proxy: dict = {}
-    seen_dst: defaultdict = defaultdict(set)       # host -> dst_ip (non-22, non-tor)
-    seen_dst22: defaultdict = defaultdict(set)     # host -> dst_ip on port 22
-    seen_hook: defaultdict = defaultdict(set)      # host -> webhook url
-    seen_store: defaultdict = defaultdict(set)     # host -> storage account
-    seen_websvc: defaultdict = defaultdict(set)    # host -> web-service account path
+        def flag(r: PRec, k: str):
+            r.f[k] = 1
 
-    for d in sorted(by_day):
-        evs = canonical_order(by_day[d])
-        ann_age: defaultdict = defaultdict(list)     # record key -> ages
+        ann_age: defaultdict = defaultdict(list)
         ann_asn: defaultdict = defaultdict(list)
         ann_issuer: defaultdict = defaultdict(list)
         ann_cn: defaultdict = defaultdict(list)
         ann_send: defaultdict = defaultdict(list)
         ann_disp: defaultdict = defaultdict(list)
         ann_acctage: defaultdict = defaultdict(list)
-        answers: defaultdict = defaultdict(list)    # dom key -> answer ips
-        mail_links: list = []                       # (sender_is_new, acct key)
+        answers: defaultdict = defaultdict(list)
+        mail_links: list = []
         fw_ips: defaultdict = defaultdict(set)
         fw_ports: defaultdict = defaultdict(set)
-        uniq: defaultdict = defaultdict(lambda: defaultdict(set))   # host -> parent -> names
-        conn_times: defaultdict = defaultdict(list)                  # (host, dst) -> times
+        uniq: defaultdict = defaultdict(lambda: defaultdict(set))
+        conn_times: defaultdict = defaultdict(list)
         new_dst: defaultdict = defaultdict(set)
         sftp_bytes: defaultdict = defaultdict(int)
         sftp_new: defaultdict = defaultdict(set)
         cloud_bytes: defaultdict = defaultdict(int)
         senders_today: set = set()
-        flow_hosts = {e.get("src_host") for e in evs
-                      if e.get("class_uid") == 4001 and e.get("direction") == "outbound" and e.get("src_host")}
-        proxy_hosts = {e.get("src_host") for e in evs
-                       if e.get("class_uid") == 4002 and e.get("direction") == "outbound" and e.get("src_host")}
-        for h in sorted(flow_hosts):
-            host_first_flow.setdefault(h, d)
-        for h in sorted(proxy_hosts):
-            host_first_proxy.setdefault(h, d)
+        for e in evs:
+            if e.get("class_uid") == 4001 and e.get("direction") == "outbound" and e.get("src_host"):
+                self.host_first_flow.setdefault(e["src_host"], d)
+            if e.get("class_uid") == 4002 and e.get("direction") == "outbound" and e.get("src_host"):
+                self.host_first_proxy.setdefault(e["src_host"], d)
         has_mail = any(e.get("class_uid") == 4009 and e.get("activity") == "message" for e in evs)
 
         for e in evs:
@@ -433,7 +443,7 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 key = net_of(e.get("src_ip", ""))
                 if not key:
                     continue
-                r = R(key, "net", d)
+                r = R(key, "net")
                 ann_asn[key].append(e.get("src_asn"))
                 ttl = e.get("ip_ttl")
                 if ttl is not None and int(ttl) <= TTL_PROBE_MAX:
@@ -447,7 +457,7 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 key = net_of(e.get("src_ip", ""))
                 if not key:
                     continue
-                r = R(key, "net", d)
+                r = R(key, "net")
                 ann_asn[key].append(e.get("src_asn"))
                 if e.get("service", "web") == "object_storage":
                     if int(e.get("status_code", 0) or 0) == 404:
@@ -467,7 +477,7 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 key = net_of(e.get("src_ip", ""))
                 if not key:
                     continue
-                r = R(key, "net", d)
+                r = R(key, "net")
                 ann_asn[key].append(e.get("src_asn"))
                 add(r, "dns_q", c)
                 if str(e.get("rcode", "")).upper() == "NXDOMAIN":
@@ -481,7 +491,7 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 key = net_of(e.get("src_ip", ""))
                 if not key:
                     continue
-                r = R(key, "net", d)
+                r = R(key, "net")
                 ann_asn[key].append(e.get("src_asn"))
                 cmd = str(e.get("smtp_command", "")).upper()
                 if cmd == "RCPT":
@@ -495,16 +505,16 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 fdom = addr.rsplit("@", 1)[-1] if "@" in addr else ""
                 if not fdom:
                     continue
-                is_new = mail_started and addr not in seen_sender
+                is_new = self.mail_started and addr not in self.seen_sender
                 senders_today.add(addr)
                 if _in(fdom, cat.freemail):
                     key = f"snd:{addr}"
-                    r = R(key, "snd", d)
+                    r = R(key, "snd")
                     ann_disp[key].append(e.get("from_display", ""))
                     ann_acctage[key].append(e.get("sender_account_age_days"))
                 else:
                     key = f"dom:{fdom}"
-                    r = R(key, "dom", d)
+                    r = R(key, "dom")
                     ann_age[key].append(e.get("sender_domain_age_days"))
                     if e.get("sending_ip"):
                         ann_send[key].append(_net24(e["sending_ip"]))
@@ -528,61 +538,62 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 uh = _host(e.get("url_host", ""))
                 meth = str(e.get("http_method", "GET")).upper()
                 st = int(e.get("status_code", 0) or 0)
-                warm = bool(h) and host_first_proxy.get(h) == d
+                warm = bool(h) and self.host_first_proxy.get(h) == d
                 if h:
-                    R(f"host:{h}", "host", d)
+                    R(f"host:{h}", "host")
                 if meth == "CONNECT" and st >= 400:
                     if h:
-                        add(R(f"host:{h}", "host", d), "px_connect_fail", c)
+                        add(R(f"host:{h}", "host"), "px_connect_fail", c)
                     continue
                 if _in(uh, cat.webhooks):
                     if h and meth == "POST":
-                        hr = R(f"host:{h}", "host", d)
+                        hr = R(f"host:{h}", "host")
                         add(hr, "webhook_posts", c)
                         url = uh + (e.get("url_path", "") or "")
-                        if not warm and url not in seen_hook[h]:
+                        if not warm and url not in self.seen_hook[h]:
                             flag(hr, "webhook_new")
-                        seen_hook[h].add(url)
+                        self.seen_hook[h].add(url)
                     continue
                 if _in(uh, cat.cloud_storage):
                     if h:
-                        hr = R(f"host:{h}", "host", d)
+                        hr = R(f"host:{h}", "host")
                         cloud_bytes[h] += int(e.get("bytes_out", 0) or 0)
                         acct = uh + "/" + _segment(e.get("url_path", ""))
-                        if not warm and acct not in seen_store[h]:
+                        if not warm and acct not in self.seen_store[h]:
                             flag(hr, "cloud_new_acct")
-                        seen_store[h].add(acct)
+                        self.seen_store[h].add(acct)
                     continue
                 if _in(uh, cat.web_services):
                     seg = _segment(e.get("url_path", ""))
                     path_key = f"acct:{uh}/{seg}" if seg else ""
                     if meth == "POST":
                         if h and path_key:
-                            hr = R(f"host:{h}", "host", d)
-                            if not warm and path_key not in seen_websvc[h]:
+                            hr = R(f"host:{h}", "host")
+                            if not warm and path_key not in self.seen_websvc[h]:
                                 flag(hr, "websvc_new_acct")
-                            seen_websvc[h].add(path_key)
+                            self.seen_websvc[h].add(path_key)
                         continue
                     if not path_key:
                         continue
-                    r = R(path_key, "acct", d)
+                    r = R(path_key, "acct")
                     if h:
-                        seen_websvc[h].add(path_key)
+                        self.seen_websvc[h].add(path_key)
                     add(r, "px_visits", c)
                     _content_flags(r, e, flag, acct=True)
                     continue
                 if _in(uh, cat.freemail) or not uh:
                     continue
                 key = f"dom:{uh}"
-                r = R(key, "dom", d)
+                r = R(key, "dom")
                 add(r, "px_visits", c)
                 _content_flags(r, e, flag, acct=False)
                 ref = _host(e.get("referrer_host", ""))
+                tags = e.get("tags", ()) or ()
                 if ref and _in(ref, cat.search_engines):
                     flag(r, "px_search_ref")
-                if (ref and _in(ref, cat.ad_networks)) or "ad_redirect" in (e.get("tags", ()) or ()):
+                if (ref and _in(ref, cat.ad_networks)) or "ad_redirect" in tags:
                     flag(r, "px_ad_redirect")
-                if "injected_script" in (e.get("tags", ()) or ()):
+                if "injected_script" in tags:
                     flag(r, "px_injected")
                 if e.get("tls_self_signed") is True:
                     flag(r, "tls_self_signed")
@@ -595,23 +606,23 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 h = e.get("src_host", "")
                 if not h:
                     continue
-                hr = R(f"host:{h}", "host", d)
+                hr = R(f"host:{h}", "host")
                 dst = e.get("dst_ip", "")
                 port = int(e.get("dst_port", 0) or 0)
-                warm = host_first_flow.get(h) == d
+                warm = self.host_first_flow.get(h) == d
                 if dst in cat.tor_relays:
                     add(hr, "tor_conns", c)
                 elif port == 22:
-                    if dst not in seen_dst22[h] and not warm:
+                    if dst not in self.seen_dst22[h] and not warm:
                         sftp_new[h].add(dst)
                     if dst in sftp_new[h]:
                         sftp_bytes[h] += int(e.get("bytes_out", 0) or 0)
-                    seen_dst22[h].add(dst)
+                    self.seen_dst22[h].add(dst)
                 else:
-                    if dst and dst not in seen_dst[h] and not warm:
+                    if dst and dst not in self.seen_dst[h] and not warm:
                         new_dst[h].add(dst)
                     if dst:
-                        seen_dst[h].add(dst)
+                        self.seen_dst[h].add(dst)
                 if c == 1 and e.get("time") is not None and dst:
                     conn_times[(h, dst)].append(int(e["time"]))
             elif cls == 4003 and direc == "outbound":
@@ -621,10 +632,10 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                     answers[f"dom:{q}"].append(_net24(e["answer_ip"]))
                 if not h or not q:
                     continue
-                hr = R(f"host:{h}", "host", d)
+                hr = R(f"host:{h}", "host")
                 if str(e.get("rcode", "")).upper() == "NXDOMAIN":
                     add(hr, "dns_nx", c)
-                par, child = _parent(q)
+                par, _child = _parent(q)
                 uniq[h][par].add(q)
                 if any(len(lab) >= LONG_LABEL for lab in q.split(".")):
                     add(hr, "dns_long_labels", c)
@@ -635,13 +646,15 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
                 if not dn:
                     continue
                 key = f"dom:{dn}"
-                add(R(key, "dom", d), "ct_certs", c)
+                add(R(key, "dom"), "ct_certs", c)
                 ann_issuer[key].append(e.get("issuer"))
                 ann_age[key].append(e.get("domain_age_days"))
             elif cls == DANGLING_CLASS:
                 dn = _host(e.get("domain", ""))
                 if dn:
-                    flag(R(f"dom:{dn}", "dom", d), "dns_dangling")
+                    key = f"dom:{dn}"
+                    flag(R(key, "dom"), "dns_dangling")
+                    ann_age[key].append(e.get("domain_age_days"))
 
         # per-day finalisation (fixed order)
         for key in sorted(fw_ips.keys() | fw_ports.keys()):
@@ -686,54 +699,66 @@ def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: Perimeter
             if is_new and (key, d) in recs:
                 recs[(key, d)].f["mail_linked_new_sender"] = 1
         # string attributes (annotate existing records only)
-        for key, vals in sorted(ann_asn.items()):
-            v = _most(vals)
-            if v:
-                recs[(key, d)].s["asn"] = v
-        for key, vals in sorted(ann_issuer.items()):
-            v = _most(vals)
-            if v:
-                recs[(key, d)].s["issuer"] = v
-        for key, vals in sorted(ann_cn.items()):
-            v = _most(vals)
-            if v:
-                recs[(key, d)].s["tls_cn"] = v
-        for key, vals in sorted(ann_send.items()):
-            v = _most(vals)
-            if v:
-                recs[(key, d)].s["send_net"] = v
+        for target, ann in (("asn", ann_asn), ("issuer", ann_issuer), ("tls_cn", ann_cn),
+                            ("send_net", ann_send)):
+            for key, vals in sorted(ann.items()):
+                v = _most(vals)
+                if v and (key, d) in recs:
+                    recs[(key, d)].s[target] = v
         for key, vals in sorted(ann_disp.items()):
             ex = sorted(v for v in vals if v in org.execs)
             v = ex[0] if ex else _most(vals)
             if v:
                 recs[(key, d)].s["display"] = v
-        for key, vals in sorted(ann_acctage.items()):
-            ints = [int(v) for v in vals if v not in (None, "")]
-            if ints:
-                recs[(key, d)].s["age_acct"] = str(min(ints))
-        for key, vals in sorted(ann_age.items()):
-            ints = [int(v) for v in vals if v not in (None, "")]
-            if ints and (key, d) in recs:
-                recs[(key, d)].s["age"] = str(min(ints))
+        for target, ann in (("age_acct", ann_acctage), ("age", ann_age)):
+            for key, vals in sorted(ann.items()):
+                ints = [int(v) for v in vals if v not in (None, "")]
+                if ints and (key, d) in recs:
+                    recs[(key, d)].s[target] = str(min(ints))
         for key, vals in sorted(answers.items()):
             if (key, d) in recs:
                 v = _most(vals)
                 if v:
                     recs[(key, d)].s["resolved_net"] = v
         if has_mail:
-            mail_started = True
-            seen_sender |= senders_today
+            self.mail_started = True
+            self.seen_sender |= senders_today
 
-    records = sorted(recs.values(), key=lambda r: (r.day, r.key))
-    inv = {}
-    for dn, iso in sorted(inputs.inventory.items()):
-        inv[dn] = -1 if not iso else _day(iso, base_date)
-    sims = {dn: (_day(a, base_date), _day(b, base_date)) for dn, (a, b) in sorted(inputs.phish_sim.items())}
-    tickets = [{"ticket": t["ticket"], "net": t["net"], "start": _day(t["start"], base_date),
-                "end": _day(t["end"], base_date)} for t in inputs.tickets]
-    return {"records": records, "inventory": inv, "phish_sim": sims,
-            "secondaries": tuple(inputs.secondaries), "tickets": tickets, "org": org,
-            "train_days": train_days, "n_days": n_days}
+    def world(self) -> dict:
+        """The world dict umbra_core.perimeter.score_findings / build_cases
+        / explain read: {"records": [PRec sorted by (day, key)],
+        "inventory", "phish_sim", "secondaries", "tickets", "org",
+        "train_days", "n_days"}."""
+        bd, inputs = self.base_date, self.inputs
+        inv = {dn: (-1 if not iso else _day(iso, bd)) for dn, iso in sorted(inputs.inventory.items())}
+        sims = {dn: (_day(a, bd), _day(b, bd)) for dn, (a, b) in sorted(inputs.phish_sim.items())}
+        tickets = [{"ticket": t["ticket"], "net": t["net"], "start": _day(t["start"], bd),
+                    "end": _day(t["end"], bd)} for t in inputs.tickets]
+        return {"records": sorted(self.recs.values(), key=lambda r: (r.day, r.key)),
+                "inventory": inv, "phish_sim": sims, "secondaries": tuple(inputs.secondaries),
+                "tickets": tickets, "org": inputs.org,
+                "train_days": self.train_days, "n_days": self.n_days}
+
+
+def assemble_perimeter(events: Iterable[dict], base_date: str, inputs: PerimeterInputs,
+                       train_days: int = TRAIN_DAYS, n_days: int = N_DAYS) -> dict:
+    """Events (any order) -> the perimeter world dict (see
+    PerimeterAssembler.world). Groups the events by day and feeds a
+    PerimeterAssembler, so both entry points give identical records.
+    Events whose "day" is not an ISO date are ignored."""
+    by_day = defaultdict(list)
+    for e in events:
+        try:
+            d = _day(str(e.get("day", "")), base_date)
+        except ValueError:
+            continue
+        if 0 <= d < n_days:
+            by_day[d].append(e)
+    asm = PerimeterAssembler(base_date, inputs, train_days, n_days)
+    for d in sorted(by_day):
+        asm.add_day(d, by_day[d])
+    return asm.world()
+
 
 
 def _content_flags(r: PRec, e: dict, flag, acct: bool) -> None:
