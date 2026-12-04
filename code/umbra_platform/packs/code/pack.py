@@ -51,6 +51,8 @@ def assemble(changes: list, base_date: str, *, languages: dict | None = None, sa
     """changes -> world. languages: {repo: [language, ...]} selects profiles
     per repository (None = every shipped profile); sarif: {change_id:
     SARIF document} from any scanner."""
+    from ...core.sanitize import sanitize_changes
+    changes = sanitize_changes(changes)          # v1.0: malformed commits never crash a run
     b0 = date.fromisoformat(base_date)
     all_prof = S.load_profiles(extra_dir=extra_profiles)
     prof_for = {}

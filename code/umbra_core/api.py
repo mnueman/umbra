@@ -433,6 +433,11 @@ def detect_events(events: list, base_date: str, registries: dict,
     empty input used to crash it)."""
     from . import agnostic
     from .assemble import ASSEMBLE_VERSION, assemble, canonical_order
+    from .sanitize import sanitize_events
+    # v1.0 bulletproofing: one validation layer at the front door; a
+    # well-formed event passes unchanged, malformed ones are repaired or
+    # dropped and COUNTED in the manifest notes (never silently)
+    events, san = sanitize_events(events)
     records = assemble(events, base_date, context=context, registries=registries,
                        claims=claims, health=health)
     if records:
@@ -493,6 +498,10 @@ def detect_events(events: list, base_date: str, registries: dict,
     engines = (("endpoint",) if records else ()) + ("agnostic",)
     notes = (f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",
              f"agnostic cases over the daily budget ({AGNOSTIC_DAILY_BUDGET}): {a_dropped}")
+    if san["output"] != san["input"] or san["repaired"]:
+        notes += (f"input events: {san['input']}, dropped (no class / bad day / not a dict): "
+                  f"{san['dropped_no_class']} / {san['dropped_bad_day']} / {san['not_a_dict']}, "
+                  f"repaired: {san['repaired']}",)
     if perimeter is not None:
         po = detect_perimeter(events if perimeter_events is None else perimeter_events,
                               base_date, perimeter, cfg)

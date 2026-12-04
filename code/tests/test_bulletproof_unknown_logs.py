@@ -76,3 +76,72 @@ def test_detect_events_on_hostile_event_dicts():
     ]
     out = api.detect_events(weird, "2026-10-26", {})
     assert out.manifest is not None
+
+
+def test_sanitize_is_identity_on_valid_events_and_counts_the_rest():
+    from umbra_core.sanitize import sanitize_events
+    text = (SAMPLES_TEXT := "\n".join(p.read_text(encoding="utf-8", errors="replace")
+                                      for p in sorted((__import__("pathlib").Path(__file__).resolve().parents[1]
+                                                       / "umbra_core" / "samples").glob("*")) if p.is_file()))
+    ev = ocsf.normalise(text)["events"]
+    clean, rep = sanitize_events(ev)
+    assert clean == ev and rep["repaired"] == 0 and rep["output"] == len(ev)
+    bad = [{"class_uid": "x", "day": "2026-12-01"}, {"class_uid": 3002, "day": "yesterday"}, "not a dict",
+           {"class_uid": 3002, "day": "2026-12-01", "user": None, "bytes_out": "lots"}]
+    clean, rep = sanitize_events(bad)
+    assert (rep["dropped_no_class"], rep["dropped_bad_day"], rep["not_a_dict"], rep["repaired"]) == (1, 1, 1, 1)
+    assert clean == [{"class_uid": 3002, "day": "2026-12-01", "user": "", "line": 4}]
+
+
+def _garbage_values(rng):
+    return rng.choice([None, "", "x" * 10000, -1, 1e308, float("nan"), [], {}, True, "2026/99/99", "\x00"])
+
+
+def test_platform_packs_never_crash_on_hostile_structured_input():
+    from umbra_platform.core import engine
+    from umbra_platform.packs.code import pack as code_pack
+    from umbra_platform.packs.network import pack as net_pack
+    from umbra_platform.packs.reliability import pack as rel_pack
+    rng = random.Random(SEED)
+    changes = [
+        {"id": "a", "author": "x", "time": "2026-12-01T10:00:00Z", "files": None},
+        {"id": "b", "author": None, "time": "not a time", "files": [{"path": None, "added": "notalist"}]},
+        {"id": "c", "author": "y", "time": "2026-12-01T11:00:00Z",
+         "files": [{"path": "a.py", "added": [None, 5, "eval(x)"], "removed": None, "status": 7}]},
+        {"author": "z"}, "not a dict",
+    ]
+    w = code_pack.assemble(changes, "2026-11-02")
+    engine.run(code_pack.pack(), w)
+    rows = [{"service": "s", "day": d, "requests": _garbage_values(rng), "errors": _garbage_values(rng),
+             "p99_ms": _garbage_values(rng), "mem_max_mb": _garbage_values(rng)} for d in range(40)]
+    rows += [{"day": 3}, {"service": "t"}, "not a dict", {"service": "u", "day": "x"}]
+    engine.run(rel_pack.pack(), rel_pack.assemble(rows))
+    nrows = [{"device": "d", "day": d, "err_ratio": _garbage_values(rng), "flaps": _garbage_values(rng),
+              "util_p95": _garbage_values(rng)} for d in range(40)] + [{"device": None}, 7]
+    engine.run(net_pack.pack(), net_pack.assemble(nrows))
+
+
+@pytest.mark.parametrize("i", range(0, len(CORPUS), 3))
+def test_sre_and_network_intakes_never_crash(i):
+    from umbra_platform import api as papi
+    from umbra_platform.packs.network import intake as NI
+    from umbra_platform.packs.reliability import intake as RI
+    text = CORPUS[i]
+    sr = papi.scan_reliability_source(text, f"r{i}")
+    assert sr == papi.scan_reliability_source(text, f"r{i}")          # deterministic
+    rm = sr.get("mapping", sr)
+    RI.apply([(text, rm, rm.get("sha256"))], "2026-10-26")
+    nm = NI.scan(text, f"n{i}")
+    nm = nm.get("mapping", nm)
+    NI.apply([(text, nm, nm.get("sha256"))], "2026-10-26")
+
+
+@pytest.mark.parametrize("blob", ["", "{", "[]", "null", '{"runs": 5}', '{"runs": [{"results": "x"}]}',
+                                  '{"runs": [{"results": [{"locations": [null]}]}]}', "x" * 5000])
+def test_sarif_parse_never_crashes(blob):
+    from umbra_platform.packs.code import sarif
+    try:
+        out = sarif.parse(blob)
+    except ValueError:
+        return                    # documented: invalid JSON is refused, not crashed on
+    assert isinstance(out, list)

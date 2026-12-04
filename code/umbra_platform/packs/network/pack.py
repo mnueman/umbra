@@ -22,7 +22,15 @@ PLANNED_FLAPS = 1
 
 
 def assemble(rows: list, maintenance=(), train_days: int = 30, n_days: int = 60) -> dict:
-    maint = {(str(d), int(day)) for d, day in maintenance}
+    from ...core.sanitize import sanitize_rows
+    rows = sanitize_rows(rows, "device", ("util_p95", "err_ratio", "discard_ratio", "conntrack_frac", "latency_ms",
+                                          "dns_queries", "dns_servfail", "flaps", "bgp_drops", "config_changes"))
+    maint = set()
+    for m in maintenance or ():
+        try:
+            maint.add((str(m[0]), int(m[1])))
+        except (TypeError, ValueError, IndexError):
+            continue
     recs = []
     for r in rows:
         day = int(r["day"])

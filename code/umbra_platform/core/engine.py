@@ -16,6 +16,22 @@ from collections import defaultdict
 from .spec import Finding, GateSpec, PackSpec
 
 
+
+RAW_LIMIT = 1e12   # v1.0: a raw score outside +-1e12 (or NaN / inf / an error) is input garbage
+
+
+def _safe_raw(d, r, ctx) -> float:
+    """A detector's raw value, bounded: one malformed record can never
+    crash or dominate a run. Valid inputs are far inside the bound, so
+    results on them cannot move."""
+    try:
+        x = float(d.raw(r, ctx))
+    except (TypeError, ValueError, ZeroDivisionError, OverflowError, KeyError, AttributeError):
+        return 0.0
+    if x != x or x in (float("inf"), float("-inf")):
+        return 0.0
+    return max(-RAW_LIMIT, min(RAW_LIMIT, x))
+
 def windows(world: dict) -> tuple:
     """(train_days, n_days) of a world."""
     return int(world["train_days"]), int(world["n_days"])
@@ -33,7 +49,7 @@ def score(pack: PackSpec, world: dict) -> dict:
     by_kd = defaultdict(list)
     raws = {}
     for d in pack.detectors:
-        vals = [(r, d.raw(r, ctx)) for r in recs if not d.kinds or r.kind in d.kinds]
+        vals = [(r, _safe_raw(d, r, ctx)) for r in recs if not d.kinds or r.kind in d.kinds]
         if d.novelty:
             hist = defaultdict(list)
             for r, x in vals:

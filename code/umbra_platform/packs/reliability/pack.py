@@ -24,7 +24,9 @@ from statistics import median
 from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 
 PACK_VERSION = "reliability-0.2.0"   # 0.2.0: absent measurements stay absent (PREREG-PLATFORM-P5)
-DEFAULT_SLO = 0.999                    # a target from configuration, never read from logs
+DEFAULT_SLO = 0.999
+RELIABILITY_NUMERIC = ("requests", "errors", "p99_ms", "mem_max_mb", "mem_limit_mb", "restarts", "crash_restarts",
+                       "oom_kills", "disk_free_gb", "disk_size_gb", "cert_days_left", "deploys", "slo")                    # a target from configuration, never read from logs
 LEAK_NET_RATIO = 1.25        # a leak: today >= 1.25 x the median daily max of the previous 14 days
 RESTART_MIN_HISTORY = 3       # earlier days of the same kind needed before restarts are judged
 GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
@@ -58,6 +60,8 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
     # carrying every field compute exactly as v0.1.5 did.
     def has(r, *ks):
         return all(r.get(k) is not None for k in ks)
+    from ...core.sanitize import sanitize_rows
+    rows = sanitize_rows(rows, "service", RELIABILITY_NUMERIC, may_be_negative=("cert_days_left",))
     by_svc = defaultdict(dict)
     for r in rows:
         if 0 <= int(r["day"]) < n_days:
