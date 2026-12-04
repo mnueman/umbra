@@ -87,3 +87,49 @@ def fetch(tree: Path, data_dir: Path) -> None:
 if __name__ == "__main__":
     if sys.argv[1] == "fetch":
         fetch(Path(sys.argv[2]), Path(sys.argv[3]))
+
+
+def evaluate(data_dir: Path, out: Path) -> None:
+    """Each dataset's Windows files through ocsf.normalise -> detect_events;
+    technique recall and off-label findings (same matching as the OTRF
+    evaluator, revoked IDs mapped to successors)."""
+    sys.path.insert(0, str(ROOT))
+    from collections import Counter
+    from umbra_core import api, ocsf
+    from tools.real_otrf_eval import _base_for, _tech_match
+    man = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    rows = []
+    for y, rec in sorted(man["datasets"].items()):
+        texts = [(data_dir / f["local"]).read_text(encoding="utf-8", errors="replace")
+                 for f in rec["files"] if f.get("local") and (data_dir / f["local"]).exists()]
+        row = {"dataset": y.split("attack_techniques/")[-1], "techniques": rec["techniques"]}
+        if not texts:
+            rows.append(dict(row, skipped="no local file"))
+            continue
+        norm = ocsf.normalise("\n".join(texts))
+        ev = norm["events"]
+        days = sorted({e["day"] for e in ev if e.get("day")})
+        row.update({"lines": norm.get("lines", 0), "events": len(ev)})
+        if not ev or not days:
+            rows.append(dict(row, skipped="no events normalised"))
+            continue
+        o = api.detect_events(ev, _base_for(days[0]), {})
+        found = {t for f in o.findings for t in (f.technique, f.sub_technique) if t}
+        off = [f for f in o.findings if not _tech_match({x for x in (f.technique, f.sub_technique) if x},
+                                                        rec["techniques"])]
+        row.update({"technique_hit": _tech_match(found, rec["techniques"]), "findings": len(o.findings),
+                    "off_label": len(off), "off_label_top": Counter(f.detector_id for f in off).most_common(4)})
+        rows.append(row)
+    scored = [r for r in rows if "technique_hit" in r]
+    summ = {"datasets": len(rows), "scored": len(scored),
+            "skipped": sum(1 for r in rows if "skipped" in r),
+            "technique_recall": round(sum(r["technique_hit"] for r in scored) / max(1, len(scored)), 3),
+            "off_label_median": sorted(r["off_label"] for r in scored)[len(scored) // 2] if scored else None,
+            "parse_rate_mean": round(sum(r["events"] / max(1, r["lines"]) for r in scored) / max(1, len(scored)), 3)}
+    out.write_text(json.dumps({"prereg": "PREREG-REAL-3.md", "summary": summ, "rows": rows}, indent=1) + "\n",
+                   encoding="utf-8", newline="\n")
+    print("SUMMARY", json.dumps(summ))
+
+
+if __name__ == "__main__" and sys.argv[1] == "eval":
+    evaluate(Path(sys.argv[2]), Path(sys.argv[3]))
