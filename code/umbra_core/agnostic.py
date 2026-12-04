@@ -48,6 +48,7 @@ THRESH = {
     "brute_fails": 20,
     "dist_window_s": 600, "dist_accounts": 30, "dist_srcs": 30, "dist_sigma": 3.0, "dist_min_baseline": 10,
     "bulk_repo_ops": 25, "bulk_mult": 5.0,
+    "bulk_object_reads": 500,   # P-CLOUDAUDIT floor (design value, no tuning data)
     "mass_destroy": 8,
     "web_exfil_known_bytes": 1_000_000, "web_exfil_rare_bytes": 50_000_000,
     "attr_min_share": 0.5,
@@ -114,7 +115,23 @@ API_SENSITIVE = [
     (re.compile(r"(?i)^create\s+clusterrolebindings?$"), lambda e: True, "T1098.006", "Persistence"),
     (re.compile(r"(?i)^(get|list)\s+secrets$"), lambda e: True, "T1552.007", "Credential Access"),
     (re.compile(r"(?i)^create\s+pods/exec$"), lambda e: True, "T1609", "Execution"),
+    # P-CLOUDAUDIT: cloud control plane, vendor-neutral over the
+    # "Service:Event" names the parsers emit (AWS CloudTrail iam/cloudtrail/
+    # guardduty/config, Alibaba ActionTrail Ram/Actiontrail). First use of
+    # the operation by the identity in the scored window, like every row here.
+    (re.compile(r"(?i)^(iam|ram):(createaccesskey|createloginprofile|updateloginprofile)$"),
+     lambda e: True, "T1098.001", "Persistence"),
+    (re.compile(r"(?i)^(iam|ram):(attach(user|role|group)policy|put(user|role|group)policy|"
+                r"attachpolicyto(user|role|group)|createpolicyversion|setdefaultpolicyversion|"
+                r"addusertogroup)$"), lambda e: True, "T1098.003", "Persistence"),
+    (re.compile(r"(?i)^(cloudtrail|actiontrail):(stoplogging|deletetrail|updatetrail)$|"
+                r"^guardduty:deletedetector$|^config:(stop|delete)configurationrecorder$"),
+     lambda e: True, "T1685.002", "Impair Defenses"),
+    (re.compile(r"(?i)^(iam|ram):(deactivatemfadevice|deletevirtualmfadevice|unbindmfadevice)$"),
+     lambda e: True, "T1556.006", "Credential Access"),
 ]
+# P-CLOUDAUDIT: object-storage reads (AWS S3 / Alibaba OSS data events)
+OBJECT_READ = re.compile(r"(?i)^(s3|oss):getobject$")
 BULK_REPO = re.compile(r"^(git\.clone|repo\.download_zip|repo\.download|git\.fetch)$")
 DESTROY_OPS = {"repo.destroy": ("T1485", "Impact"), "org.remove_member": ("T1531", "Impact")}
 def canonical_host(h: str) -> str:
@@ -446,6 +463,30 @@ def api_bulk(ev, ctx):
         bar = max(THRESH["bulk_repo_ops"], THRESH["bulk_mult"] * _p95(base[u]))
         if len(rs) >= bar:
             out.append(_f("API_BULK_REPO", u, day, len(rs) / bar, {"repos": len(rs), "bar": bar}))
+    return out
+
+
+@detector("API_BULK_OBJECT_READ", {6003: ("api_operation", "user")}, "T1530", "Collection",
+          "DS0010 Cloud Storage", "volume")
+def api_bulk_object_read(ev, ctx):
+    """P-CLOUDAUDIT: an identity reading far more storage objects in a day
+    than it ever did (S3 / OSS GetObject data events). Same bar shape as
+    API_BULK_REPO: max(fixed floor, multiple x the identity's own p95)."""
+    per = Counter()
+    for e in ev:
+        if e["class_uid"] == 6003 and OBJECT_READ.match(e.get("api_operation", "")):
+            per[(e["user"], e["day"])] += 1
+    base = defaultdict(list)
+    for (u, day), n in per.items():
+        if day < ctx["first_scored_day"]:
+            base[u].append(n)
+    out = []
+    for (u, day), n in sorted(per.items()):
+        if day < ctx["first_scored_day"]:
+            continue
+        bar = max(THRESH["bulk_object_reads"], THRESH["bulk_mult"] * _p95(base[u]))
+        if n >= bar:
+            out.append(_f("API_BULK_OBJECT_READ", u, day, n / bar, {"objects": n, "bar": bar}))
     return out
 
 

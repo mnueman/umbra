@@ -114,7 +114,62 @@ def parse_cloudtrail(line: str, n: int) -> list:
         out.append(_ev(6003, "cloudtrail", n, user, day,
                        api_operation=f"{svc}:{r['eventName']}",
                        status="failure" if r.get("errorCode") else "success",
-                       request=r.get("requestParameters") or {}))
+                       request=r.get("requestParameters") or {},
+                       **_cloud_src(r.get("sourceIPAddress"), r.get("userAgent"))))
+    return out
+
+
+_IP_LIKE = re.compile(r"^(?:\d{1,3}(?:\.\d{1,3}){3}|[0-9a-fA-F:]+:[0-9a-fA-F:]*)$")
+
+
+def _cloud_src(ip, agent) -> dict:
+    """Caller address and agent of a cloud audit record. A service name
+    (ecs.aliyuncs.com, AWS Internal) or "Internal" is not an address."""
+    out = {}
+    if isinstance(ip, str) and _IP_LIKE.match(ip.strip()):
+        out["src_ip"] = ip.strip()
+    if isinstance(agent, str) and agent:
+        out["user_agent"] = agent[:500]
+    return out
+
+
+def _actiontrail_user(ui: dict) -> str:
+    """ActionTrail userIdentity -> one stable account name: userName (RAM
+    user, root, RoleName:Session), else principalId, else the AccessKey,
+    else the identity type (system, saml-user ...)."""
+    for k in ("userName", "principalId", "accessKeyId"):
+        if ui.get(k):
+            return str(ui[k])
+    return str(ui.get("type", ""))
+
+
+def parse_actiontrail(line: str, n: int) -> list:
+    """Alibaba Cloud ActionTrail (management and data events). Console
+    sign-ins become authentication (3002); every other event is an API
+    operation (6003) named Service:EventName, with the event category
+    (management / data) and read / write kept."""
+    d = json.loads(line)
+    recs = d if isinstance(d, list) else [d]
+    out = []
+    for r in recs:
+        if not isinstance(r, dict) or "eventName" not in r:
+            continue
+        ui = r.get("userIdentity") or {}
+        user = _actiontrail_user(ui)
+        day = _day(r.get("eventTime", ""))
+        src = _cloud_src(r.get("sourceIpAddress"), r.get("userAgent"))
+        failed = bool(r.get("errorCode") or r.get("errorMessage"))
+        if r.get("eventType") == "ConsoleSignin":
+            out.append(_ev(3002, "actiontrail", n, user, day, status="failure" if failed else "success",
+                           auth_type="console", **src))
+            continue
+        svc = str(r.get("serviceName") or r.get("eventSource") or "").split(".")[0]
+        out.append(_ev(6003, "actiontrail", n, user, day, api_operation=f"{svc}:{r['eventName']}",
+                       status="failure" if failed else "success",
+                       request=r.get("requestParameters") or {},
+                       event_category=str(r.get("eventCategory") or "Management").lower(),
+                       access=str(r.get("eventRW") or "").lower(),
+                       identity_type=str(ui.get("type", "")), **src))
     return out
 
 
@@ -616,6 +671,9 @@ def detect_format(line: str) -> str:
     if s.startswith("{"):
         if '"audit.k8s.io' in s:
             return "k8s_audit"
+        if '"eventName"' in s and ('"acsRegion"' in s or ('"serviceName"' in s and '"userIdentity"' in s
+                                                          and '"eventSource"' not in s)):
+            return "actiontrail"
         if '"eventSource"' in s or '"Records"' in s:
             return "cloudtrail"
         if '"id.orig_h"' in s and '"query"' in s:
@@ -658,6 +716,7 @@ def parse_one(f: str, ln: str, n: int, year: int = 2026) -> list:
     global _LINE_PARSERS
     if _LINE_PARSERS is None:
         _LINE_PARSERS = {"k8s_audit": parse_k8s_audit, "cloudtrail": parse_cloudtrail,
+                         "actiontrail": parse_actiontrail,
                          "zeek_conn": parse_zeek_conn, "zeek_dns": parse_zeek_dns,
                          "web_access": parse_web_access,
                          "win_event_xml": parse_win_event_xml, "okta": parse_okta,

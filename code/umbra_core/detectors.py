@@ -29,6 +29,7 @@ evidence_ids). The LLM never sees a raw score and never sets one.
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass, field, replace
 
@@ -489,6 +490,9 @@ RARE_FIELD = {
 # (an empty artifact/process field is "nothing happened", not "rare").
 RARE_REQUIRES = {"rare_persist_artifact": "persist_events",
                  "rare_elev_process": "uac_events"}
+# REAL-LANL-3: rarity detectors whose notable value is the rarest of k
+# distinct values of the day (Sidak-corrected by k; k from this field)
+RARE_MULTIPLICITY = {"rare_process": "distinct_processes"}
 
 
 @dataclass
@@ -730,6 +734,15 @@ class DetectorBank:
                 continue
             counts = b.rarity_counts.get((rec.user_id, field), {})
             out[det_id] = rarity(counts, getattr(rec, field))
+            k_field = RARE_MULTIPLICITY.get(det_id)
+            k = int(getattr(rec, k_field, 0) or 0) if k_field else 0
+            if k > 1:
+                # REAL-LANL-3: the notable value is the RAREST of k distinct
+                # values, so its rarity is a minimum over k draws. Sidak:
+                # p' = 1 - (1 - p)^k. k <= 1 (one value, or a record built
+                # directly) leaves the score unchanged.
+                p = math.exp(-out[det_id])
+                out[det_id] = -math.log(max(1e-300, -math.expm1(k * math.log1p(-min(p, 1 - 1e-15)))))
         for det_id, feat in VOL_FEATURE.items():
             z = b.seasonal_z(rec, feat)
             if z is None:  # cold start: peer baseline takes over

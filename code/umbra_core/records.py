@@ -138,6 +138,9 @@ class DayRecord:
     # destinations new to the entity that at most 2 other accounts used
     fleet_new_edges: int = 0
     fleet_rare_dests: int = 0
+    # REAL-LANL-3: distinct process names of the day (the notable `process`
+    # is the rarest of them); 0 for records built directly
+    distinct_processes: int = 0
     cmd_views_dropped: int = 0
 
     def key(self) -> str:

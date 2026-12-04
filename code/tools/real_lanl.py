@@ -3,7 +3,10 @@
 day at a time (umbra_core.assemble.EndpointAssembler); labels read only
 after detection.
 
-    python code/tools/real_lanl.py <lanl_dir> <out.json>
+    python code/tools/real_lanl.py <lanl_dir> <out.json> [--proc]
+
+--proc (REAL-LANL-3): also stream the selected users' process starts from
+proc.txt.gz, pre-filtered into the same two windows.
 
 lanl_dir holds auth.txt.gz and redteam.txt.gz (never in git).
 Windows (amendment): the red team operates on days 1-29, so the
@@ -109,8 +112,8 @@ def _pass(lanl: Path, users: set, keep_old, asm, counts: Counter) -> None:
         asm.add_day(buf)
 
 
-def _pass_file(path: Path, users: set, asm, counts: Counter) -> None:
-    """Stream one pre-filtered window file into the assembler, day by day."""
+def _auth_days(path: Path, counts: Counter):
+    """(new day, OCSF 3002 events) groups from one pre-filtered auth window file."""
     cur, buf = None, []
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         for n, ln in enumerate(fh, 1):
@@ -122,7 +125,7 @@ def _pass_file(path: Path, users: set, asm, counts: Counter) -> None:
                 continue
             if d != cur:
                 if buf:
-                    asm.add_day(buf)
+                    yield cur, buf
                 cur, buf = d, []
             buf.append({"class_uid": 3002, "source_format": "lanl", "line": n, "user": _user(c[1]),
                         "day": _iso(d), "status": "success" if c[8].lower().startswith("succ") else "failure",
@@ -130,7 +133,51 @@ def _pass_file(path: Path, users: set, asm, counts: Counter) -> None:
                         "auth_type": c[5], "epoch": int(c[0])})
             counts["events"] += 1
     if buf:
-        asm.add_day(buf)
+        yield cur, buf
+
+
+def _proc_days(path: Path, counts: Counter):
+    """REAL-LANL-3: (new day, OCSF 1007 events) from one pre-filtered proc
+    window file (time, user@domain, computer, process, Start|End); process
+    starts only, the same shape a Linux auditd execve feed gives."""
+    cur, buf = None, []
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        for n, ln in enumerate(fh, 1):
+            c = ln.rstrip("\n").split(",")
+            if len(c) < 5 or c[4] != "Start":
+                continue
+            d = new_day(int(c[0]) // 86400)
+            if d is None:
+                continue
+            if d != cur:
+                if buf:
+                    yield cur, buf
+                cur, buf = d, []
+            buf.append({"class_uid": 1007, "source_format": "lanl_proc", "line": n, "user": _user(c[1]),
+                        "day": _iso(d), "host": c[2].lower(), "process": c[3], "epoch": int(c[0])})
+            counts["proc_events"] += 1
+    if buf:
+        yield cur, buf
+
+
+def _pass_window(auth: Path, proc: Path | None, asm, counts: Counter) -> None:
+    """Merge the window's auth (and optional proc) day groups by day; every
+    event of a day reaches the assembler in one add_day call."""
+    streams = [_auth_days(auth, counts)] + ([_proc_days(proc, counts)] if proc else [])
+    heads = [next(s, None) for s in streams]
+    while any(h is not None for h in heads):
+        d = min(h[0] for h in heads if h is not None)
+        day_events = []
+        for i, h in enumerate(heads):
+            if h is not None and h[0] == d:
+                day_events += h[1]
+                heads[i] = next(streams[i], None)
+        asm.add_day(day_events)
+
+
+def _pass_file(path: Path, users: set, asm, counts: Counter) -> None:
+    """Stream one pre-filtered auth window file into the assembler, day by day."""
+    _pass_window(path, None, asm, counts)
 
 
 def main(argv: list) -> int:
@@ -157,8 +204,14 @@ def main(argv: list) -> int:
                     continue
                 old = int(ln[:c1]) // 86400
                 (fe if old <= 29 else fl).write(ln)
-    _pass_file(late, users, asm, counts)     # training month first (new 0-27)
-    _pass_file(early, users, asm, counts)    # scored month (new 33-62)
+    # REAL-LANL-3: --proc adds the selected users' process starts (pre-filtered
+    # by the same windows into _proc_sel_old_*.txt.gz, outside git)
+    proc = "--proc" in argv
+    p_early, p_late = lanl / "_proc_sel_old_0_29.txt.gz", lanl / "_proc_sel_old_30_57.txt.gz"
+    if proc and not (p_early.exists() and p_late.exists()):
+        raise SystemExit("--proc needs _proc_sel_old_0_29.txt.gz and _proc_sel_old_30_57.txt.gz in lanl_dir")
+    _pass_window(late, p_late if proc else None, asm, counts)     # training month first (new 0-27)
+    _pass_window(early, p_early if proc else None, asm, counts)   # scored month (new 33-62)
     recs = asm.records
     run = api.detect_records(recs, {}, cfg, base_date=BASE)
     # ---- labels from here on
@@ -202,7 +255,7 @@ def main(argv: list) -> int:
     for f in run.findings:
         det["red" if f.entity.id in red_days else "other"][f.detector_id] += 1
     res = {"prereg": "PREREG-REAL-LANL-1.md + AMENDMENT + PREREG-P-AUTHGRAPH.md + PREREG-REAL-LANL-2.md",
-           "events_kept": counts["events"], "records": len(recs), "users_selected": len(users),
+           "events_kept": counts["events"], "proc_events_kept": counts["proc_events"], "with_proc": proc, "records": len(recs), "users_selected": len(users),
            "red_users_total": len(red_users),
            "min_channels_used": api.capability_gate(recs, cfg, TRAIN_DAYS).min_channels,
            "source_channels": sorted(api.source_channels(recs, cfg, TRAIN_DAYS)),
