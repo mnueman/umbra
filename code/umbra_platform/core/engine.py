@@ -158,19 +158,21 @@ def build_cases_and_watchlist(pack: PackSpec, world: dict, findings: dict) -> tu
         for day in sorted({f.day for f in fs if f.day >= train}):
             win = [f for f in fs if day - sc.window_days < f.day <= day]
             score_, fams, chans = risk(pack, win, day)
-            need = g.min_channels
+            need, need_fam = g.min_channels, g.min_families
             if g.rule_anchor and any(
-                    f.family == g.anchor_family and f.pct >= g.anchor_min_pct
+                    (f.family == g.anchor_family or f.family in g.anchor_families) and f.pct >= g.anchor_min_pct
                     and f.detector_id not in g.anchor_exclude
                     and (g.anchor_channels is None or f.channel in g.anchor_channels)
                     for f in win):
                 need = 1
+                if g.anchor_waives_families:
+                    need_fam = 1
             if score_ >= g.t_surface:
                 cand = {"key": k, "day": day, "risk": round(score_, 3),
                         "families": sorted(fams), "channels": sorted(chans),
                         "subs": sorted({f.label for f in win}),
                         "findings": [(f.detector_id, f.label, f.pct, f.day) for f in win]}
-                if len(fams) >= g.min_families and len(chans) >= need:
+                if len(fams) >= need_fam and len(chans) >= need:
                     cands.append(cand)
                 else:
                     near.append(cand)

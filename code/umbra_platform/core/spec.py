@@ -73,6 +73,10 @@ class GateSpec:
     anchor_family: str = "RULE"
     anchor_channels: Optional[tuple] = None
     anchor_exclude: tuple = ()
+    # P4: extra anchor families, and whether an anchor also waives the
+    # min_families rule (default off: security and reliability unchanged)
+    anchor_families: tuple = ()
+    anchor_waives_families: bool = False
 
 
 @dataclass(frozen=True)

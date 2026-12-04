@@ -171,6 +171,9 @@ def scan_change(change: dict, profiles: dict) -> list:
                 elif f.get("status") in ("added", "modified", "renamed", "deleted"):
                     hit(sig, path)
             elif k == "pin_removed":
+                # only dependency manifests and container files pin versions
+                if not (_rx(C.MANIFEST_PATH_RE, re.I).search(path) or re.search(r"(?i)(^|/)(Dockerfile|Containerfile)[^/]*$", path)):
+                    continue
                 r = _rx(m["pinned_regex"], fl)
                 if any(r.search(x) for x in removed) and not any(r.search(x) for x in added):
                     hit(sig, path, next(x for x in removed if r.search(x)))

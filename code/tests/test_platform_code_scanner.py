@@ -18,6 +18,7 @@ def _change_for(i: dict) -> dict | None:
     if "changed_paths" in i:
         return {"files": [{"path": p, "status": "modified", "added": []} for p in i["changed_paths"]]}
     if "removed_line" in i:
+        path = i.get("path", "requirements.txt")      # pins live in dependency manifests
         return {"files": [{"path": path, "status": "modified", "added": [i["added_line"]], "removed": [i["removed_line"]]}]}
     if "line_length" in i:
         return {"files": [{"path": path, "status": "modified", "added": ["x" * i["line_length"]]}]}
