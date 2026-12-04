@@ -457,6 +457,22 @@ gained the watchlist: still identical.
 - Candidate next fix (needs a NEW pre-registration + fresh seeds): count
   only crash restarts (non-zero exit), or use a per-service restart rate.
 
+- LATER ON DEC 4 (after this section was first written; full detail in
+  PLATFORM-NOTES.md):
+  - P2c (prereg sha256 076db58f...): optional `crash_restarts` input field
+    (failure restarts only) -> pack v0.1.3. Fresh seeds 20261227-29:
+    precision 1.0, recall 1.0, no FPs, criterion 6 passes; criterion 4
+    FAILED once (a latency creep became a case on 20261228 via stacked
+    post-deploy cache warm-ups firing R_MEM_LEAK).
+  - P2d (prereg sha256 f13e52a6...): warm-up days do not count toward a
+    leak -> v0.1.4. Fresh seeds 20261230-32: precision 1.0, 0 single
+    cases, BUT memory-leak recall 4/6 -> criterion 2 FAILED.
+  - DECISION: reverted to v0.1.3 (missed incidents weigh more than an
+    extra case). CURRENT RELIABILITY PACK = v0.1.3. Open weakness and the
+    next idea (judge net growth above the post-warm-up plateau) are in
+    PLATFORM-NOTES.md. Seeds 20261221-32 have ALL been read: the next
+    judgement must use NEW seeds (e.g. 20261233+).
+
 ### 8.5 Engine detail you must know before changing the core
 - `score()`: per detector raw on records of its kinds; optional novelty
   (subtract entity's train mean + novelty_sd * sd when >= baseline_min_days);
