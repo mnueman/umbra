@@ -414,7 +414,7 @@ RANGE_TUNED = {"t_surface": 35.0, "min_channels": 3,
 # multiday layer moves this grid's measured outputs; the frozen value still
 # wins on 5 independent runs (Windows / Python 3.12 and Linux / Python 3.13).
 # v13 pin was b76b463e43e2f2ea9c7c86cfdd1ba3c31645a7ab6287d87557d5d9933917f27e.
-RANGE_GRID_HASH = "acce7c940874730a1534e6402a8e0292d9e82c2829ab5e5745c5aab96f5a4a27"
+RANGE_GRID_HASH = "b5a79bb5c838845b17c72968fec6302903f5a7114535bd0975b058dfb90a3015"   # REAL-2-REFREEZE (Dec 4 2026): main grid content moved with the REAL-2 detector fixes; every frozen tuning value still wins
 
 # --- v8: signal bus (Day 4, comms-spec.md) ---------------------------------
 # Frozen per-kind TTLs (days). CORROBORATE 2 matches the 2-day risk window:
