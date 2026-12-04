@@ -94,3 +94,15 @@ def test_actiontrail_attack_alerts_and_quiet_weeks_do_not():
     assert any(e.id == USERS[7] for i in alerts for e in i.entities)
     quiet_alerts = [i for i in quiet.incidents if i.status == "alert"]
     assert len(quiet_alerts) <= 1, [(i.techniques, [e.id for e in i.entities]) for i in quiet_alerts]
+
+
+def test_k8s_exec_over_websocket_and_token_minting_rules():
+    """REAL-K8S-1 findings: modern kube-apiserver logs kubectl exec as GET
+    pods/exec; TokenRequest is create serviceaccounts/token."""
+    from umbra_core.agnostic import API_SENSITIVE
+    def subs(op):
+        return {sub for rx, pred, sub, _t in API_SENSITIVE if rx.search(op)}
+    assert subs("get pods/exec") == {"T1609"} and subs("create pods/exec") == {"T1609"}
+    assert subs("get pods/attach") == {"T1609"}
+    assert subs("create serviceaccounts/token") == {"T1528"}
+    assert not subs("get pods") and not subs("get pods/log")

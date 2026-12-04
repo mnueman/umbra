@@ -114,7 +114,12 @@ API_SENSITIVE = [
      lambda e: True, "T1685", "Impair Defenses"),
     (re.compile(r"(?i)^create\s+clusterrolebindings?$"), lambda e: True, "T1098.006", "Persistence"),
     (re.compile(r"(?i)^(get|list)\s+secrets$"), lambda e: True, "T1552.007", "Credential Access"),
-    (re.compile(r"(?i)^create\s+pods/exec$"), lambda e: True, "T1609", "Execution"),
+    # REAL-K8S-1 finding: kube-apiserver 1.30+ logs kubectl exec / attach
+    # over websockets as verb GET (measured on k3s 1.33); older ones as CREATE
+    (re.compile(r"(?i)^(create|get)\s+pods/(exec|attach)$"), lambda e: True, "T1609", "Execution"),
+    # REAL-K8S-1 gap: minting a service-account token (TokenRequest). Nodes
+    # and controllers do it all day, so only a first use by an identity counts
+    (re.compile(r"(?i)^create\s+serviceaccounts/token$"), lambda e: True, "T1528", "Credential Access"),
     # P-CLOUDAUDIT: cloud control plane, vendor-neutral over the
     # "Service:Event" names the parsers emit (AWS CloudTrail iam/cloudtrail/
     # guardduty/config, Alibaba ActionTrail Ram/Actiontrail). First use of
