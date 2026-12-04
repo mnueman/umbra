@@ -56,7 +56,22 @@ Sections 0 to 11 describe the state at the first hand-off. Since then
    time; ALL PASS (hash ead365d0 unchanged idle and loaded, Efficiency
    94.6 vs 90.0, 1316 tests green under load). `code/tools/effcpu_result.json`.
 
-Still to do on the security side, in order: finish alert economy, then
+**STRATEGY DECISION (Moses, Dec 4 2026, supersedes "two versions" below):**
+adopt all three: (1) ONE codebase: merge the tool into the platform; "the
+tool" = the platform shipped with only the security pack; (2) public real
+labelled datasets (OTRF Security-Datasets, Splunk attack_data, LANL auth,
+Loghub) become the MAIN benchmark, synthetic worlds secondary; (3) the
+code-review group uses open-source scanners (gitleaks, semgrep, checkov) as
+signal sources plus per-repo language profiles set in config (a language is
+added as a data file). Also decided: the alert cap is HARD (10/day for
+anything without a code "malicious" verdict, overflow in a daily digest);
+every group must be log-source agnostic.
+New order: finish the SRE intake (PREREG-PLATFORM-P5, in progress) ->
+merge tool into platform -> real public datasets as the main benchmark ->
+code-review group -> network group -> streaming state, throughput budget,
+Sigma export.
+
+(Older list) Still to do on the security side, in order: finish alert economy, then
 merge `alert-economy` into `tool-v15`; coverage (weakest scorecard
 category); agnostic precision; single-signal attacks; port endpoint and
 agnostic engines onto the platform core; release tool v15; sync into
