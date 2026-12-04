@@ -53,8 +53,21 @@ def _known_techniques() -> set:
     return out
 
 
-def _tech_match(found: set, labelled: list) -> bool:
+def _label_ids(labelled: list) -> list:
+    """REAL-2 S5: revoked ATT&CK label IDs also count as their successor
+    (the product's own revoked-by table, umbra_core.attack_ids)."""
+    from umbra_core.attack_ids import successor
+    out = []
     for lab in labelled:
+        out.append(lab)
+        s = successor(lab)
+        if s:
+            out.append(s)
+    return out
+
+
+def _tech_match(found: set, labelled: list) -> bool:
+    for lab in _label_ids(labelled):
         parent = lab.split(".")[0]
         if lab in found or any(f == parent or f.split(".")[0] == parent for f in found):
             return True

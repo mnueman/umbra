@@ -30,7 +30,7 @@ evidence_ids). The LLM never sees a raw score and never sets one.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 from sklearn.ensemble import IsolationForest
@@ -640,7 +640,11 @@ class DetectorBank:
                 and self._is_first_seen(rec.user_id, "persist_artifact", art)):
             hits.append(("T1036.004", "persistence"))
         argv0 = rec.cmdline.split()[0] if rec.cmdline else ""
-        if argv0 and argv0 != proc and _cmdline_first_seen(rec):
+        # REAL-2 S2: real command lines start with a full or quoted path
+        # (C:\Windows\system32\cmd.exe); compare its FILE NAME with the
+        # process name, case-insensitively; PID-only lines are not commands.
+        a0 = argv0.strip('"').replace("/", "\\").rsplit("\\", 1)[-1].lower()
+        if a0 and not a0.isdigit() and a0 != proc.lower() and a0 + ".exe" != proc.lower()                 and _cmdline_first_seen(rec):
             hits.append(("T1036.011", "exec"))
         return hits
 
@@ -970,11 +974,47 @@ class DetectorBank:
             return out
         return None
 
+    def _view_findings(self, det_id, rec, views, raw, ev_counter) -> list:
+        """REAL-2 S1: a command-line RULE on every (process, command line,
+        kind) view of the day; findings of every view that fires, one per
+        (detector, tactic, technique, sub). Script-text views are not
+        commands: masquerade and obfuscation skip them (S2, S3)."""
+        family, tactic, tech, weight = DETECTORS[det_id]
+        out, seen = [], set()
+        for rv, kind in views:
+            if kind == "script" and det_id in VIEW_PROCESS_ONLY:
+                continue
+            if det_id == "rule_masquerade":
+                fire = bool(self._masquerade_hits(rv))
+            else:
+                fire = bool(RULES[det_id](rv))
+            if not fire:
+                continue
+            rawv = dict(raw)
+            rawv[det_id] = 1.0
+            exp = self._expand_findings(det_id, rv, 1.0, rawv, ev_counter)
+            if exp is None:
+                ev_counter[0] += 1
+                exp = [Finding(detector_id=det_id, family=family, tactic=tactic, technique=tech, pct=1.0,
+                               weight=weight, day=rec.day, user_id=rec.user_id,
+                               evidence_ids=[f"ev_{ev_counter[0]}"], raw=1.0, channel=CHANNEL[det_id])]
+            for f in exp:
+                key = (f.detector_id, f.tactic, f.technique, getattr(f, "sub_technique", None))
+                if key not in seen:
+                    seen.add(key)
+                    out.append(f)
+        return out
+
     def score_day(self, rec: DayRecord, ev_counter: list,
                   multi_raw: float | None = None) -> list[Finding]:
         raw = self._raw_scores(rec, multi_raw=multi_raw)
         findings = []
+        cv = getattr(rec, "cmd_views", ()) or ()
+        views = [(replace(rec, process=p, cmdline=c), kind) for p, c, kind in cv] if cv else []
         for det_id, (family, tactic, tech, weight) in DETECTORS.items():
+            if views and det_id in VIEW_RULES:
+                findings.extend(self._view_findings(det_id, rec, views, raw, ev_counter))
+                continue
             # P-MULTIDAY: stream detectors, emitted by multiday_findings
             # below, never by the per-day scorer.
             if det_id in MULTIDAY_DETECTORS:
@@ -1058,3 +1098,12 @@ class DetectorBank:
             if cur > best:
                 best, start = cur, i - w + 1
         return list(seq[start:start + w + 1])
+
+
+# REAL-2 S1: command-line RULE detectors evaluated on every command view
+# of a day (records built from real events); S2/S3: these two read the
+# COMMAND, so script-block text views are skipped.
+VIEW_RULES = frozenset(d for d, spec in DETECTORS.items()
+                       if spec[0] == "RULE" and (d in RULES or d == "rule_masquerade")
+                       and DETECTOR_ROOT_EVIDENCE.get(d, frozenset()) & {"cmdline", "process"})
+VIEW_PROCESS_ONLY = frozenset({"rule_masquerade", "rule_cmdline_obfuscation"})

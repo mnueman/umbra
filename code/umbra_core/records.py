@@ -114,6 +114,13 @@ class DayRecord:
     # None (the synthetic generator) keeps the v5 shape rule in
     # detectors._cmdline_first_seen.
     cmdline_seen_before: bool | None = None
+    # REAL-2 S1: every distinct (process, command line, kind) of the day,
+    # kind "process" or "script" (PowerShell script text). Built from real
+    # events by umbra_core.assemble; empty for records built directly, which
+    # are scored exactly as before. Command-line RULE detectors run on
+    # every view (detectors.DetectorBank.score_day).
+    cmd_views: tuple = ()
+    cmd_views_dropped: int = 0
 
     def key(self) -> str:
         return f"{self.user_id}:{self.day}"

@@ -129,6 +129,9 @@ def canonical_order(events: list) -> list:
     return sorted(events, key=_canon_key)
 
 
+MAX_CMD_VIEWS = 2000     # REAL-2 S1: distinct commands kept per entity-day (overflow counted)
+
+
 def _pick(values, history: dict, prefer=None) -> str:
     """Notable value: preferred values first, then the one seen on the
     fewest earlier days, then lexicographic."""
@@ -206,6 +209,11 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
         cmd_cands = sorted({e.get("cmd_line", "") for e in procs
                             if e.get("process", "") == process and e.get("cmd_line")})
         cmdline = _pick(cmd_cands, H("cmdline"))
+        # REAL-2 S1: keep every distinct command of the day for the rules
+        views_all = sorted({(e.get("process", ""), e.get("cmd_line", ""),
+                             "script" if e.get("activity") == "script" else "process")
+                            for e in procs if e.get("cmd_line")})
+        cmd_views = tuple(views_all[:MAX_CMD_VIEWS])
         dest_host = _pick([e.get("host", "") for e in logon_ev], H("dest_host"))
         api_name = _pick([e["api_operation"] for e in api], H("api_name"))
         dsts = [e["dst_ip"] for e in net]
@@ -247,6 +255,7 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
             discovery_queries=sum(1 for e in procs if _DISCOVERY.search(e.get("cmd_line", "") or "")),
             categories=list(seqs.get(f"{ent}|{d}", []))[:SEQ_CAP],
             cmdline=cmdline,
+            cmd_views=cmd_views, cmd_views_dropped=max(0, len(views_all) - MAX_CMD_VIEWS),
             user_agent=next((e["user_agent"] for e in es if e.get("user_agent")), ""),
             benign_change=claims.get((ent, day), ""),
             change_ticket=(dest_host, day) in tickets,

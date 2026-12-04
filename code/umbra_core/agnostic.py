@@ -557,6 +557,17 @@ def web_exfil(ev, ctx):
                           sub="T1567"))
     return out
 
+def _never_novel(k: str) -> bool:
+    """REAL-2 S4: infrastructure every host talks to."""
+    if k == "168.63.129.16":
+        return True
+    try:
+        first = int(k.split(".")[0])
+    except ValueError:
+        return k.lower().startswith("ff0")      # IPv6 multicast ff00::/8
+    return 224 <= first <= 239 and k.count(".") == 3
+
+
 @detector("NOVEL_COUNTERPARTY", {0: ()}, "none", "support", "DS0029 / DS0028 (first-seen pairs)",
           "novelty")
 def novel_counterparty(ev, ctx):
@@ -586,6 +597,11 @@ def novel_counterparty(ev, ctx):
     for e in ev:
         k = cp(e)
         if k is None or e["day"] < ctx["first_scored_day"]:
+            continue
+        # REAL-2 S4: "never used before" means nothing for an entity with no
+        # baseline days (a new source, a short capture); multicast and the
+        # Azure wire server (168.63.129.16, every Azure VM) are never novel.
+        if not base[_ent(e)] or _never_novel(k):
             continue
         if k not in base[_ent(e)] and len(fleet[k]) <= 1:
             hit[(_ent(e), e["day"])].add(k)
