@@ -28,8 +28,7 @@ alert layer, a library API, a CLI and an MCP server.
 | Log-source agnostic | 72.7 |
 | **Overall** | **72.7** |
 
-Results hash run 1: f82d5a64... (run 2 and the full suite: see
-HANDOFF-NOTES.md, final entry).
+v1.0 final code: two validations, identical results hash e4317a02a43e7b85c3b38b17c0ccc533450f83013bc252af9c08da4bb0c704f0, overall 72.7, real OpenSSH check included; full suite 1,770 passed, 0 failed.
 
 ## Real public data (the honest part)
 
@@ -38,7 +37,7 @@ HANDOFF-NOTES.md, final entry).
 | OTRF Security-Datasets, 109 Windows attack recordings (dev/test split) | loud attacks, rule content | test technique recall 0.174 -> 0.326 (bar 0.35, missed); off-label findings per recording 5 -> 1 |
 | Splunk attack_data, 120 datasets (never seen before) | loud attacks, new format | nothing parsed until a one-character XML fix; then recall 0.124 (bar 0.30, missed); misses dominated by quiet lateral movement |
 | CTU-13 botnet flows, 5 scenarios | quiet attacks in vague network logs, no history | 0 of 15 infected hosts; peer anomaly finds louder benign hosts |
-| LANL 2015 enterprise authentication + red team | quiet attacks with 58 days of history | PENDING (download in progress) |
+| LANL 2015 enterprise authentication + red team (98M events, 2,098 users, endpoint engine only) | quiet attacks with history | user recall 0.023 dev / 0.018 test (1 of 43, 1 of 55); 0.67 to 0.80 false cases per day; about 0.4 alerts per day; evidence enriched 2x to 8x on red-team users but rarely corroborated |
 | 3 open-source repositories, 60 days each | code review false-alert load | 0.07 to 0.53 alerts per day (bar 1.0, met); every case a benign class (lockfile refreshes, governance files, test fixtures) |
 | SRE, network | | no fitting public labelled dataset (stated, not invented) |
 
