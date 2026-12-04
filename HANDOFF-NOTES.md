@@ -1069,3 +1069,43 @@ Deviations, stated plainly (not written down before the run):
   from the merged run (f82d5a64...) because later changes are in the same
   tree; every scorecard category value is identical to the merged run.
 Per-user details stay local (runs/, not in git).
+
+## REAL-LANL-2 result: P-PIVOT + P-FLEETGRAPH (PREREG-REAL-LANL-2.md, sha256 a1515aac...)
+
+Frozen before test users were scored (commit cea510a), measured once with
+tools/real_lanl.py on the same selection and windows as REAL-LANL-1.
+(The result file's "prereg" string still names LANL-1: the tool's label was
+not updated before the run; the run is the LANL-2 measurement.)
+
+What changed (log-source agnostic: needs only user, source host and
+destination host on authentication events):
+- assemble: fleet-history auth-graph features (start-of-day state, batch ==
+  streaming): pivot_src_new_accounts / pivot_src_accounts (a source host
+  that newly serves many accounts the same day), fleet_new_edges,
+  fleet_rare_dests;
+- five GRAPH detectors, fleet-calibrated (no new threshold): pivot_src_fanout
+  (channel pivot), graph_new_src_hosts, graph_new_dest_hosts,
+  graph_fleet_new_edges, graph_rare_dests;
+- gate: a pivot finding anchors the existing 2-channel rule; pivot cases are
+  exempt from the per-entity case budget (the alert cap still applies);
+- fixes: rarity of an EMPTY value is 0 (34 of 85 dev false cases);
+  own-history novelty needs a baseline history (15 dev false cases).
+
+| | dev users | TEST users | criterion | |
+|---|---|---|---|---|
+| red-team users shown to a human (alert) | 17 / 43 (0.395) | 23 / 55 (0.418) | C1 >= 0.25 | PASS |
+| red-team users with a case | 16 / 43 (0.372) | 22 / 55 (0.400) | C2 >= 0.20 | PASS |
+| red-team user-days with a case | 26 / 81 (0.321) | 34 / 95 (0.358) | reported | |
+| case days on non-red-team users | 1.47 / day | 0.87 / day | C3 <= 2.0 | PASS |
+| alerts, whole selection (2,098 users) | 1.87 / day | | C3 <= 4.0 | PASS |
+| synthetic results hash | e4317a02... (identical) | | C4 identical | PASS |
+
+REAL-LANL-1 on the same users: 1 / 43 dev, 1 / 55 test. The pivot detector
+fired on 26% of dev red-team days and on 3 of 23,483 other dev user-days.
+Stated limit (in the prereg): dev and test users share one red-team
+campaign (same attack machines), so the test number is "same campaign,
+unseen accounts", not "unseen campaign".
+
+Parked, not shipped: Sigma rules on Windows events (local branch
+wip-sigma-windows). Moses: Umbra will never process Windows event logs, so
+Windows benchmarks (OTRF, Splunk) are no longer targets.

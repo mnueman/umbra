@@ -201,7 +201,7 @@ def main(argv: list) -> int:
     det = defaultdict(Counter)
     for f in run.findings:
         det["red" if f.entity.id in red_days else "other"][f.detector_id] += 1
-    res = {"prereg": "PREREG-REAL-LANL-1.md + AMENDMENT + PREREG-P-AUTHGRAPH.md",
+    res = {"prereg": "PREREG-REAL-LANL-1.md + AMENDMENT + PREREG-P-AUTHGRAPH.md + PREREG-REAL-LANL-2.md",
            "events_kept": counts["events"], "records": len(recs), "users_selected": len(users),
            "red_users_total": len(red_users),
            "min_channels_used": api.capability_gate(recs, cfg, TRAIN_DAYS).min_channels,

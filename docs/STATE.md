@@ -38,6 +38,7 @@ v1.0 final code: two validations, identical results hash e4317a02a43e7b85c3b38b1
 | Splunk attack_data, 120 datasets (never seen before) | loud attacks, new format | nothing parsed until a one-character XML fix; then recall 0.124 (bar 0.30, missed); misses dominated by quiet lateral movement |
 | CTU-13 botnet flows, 5 scenarios | quiet attacks in vague network logs, no history | 0 of 15 infected hosts; peer anomaly finds louder benign hosts |
 | LANL 2015 enterprise authentication + red team (98M events, 2,098 users, endpoint engine only) | quiet attacks with history | user recall 0.023 dev / 0.018 test (1 of 43, 1 of 55); 0.67 to 0.80 false cases per day; about 0.4 alerts per day; evidence enriched 2x to 8x on red-team users but rarely corroborated |
+| LANL 2015, REAL-LANL-2 (P-PIVOT + P-FLEETGRAPH, prereg frozen first) | quiet attacks with history | TEST users: 23 / 55 alerted (0.418), 22 / 55 with a case (0.400); 0.87 false case-days per day; 1.87 alerts per day (2,098 users); dev 17 / 43 alerted; synthetic hash unchanged |
 | 3 open-source repositories, 60 days each | code review false-alert load | 0.07 to 0.53 alerts per day (bar 1.0, met); every case a benign class (lockfile refreshes, governance files, test fixtures) |
 | SRE, network | | no fitting public labelled dataset (stated, not invented) |
 

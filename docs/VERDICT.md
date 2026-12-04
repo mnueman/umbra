@@ -58,7 +58,7 @@ no crash.
 
 Real public data: OTRF technique recall 0.326 (test split), Splunk 0.124,
 CTU-13 0 of 15, open-source code review 0.07 to 0.53 alerts per day.
-LANL 2015 (quiet attacks with history): user recall 0.023 (dev users) and 0.018 (test users): 1 of 43 and 1 of 55 red-team users raised a case; false-alert load 0.67 to 0.80 cases per day and about 0.4 alerts per day on 2,098 users; the evidence was there (red-team users trip rare-destination and multi-entity detectors 2x to 8x more often) but rarely in two independent families, so the corroboration gate held it back. Endpoint engine only (98M events), recorded once; see HANDOFF-NOTES.md.
+LANL 2015 (quiet attacks with history, 98M real authentication events, 2,098 users): after P-PIVOT + P-FLEETGRAPH (PREREG-REAL-LANL-2, frozen before scoring), 23 of 55 red-team TEST users (0.418) reached a human in an alert and 22 of 55 had a case (0.400), at 0.87 false case-days per day on test users and 1.87 alerts per day for the whole selection; REAL-LANL-1 on the same users was 1 of 55. Dev users: 17 of 43 alerted. Dev and test share one red-team campaign (stated in the prereg).
 
 Alert load: hard cap 10 per day across all groups, deduplicated incidents,
 digest for the rest (umbra_core/alerting.py).
@@ -71,10 +71,13 @@ apply about 60,000 lines/s.
 
 Stated plainly; each is measured or a known design boundary.
 
-1. Quiet attacks with history (LANL): user recall about 0.02 while the
-   alert load stayed under 1 per day. The engine is tuned for few false
-   alerts and, on this data, misses almost every red-team user.
-2. Real attack data, loud attacks: technique recall 0.326 on held-out OTRF
+1. Quiet attacks with history (LANL): 0.418 of red-team test users reach
+   a human (was 0.018 before REAL-LANL-2); 58% are still missed, mostly
+   accounts the attacker touched once or twice from a machine that did not
+   pivot widely that day. Dev and test share one campaign.
+2. Windows event logs are out of scope for Moses's deployment (never
+   processed there); the Windows benchmarks below are kept for the record
+   only. Real attack data, loud attacks: technique recall 0.326 on held-out OTRF
    Windows recordings (bar 0.35, missed) and 0.124 on 120 Splunk attack
    datasets (bar 0.30, missed). Short captures with no history are the
    worst case for an anomaly engine; misses are dominated by quiet lateral
