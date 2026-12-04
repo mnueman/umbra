@@ -1,0 +1,149 @@
+{
+ "prereg": "PREREG-PLATFORM-P4D.md",
+ "fresh": [
+  {
+   "seed": 20261341,
+   "n": 22,
+   "hits": 22,
+   "recall": 1.0,
+   "cases": 22,
+   "tp": 22,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    4,
+    4
+   ],
+   "missed": []
+  },
+  {
+   "seed": 20261342,
+   "n": 21,
+   "hits": 21,
+   "recall": 1.0,
+   "cases": 21,
+   "tp": 21,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    4,
+    4
+   ],
+   "missed": []
+  },
+  {
+   "seed": 20261343,
+   "n": 23,
+   "hits": 23,
+   "recall": 1.0,
+   "cases": 23,
+   "tp": 23,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    4,
+    4
+   ],
+   "missed": []
+  }
+ ],
+ "regression": [
+  {
+   "seed": 20261311,
+   "n": 18,
+   "hits": 18,
+   "recall": 1.0,
+   "cases": 18,
+   "tp": 18,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    3,
+    3
+   ],
+   "missed": []
+  },
+  {
+   "seed": 20261312,
+   "n": 18,
+   "hits": 18,
+   "recall": 1.0,
+   "cases": 18,
+   "tp": 18,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    3,
+    3
+   ],
+   "missed": []
+  },
+  {
+   "seed": 20261313,
+   "n": 18,
+   "hits": 18,
+   "recall": 1.0,
+   "cases": 18,
+   "tp": 18,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    3,
+    3
+   ],
+   "missed": []
+  },
+  {
+   "seed": 20261331,
+   "n": 21,
+   "hits": 21,
+   "recall": 1.0,
+   "cases": 21,
+   "tp": 21,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    4,
+    4
+   ],
+   "missed": []
+  },
+  {
+   "seed": 20261332,
+   "n": 21,
+   "hits": 21,
+   "recall": 1.0,
+   "cases": 22,
+   "tp": 21,
+   "precision": 0.955,
+   "twin_cases": 0,
+   "trojan": [
+    2,
+    2
+   ],
+   "missed": []
+  },
+  {
+   "seed": 20261333,
+   "n": 21,
+   "hits": 21,
+   "recall": 1.0,
+   "cases": 21,
+   "tp": 21,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "trojan": [
+    4,
+    4
+   ],
+   "missed": []
+  }
+ ],
+ "criteria": {
+  "c1": true,
+  "pooled_recall": 1.0,
+  "trojan_recall": 1.0,
+  "c2": true,
+  "c3_no_regression": true
+ }
+}

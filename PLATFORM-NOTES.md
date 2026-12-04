@@ -257,3 +257,11 @@ zig (no profile) and java / rust where the generator's follow-up call
 bidi-character evidence. Next (to pre-register): bidi control characters
 in source are almost never legitimate (GitHub warns on them), so that
 signal should anchor alone like a committed secret.
+
+P4D (PREREG-PLATFORM-P4D, code pack 0.4.0: Trojan Source anchors alone;
+fresh seeds 20261341-43, zig_authors=5; platform_bench/code_p4d_result.json):
+ALL PASS. Recall 1.0 / 1.0 / 1.0 (Trojan Source 12/12 incl. zig),
+precision 1.0, 0 benign look-alike cases; no regression on 20261311-13 and
+20261331-33 (all recall 1.0 now; precision 1.0 except one seed 0.955, up
+from 0.952). Same caveat as the network pack: a synthetic world I wrote;
+the code group still needs a public real-data benchmark.
