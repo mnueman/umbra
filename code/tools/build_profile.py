@@ -20,7 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # Paths that belong to the platform only (relative to the repo root).
 PLATFORM_ONLY = ("code/umbra_platform/", "code/platform_bench/", "code/tests/test_platform_",
-                 "code/PREREG-PLATFORM-", "code/tools/platform_", "PLATFORM-NOTES.md",
+                 "code/PREREG-PLATFORM-", "code/tools/platform_", "code/tools/real_code_history.py",
+                 "PLATFORM-NOTES.md",
                  "docs/PLATFORM-ARCHITECTURE.md")
 # Never shipped in either profile.
 NEVER = ("handoff/runs/",)
