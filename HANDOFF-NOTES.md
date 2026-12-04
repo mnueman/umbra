@@ -785,3 +785,28 @@ rule_cmdline_obfuscation (13). (4) gaps: T1047, T1562.002, T1033, T1082,
 T1204.002, T1105 and others. The synthetic scorecard (72.7) overstated
 real-world detection; fixes come from dev only, each pre-registered, judged
 once on test.
+
+## REAL-2 (PREREG-REAL-2): real-data fixes, judged once on the TEST recordings
+
+Phase 1 (structural): every command of the day reaches the rules
+(DayRecord.cmd_views; records built directly are scored as before),
+masquerade compares file names (quoted argv0 parsed; a known binary is not
+flagged as another), obfuscation on process command lines only, network
+novelty silent without baseline days and never for multicast / the Azure
+wire server, evaluator maps revoked label IDs to successors. Phase 2
+(content, dev-informed): LOLBin case-insensitive with an argument gate;
+impair-defence variants (wevtutil set-log redirect, Stop-Service
+EventLog, command-line auditing off, MiniNt); T1047 WMI execution;
+T1053.005 schtasks /tr script host or user path.
+Dev: technique recall 0.155 -> 0.224 (phase 1) -> 0.379 -> 0.414.
+TEST (50 recordings, once, code f71323a): technique recall 0.174 -> 0.326:
+criterion 1 (>= 0.35) FAIL, narrowly, recorded not moved. Off-label
+findings median 5 -> 1: criterion 2 PASS (rule_log_clear 11 recordings =
+the dataset author's capture-start log clears; rule_cmdline_obfuscation 8
+= Empire -enc launchers whose labels omit T1027). Criteria 3 (synthetic
+regression) and 4 (suite): see the next entry. Per-recording results stay
+local (never pushed: derived from real attack recordings).
+Next fixes from the dev diagnosis, not yet built: parse service installs
+(7045 / 4697), PowerShell 4103 Payload and 800 text, Sysmon 8 remote
+threads, WMI subscriptions (5861, Sysmon 19-21), parent process; test-set
+gaps point the same way (T1033, T1082, T1204.002, T1055, T1543.003).
