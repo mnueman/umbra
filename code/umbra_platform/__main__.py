@@ -36,6 +36,46 @@ from umbra_core.schemas import canonical_json
 from . import api
 
 
+
+def _read_text(path: str) -> str:
+    """Raw log text: undecodable bytes become U+FFFD (never a crash)."""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
+def _read_jsonl(path: str) -> list:
+    """JSON lines; lines that are not a JSON object are skipped and counted on stderr."""
+    out, bad = [], 0
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            try:
+                v = json.loads(line)
+            except ValueError:
+                bad += 1
+                continue
+            if isinstance(v, dict):
+                out.append(v)
+            else:
+                bad += 1
+    if bad:
+        print(f"{path}: skipped {bad} line(s) that are not JSON objects", file=sys.stderr)
+    return out
+
+
+def _read_json(path: str):
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        try:
+            return json.load(fh)
+        except ValueError as e:
+            raise _UsageError(f"{path}: not valid JSON ({e})") from e
+
+
+class _UsageError(Exception):
+    pass
+
+
 def _onboard(a) -> int:
     """Capability report for one raw source; unknown formats also get a
     proposed mapping (infer.scan) to review before normalising."""
@@ -70,7 +110,7 @@ def _normalise(a) -> int:
     with open(a.source, encoding="utf-8", errors="replace") as fh:
         text = fh.read()
     if a.mapping:
-        with open(a.mapping, encoding="utf-8") as fh:
+        with open(a.mapping, encoding="utf-8", errors="replace") as fh:
             m = json.load(fh)
         res = infer.apply_mapping(text.splitlines(), m, approval=m.get("sha256", ""), year=a.year)
         if res.get("status") == "REFUSED":
@@ -90,6 +130,16 @@ def _normalise(a) -> int:
 
 
 def main(argv=None) -> int:
+    """CLI entry. Bad input files give a one-line error and exit code 2,
+    never a traceback."""
+    try:
+        return _main(argv)
+    except (_UsageError, OSError) as e:
+        print(f"umbra: {e}", file=sys.stderr)
+        return 2
+
+
+def _main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="umbra_platform")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("packs")
@@ -127,8 +177,7 @@ def main(argv=None) -> int:
     if a.cmd == "normalise":
         return _normalise(a)
     if a.cmd == "scan-network":
-        with open(a.source, encoding="utf-8") as fh:
-            m = api.scan_network_source(fh.read(), a.name)
+        m = api.scan_network_source(_read_text(a.source), a.name)
         text = json.dumps(m, indent=1, sort_keys=True)
         if a.out:
             with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
@@ -138,38 +187,29 @@ def main(argv=None) -> int:
         return 0
     events, rows = [], None
     if a.events:
-        with open(a.events, encoding="utf-8") as fh:
-            events = [json.loads(line) for line in fh if line.strip()]
+        events = _read_jsonl(a.events)
     if a.metrics:
-        with open(a.metrics, encoding="utf-8") as fh:
-            rows = [json.loads(line) for line in fh if line.strip()]
+        rows = _read_jsonl(a.metrics)
     changes = langs = sarif = None
     if a.changes:
-        with open(a.changes, encoding="utf-8") as fh:
-            changes = [json.loads(line) for line in fh if line.strip()]
+        changes = _read_jsonl(a.changes)
     if a.languages:
-        with open(a.languages, encoding="utf-8") as fh:
-            langs = json.load(fh)
+        langs = _read_json(a.languages)
     if a.sarif:
-        with open(a.sarif, encoding="utf-8") as fh:
-            sarif = json.load(fh)
+        sarif = _read_json(a.sarif)
     nsrcs, maint = None, ()
     if a.network_source:
         nsrcs = []
         for spec in a.network_source:
             raw, _, mp = spec.partition("=")
-            with open(raw, encoding="utf-8") as fh:
-                text = fh.read()
-            with open(mp, encoding="utf-8") as fh:
-                m = json.load(fh)
+            text = _read_text(raw)
+            m = _read_json(mp)
             nsrcs.append((text, m, m.get("sha256", "")))
     if a.maintenance:
-        with open(a.maintenance, encoding="utf-8") as fh:
-            maint = [tuple(x) for x in json.load(fh)]
+        maint = [tuple(x) for x in _read_json(a.maintenance) if isinstance(x, (list, tuple))]
     regs = {}
     if a.registries:
-        with open(a.registries, encoding="utf-8") as fh:
-            regs = json.load(fh)
+        regs = _read_json(a.registries)
     out = api.run([p.strip() for p in a.pack.split(",") if p.strip()], events, a.base_date, regs,
                   metrics_rows=rows, changes=changes, languages=langs, sarif=sarif,
                   network_sources=nsrcs, maintenance=maint)

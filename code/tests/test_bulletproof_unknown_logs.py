@@ -145,3 +145,21 @@ def test_sarif_parse_never_crashes(blob):
     except ValueError:
         return                    # documented: invalid JSON is refused, not crashed on
     assert isinstance(out, list)
+
+
+def test_platform_run_survives_self_hashed_hostile_mappings():
+    """A mapping whose sha256 matches itself but is missing every field
+    (an integration bug, or a hostile caller) is refused or ignored,
+    never a crash; same for garbage maintenance and events."""
+    from umbra_platform import api as papi
+    from umbra_platform.packs.reliability import intake as RI
+    for m in ({}, {"roles": None}, {"roles": {}, "kinds": None, "container": 7}, {"source": [1]}):
+        m = dict(m)
+        m["sha256"] = RI.mapping_hash(m)
+        papi.run(["security", "reliability"], [{"junk": 1}, "x"], "2026-10-26", {},
+                 metrics_rows=[{"service": "s", "day": 1, "requests": "many"}])
+        for pk, kw in (("reliability", {"reliability_sources": [("a,b\n1,2\n", m, m["sha256"])]}),
+                       ("network", {"network_sources": [("a,b\n1,2\n", m, m["sha256"])],
+                                    "maintenance": [(None,), ("d", "x")]})):
+            with pytest.raises(ValueError, match="refused"):      # a clear refusal, never a crash
+                papi.run([pk], [], "2026-10-26", {}, **kw)

@@ -42,3 +42,28 @@ def test_unknown_format_onboard_mapping_normalise(tmp_path):
     bad = dict(m, roles=dict(m["roles"], src_ip="DstAddr"))       # edited after approval
     mp.write_text(json.dumps(bad), encoding="utf-8")
     assert main(["normalise", "--source", str(raw), "--mapping", str(mp), "--out", str(ev)]) == 2
+
+
+def test_cli_never_tracebacks_on_bad_files(tmp_path):
+    """v1.0: undecodable bytes, missing files and broken JSON give a clean
+    error (exit 2) or a result, never a traceback."""
+    import subprocess
+    import sys
+    from pathlib import Path
+    code = Path(__file__).resolve().parents[1]
+    bad = tmp_path / "bad.log"
+    bad.write_bytes(b"\xff\xfe\x00\xbb garbage \x00" * 50)
+    js = tmp_path / "broken.json"
+    js.write_text("{not json", encoding="utf-8")
+    ev = tmp_path / "ev.jsonl"
+    ev.write_text('{"class_uid": 3002, "day": "2026-12-01", "user": "a"}\nnot json\n[1,2]\n', encoding="utf-8")
+    cmds = [["scan-network", "--source", str(bad), "--name", "b"],
+            ["onboard", "--source", str(bad), "--name", "b"],
+            ["normalise", "--source", str(bad), "--out", str(tmp_path / "o.jsonl")],
+            ["run", "--pack", "security", "--events", str(tmp_path / "missing.jsonl")],
+            ["run", "--pack", "security", "--events", str(ev), "--registries", str(js)],
+            ["run", "--pack", "security", "--events", str(ev)]]
+    for c in cmds:
+        p = subprocess.run([sys.executable, "-m", "umbra_platform", *c], cwd=code, capture_output=True, text=True)
+        assert "Traceback" not in p.stderr, (c, p.stderr[-400:])
+        assert p.returncode in (0, 1, 2), (c, p.returncode)

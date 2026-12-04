@@ -184,6 +184,15 @@ def scan(text: str, source_name: str) -> dict:
     return m
 
 
+def well_formed(m) -> bool:
+    """A mapping must have the shape scan() produces before it is used
+    (v1.0: a self-hashed but malformed mapping is refused, not crashed on)."""
+    return (isinstance(m, dict) and isinstance(m.get("roles"), dict)
+            and all(isinstance(k, str) and isinstance(v, str) for k, v in m["roles"].items())
+            and isinstance(m.get("kinds"), (list, tuple)) and isinstance(m.get("container"), str)
+            and isinstance(m.get("source", ""), str))
+
+
 def mapping_hash(m: dict) -> str:
     body = {k: v for k, v in m.items() if k != "sha256"}
     return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -211,8 +220,10 @@ def apply(sources: list, base_date: str, slos: dict | None = None) -> dict:
     has_events = False
     refused, unparsed, used = [], 0, []
     for text, m, approval in sources:
-        if approval != m.get("sha256") or mapping_hash(m) != m.get("sha256") or m.get("needs_review"):
-            refused.append(m.get("source"))
+        if (not well_formed(m) or approval != m.get("sha256") or mapping_hash(m) != m.get("sha256")
+                or m.get("needs_review") or "time" not in m["roles"].values()
+                or "service" not in m["roles"].values()):
+            refused.append(str(m.get("source")) if isinstance(m, dict) else "?")
             continue
         used.append(m["source"])
         lines = text.splitlines()

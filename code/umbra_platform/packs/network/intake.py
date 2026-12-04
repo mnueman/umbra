@@ -108,8 +108,9 @@ def apply(sources: list, base_date: str) -> dict:
     has_events = False
     refused, unparsed = [], 0
     for text, m, approval in sources:
-        if approval != m.get("sha256") or R.mapping_hash(m) != m.get("sha256") or m.get("needs_review"):
-            refused.append(m.get("source"))
+        if (not R.well_formed(m) or approval != m.get("sha256") or R.mapping_hash(m) != m.get("sha256")
+                or m.get("needs_review")):
+            refused.append(str(m.get("source")) if isinstance(m, dict) else "?")
             continue
         inv = {r: k for k, r in m["roles"].items()}
         has_events = has_events or "event" in m["kinds"]
