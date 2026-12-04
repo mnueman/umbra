@@ -550,6 +550,13 @@ class DetectorBank:
         for det_id, vals in raw.items():
             self.ref[det_id] = np.sort(np.asarray(vals, dtype=float))
         # Multivariate: Isolation Forest on frozen train snapshot, pinned seed.
+        # REAL-1 (first real recording): a source with NO baseline days (a
+        # new source, a short capture) used to crash here (fit on an empty
+        # array). No baseline -> no multivariate model; the per-detector
+        # path and the rule detectors still run (iforest None is handled).
+        if not train:
+            self.iforest, self.iforest_ref = None, np.array([])
+            return self
         X = np.asarray([feature_vector(r) for r in train])
         mu, sd = X.mean(axis=0), X.std(axis=0) + 1e-9
         self._mu, self._sd = mu, sd
