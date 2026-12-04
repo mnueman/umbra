@@ -1,0 +1,288 @@
+"""Log-source agnostic intake for the reliability (SRE) pack
+(PREREG-PLATFORM-P5, P-RELAGN).
+
+Raw lines in any container umbra_core.infer can sniff (JSON, CSV/TSV/PSV,
+key=value, syslog key=value) -> per-service daily rollup rows, the input
+of pack.assemble. Two steps, like infer's onboarding: scan() proposes a
+mapping (field -> SRE role) with its sha256; apply() uses a mapping only
+with that hash as approval, so nothing is guessed silently at run time.
+
+Field roles come from public vocabularies, matched on the normalised key
+(full key and last dotted segment) and confirmed by the value type:
+OpenTelemetry semantic conventions (service.name, http.response.status_code,
+http.server.request.duration), Kubernetes events (involvedObject.name,
+reason, lastTimestamp), Prometheus naming (*_total, *_bytes, *_seconds),
+nginx/Apache access logs (status, request_time, upstream_response_time),
+ECS (service.name, log.level, event.duration).
+
+Record kinds (one line may be several):
+- request:   a status code or log level, no request count -> 1 request,
+             error when status >= 500 or level error/fatal/critical,
+             latency sample when present;
+- aggregate: a request count (+ error count, + p99) -> sums; p99 = max of
+             the reported p99s of the day (a conservative daily p99);
+- gauge:     memory, memory limit, disk free/size, certificate days left ->
+             daily max memory, max limit, min free, max size, min days left;
+- event:     an event reason/message -> OOM kill (oom + restart + crash),
+             crash/back-off (restart + crash), restart/killing (restart),
+             deploy/rollout/scaling (deploy).
+A measurement a source does not carry stays ABSENT in the rows (pack
+v0.2.0 runs no detector on absent inputs). Event counters are 0 on days
+without events only when the source carries events at all.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+from collections import Counter, defaultdict
+from datetime import date
+
+from umbra_core import infer as I
+
+INTAKE_VERSION = "reliability-intake-1.0.0"
+ROLE_MIN_SHARE = 0.80
+
+# normalised key (lowercase alnum) -> role; tried on the full key and on
+# its last dotted segment.
+_LEX = [
+    ("time", r"^(ts|time|timestamp|eventtime|lasttimestamp|firsttimestamp|eventtimestamp|datetime|"
+             r"logtime|at|observedtimestamp|timeunixnano|date)$"),
+    ("service", r"^(service|servicename|svc|app|appname|application|job|container|containername|"
+                r"deployment|workload|component|involvedobjectname|kubernetescontainername|"
+                r"k8scontainername|k8sdeploymentname|serviceid|upstream)$"),
+    ("status", r"^(status|statuscode|httpstatus|httpstatuscode|responsecode|code|"
+               r"httpresponsestatuscode|scstatus)$"),
+    ("level", r"^(level|loglevel|severity|severitytext|lvl|sev)$"),
+    ("latency_ms", r"^(latencyms|durationms|responsetimems|elapsedms|tookms|latency|duration|"
+                   r"responsetime|elapsed|took|rt)$"),
+    ("latency_s", r"^(requesttime|upstreamresponsetime|durationseconds|latencyseconds|"
+                  r"httpserverrequestduration|eventduration)$"),
+    ("requests", r"^(requests|requestcount|reqs|hits|httprequeststotal|requeststotal|httprequests|"
+                 r"count)$"),
+    ("errors", r"^(errors|errorcount|errs|failures|errorstotal|httperrorstotal|http5xx|status5xx|"
+               r"errorrequests)$"),
+    ("p99_ms", r"^(p99|p99ms|latencyp99|latencyp99ms|p99latency|p99latencyms|durationp99ms)$"),
+    ("mem_mb", r"^(memmb|memorymb|rssmb|memmaxmb|memorymaxmb|workingsetmb|memusedmb|memoryrssmb|"
+               r"memoryusagemb|containermemoryworkingsetmb)$"),
+    ("mem_bytes", r"^(membytes|memorybytes|rssbytes|workingsetbytes|containermemoryworkingsetbytes|"
+                  r"memoryusagebytes|processresidentmemorybytes)$"),
+    ("mem_limit_mb", r"^(memlimitmb|memorylimitmb|limitmb|containerspecmemorylimitmb)$"),
+    ("mem_limit_bytes", r"^(memlimitbytes|memorylimitbytes|containerspecmemorylimitbytes)$"),
+    ("disk_free_gb", r"^(diskfreegb|freegb|diskavailablegb|availgb|fsavailgb|fsavailablegb|"
+                     r"nodefilesystemavailgb)$"),
+    ("disk_free_bytes", r"^(diskfreebytes|fsavailbytes|nodefilesystemavailbytes|availbytes)$"),
+    ("disk_size_gb", r"^(disksizegb|disktotalgb|sizegb|fssizegb|totalgb|nodefilesystemsizegb)$"),
+    ("disk_size_bytes", r"^(disksizebytes|fssizebytes|nodefilesystemsizebytes)$"),
+    ("cert_days_left", r"^(certdaysleft|certdays|daysleft|daystoexpiry|certexpirydays|daysuntilexpiry|"
+                       r"sslcertdaysleft|probesslearliestcertexpirydays)$"),
+    ("reason", r"^(reason|eventreason|message|msg|event|eventtype|action|note)$"),
+]
+_LEX = [(r, re.compile(x)) for r, x in _LEX]
+_NUMERIC = ("int", "float")
+_ROLE_TYPES = {
+    "time": ("iso_ts", "epoch_s", "epoch_ms", "syslog_ts"), "service": ("word", "fqdn"), "status": ("http_status",),
+    "level": ("word",), "latency_ms": _NUMERIC, "latency_s": _NUMERIC, "requests": ("count",),
+    "errors": ("count",), "p99_ms": _NUMERIC, "mem_mb": _NUMERIC, "mem_bytes": _NUMERIC,
+    "mem_limit_mb": _NUMERIC, "mem_limit_bytes": _NUMERIC, "disk_free_gb": _NUMERIC,
+    "disk_free_bytes": _NUMERIC, "disk_size_gb": _NUMERIC, "disk_size_bytes": _NUMERIC,
+    "cert_days_left": ("int",), "reason": ("word", "free", "dotted_action"),
+}
+_ERR_LEVEL = re.compile(r"(?i)^(error|err|fatal|critical|crit|emerg|alert)$")
+EVENT_RULES = (            # first match wins, evaluated on the reason text
+    ("oom", re.compile(r"(?i)(oom.?kill|oomkilled|out of memory)")),
+    ("crash", re.compile(r"(?i)(crashloop|back.?off|crash|exit(ed)? (code|status) [1-9]|error exit|"
+                         r"terminated.*error|failed container)")),
+    ("deploy", re.compile(r"(?i)(scalingreplicaset|rollout|deploy|release|upgrade)")),
+    ("restart", re.compile(r"(?i)(restart|killing|started container|pulled|recreat)")),
+)
+
+
+def _keys(k: str) -> tuple:
+    full = re.sub(r"[^a-z0-9]", "", k.lower())
+    last = re.sub(r"[^a-z0-9]", "", k.lower().split(".")[-1])
+    return full, last
+
+
+def _role_of_key(k: str) -> list:
+    full, last = _keys(k)
+    return [r for r, rx in _LEX if rx.match(full) or rx.match(last)]
+
+
+def _typed(v: str) -> set:
+    t = I.value_types(v)
+    if " " in v.strip():
+        t.add("free")
+    return t
+
+
+def _sniff(lines: list) -> dict:
+    """infer.sniff, plus one fallback infer does not have: a small
+    delimited file (fewer than 3 delimiters per line, e.g. time,app,reason)
+    whose every sampled line has the same number (>= 1) of one delimiter is
+    CSV/TSV/PSV with the first line as header when it is not numeric."""
+    sn = I.sniff(lines)
+    if sn.get("container") not in (None, "unknown", "freetext"):
+        return sn
+    sample = [ln.strip() for ln in lines if ln.strip()][:500]
+    for d, name in ((",", "csv"), ("	", "tsv"), ("|", "psv")):
+        counts = {ln.count(d) for ln in sample}
+        if sample and len(counts) == 1 and min(counts) >= 1:
+            first = I._split(sample[0], d)
+            hdr = first if not any(I.value_types(c) & {"int", "float", "iso_ts"} for c in first) else None
+            return {"container": name, "delimiter": d, "header": hdr}
+    return sn
+
+
+def scan(text: str, source_name: str) -> dict:
+    """Propose a field -> role mapping for one source (deterministic)."""
+    lines = text.splitlines()
+    sn = _sniff(lines)
+    recs = I.records(lines, sn)
+    share = defaultdict(Counter)
+    nonempty = Counter()
+    for _n, r in recs[:I.SAMPLE_MAX]:
+        for k, v in r.items():
+            if k.startswith("_") or v is None or str(v).strip() == "":
+                continue
+            nonempty[k] += 1
+            for t in _typed(str(v)):
+                share[k][t] += 1
+    roles, taken = {}, set()
+    for k in sorted(nonempty):
+        for role in _role_of_key(k):
+            if role in taken:
+                continue
+            ok = sum(share[k][t] for t in _ROLE_TYPES[role] if t in share[k])
+            if ok and max(share[k][t] for t in _ROLE_TYPES[role] if t in share[k]) >= ROLE_MIN_SHARE * nonempty[k]:
+                roles[k] = role
+                taken.add(role)
+                break
+    kinds = []
+    rs = set(roles.values())
+    if "requests" in rs:
+        kinds.append("aggregate")
+    elif rs & {"status", "level"}:
+        kinds.append("request")
+    if rs & {"mem_mb", "mem_bytes", "mem_limit_mb", "mem_limit_bytes", "disk_free_gb", "disk_free_bytes",
+             "disk_size_gb", "disk_size_bytes", "cert_days_left"}:
+        kinds.append("gauge")
+    if "reason" in rs and "requests" not in rs:
+        kinds.append("event")
+    missing = [x for x in ("time", "service") if x not in rs]
+    m = {"intake_version": INTAKE_VERSION, "source": source_name, "container": sn["container"],
+         "delimiter": sn.get("delimiter"), "header": sn.get("header"),
+         "roles": dict(sorted(roles.items())), "kinds": kinds,
+         "needs_review": bool(missing) or not kinds, "missing": missing}
+    m["sha256"] = mapping_hash(m)
+    return m
+
+
+def mapping_hash(m: dict) -> str:
+    body = {k: v for k, v in m.items() if k != "sha256"}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def _num(v):
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def _p99(samples: list) -> float:
+    s = sorted(samples)
+    return s[max(0, math.ceil(0.99 * len(s)) - 1)]        # nearest rank
+
+
+def apply(sources: list, base_date: str, slos: dict | None = None) -> dict:
+    """sources: [(text, mapping, approval)] -> {"rows", "status", "refused",
+    "unparsed"}. A mapping is used only when approval == its sha256 and the
+    mapping is unedited; otherwise that source is refused (counted)."""
+    b0 = date.fromisoformat(base_date)
+    acc = defaultdict(lambda: defaultdict(list))
+    has_events = False
+    refused, unparsed, used = [], 0, []
+    for text, m, approval in sources:
+        if approval != m.get("sha256") or mapping_hash(m) != m.get("sha256") or m.get("needs_review"):
+            refused.append(m.get("source"))
+            continue
+        used.append(m["source"])
+        lines = text.splitlines()
+        sn = {"container": m["container"], "delimiter": m.get("delimiter"), "header": m.get("header")}
+        inv = {r: k for k, r in m["roles"].items()}
+        has_events = has_events or "event" in m["kinds"]
+        for _n, r in I.records(lines, sn):
+            ts = I._ts(r.get(inv["time"], ""), b0.year) if r else None
+            svc = str(r.get(inv["service"], "")).strip() if r else ""
+            if ts is None or not svc:
+                unparsed += 1
+                continue
+            day = (date.fromisoformat(ts[0]) - b0).days
+            a = acc[(svc, day)]
+
+            def g(role):
+                return r.get(inv[role]) if role in inv else None
+            if "aggregate" in m["kinds"]:
+                a["requests"].append(int(_num(g("requests")) or 0))
+                if "errors" in inv:
+                    a["errors"].append(int(_num(g("errors")) or 0))
+                if "p99_ms" in inv and _num(g("p99_ms")) is not None:
+                    a["p99_rep"].append(_num(g("p99_ms")))
+            elif "request" in m["kinds"]:
+                st, lv = _num(g("status")), g("level")
+                a["requests"].append(1)
+                a["errors"].append(int((st is not None and st >= 500) or bool(lv and _ERR_LEVEL.match(str(lv)))))
+                lat = _num(g("latency_ms"))
+                if lat is None and _num(g("latency_s")) is not None:
+                    lat = _num(g("latency_s")) * 1000.0
+                if lat is not None:
+                    a["lat"].append(lat)
+            if "gauge" in m["kinds"]:
+                for role, key, scale in (("mem_mb", "mem", 1.0), ("mem_bytes", "mem", 1 / 2 ** 20),
+                                         ("mem_limit_mb", "lim", 1.0), ("mem_limit_bytes", "lim", 1 / 2 ** 20),
+                                         ("disk_free_gb", "free", 1.0), ("disk_free_bytes", "free", 1 / 2 ** 30),
+                                         ("disk_size_gb", "size", 1.0), ("disk_size_bytes", "size", 1 / 2 ** 30),
+                                         ("cert_days_left", "cert", 1.0)):
+                    x = _num(g(role))
+                    if x is not None:
+                        a[key].append(x * scale)
+            if "event" in m["kinds"]:
+                txt = str(g("reason") or "")
+                for kind, rx in EVENT_RULES:
+                    if rx.search(txt):
+                        a["ev_" + kind].append(1)
+                        break
+    rows = []
+    for (svc, day) in sorted(acc):
+        a = acc[(svc, day)]
+        row = {"service": svc, "day": day}
+        if a["requests"]:
+            row["requests"] = sum(a["requests"])
+            if a["errors"]:
+                row["errors"] = sum(a["errors"])
+        if a["p99_rep"]:
+            row["p99_ms"] = max(a["p99_rep"])
+        elif a["lat"]:
+            row["p99_ms"] = round(_p99(a["lat"]), 3)
+        if a["mem"]:
+            row["mem_max_mb"] = round(max(a["mem"]), 3)
+        if a["lim"]:
+            row["mem_limit_mb"] = round(max(a["lim"]), 3)
+        if a["free"]:
+            row["disk_free_gb"] = round(min(a["free"]), 4)
+        if a["size"]:
+            row["disk_size_gb"] = max(a["size"])
+        if a["cert"]:
+            row["cert_days_left"] = int(min(a["cert"]))
+        if has_events:
+            oom, crash, rst, dep = (len(a["ev_oom"]), len(a["ev_crash"]), len(a["ev_restart"]), len(a["ev_deploy"]))
+            row.update({"oom_kills": oom, "crash_restarts": oom + crash, "restarts": oom + crash + rst,
+                        "deploys": dep})
+        if slos and svc in slos:
+            row["slo"] = slos[svc]
+        rows.append(row)
+    return {"intake_version": INTAKE_VERSION, "rows": rows, "sources_used": used, "refused": refused,
+            "unparsed": unparsed, "status": "OK" if not refused else "PARTIAL"}

@@ -1,0 +1,559 @@
+{
+ "prereg": "PREREG-PLATFORM-P5.md",
+ "intake_version": "reliability-intake-1.0.0",
+ "seeds": [
+  {
+   "seed": 20261233,
+   "layouts": {
+    "json": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.0
+    },
+    "csv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 3.9
+    },
+    "kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 4.9
+    },
+    "syslog_kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.1
+    }
+   }
+  },
+  {
+   "seed": 20261234,
+   "layouts": {
+    "json": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.0
+    },
+    "csv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 3.9
+    },
+    "kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 4.9
+    },
+    "syslog_kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.1
+    }
+   }
+  },
+  {
+   "seed": 20261235,
+   "layouts": {
+    "json": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.0
+    },
+    "csv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 3.9
+    },
+    "kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 4.8
+    },
+    "syslog_kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.1
+    }
+   }
+  },
+  {
+   "seed": 20261248,
+   "layouts": {
+    "json": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.0
+    },
+    "csv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 4.0
+    },
+    "kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 4.9
+    },
+    "syslog_kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.1
+    }
+   }
+  },
+  {
+   "seed": 20261249,
+   "layouts": {
+    "json": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.0
+    },
+    "csv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 3.9
+    },
+    "kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 4.9
+    },
+    "syslog_kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [],
+     "seconds": 5.1
+    }
+   }
+  },
+  {
+   "seed": 20261250,
+   "layouts": {
+    "json": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [
+      [
+       "svc:svc-07",
+       34
+      ],
+      [
+       "svc:svc-07",
+       37
+      ]
+     ],
+     "seconds": 5.0
+    },
+    "csv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [
+      [
+       "svc:svc-07",
+       34
+      ],
+      [
+       "svc:svc-07",
+       37
+      ]
+     ],
+     "seconds": 3.9
+    },
+    "kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [
+      [
+       "svc:svc-07",
+       34
+      ],
+      [
+       "svc:svc-07",
+       37
+      ]
+     ],
+     "seconds": 4.8
+    },
+    "syslog_kv": {
+     "mappings_auto": true,
+     "refused": [],
+     "unparsed": 0,
+     "rows": 2400,
+     "field_mismatches": 0,
+     "first_mismatches": [],
+     "cases_identical": true,
+     "watchlist_identical": true,
+     "deterministic": true,
+     "traffic_only_cases": 6,
+     "traffic_only_detectors": [
+      "R_BURN",
+      "R_ERR",
+      "R_LAT"
+     ],
+     "traffic_only_forbidden_fired": [],
+     "traffic_only_cases_not_in_full": [
+      [
+       "svc:svc-07",
+       34
+      ],
+      [
+       "svc:svc-07",
+       37
+      ]
+     ],
+     "seconds": 5.1
+    }
+   }
+  }
+ ],
+ "criteria": {
+  "c1_parity": true,
+  "c2_no_hand_mapping": true,
+  "c3_missing_fields_safe": false,
+  "c5_deterministic": true
+ },
+ "note": "criterion 4 (v0.2.0 == v0.1.5 on full rows) measured separately: identical on all 6 seeds"
+}

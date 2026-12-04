@@ -158,3 +158,32 @@ CURRENT RELIABILITY PACK = v0.1.5. Seeds read so far: 20261220-35; use
 20261236+ for any future judgement.
 Caveat (unchanged): world and detectors share an author; the real test is
 a replay of real postmortems (never in this public repo).
+
+## P5 / P-RELAGN: the SRE pack is log-source agnostic (PREREG-PLATFORM-P5)
+
+New: umbra_platform/packs/reliability/intake.py (scan -> mapping with
+sha256, apply only with that hash; any container infer sniffs plus a small
+delimited-file fallback; SRE vocabulary from OpenTelemetry, Kubernetes
+events, Prometheus, nginx/ECS), pack 0.2.0 (absent measurements stay
+absent). Bench: platform_bench/reliability_render.py renders the world as
+raw logs in 4 layouts (json, csv, kv with Prometheus byte units,
+syslog_kv), metrics + orchestrator events. Result:
+platform_bench/relagn_result.json.
+
+1. Parity: PASS. 6 seeds (3 read, 3 fresh 20261248-50) x 4 layouts: every
+   field the pack reads reproduced, cases and watchlist identical.
+2. No hand mapping: PASS (all 8 source kinds map automatically).
+3. Missing fields: FAIL AS WRITTEN. The safety part holds everywhere: in 24
+   traffic-only runs, R_CERT, R_DISK_*, R_MEM_LEAK, R_OOM, R_RESTARTS never
+   fired. But on fresh seed 20261250 the traffic-only run raised svc-07 on
+   days 34 and 37 while the full run raised it on days 33 and 36: the same
+   labelled slow_burn incident (days 33-36), surfaced on different days
+   because without deploy events corroboration lands differently. Not
+   false alarms, but the criterion required the same day; recorded, not
+   redefined.
+4. 0.2.0 == 0.1.5 on full rows: PASS (6 seeds, byte-identical).
+5. Determinism: PASS; tests/test_platform_relagn.py (4 tests).
+Found and fixed on the way (before measuring): without certificate or disk
+data, R_CERT and R_DISK_FORECAST read 0 and would have fired on every
+service; infer's sniffer misses a 3-column CSV (intake fallback added;
+infer itself unchanged so the security hash is untouched).
