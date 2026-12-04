@@ -1168,3 +1168,16 @@ every existing record unchanged) the gain disappears: 17 / 43 at 2.90 / day.
 Process events did not improve LANL detection; test users were NOT spent on
 it. Lead for later: process names almost no other account runs (6.8x lift
 on dev) as a fleet feature.
+
+### REAL-K8S-2 (PREREG-REAL-K8S-2.md, frozen before the logs existed): ALL PASS
+Fresh k3s cluster, seed 77, attacks in rounds 31 and 40, measured once from
+commit 112f12f (clean export). 10,457 audit events, 25 identities, 0
+unparsed. K1 attacker alerted on both attack days; K2 4 of 5 techniques on
+each day (T1552.007 secrets listing, T1609 exec, T1528 token minting,
+T1098.006 cluster-admin binding); K3 0 false cases and 0 false alert days
+on the 24 other identities; K4 0 unparsed. Missed: T1611 privileged hostPath
+pod, invisible at the Metadata audit level (as predicted). Operational
+advice for Moses: log pods (create) at Request level in the audit policy so
+the pod spec (privileged, hostPath, hostNetwork) is visible.
+Limits: one lab cluster, compressed time (one round = one day), attacks
+written by the same author as the rules.
