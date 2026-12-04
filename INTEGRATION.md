@@ -465,6 +465,45 @@ Heritrix logs at all (the format has no method or request size).
 Records: code/tools/crawl_bench_trial1_result.json (before),
 code/tools/crawl_bench_result.json (after).
 
+## 5g. The alert economy: what reaches a human (umbra_core/alerting.py)
+
+Engines produce cases; a human should see INCIDENTS. Every `detect_*`
+call returns `RunOutputV1.incidents` (schema 1.2.0, IncidentV1), built by
+`umbra_core.alerting.build_incidents` over all cases of the run, any
+engine and any platform pack. Route `status == "alert"` incidents (and
+their `escalation_days`) to the analyst queue; everything else is kept for
+audit and never pages anyone.
+
+- Deduplication: cases on the same normalised entity within 7 days are one
+  incident, across engines and days ("host:WS-01" and "ws-01" are one
+  entity). Incidents on >= 3 entities with the IDENTICAL technique pattern
+  starting within a day are one campaign.
+- One global daily cap: at most 10 alert events per day (initial alerts
+  plus escalations) for everything without a code verdict "malicious",
+  ranked by severity then risk; unserved items wait 2 days then expire
+  (status "expired", counted). Incidents whose every case is
+  benign_explained by a verified registry are "explained", no budget.
+- Escalation: an alerted incident re-alerts only when new cases bring a
+  technique, an entity or a higher severity the analyst has not seen, or
+  an entity returns after a quiet day. Plain repeats are absorbed.
+- Code-confirmed attacks are never dropped by the cap: an incident holding
+  a deterministic "malicious" verdict is served over the cap (counted in
+  `over_cap`). The LLM never sets this.
+- Analyst feedback (an explicit input, never learned silently): pass
+  `suppressions=alerting.suppressions_from(dispositions, incidents, cases,
+  findings)` and `demoted_detectors=alerting.demoted_detectors(...)` to
+  `detect_events`. A benign disposition suppresses later cases on that
+  entity ONLY if techniques, detectors, risk and severity are all within
+  what the analyst saw (30 days). Suppressed and demoted cases stay in the
+  output with their status.
+- Wire `Disposition(incident_id, "benign" | "malicious", day)` from your
+  case tool. Constants are module-level in alerting.py, versioned by
+  ALERTING_VERSION and pinned in `manifest.prompt_versions["alerting"]`.
+
+Measured (synthetic worlds, tools/alert_economy_eval.py, PREREG-v14-
+ADDENDUM-16 to 20): see HANDOFF-NOTES.md, P-ALERTECON, for every version's
+numbers including the four that failed and why.
+
 ## 6. Configuration
 
 `umbra_core/config.py` holds every threshold as a frozen, commented
