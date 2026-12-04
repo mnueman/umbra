@@ -20,6 +20,19 @@ from approval-gated playbooks. It executes nothing by itself. `umbra_val`
 is the synthetic test harness that measured everything in this document;
 you do not deploy it, but you should keep running it in CI.
 
+### Naming note: every engine is log-source agnostic
+
+All three security engines (and the platform's reliability pack) read the
+SAME normalised OCSF event stream, whatever the source (Okta, CloudTrail,
+Windows, Linux auth, Zeek, Kubernetes audit, CEF/LEEF, or an unknown
+format onboarded by umbra_core.infer). Each turns on only the detectors the
+source's fields support. They differ in WHAT they analyse, not which logs
+they accept: `endpoint` = per-account / per-host daily behaviour against
+its own history and peers; `perimeter` = the network edge per external
+network, domain and sender; `agnostic` = event-level detectors that need no
+per-entity daily profile (the name is historical: read it as "event-level";
+it does not mean the other engines are source specific).
+
 ## 1. Quick start
 
 ```python
