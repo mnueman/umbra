@@ -1,0 +1,84 @@
+"""PREREG-REAL-3 judge: Splunk attack_data (Apache-2.0), fetched by the
+pre-registered rule: every dataset (YAML under datasets/attack_techniques)
+listing a Windows Sysmon or Security source file of at most 50 MB, up to
+120 datasets in path order. Files are Git LFS objects: the pointer gives
+the size; the content comes from media.githubusercontent.com. Data stays
+OUT of git; code/realdata/splunk_manifest.json pins URL, sha256, size.
+
+    python code/tools/real_splunk.py fetch <tree_list.txt> <data_dir>
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "realdata" / "splunk_manifest.json"
+RAW = "https://raw.githubusercontent.com/splunk/attack_data/master/"
+MEDIA = "https://media.githubusercontent.com/media/splunk/attack_data/master/"
+MAX_BYTES, MAX_DATASETS = 50 * 1024 * 1024, 120
+WIN_SOURCE = re.compile(r"(?i)xmlwineventlog:(microsoft-windows-sysmon/operational|security)\b|wineventlog:security")
+
+
+def _get(url: str, tries: int = 3) -> bytes:
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return r.read()
+        except OSError:
+            time.sleep(2 * (k + 1))
+    raise OSError(f"failed: {url}")
+
+
+def parse_yml(text: str) -> dict:
+    techs = re.findall(r"(?m)^\s*-\s*(T\d{4}(?:\.\d{3})?)\s*$", text.split("datasets:")[0])
+    ds = []
+    for m in re.finditer(r"-\s*name:\s*(\S+)\s*\n\s*path:\s*(\S+)\s*\n\s*sourcetype:\s*([^\n]+)\n\s*source:\s*([^\n]+)", text):
+        ds.append({"name": m.group(1), "path": m.group(2).lstrip("/"), "sourcetype": m.group(3).strip(),
+                   "source": m.group(4).strip()})
+    return {"techniques": techs, "datasets": ds}
+
+
+def fetch(tree: Path, data_dir: Path) -> None:
+    ymls = sorted(p for p in tree.read_text(encoding="utf-8").split() if p.startswith("datasets/attack_techniques/")
+                  and p.endswith(".yml"))
+    data_dir.mkdir(parents=True, exist_ok=True)
+    picked = {}
+    for y in ymls:
+        if len(picked) >= MAX_DATASETS:
+            break
+        meta = parse_yml(_get(RAW + y).decode("utf-8", "replace"))
+        files = []
+        for d in meta["datasets"]:
+            if not WIN_SOURCE.search(d["source"]) or not d["path"].endswith(".log"):
+                continue
+            ptr = _get(RAW + d["path"]).decode("utf-8", "replace")
+            size = re.search(r"(?m)^size (\d+)$", ptr)
+            n = int(size.group(1)) if size else len(ptr.encode())
+            if n <= MAX_BYTES:
+                files.append({"path": d["path"], "bytes": n, "source": d["source"]})
+        if files and meta["techniques"]:
+            picked[y] = {"techniques": meta["techniques"], "files": files}
+    for y, rec in picked.items():
+        for f in rec["files"]:
+            dest = data_dir / f["path"].replace("/", "__")
+            if not dest.exists():
+                dest.write_bytes(_get(MEDIA + f["path"]))
+            f["sha256"] = hashlib.sha256(dest.read_bytes()).hexdigest()
+            f["local"] = dest.name
+    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST.write_text(json.dumps({"source": "https://github.com/splunk/attack_data (Apache-2.0)",
+                                    "prereg": "PREREG-REAL-3.md", "datasets": picked}, indent=1) + "\n",
+                        encoding="utf-8", newline="\n")
+    print({"datasets": len(picked), "files": sum(len(r["files"]) for r in picked.values()),
+           "bytes": sum(f["bytes"] for r in picked.values() for f in r["files"])})
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "fetch":
+        fetch(Path(sys.argv[2]), Path(sys.argv[3]))
