@@ -22,6 +22,46 @@ that way in everything you write.
 
 ---------------------------------------------------------------------------
 
+## LATEST (Dec 4 2026 UTC, late session): read this before section 0
+
+Sections 0 to 11 describe the state at the first hand-off. Since then
+(newest first; every item is pushed to GitHub):
+
+1. **Alert economy (branch `alert-economy`, from `tool-v15`)**. Moses: "we
+   ABSOLUTELY remove FALSE POSITIVE ... implement some sort of
+   deduplication ... It cant produce hundreds of alerts a day. Nobody is
+   there to triage them." Built `code/umbra_core/alerting.py`: every case
+   from every engine/pack becomes an IncidentV1 (schema 1.2.0,
+   `RunOutputV1.incidents`): same-entity grouping (7-day window),
+   campaigns (identical technique pattern on >= 3 entities), ONE global
+   daily cap of 10 with a 2-day queue, escalations (re-alert only on new
+   technique / new entity / higher severity / return after a quiet day),
+   suppression from analyst benign dispositions (only what the analyst
+   saw: same entity, techniques, detectors, no higher risk/severity),
+   detector demotion. Agnostic engine got a daily budget of 25.
+   Measured with `code/tools/alert_economy_eval.py` (endpoint, perimeter,
+   crawler, reliability worlds, held-out seeds, combined pool). Ledger:
+   PREREG-v14-ADDENDUM-16 (v1.0.0 FAIL: dedup without escalation hid
+   attacks, strict retention 0.118), 17 (v1.1.0 FAIL: campaign over-merge),
+   18 (v1.2.0 FAIL: feedback suppressed 3 attack cases), 19 (v1.3.0 FAIL
+   only on crawler/combined retention), 20 (v1.4.0: recurrence escalation,
+   code-verdict malicious served over the cap and counted; criterion 1
+   restated, said plainly). Result files `code/tools/alert_economy_v1x0_result.json`.
+   Status of v1.4.0: see the newest commit on `alert-economy`.
+2. **P-DEPTH6 Credential Access depth (branch `tool-v15`)**, PREREG-v14-
+   ADDENDUM-21: 30 subs, 78 variants, 44 twins, rule_credaccess_cmd;
+   T1557/T1056 credited from Collection (no double counting). Content
+   contract tests pass (483). Validation runs + suite: see newest commit.
+3. **P-EFFCPU (branch `tool-v15`)**, ADDENDUM-15: Efficiency scored from CPU
+   time; ALL PASS (hash ead365d0 unchanged idle and loaded, Efficiency
+   94.6 vs 90.0, 1316 tests green under load). `code/tools/effcpu_result.json`.
+
+Still to do on the security side, in order: finish alert economy, then
+merge `alert-economy` into `tool-v15`; coverage (weakest scorecard
+category); agnostic precision; single-signal attacks; port endpoint and
+agnostic engines onto the platform core; release tool v15; sync into
+`platform`; then platform P3 (minute fast path), P4 (network, config packs).
+
 ## 0. Thirty-second summary
 
 - There are TWO deliverables (Moses decided this on Dec 4 2026):
