@@ -1024,3 +1024,8 @@ findings by running them:
    _safe_raw hid detector errors: all now counted in manifest notes.
 Minor: float class_uid, CLI maintenance drops, a later W3C #Fields
 directive: fixed. Regression tests added for each. 876 related tests green.
+- P-SRCNOVEL criterion 2, unloaded (gate validation, two runs, identical
+  results hash e4317a02..., real OpenSSH check included): overall 72.7, the
+  same as before the change (merged baseline 72.7); every quality category
+  unchanged; efficiency 83.6 (5.98 s vs 5.85 s per 10k events, noise).
+  PASS. Criterion 3 (full suite): gate evidence suite.json.
