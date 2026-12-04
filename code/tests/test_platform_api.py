@@ -96,3 +96,23 @@ def test_cli_runs_the_reliability_pack(tmp_path, rel_rows):
                 "--out", str(o)]) == 0
     data = json.loads(o.read_text(encoding="utf-8"))
     assert data["manifest"]["engines_run"] == ["reliability"] and len(data["cases"]) == 14
+
+
+def test_one_alert_economy_across_packs():
+    """P-ALERTECON on the platform: incidents are built once over every
+    pack's cases (one global cap); security-only equals the tool's own."""
+    from umbra_core import alerting
+    from umbra_core import api as tool_api
+    from umbra_platform import api as P
+    from platform_bench.reliability_world import generate
+    rows, _labels, _tw = generate(20261233)
+    rel = P.run(["reliability"], [], "2026-11-02", metrics_rows=rows)
+    assert rel.incidents and {c for i in rel.incidents for c in i.case_ids} == {c.case_id for c in rel.cases}
+    assert rel.manifest.prompt_versions["alerting"] == alerting.ALERTING_VERSION
+    assert alerting.alert_summary(rel.incidents)["max_non_malicious_per_day"] <= alerting.DAILY_ALERT_BUDGET
+    again = P.run(["reliability"], [], "2026-11-02", metrics_rows=rows)
+    assert again.incidents == rel.incidents and again.manifest.output_sha256 == rel.manifest.output_sha256
+    ev = []
+    sec = P.run(["security"], ev, "2026-11-02")
+    tool = tool_api.detect_events(ev, "2026-11-02", {})
+    assert sec.incidents == tool.incidents and sec.manifest.output_sha256 == tool.manifest.output_sha256

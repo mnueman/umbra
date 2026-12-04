@@ -191,12 +191,19 @@ def _perimeter_output(events, base_date: str, inputs, cfg: Config) -> RunOutputV
 def run(packs: Iterable[str], events: list, base_date: str, registries: dict | None = None, *,
         context=None, claims: dict | None = None, health: dict | None = None, cfg: Config = DEFAULT,
         confirmed_bad: frozenset = frozenset(), llm=None, perimeter=None,
-        perimeter_events=None, metrics_rows: list | None = None) -> RunOutputV1:
+        perimeter_events=None, metrics_rows: list | None = None,
+        suppressions=(), demoted_detectors: frozenset = frozenset()) -> RunOutputV1:
     """Run the named packs on one input. "security" = the endpoint and
     agnostic engines on events, plus the perimeter part (on the platform
     core) when PerimeterInputs are given. "reliability" = the SRE pack on
     metrics_rows (required for it). Both: security first, then reliability,
-    as one run. Unknown pack names raise."""
+    as one run. Unknown pack names raise.
+
+    Every run ends in ONE alert economy over all packs' cases
+    (umbra_core.alerting via tool_api.with_incidents): deduplicated
+    incidents, one global daily cap shared by security and reliability,
+    escalations, and the analyst-feedback inputs suppressions /
+    demoted_detectors (INTEGRATION.md 5g)."""
     packs = list(dict.fromkeys(packs))
     known = {x["id"] for x in list_packs()}
     unknown = [p for p in packs if p not in known]
@@ -207,11 +214,14 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
         if metrics_rows is None:
             raise ValueError("the reliability pack needs metrics_rows (daily per-service rollups)")
         rel = _reliability_output(metrics_rows, base_date, cfg)
-        if "security" not in packs:
-            return rel
-    out = _security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
-                    perimeter, perimeter_events)
-    return out if rel is None else _merge(out, rel)
+    if "security" in packs:
+        out = _security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
+                        perimeter, perimeter_events)
+        out = out if rel is None else _merge(out, rel)
+    else:
+        out = rel
+    return tool_api.with_incidents(out, base_date, suppressions=suppressions,
+                                   demoted_detectors=demoted_detectors)
 
 
 def _security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
