@@ -60,6 +60,28 @@ Real public data: OTRF technique recall 0.326 (test split), Splunk 0.124,
 CTU-13 0 of 15, open-source code review 0.07 to 0.53 alerts per day.
 LANL 2015 (quiet attacks with history, 98M real authentication events, 2,098 users): after P-PIVOT + P-FLEETGRAPH (PREREG-REAL-LANL-2, frozen before scoring), 23 of 55 red-team TEST users (0.418) reached a human in an alert and 22 of 55 had a case (0.400), at 0.87 false case-days per day on test users and 1.87 alerts per day for the whole selection; REAL-LANL-1 on the same users was 1 of 55. Dev users: 17 of 43 alerted. Dev and test share one red-team campaign (stated in the prereg).
 
+Moses's own source types (Dec 4; he never processes Windows event logs):
+- Identity / authentication (LANL, above): 0.418 of red-team test users
+  alerted.
+- Kubernetes audit (real kube-apiserver in a k3s lab, Metadata level,
+  PREREG-REAL-K8S-1 and -2): stolen CI identity alerted on every attack
+  day; on fresh judge logs 4 of 5 techniques found per attack day (secrets
+  listing, exec, token minting, cluster-admin binding); 0 false alerts on
+  24 other identities. The privileged hostPath pod is invisible at
+  Metadata level (needs Request-level audit for pods).
+- Linux auditd (Splunk attack_data, PREREG-REAL-LINUX-1): real auditd forms
+  now parse (before, 17 of 23 dev recordings produced no events); technique
+  recall 0.65 dev, 0.27 on the 37 test recordings (bar 0.40: FAILED; the
+  test half is mostly techniques the rules do not cover), off-label median 0.
+- Cloud audit (AWS CloudTrail, Alibaba Cloud ActionTrail management and
+  data events): ActionTrail was not recognised before; now parsed, with
+  vendor-neutral control-plane and object-storage detectors. Synthetic
+  only: the planted attack alerts (compromised RAM user "malicious"), 60
+  quiet days give 0 cases. No public labelled cloud-audit dataset with
+  benign background exists.
+- Network flows: no fair public benchmark with history (CTU-13 captures are
+  hours long; LANL flows lack a clean baseline period).
+
 Alert load: hard cap 10 per day across all groups, deduplicated incidents,
 digest for the rest (umbra_core/alerting.py).
 
