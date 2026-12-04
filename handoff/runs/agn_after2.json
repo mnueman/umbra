@@ -1,0 +1,1344 @@
+{
+ "hash": "d48ff0da2df6f89d9baa45bce8a435b3558f05fd577d8fed427806aeebde4dc5",
+ "results": {
+  "crawler": {
+   "agents_on": [
+    "Command and Control",
+    "Credential Access",
+    "Exfiltration"
+   ],
+   "cases": 8,
+   "claimable_subs": [
+    "Command and Control|T1071.001",
+    "Credential Access|T1552.005",
+    "Exfiltration|T1567.002",
+    "Exfiltration|T1567.003"
+   ],
+   "claimable_techniques_no_sub": [
+    "Exfiltration|T1567"
+   ],
+   "classes": [
+    4002
+   ],
+   "constant": [
+    "ua"
+   ],
+   "container": "json",
+   "detectors_off": {
+    "API_BULK_REPO": [
+     "class 6003"
+    ],
+    "API_MASS_DESTROY": [
+     "class 6003"
+    ],
+    "API_SENSITIVE_RARE": [
+     "class 6003"
+    ],
+    "AUTH_BRUTE": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY_DIST": [
+     "class 3002"
+    ],
+    "DEVICE_CMD_RULE": [
+     "class 1007"
+    ],
+    "NET_BEACON": [
+     "class 4001"
+    ],
+    "NET_DENY_FANOUT": [
+     "class 4001"
+    ],
+    "NET_EXFIL": [
+     "class 4001"
+    ],
+    "NET_HSWEEP": [
+     "class 4001"
+    ],
+    "NET_VSCAN": [
+     "class 4001"
+    ],
+    "WEB_VULN_PROBE": [
+     "4002.src_ip (0.00 < 0.5)"
+    ]
+   },
+   "detectors_on": [
+    "NOVEL_COUNTERPARTY",
+    "OFF_HOURS",
+    "WEB_BEACON",
+    "WEB_EXFIL",
+    "WEB_IMDS"
+   ],
+   "evasive_caught": "0/0",
+   "events": 27484,
+   "false_benign": 0,
+   "findings": 17,
+   "fp_cases": [
+    {
+     "day": "2026-11-28",
+     "entity": "host:crawl-01",
+     "reasons": [
+      [
+       "NOVEL_COUNTERPARTY",
+       "none"
+      ],
+      [
+       "WEB_BEACON",
+       "T1071.001"
+      ]
+     ]
+    },
+    {
+     "day": "2026-11-29",
+     "entity": "host:crawl-01",
+     "reasons": [
+      [
+       "NOVEL_COUNTERPARTY",
+       "none"
+      ],
+      [
+       "WEB_BEACON",
+       "T1071.001"
+      ]
+     ]
+    }
+   ],
+   "header": false,
+   "instances": [
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "WEB_IMDS"
+     ],
+     "entity": "crawl-03",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1552.005",
+     "surfaced": true,
+     "tactic": "Credential Access",
+     "variant": "imds_v1_creds"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "WEB_IMDS"
+     ],
+     "entity": "crawl-06",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1552.005",
+     "surfaced": true,
+     "tactic": "Credential Access",
+     "variant": "gce_metadata_token"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "WEB_EXFIL"
+     ],
+     "entity": "crawl-05",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1567.002",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "s3_put_350MB"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "WEB_EXFIL"
+     ],
+     "entity": "crawl-02",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1567.003",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "pastebin_5x2MB"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "WEB_EXFIL"
+     ],
+     "entity": "crawl-07",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1567",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "rare_host_post_60MB"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "WEB_BEACON"
+     ],
+     "entity": "crawl-04",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_120s_jit10"
+    }
+   ],
+   "lines": 27484,
+   "mapping_sha256": "75907e3dee989185ad21589419bfe3a836e455e509c1ba906de4357b985e5d3f",
+   "needs_review": [],
+   "precision_case": 0.75,
+   "recall_case": 1.0,
+   "recall_detector": 1.0,
+   "roles": {
+    "bytes_in": "resp_bytes",
+    "bytes_out": "req_bytes",
+    "dst_ip": "dst",
+    "host": "worker",
+    "http_method": "method",
+    "status_code": "status",
+    "time": "ts",
+    "url": "url"
+   },
+   "rule_fires_off_label": 0,
+   "source": "crawler",
+   "tp_cases": 6,
+   "unmapped": [],
+   "unparsed_lines": 0
+  },
+  "fortigate": {
+   "agents_on": [
+    "Command and Control",
+    "Discovery",
+    "Exfiltration"
+   ],
+   "cases": 11,
+   "claimable_subs": [
+    "Command and Control|T1071.001",
+    "Exfiltration|T1048.002",
+    "Exfiltration|T1048.003"
+   ],
+   "claimable_techniques_no_sub": [
+    "Discovery|T1046"
+   ],
+   "classes": [
+    4001
+   ],
+   "constant": [
+    "devid",
+    "devname",
+    "dstintf",
+    "duration",
+    "level",
+    "logid",
+    "policyid",
+    "proto",
+    "srcintf",
+    "subtype",
+    "type",
+    "vd"
+   ],
+   "container": "kv",
+   "detectors_off": {
+    "API_BULK_REPO": [
+     "class 6003"
+    ],
+    "API_MASS_DESTROY": [
+     "class 6003"
+    ],
+    "API_SENSITIVE_RARE": [
+     "class 6003"
+    ],
+    "AUTH_BRUTE": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY_DIST": [
+     "class 3002"
+    ],
+    "DEVICE_CMD_RULE": [
+     "class 1007"
+    ],
+    "WEB_BEACON": [
+     "class 4002"
+    ],
+    "WEB_EXFIL": [
+     "class 4002"
+    ],
+    "WEB_IMDS": [
+     "class 4002"
+    ],
+    "WEB_VULN_PROBE": [
+     "class 4002"
+    ]
+   },
+   "detectors_on": [
+    "NET_BEACON",
+    "NET_DENY_FANOUT",
+    "NET_EXFIL",
+    "NET_HSWEEP",
+    "NET_VSCAN",
+    "NOVEL_COUNTERPARTY",
+    "OFF_HOURS"
+   ],
+   "evasive_caught": "1/3",
+   "events": 33477,
+   "false_benign": 0,
+   "findings": 46,
+   "fp_cases": [
+    {
+     "day": "2026-11-28",
+     "entity": "10.0.1.12",
+     "reasons": [
+      [
+       "NET_EXFIL",
+       "T1048.003"
+      ],
+      [
+       "NOVEL_COUNTERPARTY",
+       "none"
+      ]
+     ]
+    },
+    {
+     "day": "2026-11-29",
+     "entity": "10.0.1.19",
+     "reasons": [
+      [
+       "NET_BEACON",
+       "T1071.001"
+      ],
+      [
+       "NOVEL_COUNTERPARTY",
+       "none"
+      ],
+      [
+       "OFF_HOURS",
+       "none"
+      ]
+     ]
+    },
+    {
+     "day": "2026-11-29",
+     "entity": "10.0.1.40",
+     "reasons": [
+      [
+       "NET_DENY_FANOUT",
+       "none"
+      ],
+      [
+       "NET_VSCAN",
+       "T1046"
+      ]
+     ]
+    }
+   ],
+   "header": false,
+   "instances": [
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "NET_VSCAN"
+     ],
+     "entity": "10.0.1.13",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1046",
+     "surfaced": true,
+     "tactic": "Discovery",
+     "variant": "vertical_400_ports"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "NET_HSWEEP"
+     ],
+     "entity": "10.0.1.21",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1046",
+     "surfaced": true,
+     "tactic": "Discovery",
+     "variant": "horizontal_smb_200_hosts"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [],
+     "entity": "10.0.1.29",
+     "evasive": true,
+     "fired": false,
+     "sub": "T1046",
+     "surfaced": false,
+     "tactic": "Discovery",
+     "variant": "slow_16_ports"
+    },
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.15",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_300s_jit5"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.33",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_60s_jit20"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.41",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_1800s_jit10"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.47",
+     "evasive": true,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_600s_jit60"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "NET_EXFIL"
+     ],
+     "entity": "10.0.1.17",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1048.003",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "ftp_burst_2_4GB"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "NET_EXFIL"
+     ],
+     "entity": "10.0.1.25",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1048.003",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "chunked_12x90MB_port8081"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [],
+     "entity": "10.0.1.37",
+     "evasive": true,
+     "fired": false,
+     "sub": "T1048.002",
+     "surfaced": false,
+     "tactic": "Exfiltration",
+     "variant": "slow_https_8x40MB"
+    }
+   ],
+   "lines": 33477,
+   "mapping_sha256": "ce0d86371b86eea7ba8ce3609a2dd2514971d5cf35ef918edb6bc77e628c3989",
+   "needs_review": [],
+   "precision_case": 0.727,
+   "recall_case": 1.0,
+   "recall_detector": 1.0,
+   "roles": {
+    "bytes_in": "rcvdbyte",
+    "bytes_out": "sentbyte",
+    "dst_ip": "dstip",
+    "dst_port": "dstport",
+    "outcome": "action",
+    "packets": "sentpkt",
+    "src_ip": "srcip",
+    "src_port": "srcport",
+    "time_clock": "time",
+    "time_date": "date"
+   },
+   "rule_fires_off_label": 0,
+   "source": "fortigate",
+   "tp_cases": 8,
+   "unmapped": [
+    "rcvdpkt",
+    "service",
+    "sessionid"
+   ],
+   "unparsed_lines": 0
+  },
+  "github": {
+   "agents_on": [
+    "Collection",
+    "Credential Access",
+    "Execution",
+    "Impact",
+    "Impair Defenses",
+    "Persistence"
+   ],
+   "cases": 5,
+   "claimable_subs": [
+    "Collection|T1213.003",
+    "Credential Access|T1552.007",
+    "Impair Defenses|T1685.002",
+    "Persistence|T1098.001",
+    "Persistence|T1098.003",
+    "Persistence|T1098.006"
+   ],
+   "claimable_techniques_no_sub": [
+    "Execution|T1609",
+    "Impact|T1485",
+    "Impact|T1531",
+    "Impair Defenses|T1685"
+   ],
+   "classes": [
+    6003
+   ],
+   "constant": [
+    "org"
+   ],
+   "container": "json",
+   "detectors_off": {
+    "AUTH_BRUTE": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY_DIST": [
+     "class 3002"
+    ],
+    "DEVICE_CMD_RULE": [
+     "class 1007"
+    ],
+    "NET_BEACON": [
+     "class 4001"
+    ],
+    "NET_DENY_FANOUT": [
+     "class 4001"
+    ],
+    "NET_EXFIL": [
+     "class 4001"
+    ],
+    "NET_HSWEEP": [
+     "class 4001"
+    ],
+    "NET_VSCAN": [
+     "class 4001"
+    ],
+    "NOVEL_COUNTERPARTY": [
+     "class 4001|4002|3002"
+    ],
+    "WEB_BEACON": [
+     "class 4002"
+    ],
+    "WEB_EXFIL": [
+     "class 4002"
+    ],
+    "WEB_IMDS": [
+     "class 4002"
+    ],
+    "WEB_VULN_PROBE": [
+     "class 4002"
+    ]
+   },
+   "detectors_on": [
+    "API_BULK_REPO",
+    "API_MASS_DESTROY",
+    "API_SENSITIVE_RARE",
+    "OFF_HOURS"
+   ],
+   "evasive_caught": "0/1",
+   "events": 1437,
+   "false_benign": 0,
+   "findings": 15,
+   "fp_cases": [
+    {
+     "day": "2026-11-29",
+     "entity": "dev02",
+     "reasons": [
+      [
+       "API_SENSITIVE_RARE",
+       "T1098.003"
+      ]
+     ]
+    }
+   ],
+   "header": false,
+   "instances": [
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "API_SENSITIVE_RARE"
+     ],
+     "entity": "dev07",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1098.003",
+     "surfaced": true,
+     "tactic": "Persistence",
+     "variant": "self_promote_admin"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "API_SENSITIVE_RARE"
+     ],
+     "entity": "dev12",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1098.003",
+     "surfaced": true,
+     "tactic": "Persistence",
+     "variant": "add_then_promote_outsider"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "API_SENSITIVE_RARE"
+     ],
+     "entity": "dev12",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1098.001",
+     "surfaced": true,
+     "tactic": "Persistence",
+     "variant": "pat_plus_deploy_key"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "API_BULK_REPO"
+     ],
+     "entity": "dev21",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1213.003",
+     "surfaced": true,
+     "tactic": "Collection",
+     "variant": "bulk_clone_60"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "API_BULK_REPO"
+     ],
+     "entity": "dev05",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1213.003",
+     "surfaced": false,
+     "tactic": "Collection",
+     "variant": "bulk_zip_40"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [],
+     "entity": "dev14",
+     "evasive": true,
+     "fired": false,
+     "sub": "T1213.003",
+     "surfaced": false,
+     "tactic": "Collection",
+     "variant": "slow_clone_9"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "API_SENSITIVE_RARE"
+     ],
+     "entity": "dev07",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1685.002",
+     "surfaced": true,
+     "tactic": "Impair Defenses",
+     "variant": "audit_stream_destroy"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "API_SENSITIVE_RARE"
+     ],
+     "entity": "dev07",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1685.002",
+     "surfaced": true,
+     "tactic": "Impair Defenses",
+     "variant": "siem_webhook_destroy"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "API_SENSITIVE_RARE"
+     ],
+     "entity": "dev12",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1685",
+     "surfaced": true,
+     "tactic": "Impair Defenses",
+     "variant": "secret_scanning_disable"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "API_MASS_DESTROY"
+     ],
+     "entity": "dev21",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1485",
+     "surfaced": true,
+     "tactic": "Impact",
+     "variant": "mass_repo_destroy_12"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "API_MASS_DESTROY"
+     ],
+     "entity": "dev21",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1531",
+     "surfaced": true,
+     "tactic": "Impact",
+     "variant": "mass_remove_10"
+    }
+   ],
+   "lines": 1437,
+   "mapping_sha256": "1daca05d3af00c5da1e3c380a2beed5f35954ac014ef91ddeade8bd8e7b2308b",
+   "needs_review": [
+    {
+     "field": "action",
+     "role": "outcome",
+     "share": 0.0,
+     "why": "key name suggests the role but values disagree"
+    }
+   ],
+   "precision_case": 0.8,
+   "recall_case": 0.9,
+   "recall_detector": 1.0,
+   "roles": {
+    "api_operation": "action",
+    "resource": "repo",
+    "time": "@timestamp",
+    "user": "actor",
+    "user_agent": "user_agent"
+   },
+   "rule_fires_off_label": 1,
+   "source": "github",
+   "tp_cases": 4,
+   "unmapped": [
+    "_document_id",
+    "actor_id",
+    "created_at",
+    "operation_type",
+    "permission",
+    "transport_protocol_name",
+    "user"
+   ],
+   "unparsed_lines": 0
+  },
+  "netdev": {
+   "agents_on": [
+    "Credential Access",
+    "Execution",
+    "Exfiltration",
+    "Impact",
+    "Impair Defenses",
+    "Persistence",
+    "Stealth"
+   ],
+   "cases": 7,
+   "claimable_subs": [
+    "Credential Access|T1110.001",
+    "Credential Access|T1110.003",
+    "Credential Access|T1552.007",
+    "Credential Access|T1556.004",
+    "Exfiltration|T1020.001",
+    "Impair Defenses|T1685.002",
+    "Persistence|T1098.001",
+    "Persistence|T1098.003",
+    "Persistence|T1098.006",
+    "Persistence|T1136.001",
+    "Stealth|T1599.001",
+    "Stealth|T1601.001"
+   ],
+   "claimable_techniques_no_sub": [
+    "Credential Access|T1040",
+    "Execution|T1609",
+    "Impact|T1485",
+    "Impact|T1531",
+    "Impair Defenses|T1685",
+    "Impair Defenses|T1686",
+    "Persistence|T1098"
+   ],
+   "classes": [
+    1007,
+    6003,
+    3002
+   ],
+   "constant": [
+    "syslog.app"
+   ],
+   "container": "syslog_kv",
+   "detectors_off": {
+    "API_BULK_REPO": [
+     "6003.resource (0.00 < 0.5)"
+    ],
+    "NET_BEACON": [
+     "class 4001"
+    ],
+    "NET_DENY_FANOUT": [
+     "class 4001"
+    ],
+    "NET_EXFIL": [
+     "class 4001"
+    ],
+    "NET_HSWEEP": [
+     "class 4001"
+    ],
+    "NET_VSCAN": [
+     "class 4001"
+    ],
+    "WEB_BEACON": [
+     "class 4002"
+    ],
+    "WEB_EXFIL": [
+     "class 4002"
+    ],
+    "WEB_IMDS": [
+     "class 4002"
+    ],
+    "WEB_VULN_PROBE": [
+     "class 4002"
+    ]
+   },
+   "detectors_on": [
+    "API_MASS_DESTROY",
+    "API_SENSITIVE_RARE",
+    "AUTH_BRUTE",
+    "AUTH_SPRAY",
+    "AUTH_SPRAY_DIST",
+    "DEVICE_CMD_RULE",
+    "NOVEL_COUNTERPARTY",
+    "OFF_HOURS"
+   ],
+   "evasive_caught": "0/1",
+   "events": 1338,
+   "false_benign": 0,
+   "findings": 17,
+   "fp_cases": [
+    {
+     "day": "2026-11-29",
+     "entity": "netops2",
+     "reasons": [
+      [
+       "DEVICE_CMD_RULE",
+       "T1686"
+      ]
+     ]
+    }
+   ],
+   "header": false,
+   "instances": [
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops3",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1686",
+     "surfaced": true,
+     "tactic": "Impair Defenses",
+     "variant": "no_logging_host"
+    },
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops3",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1686",
+     "surfaced": true,
+     "tactic": "Impair Defenses",
+     "variant": "remove_acl"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops1",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1686",
+     "surfaced": true,
+     "tactic": "Impair Defenses",
+     "variant": "no_logging_trap"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops1",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1601.001",
+     "surfaced": true,
+     "tactic": "Stealth",
+     "variant": "tftp_image_copy"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops1",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1601.001",
+     "surfaced": true,
+     "tactic": "Stealth",
+     "variant": "boot_system"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops3",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1020.001",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "rspan_mirror"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops3",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1040",
+     "surfaced": true,
+     "tactic": "Credential Access",
+     "variant": "epc_capture"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops1",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1556.004",
+     "surfaced": true,
+     "tactic": "Credential Access",
+     "variant": "aaa_none"
+    },
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops3",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1136.001",
+     "surfaced": true,
+     "tactic": "Persistence",
+     "variant": "priv15_local_user"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops3",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1599.001",
+     "surfaced": true,
+     "tactic": "Stealth",
+     "variant": "static_nat_pinhole"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "DEVICE_CMD_RULE"
+     ],
+     "entity": "netops1",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1098",
+     "surfaced": true,
+     "tactic": "Persistence",
+     "variant": "snmp_rw_community"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "AUTH_BRUTE"
+     ],
+     "entity": "admin",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1110.001",
+     "surfaced": true,
+     "tactic": "Credential Access",
+     "variant": "device_brute_40"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [],
+     "entity": "admin",
+     "evasive": true,
+     "fired": false,
+     "sub": "T1110.001",
+     "surfaced": false,
+     "tactic": "Credential Access",
+     "variant": "device_brute_slow_9"
+    }
+   ],
+   "lines": 669,
+   "mapping_sha256": "fbb410b8e57b96b1c4455caa6d5ae5d8f22cf5c6288227c6ba5bf0b2f7cd2e6a",
+   "needs_review": [],
+   "precision_case": 0.857,
+   "recall_case": 1.0,
+   "recall_detector": 1.0,
+   "roles": {
+    "api_operation": "event",
+    "change_ref": "chg",
+    "cmd_line": "cmd",
+    "host": "syslog.host",
+    "outcome": "result",
+    "src_ip": "src",
+    "time": "syslog.ts",
+    "user": "user"
+   },
+   "rule_fires_off_label": 1,
+   "source": "netdev",
+   "tp_cases": 6,
+   "unmapped": [],
+   "unparsed_lines": 0
+  },
+  "vpcflow": {
+   "agents_on": [
+    "Command and Control",
+    "Discovery",
+    "Exfiltration"
+   ],
+   "cases": 11,
+   "claimable_subs": [
+    "Command and Control|T1071.001",
+    "Exfiltration|T1048.002",
+    "Exfiltration|T1048.003"
+   ],
+   "claimable_techniques_no_sub": [
+    "Discovery|T1046"
+   ],
+   "classes": [
+    4001
+   ],
+   "constant": [
+    "col0",
+    "col1",
+    "col13",
+    "col2",
+    "col7"
+   ],
+   "container": "ssv",
+   "detectors_off": {
+    "API_BULK_REPO": [
+     "class 6003"
+    ],
+    "API_MASS_DESTROY": [
+     "class 6003"
+    ],
+    "API_SENSITIVE_RARE": [
+     "class 6003"
+    ],
+    "AUTH_BRUTE": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY": [
+     "class 3002"
+    ],
+    "AUTH_SPRAY_DIST": [
+     "class 3002"
+    ],
+    "DEVICE_CMD_RULE": [
+     "class 1007"
+    ],
+    "WEB_BEACON": [
+     "class 4002"
+    ],
+    "WEB_EXFIL": [
+     "class 4002"
+    ],
+    "WEB_IMDS": [
+     "class 4002"
+    ],
+    "WEB_VULN_PROBE": [
+     "class 4002"
+    ]
+   },
+   "detectors_on": [
+    "NET_BEACON",
+    "NET_DENY_FANOUT",
+    "NET_EXFIL",
+    "NET_HSWEEP",
+    "NET_VSCAN",
+    "NOVEL_COUNTERPARTY",
+    "OFF_HOURS"
+   ],
+   "evasive_caught": "1/3",
+   "events": 33478,
+   "false_benign": 0,
+   "findings": 46,
+   "fp_cases": [
+    {
+     "day": "2026-11-28",
+     "entity": "10.0.1.12",
+     "reasons": [
+      [
+       "NET_EXFIL",
+       "T1048.003"
+      ],
+      [
+       "NOVEL_COUNTERPARTY",
+       "none"
+      ]
+     ]
+    },
+    {
+     "day": "2026-11-29",
+     "entity": "10.0.1.19",
+     "reasons": [
+      [
+       "NET_BEACON",
+       "T1071.001"
+      ],
+      [
+       "NOVEL_COUNTERPARTY",
+       "none"
+      ],
+      [
+       "OFF_HOURS",
+       "none"
+      ]
+     ]
+    },
+    {
+     "day": "2026-11-29",
+     "entity": "10.0.1.40",
+     "reasons": [
+      [
+       "NET_DENY_FANOUT",
+       "none"
+      ],
+      [
+       "NET_VSCAN",
+       "T1046"
+      ]
+     ]
+    }
+   ],
+   "header": false,
+   "instances": [
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "NET_VSCAN"
+     ],
+     "entity": "10.0.1.13",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1046",
+     "surfaced": true,
+     "tactic": "Discovery",
+     "variant": "vertical_400_ports"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "NET_HSWEEP"
+     ],
+     "entity": "10.0.1.21",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1046",
+     "surfaced": true,
+     "tactic": "Discovery",
+     "variant": "horizontal_smb_200_hosts"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [],
+     "entity": "10.0.1.29",
+     "evasive": true,
+     "fired": false,
+     "sub": "T1046",
+     "surfaced": false,
+     "tactic": "Discovery",
+     "variant": "slow_16_ports"
+    },
+    {
+     "day": "2026-11-27",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.15",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_300s_jit5"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.33",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_60s_jit20"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.41",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_1800s_jit10"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "NET_BEACON"
+     ],
+     "entity": "10.0.1.47",
+     "evasive": true,
+     "fired": true,
+     "sub": "T1071.001",
+     "surfaced": true,
+     "tactic": "Command and Control",
+     "variant": "beacon_600s_jit60"
+    },
+    {
+     "day": "2026-11-28",
+     "detectors": [
+      "NET_EXFIL"
+     ],
+     "entity": "10.0.1.17",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1048.003",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "ftp_burst_2_4GB"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [
+      "NET_EXFIL"
+     ],
+     "entity": "10.0.1.25",
+     "evasive": false,
+     "fired": true,
+     "sub": "T1048.003",
+     "surfaced": true,
+     "tactic": "Exfiltration",
+     "variant": "chunked_12x90MB_port8081"
+    },
+    {
+     "day": "2026-11-29",
+     "detectors": [],
+     "entity": "10.0.1.37",
+     "evasive": true,
+     "fired": false,
+     "sub": "T1048.002",
+     "surfaced": false,
+     "tactic": "Exfiltration",
+     "variant": "slow_https_8x40MB"
+    }
+   ],
+   "lines": 33478,
+   "mapping_sha256": "23965e4c4ac7eb3ef8974cab1aaa272cedca12dcb8840b727ebc13eaf48cc91e",
+   "needs_review": [],
+   "precision_case": 0.727,
+   "recall_case": 1.0,
+   "recall_detector": 1.0,
+   "roles": {
+    "bytes_out": "col9",
+    "dst_ip": "col4",
+    "dst_port": "col6",
+    "outcome": "col12",
+    "packets": "col8",
+    "proto": "col7",
+    "src_ip": "col3",
+    "src_port": "col5",
+    "time": "col10"
+   },
+   "rule_fires_off_label": 0,
+   "source": "vpcflow",
+   "tp_cases": 8,
+   "unmapped": [
+    "col11"
+   ],
+   "unparsed_lines": 0
+  }
+ },
+ "seed": 20261205
+}

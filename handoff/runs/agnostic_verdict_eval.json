@@ -1,0 +1,52 @@
+{
+ "criterion1": {
+  "agnostic_cases_via_api": 43,
+  "pass": true,
+  "problems": {}
+ },
+ "criterion2": {
+  "benign_explained_on_attack": 0,
+  "pass": true
+ },
+ "prereg": "PREREG-v14-ADDENDUM-12.md",
+ "reported_malicious_on_attack_share": 1.0,
+ "reported_per_source": {
+  "crawler": {
+   "malicious|attack": 2,
+   "needs_human|attack": 4,
+   "needs_human|other": 2
+  },
+  "fortigate": {
+   "needs_human|attack": 3,
+   "needs_human|other": 2,
+   "suspicious|attack": 5,
+   "suspicious|other": 1
+  },
+  "github": {
+   "malicious|attack": 1,
+   "needs_human|attack": 1,
+   "suspicious|attack": 2,
+   "suspicious|other": 1
+  },
+  "netdev": {
+   "malicious|attack": 2,
+   "needs_human|attack": 1,
+   "suspicious|attack": 3,
+   "suspicious|other": 1
+  },
+  "vpcflow": {
+   "needs_human|attack": 3,
+   "needs_human|other": 2,
+   "suspicious|attack": 5,
+   "suspicious|other": 1
+  }
+ },
+ "reported_verdict_by_truth": {
+  "malicious|attack": 5,
+  "needs_human|attack": 12,
+  "needs_human|other": 6,
+  "suspicious|attack": 15,
+  "suspicious|other": 4
+ },
+ "seed": 20261205
+}

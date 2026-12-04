@@ -1,0 +1,243 @@
+{
+ "rows": [
+  {
+   "tactic": "Reconnaissance",
+   "endpoint": 0,
+   "perimeter": 15,
+   "agnostic": 1,
+   "pairs": "11/34",
+   "scored_recall": "-",
+   "scored_detail": [],
+   "perimeter_recall": "28/33",
+   "depth": {},
+   "det_precision": "-"
+  },
+  {
+   "tactic": "Resource Development",
+   "endpoint": 0,
+   "perimeter": 20,
+   "agnostic": 0,
+   "pairs": "14/41",
+   "scored_recall": "-",
+   "scored_detail": [],
+   "perimeter_recall": "39/46",
+   "depth": {},
+   "det_precision": "-"
+  },
+  {
+   "tactic": "Initial Access",
+   "endpoint": 3,
+   "perimeter": 0,
+   "agnostic": 0,
+   "pairs": "3/11",
+   "scored_recall": "-",
+   "scored_detail": [],
+   "perimeter_recall": "8/9",
+   "depth": {},
+   "det_precision": "min 0.34, median 0.46 (n=3)"
+  },
+  {
+   "tactic": "Execution",
+   "endpoint": 4,
+   "perimeter": 0,
+   "agnostic": 0,
+   "pairs": "12/44",
+   "scored_recall": "3/3",
+   "scored_detail": [
+    "chain 3/3"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "exec_cred": "25/25 fired, 25/25 surfaced"
+   },
+   "det_precision": "min 0.49, median 0.69 (n=3)"
+  },
+  {
+   "tactic": "Persistence",
+   "endpoint": 6,
+   "perimeter": 0,
+   "agnostic": 0,
+   "pairs": "56/91",
+   "scored_recall": "0/4",
+   "scored_detail": [
+    "persist 0/4"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "cov": "11/11 fired, 11/11 surfaced"
+   },
+   "det_precision": "min 0.86, median 0.94 (n=3)"
+  },
+  {
+   "tactic": "Privilege Escalation",
+   "endpoint": 5,
+   "perimeter": 0,
+   "agnostic": 0,
+   "pairs": "51/83",
+   "scored_recall": "4/4",
+   "scored_detail": [
+    "privesc 4/4"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "cov": "5/5 fired, 5/5 surfaced"
+   },
+   "det_precision": "min 0.93, median 0.95 (n=3)"
+  },
+  {
+   "tactic": "Stealth",
+   "endpoint": 7,
+   "perimeter": 0,
+   "agnostic": 0,
+   "pairs": "38/118",
+   "scored_recall": "9/9",
+   "scored_detail": [
+    "stealth 3/3",
+    "stealth_lag 3/3",
+    "stealth_renum 3/3"
+   ],
+   "perimeter_recall": "-",
+   "depth": {},
+   "det_precision": "min 0.50, median 1.00 (n=7)"
+  },
+  {
+   "tactic": "Impair Defenses",
+   "endpoint": 2,
+   "perimeter": 0,
+   "agnostic": 0,
+   "pairs": "12/38",
+   "scored_recall": "12/15",
+   "scored_detail": [
+    "eventlogedit 0/3",
+    "log-full 3/3",
+    "phant0m 3/3",
+    "resize-flood 3/3",
+    "service-stop 3/3"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "impair": "39/39 fired, 38/39 surfaced"
+   },
+   "det_precision": "min 1.00, median 1.00 (n=1)"
+  },
+  {
+   "tactic": "Credential Access",
+   "endpoint": 7,
+   "perimeter": 0,
+   "agnostic": 4,
+   "pairs": "8/50",
+   "scored_recall": "5/14",
+   "scored_detail": [
+    "lsass 2/5",
+    "mimikatz-drop 3/3",
+    "spray 0/6"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "exec_cred": "15/15 fired, 15/15 surfaced"
+   },
+   "det_precision": "min 0.45, median 0.86 (n=6)"
+  },
+  {
+   "tactic": "Discovery",
+   "endpoint": 5,
+   "perimeter": 0,
+   "agnostic": 4,
+   "pairs": "12/15",
+   "scored_recall": "2/2",
+   "scored_detail": [
+    "chain2 2/2"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "depth4": "33/33 fired, 33/33 surfaced",
+    "depth4 no-bundle": "33/33 fired, 5/33 surfaced"
+   },
+   "det_precision": "min 0.00, median 0.93 (n=4)"
+  },
+  {
+   "tactic": "Lateral Movement",
+   "endpoint": 4,
+   "perimeter": 0,
+   "agnostic": 0,
+   "pairs": "12/14",
+   "scored_recall": "2/5",
+   "scored_detail": [
+    "rdp 2/5"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "depth4": "32/32 fired, 31/32 surfaced",
+    "depth4 no-bundle": "32/32 fired, 5/32 surfaced"
+   },
+   "det_precision": "min 0.46, median 0.56 (n=3)"
+  },
+  {
+   "tactic": "Collection",
+   "endpoint": 4,
+   "perimeter": 0,
+   "agnostic": 1,
+   "pairs": "20/24",
+   "scored_recall": "1/4",
+   "scored_detail": [
+    "collect 1/4"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "depth4": "46/46 fired, 46/46 surfaced",
+    "depth4 no-bundle": "46/46 fired, 5/46 surfaced"
+   },
+   "det_precision": "min 0.00, median 0.44 (n=3)"
+  },
+  {
+   "tactic": "Command and Control",
+   "endpoint": 2,
+   "perimeter": 4,
+   "agnostic": 2,
+   "pairs": "18/27",
+   "scored_recall": "-",
+   "scored_detail": [],
+   "perimeter_recall": "9/12",
+   "depth": {
+    "depth4": "32/32 fired, 32/32 surfaced",
+    "depth4 no-bundle": "32/32 fired, 5/32 surfaced"
+   },
+   "det_precision": "min 1.00, median 1.00 (n=1)"
+  },
+  {
+   "tactic": "Exfiltration",
+   "endpoint": 5,
+   "perimeter": 0,
+   "agnostic": 2,
+   "pairs": "3/10",
+   "scored_recall": "23/85",
+   "scored_detail": [
+    "exfil 4/4",
+    "ramp 13/36",
+    "slowramp 6/45"
+   ],
+   "perimeter_recall": "6/9",
+   "depth": {},
+   "det_precision": "min 0.00, median 0.50 (n=5)"
+  },
+  {
+   "tactic": "Impact",
+   "endpoint": 2,
+   "perimeter": 0,
+   "agnostic": 1,
+   "pairs": "10/18",
+   "scored_recall": "4/13",
+   "scored_detail": [
+    "impact 4/13"
+   ],
+   "perimeter_recall": "-",
+   "depth": {
+    "depth4": "28/28 fired, 28/28 surfaced",
+    "depth4 no-bundle": "28/28 fired, 4/28 surfaced"
+   },
+   "det_precision": "min 0.69, median 0.69 (n=1)"
+  }
+ ],
+ "pairs_total": "280/618",
+ "results_hash": "ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31"
+}

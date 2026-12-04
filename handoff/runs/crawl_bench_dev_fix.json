@@ -1,0 +1,372 @@
+{
+ "criteria": {
+  "api_valid_and_deterministic": true,
+  "false_benign_zero": true
+ },
+ "prereg": "PREREG-v14-ADDENDUM-13.md",
+ "runs": [
+  {
+   "api": {
+    "agnostic_cases": 23,
+    "engines_run": [
+     "endpoint",
+     "agnostic"
+    ],
+    "problems": {},
+    "same_hash_two_runs": true
+   },
+   "cases": 22,
+   "cases_per_day": 5.5,
+   "classes": [
+    4002
+   ],
+   "detectors_on": [
+    "NOVEL_COUNTERPARTY",
+    "OFF_HOURS",
+    "WEB_BEACON",
+    "WEB_CLUSTER_API",
+    "WEB_EXFIL",
+    "WEB_IMDS",
+    "WEB_INTERNAL_FANOUT"
+   ],
+   "evasive_caught": "2/4",
+   "events": 151152,
+   "false_benign": 0,
+   "findings": 144,
+   "fp_case_reasons": {
+    "NOVEL_COUNTERPARTY": 4,
+    "WEB_BEACON": 4
+   },
+   "instances_scored": 14,
+   "layout": "heritrix",
+   "lines": 151152,
+   "mapping_roles": {
+    "host": "col7",
+    "time": "col0",
+    "url": "col3"
+   },
+   "needs_review": [],
+   "not_representable": 10,
+   "per_variant_n_fired_surfaced": {
+    "aws_imdsv1_creds": [
+     2,
+     2,
+     2
+    ],
+    "azure_identity_token": [
+     2,
+     2,
+     2
+    ],
+    "beacon_120s_jit10": [
+     2,
+     2,
+     2
+    ],
+    "beacon_exp_8h (evasive)": [
+     2,
+     0,
+     0
+    ],
+    "docker_k8s_api": [
+     2,
+     2,
+     2
+    ],
+    "gce_metadata_token": [
+     2,
+     2,
+     2
+    ],
+    "hex_ip_host (evasive)": [
+     2,
+     2,
+     2
+    ],
+    "internal_port_sweep": [
+     2,
+     2,
+     2
+    ],
+    "redirect_to_imds": [
+     2,
+     2,
+     2
+    ]
+   },
+   "precision_case": 0.818,
+   "recall_case": 1.0,
+   "recall_detector": 1.0,
+   "rule_fires_off_label": 0,
+   "seconds": 28.3,
+   "seed": 20261210,
+   "verdict_by_truth": {
+    "malicious|attack": 16,
+    "needs_human|other": 4,
+    "suspicious|attack": 2
+   }
+  },
+  {
+   "api": {
+    "agnostic_cases": 31,
+    "engines_run": [
+     "endpoint",
+     "agnostic"
+    ],
+    "problems": {},
+    "same_hash_two_runs": true
+   },
+   "cases": 30,
+   "cases_per_day": 7.5,
+   "classes": [
+    4002
+   ],
+   "detectors_on": [
+    "NOVEL_COUNTERPARTY",
+    "OFF_HOURS",
+    "WEB_BEACON",
+    "WEB_CLUSTER_API",
+    "WEB_EXFIL",
+    "WEB_IMDS",
+    "WEB_INTERNAL_FANOUT"
+   ],
+   "evasive_caught": "0/4",
+   "events": 250010,
+   "false_benign": 0,
+   "findings": 147,
+   "fp_case_reasons": {
+    "NOVEL_COUNTERPARTY": 4,
+    "WEB_BEACON": 4
+   },
+   "instances_scored": 24,
+   "layout": "jsonl",
+   "lines": 250010,
+   "mapping_roles": {
+    "bytes_in": "resp_bytes",
+    "bytes_out": "req_bytes",
+    "dst_ip": "dst_ip",
+    "host": "worker",
+    "http_method": "method",
+    "status_code": "status",
+    "time": "ts",
+    "url": "url"
+   },
+   "needs_review": [],
+   "not_representable": 0,
+   "per_variant_n_fired_surfaced": {
+    "aws_imdsv1_creds": [
+     2,
+     2,
+     2
+    ],
+    "azure_identity_token": [
+     2,
+     2,
+     2
+    ],
+    "beacon_120s_jit10": [
+     2,
+     2,
+     2
+    ],
+    "beacon_exp_8h (evasive)": [
+     2,
+     0,
+     0
+    ],
+    "decimal_ip_host": [
+     2,
+     2,
+     2
+    ],
+    "docker_k8s_api": [
+     2,
+     2,
+     2
+    ],
+    "drip_12MB (evasive)": [
+     2,
+     0,
+     0
+    ],
+    "gce_metadata_token": [
+     2,
+     2,
+     2
+    ],
+    "hex_ip_host": [
+     2,
+     2,
+     2
+    ],
+    "internal_port_sweep": [
+     2,
+     2,
+     2
+    ],
+    "paste_5x2MB": [
+     2,
+     2,
+     2
+    ],
+    "rare_host_post_60MB": [
+     2,
+     2,
+     2
+    ],
+    "redirect_to_imds": [
+     2,
+     2,
+     2
+    ],
+    "s3_put": [
+     2,
+     2,
+     2
+    ]
+   },
+   "precision_case": 0.867,
+   "recall_case": 1.0,
+   "recall_detector": 1.0,
+   "rule_fires_off_label": 0,
+   "seconds": 44.8,
+   "seed": 20261210,
+   "verdict_by_truth": {
+    "malicious|attack": 16,
+    "needs_human|attack": 10,
+    "needs_human|other": 4
+   }
+  },
+  {
+   "api": {
+    "agnostic_cases": 31,
+    "engines_run": [
+     "endpoint",
+     "agnostic"
+    ],
+    "problems": {},
+    "same_hash_two_runs": true
+   },
+   "cases": 30,
+   "cases_per_day": 7.5,
+   "classes": [
+    4002
+   ],
+   "detectors_on": [
+    "NOVEL_COUNTERPARTY",
+    "OFF_HOURS",
+    "WEB_BEACON",
+    "WEB_CLUSTER_API",
+    "WEB_EXFIL",
+    "WEB_IMDS",
+    "WEB_INTERNAL_FANOUT"
+   ],
+   "evasive_caught": "0/4",
+   "events": 250010,
+   "false_benign": 0,
+   "findings": 147,
+   "fp_case_reasons": {
+    "NOVEL_COUNTERPARTY": 4,
+    "WEB_BEACON": 4
+   },
+   "instances_scored": 24,
+   "layout": "csv",
+   "lines": 250011,
+   "mapping_roles": {
+    "bytes_in": "bytes_received",
+    "bytes_out": "bytes_sent",
+    "dst_ip": "remote_ip",
+    "host": "fetcher",
+    "http_method": "method",
+    "status_code": "http_status",
+    "time": "time",
+    "url": "url"
+   },
+   "needs_review": [],
+   "not_representable": 0,
+   "per_variant_n_fired_surfaced": {
+    "aws_imdsv1_creds": [
+     2,
+     2,
+     2
+    ],
+    "azure_identity_token": [
+     2,
+     2,
+     2
+    ],
+    "beacon_120s_jit10": [
+     2,
+     2,
+     2
+    ],
+    "beacon_exp_8h (evasive)": [
+     2,
+     0,
+     0
+    ],
+    "decimal_ip_host": [
+     2,
+     2,
+     2
+    ],
+    "docker_k8s_api": [
+     2,
+     2,
+     2
+    ],
+    "drip_12MB (evasive)": [
+     2,
+     0,
+     0
+    ],
+    "gce_metadata_token": [
+     2,
+     2,
+     2
+    ],
+    "hex_ip_host": [
+     2,
+     2,
+     2
+    ],
+    "internal_port_sweep": [
+     2,
+     2,
+     2
+    ],
+    "paste_5x2MB": [
+     2,
+     2,
+     2
+    ],
+    "rare_host_post_60MB": [
+     2,
+     2,
+     2
+    ],
+    "redirect_to_imds": [
+     2,
+     2,
+     2
+    ],
+    "s3_put": [
+     2,
+     2,
+     2
+    ]
+   },
+   "precision_case": 0.867,
+   "recall_case": 1.0,
+   "recall_detector": 1.0,
+   "rule_fires_off_label": 0,
+   "seconds": 42.2,
+   "seed": 20261210,
+   "verdict_by_truth": {
+    "malicious|attack": 16,
+    "needs_human|attack": 10,
+    "needs_human|other": 4
+   }
+  }
+ ]
+}

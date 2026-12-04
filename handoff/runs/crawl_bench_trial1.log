@@ -1,0 +1,22 @@
+20261211 heritrix cases 0 prec None recall_case 0.0 rec_det 0.0 fb 0 api_ok True 9.8 s
+C:\Users\okori\umbra\umbra-handoff\code\.venv\Lib\site-packages\sklearn\ensemble\_iforest.py:343: UserWarning: max_samples (256) is greater than the total number of samples (216). max_samples will be set to n_samples for estimation.
+  warn(
+C:\Users\okori\umbra\umbra-handoff\code\.venv\Lib\site-packages\sklearn\ensemble\_iforest.py:343: UserWarning: max_samples (256) is greater than the total number of samples (216). max_samples will be set to n_samples for estimation.
+  warn(
+20261211 jsonl cases 96 prec 0.292 recall_case 0.833 rec_det 0.833 fb 0 api_ok True 35.5 s
+20261211 csv cases 598 prec 0.0 recall_case 0.0 rec_det 0.0 fb 0 api_ok True 33.8 s
+20261212 heritrix cases 0 prec None recall_case 0.0 rec_det 0.0 fb 0 api_ok True 9.9 s
+C:\Users\okori\umbra\umbra-handoff\code\.venv\Lib\site-packages\sklearn\ensemble\_iforest.py:343: UserWarning: max_samples (256) is greater than the total number of samples (216). max_samples will be set to n_samples for estimation.
+  warn(
+C:\Users\okori\umbra\umbra-handoff\code\.venv\Lib\site-packages\sklearn\ensemble\_iforest.py:343: UserWarning: max_samples (256) is greater than the total number of samples (216). max_samples will be set to n_samples for estimation.
+  warn(
+20261212 jsonl cases 96 prec 0.292 recall_case 0.833 rec_det 0.833 fb 0 api_ok True 39.9 s
+20261212 csv cases 558 prec 0.0 recall_case 0.0 rec_det 0.0 fb 0 api_ok True 34.6 s
+20261213 heritrix cases 0 prec None recall_case 0.0 rec_det 0.0 fb 0 api_ok True 10.0 s
+C:\Users\okori\umbra\umbra-handoff\code\.venv\Lib\site-packages\sklearn\ensemble\_iforest.py:343: UserWarning: max_samples (256) is greater than the total number of samples (216). max_samples will be set to n_samples for estimation.
+  warn(
+C:\Users\okori\umbra\umbra-handoff\code\.venv\Lib\site-packages\sklearn\ensemble\_iforest.py:343: UserWarning: max_samples (256) is greater than the total number of samples (216). max_samples will be set to n_samples for estimation.
+  warn(
+20261213 jsonl cases 96 prec 0.292 recall_case 0.833 rec_det 0.833 fb 0 api_ok True 38.1 s
+20261213 csv cases 560 prec 0.0 recall_case 0.0 rec_det 0.0 fb 0 api_ok True 34.3 s
+criteria {'false_benign_zero': True, 'api_valid_and_deterministic': True}

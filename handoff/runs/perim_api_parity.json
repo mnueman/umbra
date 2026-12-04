@@ -1,0 +1,29 @@
+{
+ "cases_api": 118,
+ "cases_equal": true,
+ "cases_expected": 118,
+ "engines_run": [
+  "agnostic",
+  "perimeter"
+ ],
+ "first_differences": [],
+ "order_independent_output": true,
+ "output_sha256_order1": "aa21409f4b3d82b08f9dbc3faed6037802f097b0e40873ad0f33d365d0f82a02",
+ "output_sha256_order2": "aa21409f4b3d82b08f9dbc3faed6037802f097b0e40873ad0f33d365d0f82a02",
+ "pass": true,
+ "perimeter_findings": 4249,
+ "perimeter_in_engines_run": true,
+ "prereg": "PREREG-v14-ADDENDUM-10.md criterion 4 (+ ADDENDUM-11 streaming)",
+ "seconds": 107.8,
+ "seed": 20261130,
+ "surfaced_via": {
+  "perimeter_span": 90,
+  "rule_anchor": 28
+ },
+ "validate_case_problems": {},
+ "verdicts": {
+  "benign_explained": 2,
+  "malicious": 18,
+  "suspicious": 98
+ }
+}

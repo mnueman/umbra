@@ -1,0 +1,1846 @@
+{
+ "backtest": {
+  "cases": 480,
+  "cases_per_day": 16.0,
+  "false_benign": 0,
+  "precision_day": 0.51,
+  "recall_day": 0.725,
+  "recall_entity": 0.885
+ },
+ "bundle": true,
+ "claim_rule": "fired>=1 AND C3 surfaced>=1 (lag<=2, the tactic's depth4 RULE finding for the sub in the case) AND 0 benign fires in all 6 worlds AND planted twins>=1; subs with any benign fire on the first pass are dropped and the world re-measured once",
+ "claims": [
+  "T1087.004",
+  "T1497.001",
+  "T1602.001"
+ ],
+ "claims_by_tactic": {
+  "Collection": [
+   "T1602.001"
+  ],
+  "Discovery": [
+   "T1087.004",
+   "T1497.001"
+  ],
+  "Impact": [],
+  "Lateral Movement": []
+ },
+ "cross_fire": {},
+ "depth4_seed": 20266730,
+ "dropped_by_rule": [],
+ "evasion": {
+  "all_as_expected": true,
+  "evades": [
+   "net_user_domain_extra_flag",
+   "net_user_domain_caret",
+   "adfind_renamed",
+   "rubeus_renamed",
+   "7z_password_space",
+   "xmrig_config_file"
+  ],
+  "rows": [
+   {
+    "expected_fire": false,
+    "fires": false,
+    "ok": true,
+    "tactic": "Discovery",
+    "variant": "net_user_domain_extra_flag"
+   },
+   {
+    "expected_fire": false,
+    "fires": false,
+    "ok": true,
+    "tactic": "Discovery",
+    "variant": "net_user_domain_caret"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Discovery",
+    "variant": "net_group_da_upper"
+   },
+   {
+    "expected_fire": false,
+    "fires": false,
+    "ok": true,
+    "tactic": "Discovery",
+    "variant": "adfind_renamed"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Discovery",
+    "variant": "aws_iam_list_users_profile"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Lateral Movement",
+    "variant": "psexec64_creds"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Lateral Movement",
+    "variant": "net_use_c_share_drive_letter"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Lateral Movement",
+    "variant": "pth_via_invoke_mimikatz"
+   },
+   {
+    "expected_fire": false,
+    "fires": false,
+    "ok": true,
+    "tactic": "Lateral Movement",
+    "variant": "rubeus_renamed"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Collection",
+    "variant": "rar_password_long_flag"
+   },
+   {
+    "expected_fire": false,
+    "fires": false,
+    "ok": true,
+    "tactic": "Collection",
+    "variant": "7z_password_space"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Collection",
+    "variant": "inbox_rule_redirect"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Impact",
+    "variant": "dd_zero_disk_no_bs"
+   },
+   {
+    "expected_fire": true,
+    "fires": true,
+    "ok": true,
+    "tactic": "Impact",
+    "variant": "dd_zero_disk_reordered"
+   },
+   {
+    "expected_fire": false,
+    "fires": false,
+    "ok": true,
+    "tactic": "Impact",
+    "variant": "xmrig_config_file"
+   }
+  ]
+ },
+ "first_pass_benign_fires_by_sub": {
+  "depth4": {},
+  "holdout_20261201": {},
+  "holdout_20261202": {},
+  "holdout_20261203": {},
+  "range": {},
+  "scored": {}
+ },
+ "per_sub": {
+  "T1016.002": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1021.001": {
+   "c3": 1,
+   "claimed": false,
+   "dropped": false,
+   "fired": 1,
+   "surfaced": 1,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 1
+  },
+  "T1021.002": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1021.003": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 1,
+   "variants": 0
+  },
+  "T1021.004": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1021.005": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1021.006": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1021.008": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1056.001": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1056.002": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1069.001": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1069.002": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1069.003": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1074.001": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1074.002": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1087.001": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1087.002": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1087.003": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1087.004": {
+   "c3": 2,
+   "claimed": true,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 1,
+   "variants": 2
+  },
+  "T1114.001": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1114.002": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1114.003": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1213.001": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1213.002": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1213.003": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1213.005": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1213.006": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1485.001": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1491.001": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Impact",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1491.002": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1496.001": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1497.001": {
+   "c3": 3,
+   "claimed": true,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Discovery",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 1,
+   "variants": 3
+  },
+  "T1498.001": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1498.002": {
+   "c3": 1,
+   "claimed": false,
+   "dropped": false,
+   "fired": 1,
+   "surfaced": 1,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 1
+  },
+  "T1499.001": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1499.002": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1518.001": {
+   "c3": 1,
+   "claimed": false,
+   "dropped": false,
+   "fired": 1,
+   "surfaced": 1,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 1
+  },
+  "T1518.002": {
+   "c3": 1,
+   "claimed": false,
+   "dropped": false,
+   "fired": 1,
+   "surfaced": 1,
+   "tactic": "Discovery",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 1
+  },
+  "T1550.001": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1550.002": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1550.003": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1557.001": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1557.002": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1557.003": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1557.004": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1560.001": {
+   "c3": 3,
+   "claimed": false,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 3
+  },
+  "T1560.002": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [
+    "SYNTHETIC"
+   ],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1561.001": {
+   "c3": 1,
+   "claimed": false,
+   "dropped": false,
+   "fired": 1,
+   "surfaced": 1,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 1
+  },
+  "T1561.002": {
+   "c3": 1,
+   "claimed": false,
+   "dropped": false,
+   "fired": 1,
+   "surfaced": 1,
+   "tactic": "Impact",
+   "tags": [],
+   "twins": 0,
+   "variants": 1
+  },
+  "T1563.001": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1563.002": {
+   "c3": 0,
+   "claimed": false,
+   "dropped": false,
+   "fired": 0,
+   "surfaced": 0,
+   "tactic": "Lateral Movement",
+   "tags": [],
+   "twins": 0,
+   "variants": 0
+  },
+  "T1602.001": {
+   "c3": 3,
+   "claimed": true,
+   "dropped": false,
+   "fired": 3,
+   "surfaced": 3,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 1,
+   "variants": 3
+  },
+  "T1602.002": {
+   "c3": 2,
+   "claimed": false,
+   "dropped": false,
+   "fired": 2,
+   "surfaced": 2,
+   "tactic": "Collection",
+   "tags": [],
+   "twins": 0,
+   "variants": 2
+  },
+  "T1614.001": {
+   "c3": 1,
+   "claimed": false,
+   "dropped": false,
+   "fired": 1,
+   "surfaced": 1,
+   "tactic": "Discovery",
+   "tags": [],
+   "twins": 0,
+   "variants": 1
+  }
+ },
+ "per_variant": [
+  {
+   "c3": true,
+   "day": 38,
+   "fired": true,
+   "sub": "T1069.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u001",
+   "variant": "net_localgroup_enum"
+  },
+  {
+   "c3": true,
+   "day": 53,
+   "fired": true,
+   "sub": "T1213.005",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u001",
+   "variant": "teamfiltration_exfil"
+  },
+  {
+   "c3": true,
+   "day": 39,
+   "fired": true,
+   "sub": "T1557.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u004",
+   "variant": "responder_listen"
+  },
+  {
+   "c3": true,
+   "day": 54,
+   "fired": true,
+   "sub": "T1087.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u004",
+   "variant": "wmic_useraccount_get"
+  },
+  {
+   "c3": true,
+   "day": 38,
+   "fired": true,
+   "sub": "T1557.004",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u005",
+   "variant": "airbase_ng_rogue_ap"
+  },
+  {
+   "c3": true,
+   "day": 52,
+   "fired": true,
+   "sub": "T1087.004",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u005",
+   "variant": "aws_iam_list_users"
+  },
+  {
+   "c3": true,
+   "day": 32,
+   "fired": true,
+   "sub": "T1213.003",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u006",
+   "variant": "ghorg_clone_org"
+  },
+  {
+   "c3": true,
+   "day": 41,
+   "fired": true,
+   "sub": "T1069.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u006",
+   "variant": "ps_get_localgroup_all"
+  },
+  {
+   "c3": true,
+   "day": 53,
+   "fired": true,
+   "sub": "T1069.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u006",
+   "variant": "net_group_domain_admins"
+  },
+  {
+   "c3": true,
+   "day": 32,
+   "fired": true,
+   "sub": "T1499.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u040",
+   "variant": "T1499.001-hping3-syn-flood"
+  },
+  {
+   "c3": true,
+   "day": 41,
+   "fired": true,
+   "sub": "T1087.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u040",
+   "variant": "ps_get_localuser_all"
+  },
+  {
+   "c3": true,
+   "day": 49,
+   "fired": true,
+   "sub": "T1491.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "SYNTHETIC",
+   "user": "u040",
+   "variant": "T1491.001-powershell-systemparametersinfo-temp-image"
+  },
+  {
+   "c3": true,
+   "day": 57,
+   "fired": true,
+   "sub": "T1056.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u040",
+   "variant": "logkeys_start"
+  },
+  {
+   "c3": true,
+   "day": 36,
+   "fired": true,
+   "sub": "T1213.006",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u044",
+   "variant": "pg_dumpall_to_temp"
+  },
+  {
+   "c3": true,
+   "day": 45,
+   "fired": true,
+   "sub": "T1557.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u044",
+   "variant": "inveigh_ps"
+  },
+  {
+   "c3": true,
+   "day": 54,
+   "fired": true,
+   "sub": "T1491.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u044",
+   "variant": "T1491.001-reg-wallpaper-from-temp"
+  },
+  {
+   "c3": true,
+   "day": 33,
+   "fired": true,
+   "sub": "T1114.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u045",
+   "variant": "outlook_com_inbox_read"
+  },
+  {
+   "c3": true,
+   "day": 42,
+   "fired": true,
+   "sub": "T1114.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u045",
+   "variant": "copy_outlook_ost"
+  },
+  {
+   "c3": true,
+   "day": 50,
+   "fired": true,
+   "sub": "T1497.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "SYNTHETIC",
+   "user": "u045",
+   "variant": "ps_wmi_model_vm_match"
+  },
+  {
+   "c3": true,
+   "day": 39,
+   "fired": true,
+   "sub": "T1213.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u069",
+   "variant": "snaffpoint"
+  },
+  {
+   "c3": true,
+   "day": 48,
+   "fired": true,
+   "sub": "T1497.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u069",
+   "variant": "dmidecode_vm_vendor_grep"
+  },
+  {
+   "c3": true,
+   "day": 56,
+   "fired": true,
+   "sub": "T1069.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u069",
+   "variant": "adfind_group"
+  },
+  {
+   "c3": true,
+   "day": 39,
+   "fired": true,
+   "sub": "T1074.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u084",
+   "variant": "robocopy_docs_to_public"
+  },
+  {
+   "c3": true,
+   "day": 47,
+   "fired": true,
+   "sub": "T1518.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "SYNTHETIC",
+   "user": "u084",
+   "variant": "wmic_product_backup_like"
+  },
+  {
+   "c3": true,
+   "day": 55,
+   "fired": true,
+   "sub": "T1560.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u084",
+   "variant": "zip_password_linux"
+  },
+  {
+   "c3": true,
+   "day": 36,
+   "fired": true,
+   "sub": "T1056.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u088",
+   "variant": "ps_promptforcredential_dump"
+  },
+  {
+   "c3": true,
+   "day": 52,
+   "fired": true,
+   "sub": "T1074.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u088",
+   "variant": "find_exec_cp_to_tmp"
+  },
+  {
+   "c3": true,
+   "day": 33,
+   "fired": true,
+   "sub": "T1021.001",
+   "surfaced": true,
+   "tactic": "Lateral Movement",
+   "tag": "",
+   "user": "u089",
+   "variant": "cmdkey_termsrv_stored_pass"
+  },
+  {
+   "c3": true,
+   "day": 41,
+   "fired": true,
+   "sub": "T1213.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u089",
+   "variant": "sharepoint_search_secrets"
+  },
+  {
+   "c3": true,
+   "day": 53,
+   "fired": true,
+   "sub": "T1485.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u089",
+   "variant": "T1485.001-aws-s3-lifecycle-expire-1day"
+  },
+  {
+   "c3": true,
+   "day": 38,
+   "fired": true,
+   "sub": "T1557.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u093",
+   "variant": "bettercap_arp_spoof"
+  },
+  {
+   "c3": true,
+   "day": 48,
+   "fired": true,
+   "sub": "T1557.003",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u093",
+   "variant": "bettercap_dhcp6_spoof"
+  },
+  {
+   "c3": true,
+   "day": 57,
+   "fired": true,
+   "sub": "T1499.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u093",
+   "variant": "T1499.001-bash-fork-bomb"
+  },
+  {
+   "c3": true,
+   "day": 34,
+   "fired": true,
+   "sub": "T1213.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u111",
+   "variant": "conf_thief"
+  },
+  {
+   "c3": true,
+   "day": 42,
+   "fired": true,
+   "sub": "T1602.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u111",
+   "variant": "snmpbulkwalk_root"
+  },
+  {
+   "c3": true,
+   "day": 56,
+   "fired": true,
+   "sub": "T1016.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u111",
+   "variant": "netsh_wlan_profiles_enum"
+  },
+  {
+   "c3": true,
+   "day": 37,
+   "fired": true,
+   "sub": "T1602.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u112",
+   "variant": "snmp_check_enum"
+  },
+  {
+   "c3": true,
+   "day": 45,
+   "fired": true,
+   "sub": "T1074.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u112",
+   "variant": "robocopy_to_admin_share"
+  },
+  {
+   "c3": true,
+   "day": 58,
+   "fired": true,
+   "sub": "T1074.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u112",
+   "variant": "scp_hidden_dir_to_tmp"
+  },
+  {
+   "c3": true,
+   "day": 37,
+   "fired": true,
+   "sub": "T1069.003",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u118",
+   "variant": "az_ad_group_list"
+  },
+  {
+   "c3": true,
+   "day": 49,
+   "fired": true,
+   "sub": "T1557.003",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u118",
+   "variant": "yersinia_dhcp_attack"
+  },
+  {
+   "c3": true,
+   "day": 35,
+   "fired": true,
+   "sub": "T1087.003",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u119",
+   "variant": "ps_get_mailbox_unlimited"
+  },
+  {
+   "c3": true,
+   "day": 48,
+   "fired": true,
+   "sub": "T1557.004",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u119",
+   "variant": "hostapd_mana"
+  },
+  {
+   "c3": true,
+   "day": 58,
+   "fired": true,
+   "sub": "T1497.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u119",
+   "variant": "dmesg_hypervisor_grep"
+  },
+  {
+   "c3": true,
+   "day": 38,
+   "fired": true,
+   "sub": "T1016.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u122",
+   "variant": "netsh_wlan_key_clear"
+  },
+  {
+   "c3": true,
+   "day": 51,
+   "fired": true,
+   "sub": "T1213.003",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u122",
+   "variant": "gh_repo_list_mass"
+  },
+  {
+   "c3": true,
+   "day": 36,
+   "fired": true,
+   "sub": "T1114.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u124",
+   "variant": "mailsniper_search"
+  },
+  {
+   "c3": true,
+   "day": 52,
+   "fired": true,
+   "sub": "T1114.003",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u124",
+   "variant": "set_mailbox_forwarding_smtp"
+  },
+  {
+   "c3": true,
+   "day": 33,
+   "fired": true,
+   "sub": "T1021.005",
+   "surfaced": true,
+   "tactic": "Lateral Movement",
+   "tag": "",
+   "user": "u131",
+   "variant": "ultravnc_reverse_connect"
+  },
+  {
+   "c3": true,
+   "day": 41,
+   "fired": true,
+   "sub": "T1056.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u131",
+   "variant": "powersploit_get_keystrokes"
+  },
+  {
+   "c3": true,
+   "day": 56,
+   "fired": true,
+   "sub": "T1557.004",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u131",
+   "variant": "wifiphisher_essid"
+  },
+  {
+   "c3": true,
+   "day": 35,
+   "fired": true,
+   "sub": "T1069.003",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u144",
+   "variant": "aws_iam_list_groups"
+  },
+  {
+   "c3": true,
+   "day": 43,
+   "fired": true,
+   "sub": "T1614.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u144",
+   "variant": "dism_get_intl"
+  },
+  {
+   "c3": true,
+   "day": 53,
+   "fired": true,
+   "sub": "T1557.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u144",
+   "variant": "ntlmrelayx_targets"
+  },
+  {
+   "c3": true,
+   "day": 35,
+   "fired": true,
+   "sub": "T1114.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u157",
+   "variant": "mailbox_export_request"
+  },
+  {
+   "c3": true,
+   "day": 49,
+   "fired": true,
+   "sub": "T1114.003",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u157",
+   "variant": "new_inboxrule_forwardto"
+  },
+  {
+   "c3": true,
+   "day": 38,
+   "fired": true,
+   "sub": "T1069.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u158",
+   "variant": "net_localgroup_admins"
+  },
+  {
+   "c3": true,
+   "day": 48,
+   "fired": true,
+   "sub": "T1485.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u158",
+   "variant": "T1485.001-az-blob-management-policy-delete-0day"
+  },
+  {
+   "c3": true,
+   "day": 56,
+   "fired": true,
+   "sub": "T1213.005",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u158",
+   "variant": "slackdump_export"
+  },
+  {
+   "c3": true,
+   "day": 35,
+   "fired": true,
+   "sub": "T1602.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u171",
+   "variant": "msf_cisco_config_tftp"
+  },
+  {
+   "c3": true,
+   "day": 43,
+   "fired": true,
+   "sub": "T1087.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u171",
+   "variant": "adfind_person"
+  },
+  {
+   "c3": true,
+   "day": 51,
+   "fired": true,
+   "sub": "T1213.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u171",
+   "variant": "confluence_api_bulk_export"
+  },
+  {
+   "c3": true,
+   "day": 39,
+   "fired": true,
+   "sub": "T1213.006",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u172",
+   "variant": "mysqldump_all_to_temp"
+  },
+  {
+   "c3": true,
+   "day": 48,
+   "fired": true,
+   "sub": "T1069.003",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u172",
+   "variant": "ps_get_azureadgroup_all"
+  },
+  {
+   "c3": true,
+   "day": 58,
+   "fired": true,
+   "sub": "T1498.002",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u172",
+   "variant": "T1498.002-hping3-spoofed-udp-to-reflector"
+  },
+  {
+   "c3": true,
+   "day": 33,
+   "fired": true,
+   "sub": "T1557.003",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u174",
+   "variant": "mitm6_dhcpv6"
+  },
+  {
+   "c3": true,
+   "day": 41,
+   "fired": true,
+   "sub": "T1087.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u174",
+   "variant": "net_user_enum"
+  },
+  {
+   "c3": true,
+   "day": 49,
+   "fired": true,
+   "sub": "T1087.003",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u174",
+   "variant": "mailsniper_gal"
+  },
+  {
+   "c3": true,
+   "day": 58,
+   "fired": true,
+   "sub": "T1561.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u174",
+   "variant": "T1561.001-bash-cat-urandom-to-disk"
+  },
+  {
+   "c3": true,
+   "day": 48,
+   "fired": true,
+   "sub": "T1087.004",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u191",
+   "variant": "az_ad_user_list"
+  },
+  {
+   "c3": true,
+   "day": 56,
+   "fired": true,
+   "sub": "T1560.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u191",
+   "variant": "7z_password_encrypt_headers"
+  },
+  {
+   "c3": true,
+   "day": 45,
+   "fired": true,
+   "sub": "T1518.001",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u192",
+   "variant": "wmic_securitycenter2_av"
+  },
+  {
+   "c3": true,
+   "day": 54,
+   "fired": true,
+   "sub": "T1016.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u192",
+   "variant": "linux_nm_psk_grep"
+  },
+  {
+   "c3": true,
+   "day": 45,
+   "fired": true,
+   "sub": "T1602.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u193",
+   "variant": "snmpwalk_full_tree"
+  },
+  {
+   "c3": true,
+   "day": 54,
+   "fired": true,
+   "sub": "T1560.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "SYNTHETIC",
+   "user": "u193",
+   "variant": "python_shutil_make_archive"
+  },
+  {
+   "c3": true,
+   "day": 49,
+   "fired": true,
+   "sub": "T1069.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u194",
+   "variant": "net_group_domain_enum"
+  },
+  {
+   "c3": true,
+   "day": 58,
+   "fired": true,
+   "sub": "T1491.001",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u194",
+   "variant": "T1491.001-reg-legalnotice-ransom-text"
+  },
+  {
+   "c3": true,
+   "day": 45,
+   "fired": true,
+   "sub": "T1087.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u195",
+   "variant": "ps_get_aduser_filter_all"
+  },
+  {
+   "c3": true,
+   "day": 53,
+   "fired": true,
+   "sub": "T1056.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u195",
+   "variant": "osascript_hidden_answer"
+  },
+  {
+   "c3": true,
+   "day": 49,
+   "fired": true,
+   "sub": "T1602.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u196",
+   "variant": "snmpset_cisco_config_copy"
+  },
+  {
+   "c3": true,
+   "day": 57,
+   "fired": true,
+   "sub": "T1561.002",
+   "surfaced": true,
+   "tactic": "Impact",
+   "tag": "",
+   "user": "u196",
+   "variant": "T1561.002-wipefs-all-signatures"
+  },
+  {
+   "c3": true,
+   "day": 45,
+   "fired": true,
+   "sub": "T1560.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u197",
+   "variant": "dotnet_zipfile_createfromdirectory"
+  },
+  {
+   "c3": true,
+   "day": 56,
+   "fired": true,
+   "sub": "T1560.001",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u197",
+   "variant": "rar_header_password"
+  },
+  {
+   "c3": true,
+   "day": 50,
+   "fired": true,
+   "sub": "T1087.002",
+   "surfaced": true,
+   "tactic": "Discovery",
+   "tag": "",
+   "user": "u198",
+   "variant": "net_user_domain_enum"
+  },
+  {
+   "c3": true,
+   "day": 58,
+   "fired": true,
+   "sub": "T1021.005",
+   "surfaced": true,
+   "tactic": "Lateral Movement",
+   "tag": "",
+   "user": "u198",
+   "variant": "tightvnc_controlservice_connect"
+  },
+  {
+   "c3": true,
+   "day": 50,
+   "fired": true,
+   "sub": "T1557.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u199",
+   "variant": "ettercap_arp_mitm"
+  },
+  {
+   "c3": true,
+   "day": 51,
+   "fired": true,
+   "sub": "T1557.002",
+   "surfaced": true,
+   "tactic": "Collection",
+   "tag": "",
+   "user": "u200",
+   "variant": "arpspoof_target"
+  }
+ ],
+ "reverse_cross_fire": {},
+ "seconds": 8.0,
+ "skipped": {
+  "T1016.001": "connectivity checks (ping/curl/Test-NetConnection to an external host) are indistinguishable from benign use without real public-IP-service names, which are disallowed",
+  "T1021.007": "Cloud service logins with valid creds (az login, aws configure, Connect-*) are syntactically identical to admin use; no low-FP single-cmdline pattern.",
+  "T1056.003": "Web portal capture is modified server-side web content; not visible as a process command line.",
+  "T1056.004": "Credential API hooking happens in-process (inline hooks/DLL injection); command line is not specific.",
+  "T1213.004": "CRM collection is web/API traffic from a browser or SDK; no distinctive single process command line.",
+  "T1496.002": "Bandwidth hijacking (proxyware) only identifiable by commercial product names; generic proxy cmdlines are high-FP.",
+  "T1496.003": "SMS pumping is API/web traffic against the victim's SMS service; no host command line.",
+  "T1496.004": "review: the Bedrock invocation-logging deletion variant is defense impairment, not resource hijacking, and the remaining GPU-fleet launch variant alone is below the 2-variant minimum (and is closer to T1496.001)",
+  "T1497.002": "user-activity checks (mouse clicks/movement, recent files) are made via in-process API calls, not visible in a command line",
+  "T1497.003": "time-based evasion uses in-process sleeps/timer APIs; command-line delays (timeout, ping loopback) are ubiquitous in benign scripts",
+  "T1499.003": "Application exhaustion floods are expensive app requests indistinguishable from normal clients in one cmdline.",
+  "T1499.004": "Application/system exploitation DoS is payload-specific network traffic, not a process command line.",
+  "T1550.004": "Web session cookie reuse happens inside a browser/HTTP client session, not a distinctive process command line.",
+  "T1560.003": "Custom archive/encoding is implemented in-process (e.g. XOR in malware code); no specific command-line form.",
+  "T1565.001": "Stored data manipulation is file/DB content edits by normal tools; no specific single-cmdline pattern.",
+  "T1565.002": "Transmitted data manipulation happens in-flight (MITM/proxy); not visible as a distinctive command line.",
+  "T1565.003": "Runtime data manipulation occurs inside process memory/display logic; no command-line signal."
+ },
+ "twin_test": {
+  "benign_days_checked": {
+   "depth4": 11212,
+   "holdout_20261201": 11299,
+   "holdout_20261202": 11299,
+   "holdout_20261203": 11299,
+   "range": 11299,
+   "scored": 11299
+  },
+  "benign_fires": {
+   "depth4": 0,
+   "holdout_20261201": 0,
+   "holdout_20261202": 0,
+   "holdout_20261203": 0,
+   "range": 0,
+   "scored": 0
+  },
+  "benign_fires_by_sub": {
+   "depth4": {},
+   "holdout_20261201": {},
+   "holdout_20261202": {},
+   "holdout_20261203": {},
+   "range": {},
+   "scored": {}
+  },
+  "non_vacuous": false,
+  "pass": true,
+  "planted_per_sub": {
+   "T1016.002": 0,
+   "T1021.001": 0,
+   "T1021.002": 0,
+   "T1021.003": 1,
+   "T1021.004": 0,
+   "T1021.005": 0,
+   "T1021.006": 0,
+   "T1021.008": 0,
+   "T1056.001": 0,
+   "T1056.002": 0,
+   "T1069.001": 0,
+   "T1069.002": 0,
+   "T1069.003": 0,
+   "T1074.001": 0,
+   "T1074.002": 0,
+   "T1087.001": 0,
+   "T1087.002": 0,
+   "T1087.003": 0,
+   "T1087.004": 1,
+   "T1114.001": 0,
+   "T1114.002": 0,
+   "T1114.003": 0,
+   "T1213.001": 0,
+   "T1213.002": 0,
+   "T1213.003": 0,
+   "T1213.005": 0,
+   "T1213.006": 0,
+   "T1485.001": 0,
+   "T1491.001": 0,
+   "T1491.002": 0,
+   "T1496.001": 0,
+   "T1497.001": 1,
+   "T1498.001": 0,
+   "T1498.002": 0,
+   "T1499.001": 0,
+   "T1499.002": 0,
+   "T1518.001": 0,
+   "T1518.002": 0,
+   "T1550.001": 0,
+   "T1550.002": 0,
+   "T1550.003": 0,
+   "T1557.001": 0,
+   "T1557.002": 0,
+   "T1557.003": 0,
+   "T1557.004": 0,
+   "T1560.001": 0,
+   "T1560.002": 0,
+   "T1561.001": 0,
+   "T1561.002": 0,
+   "T1563.001": 0,
+   "T1563.002": 0,
+   "T1602.001": 1,
+   "T1602.002": 0,
+   "T1614.001": 0
+  },
+  "planted_twins": 4
+ },
+ "variant_c3": 87,
+ "variant_fired": 87,
+ "variant_surfaced": 87,
+ "variants_defined": 139,
+ "variants_injected": 87,
+ "version": "depth4-1.0.0"
+}

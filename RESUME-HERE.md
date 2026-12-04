@@ -6,6 +6,17 @@ different machine (a Mac). Nothing important lives only in that old
 session: everything is either in this repository or listed below as "not
 in git" with instructions to recreate it.
 
+**Also read `handoff/`** (see its README): `handoff/SESSION-HISTORY.md` is
+the entire working session as text (all 29 of Moses's messages verbatim,
+every reply, one line per tool call); `handoff/research/` holds the 11
+subagent research reports verbatim (SRE catalogue, MCP design, feature
+inventories, variant tables); `handoff/tools_local/` the 84 helper scripts
+that were outside git; `handoff/runs/` every validation log and result.
+
+**THE REPOSITORY IS PUBLIC** (https://github.com/mnueman/umbra, made public
+at Moses's request on Dec 4 2026). Never commit anything private, any
+employer data, credentials, or real logs.
+
 No em dashes are used anywhere in this project (a hard style rule). Keep it
 that way in everything you write.
 
@@ -320,7 +331,12 @@ and did not complete before the session moved. To finish:
    DONE on Windows (Dec 4 2026): 1307 passed, 0 failed (= 1306 + the new
    entity-kind test), as predicted. Re-run on the Mac anyway as part of
    reproducing the environment.
-3. Validation twice (+ Linux container); expect hash ead365d0... If it
+3. Validation twice (+ Linux container); expect hash ead365d0...
+   PARTLY DONE on Dec 4: Linux / Python 3.13 container = ead365d0... (overall
+   72.7) and Windows run 1 = ead365d0...; Windows run 2 was still running
+   when the session moved (logs in handoff/runs/v143_run*.log). So v14.3
+   reproduces v14.2's hash as predicted; one more matching run (the Mac's,
+   if it matches; else Linux again) completes the "twice" rule. If a hash
    differs, diff results.json and report; do not assume.
 4. Update docs/STATE.md (test count), INTEGRATION.md (test count lines 72
    and ~596), HANDOFF-NOTES.md (a "v14.3 release" section like the v14.2 one).

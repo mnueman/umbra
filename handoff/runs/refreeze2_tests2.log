@@ -1,0 +1,32 @@
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+........................................................................ [ 93%]
+....................F                                                    [100%]
+================================== FAILURES ===================================
+______________ test_p3_freeze_values_unchanged_and_hashes_pinned ______________
+
+    def test_p3_freeze_values_unchanged_and_hashes_pinned():
+        """P3 re-freeze replay (recorded run): the full gate grid was
+        re-run with quarantine honouring (run_tune_p3.py, 48 configs).
+        The frozen values still win, so RANGE_TUNED is unchanged; the
+        grid hashes are the merged-tree P3-measured values (anchor ON +
+        P3; the anchor-OFF P34 scratch hashes b567518f / dd87a7e6 /
+        41fea46a are reference points only). This pins the hashes so
+        an edit without a re-run fails loudly. The live re-run itself is
+        recorded in tune_merged_p3.json / tune_merged_nm_adj.json."""
+        # v10 (Claude): hashes re-frozen after a live re-run with the two
+        # new RULE detectors; frozen values still win all three grids.
+        assert RANGE_TUNED == {"t_surface": 35.0, "min_channels": 3,
+                               "channel_min_pct": 0.99, "t_critical": 25.0}
+>       assert RANGE_GRID_HASH == \
+            "b76b463e43e2f2ea9c7c86cfdd1ba3c31645a7ab6287d87557d5d9933917f27e"
+E       AssertionError: assert 'acce7c940874...5aab96f5a4a27' == 'b76b463e43e2...5d9933917f27e'
+E         
+E         - b76b463e43e2f2ea9c7c86cfdd1ba3c31645a7ab6287d87557d5d9933917f27e
+E         + acce7c940874730a1534e6402a8e0292d9e82c2829ab5e5745c5aab96f5a4a27
+
+tests\test_ws_p34.py:217: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ws_p34.py::test_p3_freeze_values_unchanged_and_hashes_pinned
+1 failed, 308 passed in 265.60s (0:04:25)

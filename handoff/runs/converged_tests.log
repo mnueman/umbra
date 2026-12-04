@@ -1,0 +1,60 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+.............................................F.......................... [ 20%]
+........................................................................ [ 26%]
+........................................................................ [ 33%]
+........................................................................ [ 40%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 67%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 87%]
+........................................................................ [ 94%]
+............................................................             [100%]
+================================== FAILURES ===================================
+_______________ test_powershell_logging_wfp_and_encoded_command _______________
+
+    def test_powershell_logging_wfp_and_encoded_command():
+        """4103 Host Application / 4104 script block are read by the rules but
+        are not executions; 5156 outbound -> network keyed to the host;
+        -enc text is decoded for the rules; rule_pass uses the same lsass
+        access-mask rule as the aggregate."""
+        import base64, json
+        from umbra_val import ocsf
+        dump = "rundll32.exe C:\\windows\\System32\\comsvcs.dll, MiniDump 624 C:\\temp\\l.dmp full"
+        enc = base64.b64encode(dump.encode("utf-16le")).decode()
+        base = {"@timestamp": "2026-12-01T10:00:00Z", "Hostname": "WKS9.corp.example"}
+        rows = [
+            dict(base, Channel="Microsoft-Windows-PowerShell/Operational", SourceName="Microsoft-Windows-PowerShell",
+                 EventID=4103, AccountName="lin",
+                 ContextInfo="Severity = Informational\r\n Host Application = powershell.exe -nop -enc " + enc + "\r\n Engine Version = 5.1"),
+            dict(base, Channel="Microsoft-Windows-PowerShell/Operational", SourceName="Microsoft-Windows-PowerShell",
+                 EventID=4104, AccountName="lin", ScriptBlockText="Get-Process | Out-Null"),
+            dict(base, Channel="Security", SourceName="Microsoft-Windows-Security-Auditing", EventID=5156,
+                 Direction="%%14593", SourceAddress="10.0.0.9", DestAddress="203.0.113.5", Application="\\device\\x\\curl.exe"),
+            dict(base, Channel="Security", SourceName="Microsoft-Windows-Security-Auditing", EventID=5156,
+                 Direction="%%14592", SourceAddress="203.0.113.5", DestAddress="10.0.0.9", Application="x"),
+            dict(base, Channel="Microsoft-Windows-Sysmon/Operational", SourceName="Microsoft-Windows-Sysmon", EventID=10,
+                 SourceImage="C:\\Windows\\System32\\svchost.exe", TargetImage="C:\\Windows\\system32\\lsass.exe",
+                 GrantedAccess="0x1000"),
+        ]
+        n = ocsf.normalise("\n".join(json.dumps(r) for r in rows))
+        assert n["unparsed_lines"] == [4]  # inbound 5156 is not egress
+        agg = ocsf.aggregate(n["events"])
+        assert "lin|2026-12-01" not in agg  # script text is not an execution
+        assert agg["host:wks9|2026-12-01"] == {"distinct_egress_dests": 1, "egress_bytes": 0}
+        hits = ocsf.rule_pass(n["events"])
+        # svchost 0x1000 is not a read, so the decoded dump stays cmdline-only
+>       assert [h["detector"] for h in hits if h["sub"] == "T1003.001"] == ["rule_lsass_tool(cmdline only) (decoded -enc)"]
+E       AssertionError: assert ['rule_lsass_...ecoded -enc)'] == ['rule_lsass_...ecoded -enc)']
+E         
+E         At index 0 diff: 'rule_lsass_tool(cmdline only)' != 'rule_lsass_tool(cmdline only) (decoded -enc)'
+E         Left contains one more item: 'rule_lsass_tool(cmdline only) (decoded -enc)'
+E         Use -v to get more diff
+
+tests\test_v10_onboard.py:310: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_v10_onboard.py::test_powershell_logging_wfp_and_encoded_command
+1 failed, 1067 passed in 412.55s (0:06:52)

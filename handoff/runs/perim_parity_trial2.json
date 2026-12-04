@@ -1,0 +1,235 @@
+{
+ "all_pass": true,
+ "prereg": [
+  "PREREG-v14-ADDENDUM-10.md",
+  "PREREG-v14-ADDENDUM-11.md"
+ ],
+ "worlds": [
+  {
+   "criterion1": {
+    "attribute_disagreements": {},
+    "examples": [],
+    "extra": 0,
+    "extra_examples": [],
+    "feature_disagreements": {},
+    "issuer_on_records_without_ct": 4,
+    "missing": 0,
+    "missing_examples": [],
+    "pass": true,
+    "records_expected": 50116,
+    "records_got": 50116,
+    "total_disagreements": 0
+   },
+   "criterion2": {
+    "cases_equal": true,
+    "cases_expected": 118,
+    "cases_got": 118,
+    "context_equal": {
+     "inventory": true,
+     "phish_sim": true,
+     "secondaries": true,
+     "tickets": true
+    },
+    "finding_lists_differing": 0,
+    "findings_keys_expected": 5923,
+    "findings_keys_got": 5923,
+    "pass": true,
+    "verdicts_equal": true
+   },
+   "criterion3": {
+    "days": "25-34",
+    "events": 819628,
+    "identical": {
+     "1": true,
+     "2": true,
+     "3": true
+    },
+    "pass": true
+   },
+   "events": 5104289,
+   "max_events_per_day": 103020,
+   "reported_projection_cost": {
+    "generator_world": {
+     "cases": 118,
+     "cases_per_day": 3.93,
+     "false_benign": 0,
+     "precision_day": 0.839,
+     "recall_campaign": 0.826,
+     "recall_campaign_non_lone": 1.0
+    },
+    "projected_world": {
+     "cases": 118,
+     "cases_per_day": 3.93,
+     "false_benign": 0,
+     "precision_day": 0.839,
+     "recall_campaign": 0.826,
+     "recall_campaign_non_lone": 1.0
+    }
+   },
+   "seconds_render_assemble": 50.4,
+   "seed": 20261130
+  },
+  {
+   "criterion1": {
+    "attribute_disagreements": {},
+    "examples": [],
+    "extra": 0,
+    "extra_examples": [],
+    "feature_disagreements": {},
+    "issuer_on_records_without_ct": 4,
+    "missing": 0,
+    "missing_examples": [],
+    "pass": true,
+    "records_expected": 50158,
+    "records_got": 50158,
+    "total_disagreements": 0
+   },
+   "criterion2": {
+    "cases_equal": true,
+    "cases_expected": 123,
+    "cases_got": 123,
+    "context_equal": {
+     "inventory": true,
+     "phish_sim": true,
+     "secondaries": true,
+     "tickets": true
+    },
+    "finding_lists_differing": 0,
+    "findings_keys_expected": 6080,
+    "findings_keys_got": 6080,
+    "pass": true,
+    "verdicts_equal": true
+   },
+   "events": 5076246,
+   "max_events_per_day": 102911,
+   "reported_projection_cost": {
+    "generator_world": {
+     "cases": 123,
+     "cases_per_day": 4.1,
+     "false_benign": 0,
+     "precision_day": 0.813,
+     "recall_campaign": 0.826,
+     "recall_campaign_non_lone": 1.0
+    },
+    "projected_world": {
+     "cases": 123,
+     "cases_per_day": 4.1,
+     "false_benign": 0,
+     "precision_day": 0.813,
+     "recall_campaign": 0.826,
+     "recall_campaign_non_lone": 1.0
+    }
+   },
+   "seconds_render_assemble": 55.8,
+   "seed": 20261201
+  },
+  {
+   "criterion1": {
+    "attribute_disagreements": {},
+    "examples": [],
+    "extra": 0,
+    "extra_examples": [],
+    "feature_disagreements": {},
+    "issuer_on_records_without_ct": 4,
+    "missing": 0,
+    "missing_examples": [],
+    "pass": true,
+    "records_expected": 50260,
+    "records_got": 50260,
+    "total_disagreements": 0
+   },
+   "criterion2": {
+    "cases_equal": true,
+    "cases_expected": 122,
+    "cases_got": 122,
+    "context_equal": {
+     "inventory": true,
+     "phish_sim": true,
+     "secondaries": true,
+     "tickets": true
+    },
+    "finding_lists_differing": 0,
+    "findings_keys_expected": 5913,
+    "findings_keys_got": 5913,
+    "pass": true,
+    "verdicts_equal": true
+   },
+   "events": 5094998,
+   "max_events_per_day": 103607,
+   "reported_projection_cost": {
+    "generator_world": {
+     "cases": 122,
+     "cases_per_day": 4.07,
+     "false_benign": 0,
+     "precision_day": 0.869,
+     "recall_campaign": 0.844,
+     "recall_campaign_non_lone": 1.0
+    },
+    "projected_world": {
+     "cases": 122,
+     "cases_per_day": 4.07,
+     "false_benign": 0,
+     "precision_day": 0.869,
+     "recall_campaign": 0.844,
+     "recall_campaign_non_lone": 1.0
+    }
+   },
+   "seconds_render_assemble": 55.1,
+   "seed": 20261202
+  },
+  {
+   "criterion1": {
+    "attribute_disagreements": {},
+    "examples": [],
+    "extra": 0,
+    "extra_examples": [],
+    "feature_disagreements": {},
+    "issuer_on_records_without_ct": 4,
+    "missing": 0,
+    "missing_examples": [],
+    "pass": true,
+    "records_expected": 50270,
+    "records_got": 50270,
+    "total_disagreements": 0
+   },
+   "criterion2": {
+    "cases_equal": true,
+    "cases_expected": 130,
+    "cases_got": 130,
+    "context_equal": {
+     "inventory": true,
+     "phish_sim": true,
+     "secondaries": true,
+     "tickets": true
+    },
+    "finding_lists_differing": 0,
+    "findings_keys_expected": 5916,
+    "findings_keys_got": 5916,
+    "pass": true,
+    "verdicts_equal": true
+   },
+   "events": 5086777,
+   "max_events_per_day": 103532,
+   "reported_projection_cost": {
+    "generator_world": {
+     "cases": 130,
+     "cases_per_day": 4.33,
+     "false_benign": 0,
+     "precision_day": 0.777,
+     "recall_campaign": 0.835,
+     "recall_campaign_non_lone": 1.0
+    },
+    "projected_world": {
+     "cases": 130,
+     "cases_per_day": 4.33,
+     "false_benign": 0,
+     "precision_day": 0.777,
+     "recall_campaign": 0.835,
+     "recall_campaign_non_lone": 1.0
+    }
+   },
+   "seconds_render_assemble": 48.7,
+   "seed": 20261203
+  }
+ ]
+}

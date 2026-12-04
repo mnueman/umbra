@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\okori\umbra\dev3\code\tools\perim_parity.py", line 125, in <module>
+    sys.exit(main(sys.argv))
+             ^^^^^^^^^^^^^^
+  File "C:\Users\okori\umbra\dev3\code\tools\perim_parity.py", line 111, in main
+    r = measure(s, order_test=(i == 0))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okori\umbra\dev3\code\tools\perim_parity.py", line 48, in measure
+    for d, evs in ren.days():
+                  ^^^^^^^^^^
+  File "C:\Users\okori\umbra\dev3\code\umbra_val\render_perimeter.py", line 267, in days
+    yield d, self.day_events(d)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okori\umbra\dev3\code\umbra_val\render_perimeter.py", line 255, in day_events
+    out += self._dom(r, d)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\okori\umbra\dev3\code\umbra_val\render_perimeter.py", line 375, in _dom
+    raise ValueError(f"{r.key} day {d}: {v} visits cannot carry {used} flagged requests")
+ValueError: dom:portal-umbrapay.com day 40: 1 visits cannot carry 2 flagged requests
