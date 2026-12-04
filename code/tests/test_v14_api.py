@@ -82,7 +82,8 @@ def test_manifest_pins_versions(base):
     assert m.schema == schemas.SCHEMA_VERSION
     assert len(m.config_sha256) == 64 and len(m.input_sha256) == 64
     assert m.output_sha256 == schemas.content_hash(
-        {"findings": base.findings, "cases": base.cases, "watchlist": base.watchlist})
+        {"findings": base.findings, "cases": base.cases, "watchlist": base.watchlist,
+         "incidents": base.incidents})   # schema 1.2.0: the hash covers the incidents
     assert "triage_verdict" in m.prompt_versions
 
 
@@ -225,8 +226,9 @@ def test_watchlist_is_the_shadow_queue(world, base):
 
 def test_output_hash_covers_the_watchlist(base):
     assert base.manifest.output_sha256 == schemas.content_hash(
-        {"findings": base.findings, "cases": base.cases, "watchlist": base.watchlist})
+        {"findings": base.findings, "cases": base.cases, "watchlist": base.watchlist,
+         "incidents": base.incidents})   # schema 1.2.0: the hash covers the incidents
 
 
-def test_schema_version_is_1_1():
-    assert schemas.SCHEMA_VERSION.endswith("/1.1.0")
+def test_schema_version_is_1_2():
+    assert schemas.SCHEMA_VERSION.endswith("/1.2.0")   # 1.2.0: IncidentV1 (P-ALERTECON)

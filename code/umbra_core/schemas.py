@@ -26,7 +26,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
-SCHEMA_VERSION = "umbra.schema/1.1.0"   # 1.1.0: RunOutputV1.watchlist added
+SCHEMA_VERSION = "umbra.schema/1.2.0"   # 1.1.0: RunOutputV1.watchlist; 1.2.0: IncidentV1, RunOutputV1.incidents
 FLOAT_DIGITS = 6
 
 ENGINES = ("endpoint", "perimeter", "agnostic")
@@ -268,6 +268,34 @@ class RunManifestV1:
 
 
 @dataclass(frozen=True)
+class IncidentV1:
+    """What reaches a human (schema 1.2.0, umbra_core.alerting): one or
+    more cases deduplicated by entity and time window, or a campaign
+    across entities. status: "alert" (served on alert_day, inside the
+    global daily cap), "expired" (waited past the queue limit; counted),
+    "explained" (every case benign_explained by a verified registry),
+    "suppressed" (matched an analyst's benign disposition), "demoted"
+    (surfaced only through detectors demoted by analyst dispositions)."""
+    incident_id: str
+    entities: tuple[EntityRef, ...]
+    case_ids: tuple[str, ...]
+    engines: tuple[str, ...]
+    techniques: tuple[str, ...]
+    families: tuple[str, ...]
+    first_day: int
+    last_day: int
+    first_date: str
+    last_date: str
+    max_risk: float
+    severity: str
+    multi_entity: bool               # a campaign across >= CAMPAIGN_MIN_ENTITIES entities
+    status: str
+    alert_day: int | None
+    alert_date: str
+    schema: str = SCHEMA_VERSION
+
+
+@dataclass(frozen=True)
 class RunOutputV1:
     """The complete result of one run.
 
@@ -283,6 +311,7 @@ class RunOutputV1:
     cases: tuple[CaseV1, ...]
     manifest: RunManifestV1
     watchlist: tuple[CaseV1, ...] = ()
+    incidents: tuple[IncidentV1, ...] = ()
     schema: str = SCHEMA_VERSION
 
 
