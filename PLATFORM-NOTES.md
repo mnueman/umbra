@@ -122,3 +122,24 @@ R_MEM_LEAK on stacked cache warm-ups (back-to-back deploys: +8% then +4%
 memory after each give 4+ consecutive growth days). The same cause explains
 the last false positive on old seed 20261222 (svc-30 day 41). Next: P2d,
 growth inside a post-deploy warm-up window does not count toward a leak.
+
+## P2d result and decision (PREREG-PLATFORM-P2D, sha256 f13e52a6...)
+
+v0.1.4 (post-deploy warm-up days do not advance the leak counter), fresh
+seeds 20261230-32: precision 1.0 on every seed, 0 false positives, 0
+single-family cases (criterion 4 passes), deterministic, P0 parity holds;
+BUT memory-leak recall 4/6 (1/2, 1/2, 2/2): criterion 2 FAILS. Continuity
+seeds show the same trade (leak 0/2 on 20261227). Cause: a real leak on a
+service that also deploys during the leak loses its growth days.
+
+DECISION (made after seeing the result, stated plainly): reverted to v0.1.3
+(git revert of 6cfebd7). Reason: this project weights missed incidents
+(false negatives) above extra cases; v0.1.3's only P2c failure was one
+latency creep surfacing as a CASE (extra analyst work, nothing missed),
+while v0.1.4 silently misses real leaks. Current reliability pack = v0.1.3.
+Known open weakness: stacked post-deploy cache warm-ups can add a SAT
+family to a single-family signal (1 case on fresh seed 20261228).
+Next idea (new prereg, fresh seeds): judge a leak by net growth ABOVE the
+post-warm-up plateau (memory keeps rising after the warm-up bump settles),
+or require the leak signal to persist past the warm-up window, instead of
+discarding warm-up days.
