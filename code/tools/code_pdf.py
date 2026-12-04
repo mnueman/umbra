@@ -187,11 +187,15 @@ def rebuild(text: str, outdir: str) -> dict:
         # NNNN| and was silently dropped (4 lines on Day 2). Strip a
         # leading footer before matching. The sha256 + line-count check
         # still catches anything this does not repair.
-        fm = re.match(r"^.*?page \d+\s*((?:\d{4}\|\d{2}\||\.\.\.\.\+\|).*)$", s)
-        if fm and not re.match(r"^(\d{4})\|(\d{2})\|", s) \
+        # v14 (Claude Opus 5.5): line numbers are written as {i:04d}, i.e. AT
+        # LEAST 4 digits; a file over 9999 lines gets 5-digit prefixes, which
+        # the old exactly-4-digit patterns dropped (found on a 12630-line run
+        # record). {4,} reads both; 4-digit PDFs parse exactly as before.
+        fm = re.match(r"^.*?page \d+\s*((?:\d{4,}\|\d{2}\||\.\.\.\.\+\|).*)$", s)
+        if fm and not re.match(r"^(\d{4,})\|(\d{2})\|", s) \
                 and not s.startswith("....+|"):
             s = fm.group(1)
-        m1 = re.match(r"^(\d{4})\|(\d{2})\|(.*)$", s)
+        m1 = re.match(r"^(\d{4,})\|(\d{2})\|(.*)$", s)
         m2 = re.match(r"^\.\.\.\.\+\|(.*)$", s)
         if m1:
             lines.append(" " * int(m1.group(2)) + m1.group(3).replace(DOT, " "))
