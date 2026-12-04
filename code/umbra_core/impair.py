@@ -77,6 +77,18 @@ IMPAIR_VARIANTS = {
          r"\bset-service\b.*\beventlog\b.*\bdisabled\b", ""),
         ("etw_session_stop", "logman.exe stop EventLog-Security -ets",
          r"^logman(\.exe)?\b.*\b(stop|delete|update)\b.*\beventlog-", ""),
+        # REAL-2 F9 (OTRF dev diagnosis): long form and log redirection,
+        # service stop, command-line auditing off, MiniNt (logging off at boot)
+        ("wevtutil_setlog_redirect", "wevtutil.exe set-log Security /lfn:C:\\Windows\\Temp\\s.evtx",
+         r"^wevtutil(\.exe)?\b.*\b(sl|set-log)\b.*(/e(nabled)?:false|/lfn:|/logfilename:)", ""),
+        ("ps_stop_eventlog_service", "powershell.exe Stop-Service -Name EventLog -Force",
+         r"\bstop-service\b.*\beventlog\b", ""),
+        ("reg_cmdline_auditing_off",
+         "reg.exe add HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit "
+         "/v ProcessCreationIncludeCmdLine_Enabled /t REG_DWORD /d 0 /f",
+         r"^reg(\.exe)?\b.*\badd\b.*\bProcessCreationIncludeCmdLine_Enabled\b.*/d\s+0\b", ""),
+        ("reg_minint_key", "reg.exe add HKLM\\SYSTEM\\CurrentControlSet\\Control\\MiniNt /f",
+         r"^reg(\.exe)?\b.*\badd\b.*\\Control\\MiniNt\b", ""),
     ],
     "T1685.002": [
         ("aws_stop_logging", "aws cloudtrail stop-logging --name org-trail",
@@ -174,7 +186,12 @@ IMPAIR_VARIANTS = {
 # act closest to the attack.
 IMPAIR_TWINS = {
     "T1685.001": ["wevtutil.exe sl Security /ms:1073741824",
-                  "auditpol.exe /get /category:*"],
+                  "auditpol.exe /get /category:*",
+                  "wevtutil.exe gl Security",
+                  "powershell.exe Get-Service -Name EventLog",
+                  "powershell.exe Start-Service -Name EventLog",
+                  "reg.exe query HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit "
+                  "/v ProcessCreationIncludeCmdLine_Enabled"],
     "T1685.002": ["aws cloudtrail describe-trails",
                   "python3 -c import boto3;boto3.client('cloudtrail').describe_trails()",
                   "aws cloudtrail start-logging --name org-trail"],

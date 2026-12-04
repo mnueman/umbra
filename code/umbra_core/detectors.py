@@ -371,10 +371,11 @@ RULES = {
     "rule_intel_dest": lambda r: r.intel_hit,
     "rule_log_unreferenced": lambda r: r.recon_missing_interior >= RECON_INTERIOR_MIN,
     # v5 coverage RULES (gates are part of the signal, frozen in config).
-    "rule_lolbin": lambda r: (r.process in LOLBIN_MAP
+    "rule_lolbin": lambda r: (r.process.lower() in LOLBIN_LC
                               and (r.off_hours_logons >= LOLBIN_GATE_OFF_HOURS
                                    or r.powershell >= LOLBIN_GATE_PS
-                                   or _has_exec_ps_adjacency(r.categories))),
+                                   or _has_exec_ps_adjacency(r.categories)
+                                   or bool(LOLBIN_ARG_GATE.search(r.cmdline or "")))),
     "rule_accessibility_binary": lambda r: r.process in ACCESSIBILITY_BINARIES,
     "rule_cmdline_obfuscation": lambda r: bool(_obfuscation_subs(r)),
     # v9 depth RULES: the cmdline must match a frozen variant regex.
@@ -621,8 +622,10 @@ class DetectorBank:
         if "\u202e" in proc and self._is_first_seen(rec.user_id, "process", proc):
             hits.append(("T1036.002", "exec"))
         if self._is_first_seen(rec.user_id, "process", proc):
-            if any(1 <= _levenshtein(proc, ref) <= 2
-                   for ref in MASQUERADE_KNOWN_BINARIES):
+            # REAL-2 S2: a known binary is not masquerading as another known
+            # binary by name (csrss.exe is 2 edits from lsass.exe; both real)
+            if proc.lower() not in _KNOWN_BINARIES_LC and any(
+                    1 <= _levenshtein(proc, ref) <= 2 for ref in MASQUERADE_KNOWN_BINARIES):
                 hits.append(("T1036.003", "exec"))
             if proc != proc.strip():
                 hits.append(("T1036.006", "exec"))
@@ -639,12 +642,18 @@ class DetectorBank:
         if (art in MASQUERADE_TASK_NAMES
                 and self._is_first_seen(rec.user_id, "persist_artifact", art)):
             hits.append(("T1036.004", "persistence"))
-        argv0 = rec.cmdline.split()[0] if rec.cmdline else ""
+        cl = (rec.cmdline or "").lstrip()
+        if cl.startswith('"'):
+            # REAL-2 S2: a quoted argv0 may contain spaces ("C:\Program Files\...")
+            argv0 = cl[1:].split('"', 1)[0]
+        else:
+            argv0 = cl.split()[0] if cl else ""
         # REAL-2 S2: real command lines start with a full or quoted path
         # (C:\Windows\system32\cmd.exe); compare its FILE NAME with the
         # process name, case-insensitively; PID-only lines are not commands.
-        a0 = argv0.strip('"').replace("/", "\\").rsplit("\\", 1)[-1].lower()
-        if a0 and not a0.isdigit() and a0 != proc.lower() and a0 + ".exe" != proc.lower()                 and _cmdline_first_seen(rec):
+        a0 = argv0.replace("/", "\\").rsplit("\\", 1)[-1].lower()
+        if a0 and not a0.isdigit() and a0 != proc.lower() and a0 + ".exe" != proc.lower() \
+                and _cmdline_first_seen(rec):
             hits.append(("T1036.011", "exec"))
         return hits
 
@@ -891,7 +900,7 @@ class DetectorBank:
                 ev_counter, raw[det_id], CHANNEL[det_id],
                 sub_technique="T1027.011")]
         if det_id == "rule_lolbin":
-            entry = LOLBIN_MAP[rec.process]
+            entry = LOLBIN_LC[rec.process.lower()]
             return [self._make_finding(
                 det_id, family, entry["tactics"][0], entry["technique"],
                 pct, entry["weight"], rec, ev_counter, raw[det_id],
@@ -1107,3 +1116,18 @@ VIEW_RULES = frozenset(d for d, spec in DETECTORS.items()
                        if spec[0] == "RULE" and (d in RULES or d == "rule_masquerade")
                        and DETECTOR_ROOT_EVIDENCE.get(d, frozenset()) & {"cmdline", "process"})
 VIEW_PROCESS_ONLY = frozenset({"rule_masquerade", "rule_cmdline_obfuscation"})
+
+# REAL-2 F2 (OTRF dev diagnosis): a LOLBin also fires on its own ARGUMENTS
+# (remote payload, script protocol, a proxy-executed script / help / control
+# panel file, scrobj or regsvr32 /i:, /u <dll>, a file in a user-writable or
+# staging path, comsvcs MiniDump). The day-level gates stay for records
+# without arguments (the synthetic generator's command lines never match).
+LOLBIN_ARG_GATE = re.compile(
+    r"(https?://|javascript:|vbscript:|\.(sct|hta|chm|cpl)\b|scrobj\.dll|\s[/-]i:|\s/u\s+\S+\.dll|"
+    r"\\programdata\\|\\users\\public\\|\\appdata\\|\\temp\\|\\downloads\\|\\desktop\\|"
+    r"\\windows\\tasks\\|comsvcs(\.dll)?[\s,]+#?\d*\s*minidump)", re.IGNORECASE)
+# REAL-2 F2: case-insensitive LOLBin lookup (real images are InstallUtil.exe,
+# SyncAppvPublishingServer.exe ...; one map key is mixed case)
+LOLBIN_LC = {k.lower(): v for k, v in LOLBIN_MAP.items()}
+# REAL-2 S2: lowercase index of the known binaries (masquerade by name)
+_KNOWN_BINARIES_LC = frozenset(b.lower() for b in MASQUERADE_KNOWN_BINARIES)
