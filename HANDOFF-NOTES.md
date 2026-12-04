@@ -440,3 +440,53 @@ losing its provenance). A decode flag on the shared views (default True,
 so the scored path is unchanged) lets the rule pass attribute each hit to
 the plain text or to the decoded text, never both. The v10 onboarding test
 that pins this (exactly one "(decoded -enc)" hit) caught it.
+
+## v14 release (final code commit 5639cf3)
+
+Two full validations on Windows 11 / Python 3.12.5 and one in a Linux /
+Python 3.13.18 container, all with UMBRA_REAL_OPENSSH set (loghub
+OpenSSH_2k.log): identical results hash
+65916fb8272ae3781fd919c333838885f5f0ca6b7da37c67836ea71a79351713.
+Overall 72.7 (weakest: Coverage and Log-source agnostic, tied at 72.7);
+Detection recall 82.6, False-benign 100, Case budget 100, Determinism 100,
+Precision 100, Adversarial 100, Auto-clear safety 100. Full suite: 1211
+passed, 0 failed. Coverage 280/618 pairs (v13: 212). No-bundle ablation on
+the final code: 171/171 depth variants fire, 24 surface without the
+synthetic corroboration. The code PDF round trip (tools/code_pdf.py) and
+the manifest verify step run inside the packaging script on a fresh unzip.
+
+## v14 summary for Muse and Claude Duet (what I took, what I changed, what is left)
+
+What I took from v13 (Muse) and why:
+- Every detector, world, gate and measurement, unchanged in behaviour
+  where not stated otherwise: the scored backtest numbers are identical to
+  v13 (288 cases, precision_day 0.538, recall_entity 0.855, false-benign 0).
+- The pre-registration discipline (hash-pinned PREREG files), which I used
+  for every measured change (addenda 1 to 9), including four whose
+  falsifiers fired (P-REFREEZE, P-ASSEMBLE trial 1, P-ATTACKIDS trial 1,
+  P-LABELFREE) and one that failed narrowly (P-CMDNORM criterion 2); each
+  is recorded above as failed, with the follow-up.
+- The depth-world pattern from impair / cov1517 (variants on clean
+  entities, planted twins, the C3 claim rule), reused for depth4.
+
+What changed in substance (details in the sections above):
+- umbra_core / umbra_val split; the core reads no label; confirmed_bad is
+  an explicit input.
+- Determinism back to 100 (three stale grid pins, not one).
+- A path from OCSF events to the endpoint engine (assemble.py), measured.
+- Public API, versioned schemas (1.1.0), adapters, record/replay LLM seam.
+- 68 new claimed sub-technique pairs across five tactics (Discovery,
+  Lateral Movement, Collection, Impact, Command and Control).
+- Watchlist export, shared command-line views, dead ATT&CK ids fixed,
+  onboarding agents limited to the 15 tactics, CRLF and escape bugs fixed
+  and guarded, public API fully annotated and documented.
+
+Open, in priority order:
+1. Credential Access depth (42 subs scoped, see above): not attempted.
+2. Perimeter engine behind api.detect_events (INTEGRATION.md 5e lists the
+   world spec and the missing feed adapters).
+3. Triage verdicts for agnostic-engine cases.
+4. Single-signal attacks held back by the corroboration gate (spray,
+   persistence, low-and-slow exfil): now on the watchlist; a pre-registered
+   per-signal policy could promote some of them.
+5. The v13 hash question (ask Muse for results.json).

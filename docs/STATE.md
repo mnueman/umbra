@@ -8,10 +8,22 @@ Read INTEGRATION.md for the package itself.
 
 ## Scorecard, release candidate (two full runs, real OpenSSH check ON)
 
-{{SCORECARD_TABLE}}
+| Category | Score |
+|---|---|
+| Detection recall | 82.6 |
+| False-benign rate | 100.0 |
+| Case budget | 100.0 |
+| Determinism / replay | 100.0 |
+| Efficiency | 77.1 |
+| Coverage | 72.7 |
+| Precision at budget | 100.0 |
+| Adversarial | 100.0 |
+| Auto-clear safety | 100.0 |
+| Log-source agnostic | 72.7 |
+| **Overall** | **72.7** |
 
-Results hash (excl. wall clock), both runs: `{{RESULTS_HASH}}`.
-Tests: {{N_TESTS}} pass. Weakest category: {{WEAKEST}}.
+Results hash (excl. wall clock), both runs: `65916fb8272ae3781fd919c333838885f5f0ca6b7da37c67836ea71a79351713`.
+Tests: 1211 pass. Weakest category: Coverage, Log-source agnostic (72.7).
 
 ## What v14 delivered (the Dec 9 list)
 
@@ -23,7 +35,7 @@ Tests: {{N_TESTS}} pass. Weakest category: {{WEAKEST}}.
 | d. Config versioned and hashed | DONE (pre-existing frozen config; every run manifest carries config and threshold hashes). |
 | e. Type hints and docstrings on public APIs | DONE for api, schemas, adapters, response, assemble, cmdline, pipeline. |
 | f. INTEGRATION.md | DONE, with per-agent measured limits. |
-| g. Full test suite passing | {{N_TESTS}} pass. |
+| g. Full test suite passing | 1211 pass. |
 | h. Release manifest | DONE: MANIFEST-v14.sha256 (tools/release_manifest.py write/verify). |
 | i. All 15 agents with real detectors, weakest first | 15/15 live. Depth added for Discovery, Lateral Movement, Collection, Impact (0 -> 12/14/20/10 pairs) and Command and Control (4 -> 18). Credential Access depth NOT attempted (safety stop, see below). |
 
