@@ -68,3 +68,21 @@ LAT + LIFE made two families. Next (new pre-registration, dev seed only):
 a day-of-week restart baseline or counting only crash restarts
 (non-zero exit), then a fresh set of test seeds.
 Record: code/platform_bench/reliability_test_result.json.
+
+## P2b result (pack v0.1.2, PREREG-PLATFORM-P2B)
+
+One rule changed (dev seed only): the restart baseline compares the same
+kind of day (deploy or not, day of week) and needs >= 3 such earlier days.
+
+Fresh test seeds 20261224-26 (the evidence): ALL five criteria pass on
+every seed: 14 cases each, precision 1.0, corroborated recall 1.0, 0 cases
+on certificate expiry or latency creep, 6/6 of each on the watchlist,
+deterministic.
+
+Old seeds 20261221-23 (already read; continuity, not evidence): precision
+1.0 / 0.875 / 0.944; seed 20261222 has 2 batch-restart false positives and
+seed 20261223 still turns 1 of its 2 latency creeps into a case. So over the
+6 seeds v0.1.2 has seen, residual restart noise remains a real (rare)
+weakness; the clean fresh-seed pass is partly the luck of 3 seeds. Next
+candidate (new pre-registration): only crash restarts (non-zero exit)
+count, or a per-service restart rate instead of a median.
