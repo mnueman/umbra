@@ -149,7 +149,7 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
              registries: dict | None = None,
              claims: dict | None = None, stream_owner: dict | None = None,
              receipt: dict | None = None,
-             health: dict | None = None) -> list[DayRecord]:
+             health: dict | None = None, _hist: dict | None = None) -> list[DayRecord]:
     """Build DayRecords, sorted by (day, entity), from OCSF events.
 
     events: normalised OCSF events (ocsf.normalise(...)["events"] or
@@ -187,7 +187,9 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
             if ent:
                 rec_by_ent[(d, ent)] = m
 
-    hist: dict = defaultdict(lambda: defaultdict(int))   # (ent, field) -> value -> days
+    # (ent, field) -> value -> days; P-STREAM: a streaming caller passes its
+    # own history so day N sees days 0..N-1 exactly as in one batch call
+    hist: dict = _hist if _hist is not None else defaultdict(lambda: defaultdict(int))
     out: list[DayRecord] = []
     for (d, ent) in sorted(by_key, key=lambda k: (k[0], k[1])):
         es = by_key[(d, ent)]
@@ -298,3 +300,33 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
                 if v:
                     H(f)[v] += 1
     return out
+
+
+class EndpointAssembler:
+    """P-STREAM (billions of logs): build DayRecords one day at a time with
+    bounded memory. Feed each day's events with add_day(events) in
+    increasing day order; only the per-entity first-seen history is kept
+    between days, never the events. Identical records to one assemble()
+    call over all the events (tests/test_stream_assemble.py), as long as
+    every event of a day arrives in that day's call."""
+
+    def __init__(self, base_date: str, context: ContextSource | None = None,
+                 registries: dict | None = None, claims: dict | None = None):
+        self.base_date, self.context = base_date, context
+        self.registries, self.claims = registries, claims
+        self.hist: dict = defaultdict(lambda: defaultdict(int))
+        self.records: list = []
+        self._last_day = None
+
+    def add_day(self, events: list) -> list:
+        days = {str(e.get("day", "")) for e in events}
+        if len(days) > 1:
+            raise ValueError(f"add_day takes one day's events, got {sorted(days)}")
+        if days and self._last_day is not None and min(days) <= self._last_day:
+            raise ValueError("days must be added in increasing order")
+        recs = assemble(events, self.base_date, context=self.context, registries=self.registries,
+                        claims=self.claims, _hist=self.hist)
+        if days:
+            self._last_day = min(days)
+        self.records.extend(recs)
+        return recs
