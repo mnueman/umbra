@@ -646,3 +646,40 @@ determinism is unaffected, but the headline number depends on machine
 load. Fix options are listed in RESUME-HERE.md section 6.6; until one is
 pre-registered, run validations on an idle machine when the overall number
 matters.
+
+## v15 (in progress): P-ALERTECON, the alert economy (PREREG-v14-ADDENDUM-16 to 22)
+
+Why (Moses, Dec 4): "make sure for all these no matter what the module
+(security, sre, etc) that we ABSOLUTELY remove FALSE POSITIVE!!! And we
+implement some sort of deduplication. These agents will run through
+billions of logs. It cant produce hundreds of alerts a day. Nobody is there
+to triage them."
+
+What: umbra_core/alerting.py turns all cases of a run (every engine, every
+platform pack) into IncidentV1 (schema 1.2.0, RunOutputV1.incidents);
+INTEGRATION.md 5g documents it. Measured by tools/alert_economy_eval.py on
+the endpoint and perimeter scored worlds, the crawler benchmark (3 seeds x
+3 layouts per seed set) and the reliability world, plus a combined pool on
+one day axis under ONE cap. Retention is strict: an attack episode counts
+only if a human was told about one of its cases (initial alert or
+escalation) within the 2-day queue bound.
+
+Version history, every one measured, failures kept (tools/alert_economy_v1x0_result.json):
+- 1.0.0 (alert once per incident): FAIL. Strict retention 0.118 endpoint,
+  0.019 crawler: dedup without escalation hides attacks.
+- 1.1.0 (+ escalation on new technique / higher severity): endpoint 0.993
+  at 1.3 alerts/day, perimeter 0.957; FAIL crawler 0.25, reliability 0.70:
+  "any shared technique" campaigns chained unrelated entities, even across
+  seeds.
+- 1.2.0 (identical-pattern campaigns, new-entity escalation): perimeter and
+  reliability pass all; FAIL endpoint criterion 3: analyst feedback
+  suppressed 3 attack cases.
+- 1.3.0 (suppress only what the analyst saw: entity, techniques, detectors,
+  risk, severity): endpoint passes all; FAIL crawler 0.83. A harness
+  episode-definition "fix" changed nothing; that diagnosis was wrong.
+- 1.4.0 (recurrence after a quiet day escalates; code-verdict malicious is
+  served over the cap and counted; criterion 1 restated, said plainly):
+  endpoint, perimeter, reliability (12 seeds) retention 1.000; endpoint
+  7.37 alert events/day vs 9.6 cases; FAIL crawler 0.87 to 0.91, combined 0.77.
+- 1.5.0 (novelty per entity: a host's first credential theft re-alerts even
+  if a sibling host in the campaign did it first): see the next entry.
