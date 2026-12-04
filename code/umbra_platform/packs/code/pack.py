@@ -18,7 +18,7 @@ from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 from . import sarif as SARIF
 from . import scanner as S
 
-PACK_VERSION = "code-0.4.0"   # 0.2.0 (dev seeds): egress and supply vs the author's own baseline; behaviour split context/action; 0.3.0: fresh_evidence (P4C); 0.4.0: Trojan Source anchors alone (P4D)
+PACK_VERSION = "code-0.5.0"   # 0.2.0 (dev seeds): egress and supply vs the author's own baseline; behaviour split context/action; 0.3.0: fresh_evidence (P4C); 0.4.0: Trojan Source anchors alone (P4D); 0.5.0: real-history benign classes (REAL-CODE-2)
 MIN_HISTORY_DAYS = 5          # behaviour baselines need this many active days
 MASS_DELETE_MIN = 500         # lines, and 10x the author's p90 daily deletions
 ODD_HOUR_WINDOW = 2           # hours either side of any hour seen before
@@ -33,6 +33,9 @@ LOCATION_ONLY = ("supply.ci_pipeline_edit",)
 # Trojan Source (CVE-2021-42574): bidi control characters in source are
 # almost never legitimate; counted once, in their own anchor family (P4D).
 BIDI = "obf.bidi_control_chars"
+# REAL-CODE-2 F1: supply-chain signals that make a lockfile-only change meaningful
+SUPPLY_COMPANIONS = frozenset({"supply.registry_source_changed", "supply.install_hook_added",
+                               "supply.dependency_from_vcs_or_url", "supply.build_script_file_added"})
 # Folders every developer touches are never a "new area" for anyone.
 SHARED_AREAS = ("docs", "doc", "tests", "test", "spec", "vendor", "third_party", ".github", ".gitlab",
                 ".circleci", "ci", "examples")
@@ -80,6 +83,16 @@ def assemble(changes: list, base_date: str, *, languages: dict | None = None, sa
         f["BIDI"] += len({h["path"] for h in hits if h["signal"] == BIDI})
         f["EGRESS"] += len({h["path"] for h in hits if h["signal"] == EGRESS})
         f["BEHAV_RULE"] += len({h["signal"] for h in hits if h["family"] == "BEHAVIOUR"})
+        # REAL-CODE-2 F1: a lockfile change without its manifest is a routine
+        # refresh unless the same change also adds a registry / source /
+        # install-hook signal; F3: a governance-file edit is context unless
+        # another action signal accompanies it
+        sigs = {h["signal"] for h in hits}
+        if "supply.lockfile_without_manifest" in sigs and not sigs & SUPPLY_COMPANIONS:
+            f["SUPPLY_CHAIN"] -= 1
+        if "behav.governance_file_change" in sigs and not (
+                {h["signal"] for h in hits if h["family"] == "BEHAVIOUR"} - {"behav.governance_file_change"}):
+            f["BEHAV_RULE"] -= 1
         h = hist[a]
         areas = {f"{repo}/{x.get('path', '').split('/')[0]}" for x in ch.get("files", [])
                  if "/" in x.get("path", "") and x.get("path", "").split("/")[0].lower() not in SHARED_AREAS}

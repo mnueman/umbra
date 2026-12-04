@@ -142,6 +142,9 @@ def scan_change(change: dict, profiles: dict) -> list:
             if k == "line_regex":
                 if sig["family"] == "SECRET" and is_test:
                     continue            # fixtures: the catalogue's documented trap
+                if sig["family"] in ("OBFUSCATION", "DANGEROUS_CALL") and (is_test or is_gen):
+                    continue            # REAL-CODE-2 F2: test fixtures / generated files (e.g. a
+                                        # linter's own Unicode-confusable fixtures)
                 for ln in added:
                     if _fires_line(m, fl, ln, path):
                         hit(sig, path, ln)
@@ -184,7 +187,7 @@ def scan_change(change: dict, profiles: dict) -> list:
                     if len(ln) >= m["min_line_length"]:
                         hit(sig, path, ln)
                         break
-            elif k == "lexicon" and lang and not is_test:
+            elif k == "lexicon" and lang and not is_test and not is_gen:
                 calls = profiles[lang]["dangerous_calls"].get(m["category"], [])
                 for ln in added:
                     if any(_rx(p).search(ln) for p in calls):
