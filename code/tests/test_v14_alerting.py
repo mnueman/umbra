@@ -193,3 +193,14 @@ def test_novelty_is_per_entity_inside_a_campaign():
           case("t2", "w2", 32, tech=("T1071.001", "T1552.005"))]       # same pattern on 3 hosts: one campaign
     (i,) = A.build_incidents(cs, BD)
     assert i.alert_day == 30 and i.escalation_days == (31, 32)
+
+
+def test_cap_overflow_is_reported_daily_never_silent():
+    """Moses's decision (Dec 4 2026): hard cap, overflow in a daily report."""
+    cs = [case(f"c{k:02d}", f"user{k:02d}", 30, tech=(f"T{1000 + k}",), risk=float(k)) for k in range(25)]
+    incs = A.build_incidents(cs, BD, daily_budget=10, queue_max_wait=1)
+    s = A.alert_summary(incs)
+    assert s["missed_due_to_cap_by_day"] == {32: 5}
+    rep = A.cap_report(incs, 32)
+    assert rep["missed_due_to_cap"] == 5 and rep["incidents"][0]["max_risk"] == 4.0
+    assert all(i.expired_days == (32,) for i in incs if i.status == "expired")

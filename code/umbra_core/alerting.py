@@ -307,7 +307,7 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                     continue
                 if day - s["item"] > queue_max_wait:
                     s["item"] = None
-                    s["expired"] = True
+                    s.setdefault("expired_days", []).append(day)
                     continue
                 queue.append(iid)
             queue.sort(key=lambda iid: (-st[iid]["upto_s"], -st[iid]["upto_r"], iid))
@@ -323,13 +323,38 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 s["seen_t"], s["seen_s"], s["item"] = set(s["upto_t"]), s["upto_s"], None
                 s["seen_e"] = set(s["upto_e"])
         for iid, s in st.items():
+            if s["item"] is not None:                  # still queued when the data ended
+                s.setdefault("expired_days", []).append(d1 + 1)
             if s["alert"] is None:
-                final[iid] = replace(s["inc"], status="expired")
+                final[iid] = replace(s["inc"], status="expired", expired_days=tuple(s.get("expired_days", ())))
             else:
                 final[iid] = replace(s["inc"], status="alert", alert_day=s["alert"],
                                      alert_date=_date(base_date, s["alert"]), escalation_days=tuple(s["esc"]),
-                                     over_cap=s.get("over", 0))
+                                     over_cap=s.get("over", 0),
+                                     expired_days=tuple(s.get("expired_days", ())))
     return tuple(sorted(final.values(), key=lambda i: (i.first_day, i.incident_id)))
+
+
+def _missed_by_day(incidents) -> dict:
+    out = defaultdict(int)
+    for i in incidents:
+        for d in i.expired_days:
+            out[d] += 1
+    return out
+
+
+def cap_report(incidents: Sequence[IncidentV1], day: int) -> dict:
+    """Moses (Dec 4 2026) chose a HARD cap: nothing without a code
+    "malicious" verdict pages over it. Overflow is never silent: this daily
+    report lists every queued alert or escalation that expired on `day`
+    because the cap was full (incident, entities, techniques, severity,
+    max risk). Send it as a digest, not a page."""
+    rows = [{"incident_id": i.incident_id, "entities": [e.id for e in i.entities],
+             "techniques": list(i.techniques), "severity": i.severity, "max_risk": i.max_risk,
+             "first_day": i.first_day, "status": i.status}
+            for i in incidents if day in i.expired_days]
+    return {"day": day, "missed_due_to_cap": len(rows),
+            "incidents": sorted(rows, key=lambda r: (-r["max_risk"], r["incident_id"]))}
 
 
 def alert_summary(incidents: Sequence[IncidentV1]) -> dict:
@@ -351,6 +376,7 @@ def alert_summary(incidents: Sequence[IncidentV1]) -> dict:
             "alerts": by_status.get("alert", 0), "escalations": esc,
             "alert_events": by_status.get("alert", 0) + esc,
             "over_cap": sum(i.over_cap for i in incidents),
+            "missed_due_to_cap_by_day": dict(sorted(_missed_by_day(incidents).items())),
             "max_non_malicious_per_day": max(noise_day.values()) if noise_day else 0,
             "max_alerts_per_day": max(per_day.values()) if per_day else 0,
             "days_with_alerts": len(per_day)}

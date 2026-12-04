@@ -486,6 +486,11 @@ audit and never pages anyone.
 - Escalation: an alerted incident re-alerts only when new cases bring a
   technique, an entity or a higher severity the analyst has not seen, or
   an entity returns after a quiet day. Plain repeats are absorbed.
+- Owner's decision (Moses, Dec 4 2026): the cap is HARD for everything
+  without a code "malicious" verdict. Overflow is never silent: each
+  incident records `expired_days`, `alert_summary()["missed_due_to_cap_by_day"]`
+  counts them, and `alerting.cap_report(incidents, day)` gives the daily
+  digest (send it as one digest, not as pages).
 - Code-confirmed attacks are never dropped by the cap: an incident holding
   a deterministic "malicious" verdict is served over the cap (counted in
   `over_cap`). The LLM never sets this.
