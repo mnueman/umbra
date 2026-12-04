@@ -219,7 +219,7 @@ def test_p3_freeze_values_unchanged_and_hashes_pinned():
     assert RANGE_TUNED == {"t_surface": 35.0, "min_channels": 3,
                            "channel_min_pct": 0.99, "t_critical": 25.0}
     assert RANGE_GRID_HASH == \
-        "acce7c940874730a1534e6402a8e0292d9e82c2829ab5e5745c5aab96f5a4a27"
+        "b5a79bb5c838845b17c72968fec6302903f5a7114535bd0975b058dfb90a3015"   # PREREG-REAL-2-REFREEZE
     assert NEAR_MISS_GRID_HASH == \
         "0893dffd16253075e25540d64a02e63ba656fb05a55b797047b8b67618c02445"
     assert ADJACENCY_GRID_HASH == \

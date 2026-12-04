@@ -335,6 +335,9 @@ class EndpointAssembler:
         self._last_day = None
 
     def add_day(self, events: list) -> list:
+        """Add every event of ONE day (days in increasing order) and return
+        that day's DayRecords; they are also appended to self.records.
+        Raises ValueError for events of several days or a day out of order."""
         days = {str(e.get("day", "")) for e in events}
         if len(days) > 1:
             raise ValueError(f"add_day takes one day's events, got {sorted(days)}")

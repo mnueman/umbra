@@ -629,7 +629,8 @@ def onboard_source(sample_text: str, source_id: str, *, mapping: dict | None = N
         collected_no_detector=tuple(str(c) for c in sorted(classes - mapped)))
 
 
-def source_channels(records, cfg: Config = DEFAULT, train_days: int | None = None) -> frozenset:
+def source_channels(records: Sequence[DayRecord], cfg: Config = DEFAULT,
+                    train_days: int | None = None) -> frozenset:
     """P-AUTHGRAPH: corroboration channels this source can produce: the
     channel of every detector whose evidence fields are non-zero on at
     least one TRAINING-window record (a pure function of the records)."""
@@ -645,7 +646,8 @@ def source_channels(records, cfg: Config = DEFAULT, train_days: int | None = Non
                      if d in CHANNEL and fs & present)
 
 
-def capability_gate(records, cfg: Config = DEFAULT, train_days: int | None = None) -> Config:
+def capability_gate(records: Sequence[DayRecord], cfg: Config = DEFAULT,
+                    train_days: int | None = None) -> Config:
     """P-AUTHGRAPH (PREREG-P-AUTHGRAPH C): a source that can only produce a
     few channels (e.g. authentication logs alone) cannot meet a fixed
     3-channel requirement however strong the evidence. The requirement

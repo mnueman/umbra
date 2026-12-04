@@ -263,7 +263,9 @@ def test_win_json_and_lsass_read_mask():
     is. Sysmon 10 has no user, so it is keyed to its host."""
     from umbra_val import ocsf
     n = ocsf.normalise(open("umbra_core/samples/win_json.json").read())
-    assert n["formats"] == {"win_json": 4} and n["unparsed_lines"] == [5]
+    # REAL-3 P2: line 5 (PowerShell 800 pipeline details) is now parsed as a
+    # script view (the rules read it; aggregates do not count it as an execution)
+    assert n["formats"] == {"win_json": 5} and n["unparsed_lines"] == []
     agg = ocsf.aggregate(n["events"])
     # the powershell process (Sysmon 1 ProcessGuid) owns the 0x1010 read
     assert agg["rio|2026-12-01"] == {"logons": 1, "lsass_access": 1, "powershell": 1, "proc_execs": 1}
