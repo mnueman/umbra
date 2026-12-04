@@ -238,7 +238,8 @@ def parse_zeek_conn(line: str, n: int) -> list:
                 bytes_out=int(d.get("orig_bytes") or 0))]
 
 
-_WIN_NS = re.compile(r'\sxmlns="[^"]+"')
+# REAL-4: XML allows either quote; Splunk and many shippers write xmlns='...'
+_WIN_NS = re.compile(r"""\sxmlns=(["'])[^"']+\1""")
 
 
 def parse_win_event_xml(line: str, n: int) -> list:
