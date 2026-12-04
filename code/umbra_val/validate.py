@@ -389,6 +389,8 @@ def backtest(run: dict, records, cfg: Config = DEFAULT) -> dict:
         "llm_shadow_calls": shadow_calls,
         "score_wall_s": round(run["elapsed_s"], 2),
         "score_s_per_10k_records": round(run["elapsed_s"] / max(events, 1) * 10000, 3),
+        "score_cpu_s": round(run["cpu_s"], 2),
+        "score_cpu_s_per_10k_records": round(run["cpu_s"] / max(events, 1) * 10000, 3),
         "adjacency_cases": len(adj_cases),
         "adjacency_cases_bad": adj_bad,
         "adjacency_precision": round(adj_bad / len(adj_cases), 3) if adj_cases else None,
