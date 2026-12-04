@@ -625,3 +625,24 @@ the hash). Full suite: 1306 passed, 0 failed.
 Two versions from here (Moses, Dec 4): this package is Umbra Tool. Umbra
 Platform is a separate deliverable (docs/PLATFORM-ARCHITECTURE.md), started
 on branch "platform" from this code.
+
+## v14.3 release (Umbra Tool)
+
+One fix since v14.2, found by the Umbra Platform's MCP end-to-end test:
+every endpoint finding, case and watchlist entry was labelled entity kind
+"user", hosts and IPs included (umbra_core/api.py detect_records now passes
+entity_kind(key); regression test in tests/test_v14_perimwire.py). Output
+labels only: the validation hash is unchanged, as predicted.
+
+Validation (UMBRA_REAL_OPENSSH set): Windows run 1, Windows run 2 and the
+Linux / Python 3.13 container all ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31.
+Full suite: 1307 passed, 0 failed.
+
+Finding (open, inherited scorecard design): Windows run 2 scored overall
+36.6 instead of 72.7 because it ran while the machine was busy; Efficiency
+is wall-clock based (13.674 s / 10k records vs 5.0 s target) and the
+weakest category caps the overall. The hash excludes wall clock, so
+determinism is unaffected, but the headline number depends on machine
+load. Fix options are listed in RESUME-HERE.md section 6.6; until one is
+pre-registered, run validations on an idle machine when the overall number
+matters.

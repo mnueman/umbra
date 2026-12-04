@@ -23,7 +23,7 @@ Read INTEGRATION.md for the package itself.
 | **Overall** | **72.7** |
 
 Results hash (excl. wall clock), two Windows runs and one Linux / Python 3.13 run: `ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31`.
-Tests: 1306 pass. Weakest category: Coverage, Log-source agnostic (72.7).
+Tests: 1307 pass. Weakest category: Coverage, Log-source agnostic (72.7).
 
 ## What v14 delivered (the Dec 9 list)
 
@@ -35,7 +35,7 @@ Tests: 1306 pass. Weakest category: Coverage, Log-source agnostic (72.7).
 | d. Config versioned and hashed | DONE (pre-existing frozen config; every run manifest carries config and threshold hashes). |
 | e. Type hints and docstrings on public APIs | DONE for api, schemas, adapters, response, assemble, cmdline, pipeline. |
 | f. INTEGRATION.md | DONE, with per-agent measured limits. |
-| g. Full test suite passing | 1306 pass. |
+| g. Full test suite passing | 1307 pass. |
 | h. Release manifest | DONE: MANIFEST-v14.sha256 (tools/release_manifest.py write/verify). |
 | i. All 15 agents with real detectors, weakest first | 15/15 live. Depth added for Discovery, Lateral Movement, Collection, Impact (0 -> 12/14/20/10 pairs) and Command and Control (4 -> 18). Credential Access depth NOT attempted (safety stop, see below). |
 
