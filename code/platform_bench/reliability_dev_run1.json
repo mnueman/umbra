@@ -1,0 +1,56 @@
+{
+ "prereg": "PREREG-PLATFORM-P2.md",
+ "runs": [
+  {
+   "cases": 69,
+   "cases_on_single_family_types": 3,
+   "corroborated_recall": 1.0,
+   "deterministic": true,
+   "false_positive_twin_tags": {
+    "cache_warmup": 6,
+    "none": 5,
+    "routine_deploy": 35
+   },
+   "per_type_n_case_watch": {
+    "cert_expiry": [
+     2,
+     2,
+     0
+    ],
+    "crash_loop": [
+     2,
+     2,
+     0
+    ],
+    "deploy_regression": [
+     2,
+     2,
+     0
+    ],
+    "disk_fill": [
+     2,
+     2,
+     0
+    ],
+    "latency_creep": [
+     2,
+     1,
+     1
+    ],
+    "memory_leak": [
+     2,
+     2,
+     1
+    ],
+    "slow_burn": [
+     2,
+     2,
+     0
+    ]
+   },
+   "precision": 0.406,
+   "seed": 20261220,
+   "watchlist": 12
+  }
+ ]
+}

@@ -135,16 +135,24 @@ def risk(pack: PackSpec, findings: list, now: int):
 
 
 def build_cases(pack: PackSpec, world: dict, findings: dict) -> list:
-    """Findings -> served cases. Candidates per (key, day) in the scored
-    window over the trailing window_days; one case per key per
+    """Findings -> served cases (see build_cases_and_watchlist)."""
+    return build_cases_and_watchlist(pack, world, findings)[0]
+
+
+def build_cases_and_watchlist(pack: PackSpec, world: dict, findings: dict) -> tuple:
+    """Findings -> (served cases, watchlist). Candidates per (key, day) in
+    the scored window over the trailing window_days; one case per key per
     resurface_days; then a fixed daily budget with a queue of
-    queue_max_wait days (served_day - day = the wait)."""
+    queue_max_wait days (served_day - day = the wait). The watchlist
+    (platform P2) holds near misses: risk over the bar but too few
+    independent families or channels; one entry per key per resurface_days,
+    no budget, never a playbook."""
     g, sc = pack.gate, pack.scoring
     train, n_days = windows(world)
     by_key = defaultdict(list)
     for (k, _d), fs in findings.items():
         by_key[k].extend(fs)
-    cands = []
+    cands, near = [], []
     for k in sorted(by_key):
         fs = sorted(by_key[k], key=lambda f: (f.day, f.detector_id))
         for day in sorted({f.day for f in fs if f.day >= train}):
@@ -157,11 +165,15 @@ def build_cases(pack: PackSpec, world: dict, findings: dict) -> list:
                     and (g.anchor_channels is None or f.channel in g.anchor_channels)
                     for f in win):
                 need = 1
-            if score_ >= g.t_surface and len(fams) >= g.min_families and len(chans) >= need:
-                cands.append({"key": k, "day": day, "risk": round(score_, 3),
-                              "families": sorted(fams), "channels": sorted(chans),
-                              "subs": sorted({f.label for f in win}),
-                              "findings": [(f.detector_id, f.label, f.pct, f.day) for f in win]})
+            if score_ >= g.t_surface:
+                cand = {"key": k, "day": day, "risk": round(score_, 3),
+                        "families": sorted(fams), "channels": sorted(chans),
+                        "subs": sorted({f.label for f in win}),
+                        "findings": [(f.detector_id, f.label, f.pct, f.day) for f in win]}
+                if len(fams) >= g.min_families and len(chans) >= need:
+                    cands.append(cand)
+                else:
+                    near.append(cand)
     cases, last = [], {}
     for c in sorted(cands, key=lambda c: (c["day"], -c["risk"], c["key"])):
         if c["key"] in last and c["day"] - last[c["key"]] < sc.resurface_days:
@@ -180,12 +192,22 @@ def build_cases(pack: PackSpec, world: dict, findings: dict) -> list:
     dropped = [c for c in cases if (c["key"], c["day"]) not in served]
     for c in out:
         c["dropped_by_budget_total"] = len(dropped)
-    return out
+    case_keys = {c["key"] for c in out}
+    watch, wlast = [], {}
+    for c in sorted(near, key=lambda c: (c["day"], -c["risk"], c["key"])):
+        if c["key"] in case_keys and any(o["key"] == c["key"] and abs(o["day"] - c["day"]) < sc.resurface_days
+                                         for o in out):
+            continue
+        if c["key"] in wlast and c["day"] - wlast[c["key"]] < sc.resurface_days:
+            continue
+        watch.append(c)
+        wlast[c["key"]] = c["day"]
+    return out, watch
 
 
 def run(pack: PackSpec, world: dict) -> dict:
-    """score + build_cases + the pack's verdict per case."""
+    """score + cases + watchlist + the pack's verdict per case."""
     findings = score(pack, world)
-    cases = build_cases(pack, world, findings)
+    cases, watch = build_cases_and_watchlist(pack, world, findings)
     verdicts = [pack.verdict(c, world) for c in cases] if pack.verdict else []
-    return {"findings": findings, "cases": cases, "verdicts": verdicts}
+    return {"findings": findings, "cases": cases, "verdicts": verdicts, "watchlist": watch}

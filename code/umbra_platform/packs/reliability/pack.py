@@ -1,0 +1,138 @@
+"""Reliability (SRE) pack, MVP: the daily path (PREREG-PLATFORM-P2).
+
+Input: one row per service per day, the rollups a metric store already
+computes: {"service", "day", "requests", "errors", "p99_ms", "mem_max_mb",
+"mem_limit_mb", "restarts", "oom_kills", "disk_free_gb", "disk_size_gb",
+"cert_days_left", "deploys", "slo"}. assemble() turns them into core
+Records with history features; the core calibrates, aggregates risk and
+gates on independent families exactly as it does for security.
+
+Channels (where the evidence comes from): slo (the SLI pipeline), metrics
+(resource and RED metrics), orchestrator (restarts, OOM kills), deploy (the
+CD system), certs (certificate inventory). Families (the independence
+units): BURN, ERR, LAT, SAT, LIFE, CAP, CHG.
+
+Gate: risk >= 20, >= 2 families, >= 1 channel. Single-family evidence
+(a lone latency drift, a lone certificate expiry) goes to the watchlist,
+by design; route the watchlist to a ticket queue.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from statistics import median
+
+from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
+
+PACK_VERSION = "reliability-0.1.0"
+GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
+LEAK_MIN_DAYS = 4             # consecutive growth days before the leak detector reads
+FORECAST_HORIZON_DAYS = 14    # disk forecast reads when full within this many days
+CERT_WARN_DAYS = 7
+
+
+def _slope(ys: list) -> float:
+    n = len(ys)
+    if n < 2:
+        return 0.0
+    xm, ym = (n - 1) / 2, sum(ys) / n
+    den = sum((i - xm) ** 2 for i in range(n))
+    return sum((i - xm) * (y - ym) for i, y in enumerate(ys)) / den
+
+
+def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
+    """Daily rollups -> the core's world dict. History features per
+    service (computed from that service's earlier days only), plus one
+    fleet feature: the deploy diff-in-diff (a deploying service's error
+    ratio change against the median change of services that did not
+    deploy that day)."""
+    by_svc = defaultdict(dict)
+    for r in rows:
+        if 0 <= int(r["day"]) < n_days:
+            by_svc[str(r["service"])][int(r["day"])] = r
+    err = {s: {d: r["errors"] / max(1, r["requests"]) for d, r in days.items()} for s, days in by_svc.items()}
+    change = defaultdict(dict)
+    for s, days in err.items():
+        for d, e in days.items():
+            if d - 1 in days:
+                change[d][s] = e / max(days[d - 1], 1e-6)
+    peer_med = {}
+    for d, ch in change.items():
+        peers = [v for s, v in ch.items() if not by_svc[s][d].get("deploys")]
+        peer_med[d] = median(peers) if peers else 1.0
+    recs = []
+    for s in sorted(by_svc):
+        days = by_svc[s]
+        growth = 0
+        for d in sorted(days):
+            r = days[d]
+            f = {}
+            e = err[s][d]
+            f["err_ratio"] = round(e, 6)
+            win = [days[x] for x in range(d - 2, d + 1) if x in days]
+            bad = sum(x["errors"] for x in win) / max(1, sum(x["requests"] for x in win))
+            f["burn3"] = round(bad / max(1e-9, 1 - float(r["slo"])), 6)
+            f["p99_ms"] = float(r["p99_ms"])
+            prev = days.get(d - 1)
+            growth = growth + 1 if prev and r["mem_max_mb"] >= prev["mem_max_mb"] * (1 + GROWTH_MIN_PCT / 100) else 0
+            f["mem_growth_days"] = growth
+            last7 = [days[x]["mem_max_mb"] for x in range(d - 6, d + 1) if x in days]
+            f["mem_growth_pct_7d"] = round(100 * (r["mem_max_mb"] / max(1.0, min(last7)) - 1), 6)
+            f["oom_kills"] = int(r["oom_kills"])
+            f["restarts"] = int(r["restarts"])
+            free7 = [days[x]["disk_free_gb"] for x in range(d - 6, d + 1) if x in days]
+            sl = _slope(free7)
+            f["disk_days_to_full"] = round(r["disk_free_gb"] / -sl, 6) if sl < 0 else 1e9
+            f["disk_used_frac"] = round(1 - r["disk_free_gb"] / max(1e-9, r["disk_size_gb"]), 6)
+            f["cert_days_left"] = int(r["cert_days_left"])
+            f["deploy"] = int(bool(r["deploys"]))
+            f["deploy_diffdiff"] = round(max(0.0, change[d].get(s, 1.0) - peer_med.get(d, 1.0)), 6) \
+                if r["deploys"] and s in change[d] else 0.0
+            recs.append(Record(key=f"svc:{s}", kind="service", day=d, f=f))
+    recs.sort(key=lambda x: (x.day, x.key))
+    return {"records": recs, "train_days": train_days, "n_days": n_days}
+
+
+def _det(id_, family, channel, raw, label, weight=1.5, novelty=False):
+    return DetectorSpec(id=id_, family=family, channel=channel, raw=raw, label=lambda r, c, _l=label: _l,
+                        kinds=("service",), weight=weight, novelty=novelty)
+
+
+F = lambda r, k: r.f.get(k, 0)
+DETECTORS = (
+    _det("R_BURN", "BURN", "slo", lambda r, c: max(0.0, F(r, "burn3") - 1.0), "slo_burn_slow"),
+    _det("R_ERR", "ERR", "metrics", lambda r, c: F(r, "err_ratio"), "error_rate_change", novelty=True),
+    _det("R_LAT", "LAT", "metrics", lambda r, c: F(r, "p99_ms"), "latency_drift", novelty=True),
+    _det("R_MEM_LEAK", "SAT", "metrics",
+         lambda r, c: F(r, "mem_growth_pct_7d") if F(r, "mem_growth_days") >= LEAK_MIN_DAYS else 0.0,
+         "memory_leak"),
+    _det("R_OOM", "LIFE", "orchestrator", lambda r, c: float(F(r, "oom_kills")), "oom_kill"),
+    _det("R_RESTARTS", "LIFE", "orchestrator", lambda r, c: float(F(r, "restarts")), "crash_loop", novelty=True),
+    _det("R_DISK_FORECAST", "CAP", "metrics",
+         lambda r, c: max(0.0, (FORECAST_HORIZON_DAYS - F(r, "disk_days_to_full")) / FORECAST_HORIZON_DAYS),
+         "disk_fill_forecast"),
+    _det("R_DISK_USED", "SAT", "metrics", lambda r, c: F(r, "disk_used_frac"), "disk_saturation", novelty=True),
+    _det("R_CERT", "CAP", "certs",
+         lambda r, c: float(CERT_WARN_DAYS + 1 - F(r, "cert_days_left")) if F(r, "cert_days_left") <= CERT_WARN_DAYS
+         else 0.0, "certificate_expiry", weight=2.5),
+    _det("R_DEPLOY_REG", "CHG", "deploy", lambda r, c: F(r, "deploy_diffdiff"), "deploy_regression"),
+)
+
+
+def verdict(case: dict, world: dict) -> dict:
+    """Code verdict: severity "page" when the SLO is burning, or a service is
+    restarting with errors up; "ticket" otherwise. The schema verdict is
+    always "suspicious" (the security words malicious / benign do not
+    apply); nothing is ever closed by code."""
+    fams = set(case["families"])
+    if "BURN" in fams or ("LIFE" in fams and "ERR" in fams):
+        return {"verdict": "suspicious", "reason": "page", "severity": "page"}
+    return {"verdict": "suspicious", "reason": "ticket", "severity": "ticket"}
+
+
+def pack() -> PackSpec:
+    """The reliability pack."""
+    return PackSpec(
+        id="reliability", version=PACK_VERSION, detectors=DETECTORS,
+        gate=GateSpec(t_surface=20.0, min_channels=1, channel_min_pct=0.95, min_families=2),
+        scoring=ScoringSpec(daily_budget=8), context=lambda w: {},
+        group_of=lambda label: "Reliability", verdict=verdict, entity_kinds=("service",))
