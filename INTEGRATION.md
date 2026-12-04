@@ -20,6 +20,20 @@ from approval-gated playbooks. It executes nothing by itself. `umbra_val`
 is the synthetic test harness that measured everything in this document;
 you do not deploy it, but you should keep running it in CI.
 
+### Start here (v1.0)
+
+- docs/ARCHITECTURE-MAP.md: the whole system on one page.
+- docs/RUN-ON-YOUR-LOGS.md: raw logs -> alerts on your machine, per group
+  (CLI: `onboard`, `normalise`, `run`, `scan-network`; MCP server).
+- docs/STATE.md: measured state, including every real-data result and miss.
+- docs/VAGUE-LOG-ANOMALY.md: how quiet attacks in vague logs are detected,
+  and what your environment must supply (history, context, roles).
+- Large volumes: umbra_core.assemble.EndpointAssembler (one day at a time,
+  identical records to batch) + umbra_core.api.detect_records.
+- Sources with few kinds of evidence (e.g. authentication only):
+  umbra_core.api.capability_gate lowers the channel requirement to what the
+  source can produce (never below 2; two families always required).
+
 ### One codebase, two deliverables
 
 Since Dec 4 2026 there is ONE source tree (branch `platform`). "The tool"
