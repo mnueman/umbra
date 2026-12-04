@@ -706,6 +706,14 @@ def profile(norm: dict) -> dict:
             attrs.add("process_access")
         if e["class_uid"] == 4002:
             attrs.add("http_inbound" if e.get("direction") == "inbound" else "http_outbound")
+        # v14: the perimeter feeds outside the eight parsers, as the event
+        # vocabulary of umbra_core.perim_assemble names them (Email Activity
+        # 4009; the Umbra extension classes 999001 CT entry and 999002
+        # dangling record). Literal ids: perim_assemble imports this module.
+        if e["class_uid"] == 4009:
+            attrs.add("email_gateway")
+        if e["class_uid"] in (999001, 999002):
+            attrs.add("ct_feed")
     users = sorted({e["user"] for e in norm["events"] if e["user"]})
     return {"formats": norm["formats"], "lines": norm["lines"],
             "unparsed": len(norm["unparsed_lines"]),

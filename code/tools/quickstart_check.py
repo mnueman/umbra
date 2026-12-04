@@ -57,6 +57,31 @@ out = api.detect_events(
 sink = InMemoryCaseSink()
 for case in out.cases:
     sink.emit(case)
+# 3. The perimeter engine (INTEGRATION.md 5e), both entry points. The
+# synthetic perimeter world's attack actors stand in for your edge, DNS,
+# mail, CT and proxy feeds.
+from umbra_core.perim_assemble import PerimeterAssembler  # noqa: E402
+from umbra_core.schemas import validate_case  # noqa: E402
+from umbra_val.perimeter import generate_perimeter  # noqa: E402
+from umbra_val.render_perimeter import Renderer, perimeter_inputs  # noqa: E402
+
+pw = generate_perimeter(DEFAULT.seed)
+links = {r.day for r in pw["records"] if r.f.get("mail_linked_new_sender")}
+keys = {r.key for r in pw["records"] if r.known_bad or (r.kind == "snd" and (r.day == 0 or r.day in links))}
+inputs = perimeter_inputs(pw)
+day_batches = list(Renderer(pw, only_keys=keys).days())
+perimeter_events = [e for _d, evs in day_batches for e in evs]
+out_p = api.detect_events([], "2026-11-02", {}, perimeter=inputs, perimeter_events=perimeter_events)
+asm = PerimeterAssembler("2026-11-02", inputs)
+for day_index, day_events in day_batches:
+    asm.add_day(day_index, day_events)
+out_s = api.detect_perimeter(asm, "2026-11-02", inputs)
+pcases = [c for c in out_p.cases if c.engine == "perimeter"]
+assert pcases and all(validate_case(c) == [] for c in pcases)
+assert [c.case_id for c in pcases] == [c.case_id for c in out_s.cases]
+assert "perimeter" in out_p.manifest.engines_run
+
 print(f"quickstart OK: manifest agents_on {len(m.agents_on)}, inferred source approved "
       f"{m2.field_map_approved}; {len(out.findings)} findings, {len(out.cases)} cases, "
-      f"{len(out.watchlist)} watchlist; schema {out.schema}; engines {out.manifest.engines_run}")
+      f"{len(out.watchlist)} watchlist; schema {out.schema}; engines {out.manifest.engines_run}; "
+      f"perimeter: {len(perimeter_events)} events, {len(pcases)} cases, list and streaming agree")

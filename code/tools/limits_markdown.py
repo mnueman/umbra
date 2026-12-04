@@ -8,8 +8,8 @@ import sys
 
 d = json.load(open(sys.argv[1]))
 NOTES = {
-    "Reconnaissance": "Perimeter engine only (scans, harvesting, lookalike domains, CT logs). Needs mail-gateway, proxy or CT-feed telemetry.",
-    "Resource Development": "Perimeter engine only (newly registered and lookalike domains, certificates). No endpoint visibility by design.",
+    "Reconnaissance": "Perimeter engine only (scans, harvesting, lookalike domains, CT logs), run by detect_events(perimeter=...). Needs edge, authoritative-DNS, mail-gateway, proxy or CT-feed telemetry.",
+    "Resource Development": "Perimeter engine only (newly registered and lookalike domains, certificates), run by detect_events(perimeter=...). No endpoint visibility by design.",
     "Initial Access": "Few endpoint detectors (failed-logon volume, peer and trend). Password spraying is a strong single signal that the corroboration gate holds back: it lands on the watchlist, not the case queue.",
     "Execution": "Command-line RULEs for the T1059 family; strong on the planted variants. Interpreter use is common admin activity: the RULEs corroborate, they never open a case alone.",
     "Persistence": "Many claimed pairs (value maps, cov rules), but the scored world's behavioural persistence attack surfaced 0/4 same-day (1 within 2 days): rare-artifact evidence plus peer evidence is often below 3 independent channels. Check the watchlist.",

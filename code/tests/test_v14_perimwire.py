@@ -367,3 +367,17 @@ def test_synthetic_brands_are_their_own_skeletons():
     """Why the brand fix cannot move a synthetic-world number."""
     from umbra_core.perimeter import ORG_BRANDS, _skeleton
     assert all(_skeleton(b) == b for b in ORG_BRANDS)
+
+
+def test_onboarding_profile_names_the_perimeter_feeds():
+    """A sample of normalised mail-gateway or CT events turns on the
+    perimeter detectors that read them (before v14 no event could)."""
+    from umbra_core import ocsf
+    from umbra_core.perim_assemble import CT_CLASS
+    norm = {"formats": ["x"], "lines": 2, "unparsed_lines": [],
+            "events": [{"class_uid": 4009, "user": "", "activity": "message"},
+                       {"class_uid": CT_CLASS, "user": "", "domain": "a.example"}]}
+    prof = ocsf.profile(norm)
+    assert {"email_gateway", "ct_feed"} <= set(prof["attrs"])
+    cap = ocsf.perimeter_capability({int(c) for c in prof["classes"]}, set(prof["attrs"]))
+    assert {"P_IMPERSONATE", "P_SMTP_DHA", "P_CT_LOOK"} <= set(cap["detectors"])

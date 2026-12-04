@@ -30,7 +30,7 @@ Tests: 1211 pass. Weakest category: Coverage, Log-source agnostic (72.7).
 | Item | Status |
 |---|---|
 | a. Core / harness split | DONE. `umbra_core` imports nothing from `umbra_val` and reads no label (tests/test_core_boundary.py). |
-| b. Typed, versioned interfaces | DONE. `schemas.py` (schema 1.1.0), `api.py`: `onboard_source`, `detect_events`, `detect_records`. |
+| b. Typed, versioned interfaces | DONE. `schemas.py` (schema 1.1.0), `api.py`: `onboard_source`, `detect_events` (endpoint + agnostic + perimeter), `detect_records`, `detect_perimeter`. |
 | c. Adapter stubs | DONE. `adapters.py`: event source, LLM provider + record/replay gateway, case sink, action executor, context source. |
 | d. Config versioned and hashed | DONE (pre-existing frozen config; every run manifest carries config and threshold hashes). |
 | e. Type hints and docstrings on public APIs | DONE for api, schemas, adapters, response, assemble, cmdline, pipeline. |
@@ -64,6 +64,15 @@ Tests: 1211 pass. Weakest category: Coverage, Log-source agnostic (72.7).
    labels carried them too); fixed and guarded by an AST test.
 8. First real log: loghub OpenSSH_2k (public); both parsing paths find the
    same brute force and 3 spraying /24s.
+9. All three engines are behind `api.detect_events`. The perimeter engine
+   (Recon, Resource Development, network-side IA / C2 / Exfil) now runs
+   from normalised events (`perim_assemble.py`): on four synthetic worlds
+   of about 5.1M events each, 0 field disagreements and identical cases
+   (P-PERIMWIRE, all four criteria). The org (brands, domains,
+   executives) is an input, which exposed a v7 bug: look-alike detection
+   never matched a brand containing k, 0, 1, 3, 4, rn or vv. Fixed.
+10. `detect_events([])` used to crash inside the isolation forest; an
+   input with no endpoint records now skips that engine.
 
 ## Open items for the next run
 

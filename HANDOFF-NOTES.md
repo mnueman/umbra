@@ -483,10 +483,75 @@ What changed in substance (details in the sections above):
 
 Open, in priority order:
 1. Credential Access depth (42 subs scoped, see above): not attempted.
-2. Perimeter engine behind api.detect_events (INTEGRATION.md 5e lists the
-   world spec and the missing feed adapters).
+2. DONE in v14.1 (below): perimeter engine behind api.detect_events.
 3. Triage verdicts for agnostic-engine cases.
 4. Single-signal attacks held back by the corroboration gate (spray,
    persistence, low-and-slow exfil): now on the watchlist; a pre-registered
    per-signal policy could promote some of them.
 5. The v13 hash question (ask Muse for results.json).
+
+## v14.1: the perimeter engine behind api.detect_events (Moses: "wire the perimeter engine into detect_events")
+
+P-ORGPROFILE (PREREG-v14-ADDENDUM-10, sha256 a6e9b60c...). The org's
+brands, domains and executive names were module constants of the fictional
+"umbracorp"; they are now an input, OrgProfile, carried in the world
+(default SYNTHETIC_ORG). The train / total day counts also come from the
+world. Disclosed in the prereg: the perimeter hash was compared on four
+seeds before it was written (identical). Criterion: the full validation
+reproduces 65916fb8...; it did (overall 72.7). PASS.
+
+P-PERIMWIRE (ADDENDUM-10 + ADDENDUM-11 sha256 089e525f..., both written
+before the first parity run; the rule module umbra_core/perim_assemble.py
+was committed with them). Events -> PRec world: vocabulary, routing to
+the five actor kinds, every feature, first-seen with warm-up, tie rules,
+three statistics at 0.001 resolution. Streaming PerimeterAssembler because
+the scored world renders to ~5.1M events (one per distinct DNS name) and
+this machine had 4.8 GB free.
+
+Input-data finding, BEFORE measuring: the generator draws counts
+independently, so 1085 records of the scored world are impossible as
+events (852 with more 404s than requests; 222 hosts with more distinct
+names under one parent than queries, a field no detector reads; a few
+NX > queries, PTR > queries, unknown > RCPT). Pre-registered projection P
+raises the superset; reported cost: none (identical backtests on all four
+worlds).
+
+Trial 1: ABORTED in the renderer (harness), before any comparison: a
+1-visit malvertising record carried ad_redirect and a dual-use tool, which
+the renderer put on two requests. Fixed; then a render-only pass rendered
+every record of all four worlds without error.
+Trial 2: all four criteria PASS. (1) field parity: 0 disagreements on
+every record and every engine-read feature and attribute, four worlds of
+about 5.1M events each (4 issuer values per world sit on records with no
+CT entry, unreadable by the engine, reported as ADDENDUM-11 says).
+(2) score_findings / build_cases / explain identical. (3) identical under
+3 whole-input permutations of days 25-34, and every day of every world was
+fed in a seeded within-day permutation. (4) api.detect_events on the
+rendered scored world (through the streaming assembler): 118/118 cases
+equal, identical output hash for two event orders, every case passes
+validate_case; verdicts 98 suspicious, 18 malicious, 2 benign_explained;
+surfaced 90 perimeter_span, 28 rule_anchor.
+Records: code/tools/perim_parity_result.json, perim_api_parity_result.json.
+
+Bugs found while wiring:
+- brand_similarity compared the homoglyph skeleton of a candidate against
+  the RAW brand: any brand containing k, 0, 1, 3, 4, rn or vv never matched
+  a look-alike (since v7). Fixed skeleton to skeleton; the synthetic brands
+  are their own skeletons (tested), so no synthetic number moves.
+- api.detect_events([]) crashed in the isolation forest. An input with no
+  endpoint records now skips the endpoint engine (engines_run says so).
+- Onboarding could never turn on the mail or CT perimeter detectors (their
+  feed names were not produced by any event); ocsf.profile now names them
+  from classes 4009 / 999001 / 999002 (no existing source emits those, so
+  no measured number moves).
+
+New public API: api.detect_perimeter, detect_events(perimeter=,
+perimeter_events=), perim_assemble.{PerimeterInputs, ServiceCatalog,
+DEFAULT_CATALOG, PerimeterAssembler, assemble_perimeter}, OrgProfile.
+Tests: tests/test_v14_perimwire.py (36). The INTEGRATION quick start check
+now runs both perimeter entry points (52715 events, 70 cases, identical).
+
+Not shown (INTEGRATION.md 5e says so): that the synthetic perimeter
+accuracy holds on real traffic; the DGA heuristic, label entropy and beacon
+regularity definitions are frozen but unmeasured on real data; the
+perimeter budget (8/day) and gate were tuned on the synthetic range world.
