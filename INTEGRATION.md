@@ -20,6 +20,20 @@ from approval-gated playbooks. It executes nothing by itself. `umbra_val`
 is the synthetic test harness that measured everything in this document;
 you do not deploy it, but you should keep running it in CI.
 
+### One codebase, two deliverables
+
+Since Dec 4 2026 there is ONE source tree (branch `platform`). "The tool"
+is that tree shipped with only the security pack; "the platform" is all of
+it (core, packs, CLI, MCP server). Build either from the committed tree:
+
+    python code/tools/build_profile.py tool     out/umbra-tool.zip
+    python code/tools/build_profile.py platform out/umbra-platform.zip
+
+The tool profile drops platform-only paths (code/umbra_platform,
+code/platform_bench, platform tests, PLATFORM-* docs and preregs) and
+tests/test_build_profile.py checks it imports no platform code. Fixes land
+once and reach both deliverables.
+
 ### Naming note: every engine is log-source agnostic
 
 All three security engines (and the platform's reliability pack) read the
