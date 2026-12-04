@@ -42,7 +42,30 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def eol_mismatches(root: Path) -> list[str]:
+    """Tracked files whose working copy line endings differ from the
+    committed ones (e.g. CRLF on disk, LF in git): the manifest would hash
+    bytes the release archive does not contain. Empty outside git."""
+    try:
+        out = subprocess.run(["git", "ls-files", "--eol"], cwd=root, capture_output=True,
+                             text=True, check=True).stdout.splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    bad = []
+    for line in out:
+        parts = line.split(None, 3)
+        if len(parts) == 4 and parts[0] == "i/lf" and parts[1] == "w/crlf":
+            bad.append(parts[3].split("\t")[-1])
+    return bad
+
+
 def write(root: Path, name: str) -> int:
+    bad = eol_mismatches(root)
+    if bad:
+        print("refusing: working copy line endings differ from the commit for:")
+        for f in bad:
+            print("  ", f)
+        return 1
     lines = [f"{sha256(root / f)}  ./{f}" for f in release_files(root, name)]
     (root / name).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(lines)} files -> {name}")

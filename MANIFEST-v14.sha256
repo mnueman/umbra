@@ -74,7 +74,7 @@ b98318efeeae17c115a24592fa6ac2893bb6237c65c5a8485c79ecdc0e5e25b0  ./code/tools/a
 c878de0e577f701bd62b42412719dfa03c12848f50e29052c5df35807baa5266  ./code/tools/assemble_parity_trial2.json
 29ceba665d545df12c5de98e80052379ea47295e024f6dbc7d1970d5f7ed7bf8  ./code/tools/c3_measure.py
 adc52eb37124cfa24f722abab32289fc4c7e1cd2eccd13ebac715da159b0ed9e  ./code/tools/cmdnorm_match_diff.py
-bc99f0bea7353a4f60d81bbef70bdde6017b8acfea341d096250508a0ff64ac0  ./code/tools/cmdnorm_match_diff_result.json
+d21d25a5dc7b230a2879186bbf0df2d39a5a7a9c64d3d084154a9722ff40f062  ./code/tools/cmdnorm_match_diff_result.json
 14e94815045169ecf6ceeac72fc218a8922bca276ca0f9805d1541abe2bbec3b  ./code/tools/cmdnorm_world_check.py
 1064164c6c04925e31f0ebf11b370ac86f6f16e1fadd51641e71389922750cef  ./code/tools/code_pdf.py
 016090adfa21663b61ac540ac46b84b83c0dba85e1c48ba016586296eb290cd3  ./code/tools/depth4_drafts/build_depth4.py
@@ -133,7 +133,7 @@ f81704168d4a8c0b6c0e6ebd27733442398d68fad65a0967cb115cfe8a04afae  ./code/tools/p
 327b767064eaea22f26648b79a6e16e95e4cf070ca4340543c4ff906dc4712ae  ./code/tools/quickstart_check.py
 cd2ad52d1d34226248587a055c9a2caa98c8e2067886ed0961272eb5eea1f86c  ./code/tools/r7_measure.py
 86c5e888e06b46bac4de1393bde9cd127ee74db2cfb5c40be73919e7b8b2699e  ./code/tools/r7b_holdouts.py
-461ebf280ca26f5fab062d34d07291c55982fab083d7d7d80991414c2f4a1d79  ./code/tools/release_manifest.py
+3dd089a219e9be72ac383f8d9367b3cb72e346dbe063201bf1847085e875e162  ./code/tools/release_manifest.py
 3c5bc74907fb1530196f300e80cf685c3746febcbe0efb823a6fc713595f8865  ./code/tools/watchlist_after.json
 c9eaac441b73b2a93d3aca46f51be82bff5b1950030a7c9978beff51c1f0be27  ./code/tools/watchlist_before.json
 2ef540625343f956b6e31c472e2bfcae8f712f79b8918909774a3f7c2dae45af  ./code/tools/watchlist_measure.py
