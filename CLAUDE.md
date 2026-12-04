@@ -5,9 +5,10 @@ You are picking up Umbra, a security detection and response codebase that two ot
 Read in this order:
 1. This file.
 2. `docs/MOSES-REQUIREMENTS.md` (his words: the deadline, the top priority, the hard rules).
-3. `docs/STATE.md` (where the code stands today, what passes, what fails, open items).
-4. `docs/ARCHITECTURE-PROPOSAL.md` (the original design).
-5. `code/RESULTS.md`, `code/DAY5-AM-CHANGES.md` (newest change log), then older `*CHANGES.md` files as needed.
+3. `docs/STATE.md` (v14: where the code stands, what passes, what fails, open items; v13's is `docs/STATE-v13.md`).
+4. `INTEGRATION.md` (the v1.0 package itself, written for an AI coding agent).
+5. `HANDOFF-NOTES.md` (v14 change log: every change, why, what was measured, what failed).
+6. `docs/ARCHITECTURE-PROPOSAL.md` (the original design), then `code/RESULTS.md` and the older `*CHANGES.md` files as history.
 
 ## What Umbra is
 
@@ -47,7 +48,7 @@ Not required: a live feed or a deployment. Moses: "Don't worry about the cases w
 ```
 cd code
 python3 -m venv .venv && .venv/bin/pip install numpy scikit-learn pytest fpdf2 pypdf reportlab
-.venv/bin/python -m pytest tests/ -q        # 305 tests, about 6 to 10 minutes
+.venv/bin/python -m pytest tests/ -q        # full suite (v14: see docs/STATE.md for the count), about 7 to 10 minutes
 .venv/bin/python -m umbra_val.run           # full validation, writes umbra_val/results.json
 .venv/bin/python -m umbra_val.run --skip-range   # faster, range re-tune unchecked
 ```
@@ -56,7 +57,9 @@ Run validation twice and compare the results hash to prove determinism.
 
 ## How to work
 
-- Start by reading `docs/STATE.md`, then run the tests and one validation to confirm you reproduce v13 (results hash `af49f4cc...`, overall 0.0 because of one stale frozen pin, see STATE).
+- Start by reading `docs/STATE.md`, then run the tests and one validation to confirm you reproduce v14 (the results hash and overall are in `docs/STATE.md`; set `UMBRA_REAL_OPENSSH` to loghub OpenSSH_2k.log to include the real-log check, as the v14 release runs did). Verify the files first: `python code/tools/release_manifest.py verify MANIFEST-v14.sha256` from this folder.
+- v14 layout: the product is `code/umbra_core` (imports nothing from the harness, reads no label; both tested); `code/umbra_val` is the harness. Every measured change has a hash-pinned pre-registration (`code/PREREG-v14*.md`).
+- Write files with LF line endings (`.gitattributes` enforces it in git; `tests/test_v14_source_hygiene.py` fails on CR bytes and stray control bytes).
 - Keep a running `HANDOFF-NOTES.md` in this folder: what you changed, why, what you measured, what is left. The other agents will read it when Moses hands the code back.
 - Keep all existing tests green. Add tests with every change.
 - If you restructure files, keep `tools/code_pdf.py` working; the agents exchange code as PDFs built with it.
