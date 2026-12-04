@@ -854,3 +854,9 @@ Not tuned further on 5 infected hosts (overfitting). The test scenarios
 period then attacks, where per-entity history (Umbra's 30-day baselines)
 applies: LANL (needs Moses's registration) or CSE-CIC-IDS2018 (AWS open
 data).
+Role-matched peers (dev experiment, no product change): restricting peers
+to client-like hosts (inbound fan-in <= 5) moves the scenario-11 bots to
+ranks 2-3 of 42 on no-response share, but the scenario-5 bot is itself
+server-like (excluded) and the scenario-7 bot stays mid-pack (ranks 4-26).
+Modest; not built on 5 infected hosts. The history-based benchmark (LANL)
+is the next real test.
