@@ -23,6 +23,8 @@ from umbra_core.schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, Ru
 
 from . import __version__
 from .core import engine
+from .packs.code import pack as code_pack
+from .packs.code import scanner as code_scanner
 from .packs.reliability import pack as reliability_pack
 from .packs.security import perimeter as security_perimeter
 
@@ -41,7 +43,60 @@ def list_packs() -> list[dict]:
             {"id": "reliability", "version": rp.version,
              "parts": [{"id": rp.id, "engine": "umbra_platform.core", "version": rp.version,
                         "detectors": len(rp.detectors)}],
-             "input": "metrics_rows: one dict per service per day (see packs/reliability/pack.py)"}]
+             "input": "metrics_rows: one dict per service per day (see packs/reliability/pack.py)"},
+            {"id": "code", "version": code_pack.PACK_VERSION,
+             "parts": [{"id": "code", "engine": "umbra_platform.core", "version": code_pack.PACK_VERSION,
+                        "detectors": len(code_pack.DETECTORS)}],
+             "input": "changes: commits or PRs as generic JSON (see packs/code/scanner.py); optional "
+                      "languages {repo: [profile, ...]} and sarif {change_id: SARIF 2.1.0}"}]
+
+
+def _code_output(changes: list, base_date: str, cfg: Config, languages=None, sarif=None) -> RunOutputV1:
+    """The code and config review pack (PREREG-PLATFORM-P4) in the tool's
+    schemas. Entity = author ("user"); techniques = the pack's labels."""
+    from umbra_core.schemas import CaseV1, EntityRef, FindingV1, VerdictV1
+    cp = code_pack.pack()
+    world = code_pack.assemble(changes, base_date, languages=languages, sarif=sarif,
+                               train_days=cfg.train_days, n_days=cfg.n_days)
+    r = engine.run(cp, world)
+
+    def fid(f):
+        return content_id("f", "code", f.detector_id, f.key, f.day, f.label)
+    lo, hi = int(world["train_days"]), int(world["n_days"])
+    referenced = {(t[0], c["key"], t[3], t[1]) for c in r["cases"] + r["watchlist"] for t in c["findings"]}
+    findings = tuple(
+        FindingV1(finding_id=fid(f), engine="code", detector_id=f.detector_id, family=f.family, channel=f.channel,
+                  agent=f.group, technique=f.label, sub_technique="", entity=EntityRef("user", f.key.split(":", 1)[1]),
+                  day=int(f.day), date=tool_api.day_to_date(f.day, base_date), pct=float(f.pct), raw=float(f.raw),
+                  weight=float(f.weight))
+        for key in sorted(r["findings"]) for f in r["findings"][key]
+        if lo <= f.day < hi or (f.detector_id, f.key, f.day, f.label) in referenced)
+
+    def to_case(c, v, watch):
+        ent = EntityRef("user", c["key"].split(":", 1)[1])
+        cid = content_id("w" if watch else "c", "code", c["key"], c["day"])
+        verdict = None if v is None else VerdictV1(
+            verdict=v["verdict"], confidence="medium", rubric=(), reason_code=v["severity"], injection_flag=False,
+            residual_risk=float(c["risk"]), auto_clear="disabled", explanation=v["severity"])
+        return CaseV1(case_id=cid, engine="code", entity=ent, day=int(c["day"]),
+                      date=tool_api.day_to_date(c["day"], base_date), risk=float(c["risk"]),
+                      families=sorted_unique(c["families"]), agents=("Code review",),
+                      channels=sorted_unique(c["channels"]), techniques=sorted_unique(c["subs"]),
+                      finding_ids=sorted_unique(content_id("f", "code", t[0], c["key"], t[3], t[1]) for t in c["findings"]),
+                      surfaced_via="watchlist" if watch else "corroborated", verdict=verdict,
+                      proposed_actions=() if watch else tool_api.propose_actions(cid, ("P0",), ent, v["verdict"], "disabled"))
+    cases = tuple(to_case(c, v, False) for c, v in zip(r["cases"], r["verdicts"]))
+    watch = tuple(to_case(c, None, True) for c in r["watchlist"])
+    manifest = RunManifestV1(
+        core_version=tool_api.__version__, schema=SCHEMA_VERSION, config_version=cfg.version,
+        config_sha256=tool_api.config_sha256(cfg), thresholds_sha256={"code": world["profiles_sha256"]},
+        baseline_version=f"code train window days 0-{lo - 1}",
+        prompt_versions={"code_pack": cp.version, "code_scanner": code_scanner.SCANNER_VERSION,
+                         "response": tool_api.RESPONSE_VERSION},
+        input_sha256=content_hash({"changes": changes, "languages": languages or {}, "sarif": sarif or {}}),
+        output_sha256=content_hash({"findings": findings, "cases": cases, "watchlist": watch}),
+        engines_run=("code",), notes=(f"code records: {len(world['records'])}",))
+    return RunOutputV1(findings=findings, cases=cases, manifest=manifest, watchlist=watch)
 
 
 def scan_reliability_source(text: str, source_name: str) -> dict:
@@ -201,7 +256,8 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
         confirmed_bad: frozenset = frozenset(), llm=None, perimeter=None,
         perimeter_events=None, metrics_rows: list | None = None,
         suppressions=(), demoted_detectors: frozenset = frozenset(),
-        reliability_sources: list | None = None, slos: dict | None = None) -> RunOutputV1:
+        reliability_sources: list | None = None, slos: dict | None = None,
+        changes: list | None = None, languages: dict | None = None, sarif: dict | None = None) -> RunOutputV1:
     """Run the named packs on one input. "security" = the endpoint and
     agnostic engines on events, plus the perimeter part (on the platform
     core) when PerimeterInputs are given. "reliability" = the SRE pack on
@@ -231,12 +287,19 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
         if metrics_rows is None:
             raise ValueError("the reliability pack needs metrics_rows (daily per-service rollups)")
         rel = _reliability_output(metrics_rows, base_date, cfg)
+    code_out = None
+    if "code" in packs:
+        if changes is None:
+            raise ValueError("the code pack needs changes (commits or pull requests as JSON)")
+        code_out = _code_output(changes, base_date, cfg, languages=languages, sarif=sarif)
+    parts = []
     if "security" in packs:
-        out = _security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
-                        perimeter, perimeter_events)
-        out = out if rel is None else _merge(out, rel)
-    else:
-        out = rel
+        parts.append(_security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
+                               perimeter, perimeter_events))
+    parts += [x for x in (rel, code_out) if x is not None]
+    out = parts[0]
+    for nxt in parts[1:]:
+        out = _merge(out, nxt)
     return tool_api.with_incidents(out, base_date, suppressions=suppressions,
                                    demoted_detectors=demoted_detectors)
 

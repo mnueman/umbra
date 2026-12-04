@@ -6,3 +6,11 @@ code/umbra_val/results.json
 code/umbra_val/ui_data.json
 # real public datasets live outside git (PREREG-REAL-1); only manifests are committed
 realdata/otrf/data/
+# Moses (Dec 4 2026): never push test / run logs or anything derived from
+# real attack recordings. They stay on the local disk only.
+handoff/runs/
+runs/
+*.log.txt
+code/tools/real1_*result*.json
+code/realdata/**/data/
+realdata/

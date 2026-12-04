@@ -21,11 +21,12 @@ def perimeter_slice():
     return BASE_DATE, perimeter_inputs(w), list(Renderer(w, only_keys=keys).days())
 
 
-def test_list_packs_names_security_and_reliability():
+def test_list_packs_names_security_reliability_and_code():
     p = api.list_packs()
-    assert [x["id"] for x in p] == ["security", "reliability"]
+    assert [x["id"] for x in p] == ["security", "reliability", "code"]   # P4 adds code
     assert {x["id"] for x in p[0]["parts"]} == {"endpoint", "agnostic", "security.perimeter"}
     assert p[1]["parts"][0]["detectors"] == 10
+    assert p[2]["parts"][0]["detectors"] == 13
 
 
 def test_unknown_pack_and_missing_rows_are_refused():
@@ -116,3 +117,23 @@ def test_one_alert_economy_across_packs():
     sec = P.run(["security"], ev, "2026-11-02")
     tool = tool_api.detect_events(ev, "2026-11-02", {})
     assert sec.incidents == tool.incidents and sec.manifest.output_sha256 == tool.manifest.output_sha256
+
+
+def test_code_pack_through_the_front_door_and_shared_alert_layer():
+    """P4: the code pack runs via api.run, alone or with another pack, and
+    its cases flow into the one shared alert layer."""
+    from umbra_platform import api as P
+    from platform_bench.code_world import generate
+    from umbra_core import alerting
+    g = generate(20261311)
+    a = P.run(["code"], [], g["base_date"], changes=g["changes"], languages=g["languages"], sarif=g["sarif"])
+    assert a.cases and all(c.engine == "code" for c in a.cases)
+    assert a.incidents and alerting.alert_summary(a.incidents)["max_non_malicious_per_day"] <= 10
+    b = P.run(["code"], [], g["base_date"], changes=g["changes"], languages=g["languages"], sarif=g["sarif"])
+    assert a.manifest.output_sha256 == b.manifest.output_sha256
+    from platform_bench.reliability_world import generate as rgen
+    rows = rgen(20261233)[0]
+    both = P.run(["reliability", "code"], [], "2026-11-02", metrics_rows=rows, changes=g["changes"],
+                 languages=g["languages"], sarif=g["sarif"])
+    assert {c.engine for c in both.cases} == {"reliability", "code"}
+    assert {e for i in both.incidents for e in i.engines} == {"reliability", "code"}

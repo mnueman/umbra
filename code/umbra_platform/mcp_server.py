@@ -130,7 +130,10 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
                       base_date: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")],
                       metrics_rows: Annotated[list[dict] | None, Field(max_length=MAX_EVENTS)] = None,
                       reliability_sources: Annotated[list[dict] | None, Field(max_length=16)] = None,
-                      slos: Annotated[dict[str, float] | None, Field(max_length=10_000)] = None
+                      slos: Annotated[dict[str, float] | None, Field(max_length=10_000)] = None,
+                      changes: Annotated[list[dict] | None, Field(max_length=MAX_EVENTS)] = None,
+                      languages: Annotated[dict[str, list[str]] | None, Field(max_length=1_000)] = None,
+                      sarif: Annotated[dict[str, dict] | None, Field(max_length=10_000)] = None
                       ) -> dict[str, Any]:
         """Run packs (security on normalised events; reliability on
         metrics_rows, one dict per service per day) over the baseline window
@@ -149,7 +152,7 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
                     raise ValueError("a reliability source text is over 2,000,000 characters")
                 srcs.append((text, s.get("mapping") or {}, str(s.get("approval", ""))))
         out = api.run(packs, events, base_date, {}, metrics_rows=metrics_rows,
-                      reliability_sources=srcs, slos=slos)
+                      reliability_sources=srcs, slos=slos, changes=changes, languages=languages, sarif=sarif)
         run_id = store.put_run(out)
         return {"run_id": run_id, "schema": out.schema, "engines_run": list(out.manifest.engines_run),
                 "findings": len(out.findings), "watchlist": len(out.watchlist),

@@ -126,3 +126,24 @@ def test_mcp_reliability_from_raw_logs():
     (r2,) = _call(srv, [("run_detection", {"packs": ["reliability"], "events": [], "base_date": R.BASE_DATE,
                                            "reliability_sources": bad})])
     assert r2.is_error
+
+
+def test_mcp_and_cli_run_the_code_pack(tmp_path):
+    """P4 through MCP and the CLI: same cases both ways."""
+    import json as _j
+    from umbra_platform.__main__ import main
+    from platform_bench.code_world import generate
+    g = generate(20261311)
+    (r,) = _call(build_server(), [("run_detection", {"packs": ["code"], "events": [], "base_date": g["base_date"],
+                                                     "changes": g["changes"], "languages": g["languages"],
+                                                     "sarif": g["sarif"]})])
+    assert not r.is_error and r.structured_content["cases"] and r.structured_content["alerts"]
+    ch = tmp_path / "c.jsonl"
+    ch.write_text("\n".join(_j.dumps(c) for c in g["changes"]) + "\n", encoding="utf-8")
+    (tmp_path / "l.json").write_text(_j.dumps(g["languages"]), encoding="utf-8")
+    (tmp_path / "s.json").write_text(_j.dumps(g["sarif"]), encoding="utf-8")
+    out = tmp_path / "o.json"
+    assert main(["run", "--pack", "code", "--changes", str(ch), "--languages", str(tmp_path / "l.json"),
+                 "--sarif", str(tmp_path / "s.json"), "--base-date", g["base_date"], "--out", str(out)]) == 0
+    cli = _j.loads(out.read_text(encoding="utf-8"))
+    assert [c["case_id"] for c in cli["cases"]] == [c["case_id"] for c in r.structured_content["cases"]]

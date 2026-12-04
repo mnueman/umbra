@@ -11,7 +11,7 @@ the entire working session as text (all 29 of Moses's messages verbatim,
 every reply, one line per tool call); `handoff/research/` holds the 11
 subagent research reports verbatim (SRE catalogue, MCP design, feature
 inventories, variant tables); `handoff/tools_local/` the 84 helper scripts
-that were outside git; `handoff/runs/` every validation log and result.
+that were outside git; `handoff/runs/` is NOT in git (Moses, Dec 4: never push test/run logs); the logs stay on the original machine.
 
 **THE REPOSITORY IS PUBLIC** (https://github.com/mnueman/umbra, made public
 at Moses's request on Dec 4 2026). Never commit anything private, any
