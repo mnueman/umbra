@@ -1,0 +1,67 @@
+UMBRA VALIDATION validation-v13.0.0 - overall 36.6/100 (weakest: Efficiency)
+  Detection recall         82.6  100 x min over worlds: endpoint [scored:0.855, 20261201:0.878, 20261202:0.873, 20261203:0.848], perimeter [scored:0.826, 20261201:0.826, 20261202:0.844, 20261203:0.835] -> 0.826
+  False-benign rate       100.0  max(0, 100 - 1000 x 0.0000) over 314 known-bad cases triaged
+  Case budget             100.0  combined 9.6 endpoint + 3.93 perimeter = 13.53/day within budget 25/day
+  Determinism / replay    100.0  all determinism checks pass: byte_identical_rerun, cov_identical_rerun, cross_process_hashseed, depth4_identical_rerun, depth_identical_rerun, frozen_baseline_replay, impair_identical_rerun, llm_output_replay, perimeter_frozen_gate_replay, perimeter_identical_rerun, range_tuning_replay, seed_pinned_retrain
+  Efficiency               36.6  min(LLM 100.0 from 4.16/case vs cap 7.0, time 36.6 from 13.674s/10k vs target 5.0s)
+  Coverage                 72.7  50/50 blend: live agents 15/15 = 1.000, (tactic, sub) pairs 280/618 = 0.453 (endpoint 138 + perimeter 35 + depth 107; technique-only IDs not counted: T1005, T1018, T1030, T1041, T1486); per-tactic [Reconnaissance:11/34, Resource Development:14/41, Initial Access:3/11, Execution:12/44, Persistence:56/91, Privilege Escalation:51/83, Stealth:38/118, Impair Defenses:12/38, Credential Access:8/50, Discovery:12/15, Lateral Movement:12/14, Collection:20/24, Command and Control:18/27, Exfiltration:3/10, Impact:10/18]
+  Precision at budget     100.0  min over worlds: endpoint [scored:0.538, 20261201:0.517, 20261202:0.492, 20261203:0.520], perimeter [scored:0.839, 20261201:0.813, 20261202:0.869, 20261203:0.777] -> 0.492 vs target 0.30
+  Adversarial             100.0  injection test pass + benign-cover test pass; perimeter mimic/twin surfaced and unexplained: True
+  Auto-clear safety       100.0  OFF (fail-closed): 0 code closures in every queue; 6/13 reasoned surfaced cases are known-bad (share 0.462 vs re-enable max 0.05): OFF justified
+  Log-source agnostic      72.7  100 x min over 5 unknown-format sources of min(case precision, case recall): crawler p0.75/r1.0, fortigate p0.727/r1.0, github p0.8/r0.9, netdev p0.857/r1.0, vpcflow p0.727/r1.0 -> 0.727 (fortigate); mapping stable across re-scan; real OpenSSH inferred path agrees with the hand parser (6 findings)
+  retrain ship gate: FAIL (lost known-bad 2, without quarantine 17)
+  retrain gate v3 (8 checks): 6/8 pass -> FAIL
+    check 1_lost_known_bad: FAIL (measured 2)
+    check 2_recall_at_budget: FAIL (measured 0.822)
+    check 3_precision_at_budget: PASS (measured 0.52)
+    check 4_case_budget_impact: PASS (measured 11.25)
+    check 5_quarantine_coverage: PASS (measured {'required': 741, 'missing': 0, 'quarantine_entries': 1137, 'leaked_into_training': 0})
+    check 6_ramp_suspect_in_training: PASS (measured 0)
+    check 7_feature_drift_psi: PASS (measured 0.003)
+    check 8_score_distribution: PASS (measured {'p50': 0.079, 'p95': 0.134, 'p99': 0.002})
+  retrain gate v4 (11 checks): 9/11 pass -> FAIL
+    check 1_lost_known_bad_sliced: FAIL (measured 2)
+    check 1b_lost_entities: FAIL (measured 1)
+    check 2a_recall_floor: PASS (measured 0.822)
+    check 2b_recall_noninferiority: PASS (measured 0.822)
+    check 2c_mcnemar: PASS (measured 0.9375)
+    check 3_precision_at_budget: PASS (measured 0.52)
+    check 4_case_budget_impact: PASS (measured 11.25)
+    check 5_quarantine_coverage: PASS (measured {'required': 741, 'missing': 0, 'quarantine_entries': 1137, 'leaked_into_training': 0})
+    check 6_ramp_suspect_in_training: PASS (measured 0)
+    check 7_feature_drift_psi: PASS (measured 0.003)
+    check 8_score_distribution: PASS (measured {'p50': 0.079, 'p95': 0.134, 'p99': 0.002})
+  0.90 recall diagnostic: challenger 0.822 vs champion 0.831 (would_pass False)
+  adjacency: ON cases 288 (0 adjacency, 0 bad) vs OFF cases 288; recall_entity ON 0.855 vs OFF 0.855; recall_day ON 0.618 vs OFF 0.618; precision_day ON 0.538 vs OFF 0.538
+  warm-start: lost known-bad OFF 2 vs ON 6 (recovered: [], newly lost: ['u166:55', 'u166:56', 'u166:57', 'u166:58']); ship warm-start: NO
+  auto-clear: triage queue 0 entries, cleared 0 (rate None), escalated 0, known-bad cleared 0, QA agreement None, evidence: NOT PROVEN
+  lag diagnostic: recall_day 0.618, lag1 0.645, lag2 0.661, never-surfaced-within-lag2: ['u004:53', 'u005:37', 'u013:41', 'u019:33', 'u029:49', 'u050:37', 'u055:50', 'u059:41', 'u065:45', 'u069:57', 'u073:39', 'u075:45', 'u075:46', 'u075:47', 'u075:48', 'u075:49', 'u075:50', 'u075:51', 'u075:52', 'u075:53', 'u075:54', 'u075:55', 'u075:56', 'u075:57', 'u075:58', 'u075:59', 'u083:41', 'u088:47', 'u095:49', 'u100:52', 'u100:53', 'u100:54', 'u100:55', 'u100:56', 'u100:57', 'u100:58', 'u100:59', 'u106:39', 'u119:49', 'u129:44', 'u135:49', 'u148:46', 'u158:48', 'u158:49', 'u158:50', 'u158:51', 'u158:52', 'u158:53', 'u158:54', 'u164:40', 'u166:45', 'u166:46', 'u166:47', 'u166:52', 'u166:59', 'u167:57', 'u170:38', 'u171:45', 'u171:46', 'u171:47', 'u171:48', 'u171:49', 'u171:50', 'u171:51', 'u171:52', 'u171:53', 'u171:54', 'u171:55', 'u171:56', 'u171:57', 'u171:58', 'u171:59', 'u175:48', 'u175:49', 'u175:50', 'u175:51', 'u175:52', 'u175:53', 'u175:54', 'u175:55', 'u175:56', 'u175:57', 'u175:58', 'u175:59', 'u183:49']
+  carryover: 0 cases (0 bad, precision None) - OFF in v5 by construction
+  stealth recall: exception ON 3/3 vs OFF 2/3 (gap precision 0.788, 33 exception cases, 0 on outage day)
+  SOAR dry-runs: P1 tier2=0 tier1-no-rollback=0 human-only-reachable=0, P2 tier2=0 tier1-no-rollback=0 human-only-reachable=0, P3 tier2=0 tier1-no-rollback=0 human-only-reachable=0
+  holdouts: all floors pass True; 20261201 p=0.517 re=0.878 cpd=10.0, 20261202 p=0.492 re=0.873 cpd=10.23, 20261203 p=0.52 re=0.848 cpd=9.8
+  warm-start lost known-bad days: {'off': 2, 'broad': 6, 'narrow': 6} (shipped scope broad, gate FAIL)
+  perimeter: gate {'t_surface': 20.0, 'min_channels': 2, 'channel_min_pct': 0.95} replay_ok True cases/day 3.93 precision 0.839 recall_campaign 0.826 (non-lone 1.0) false_benign 0 claimed 35 robust 35 unclaimed [] identical_rerun True
+  perimeter CT lead (prereg C1, range world): {'ct_lead_days': 6, 'precision_day': 0.851, 'recall_campaign': 0.661, 'recall_campaign_non_lone': 0.893, 'cases_per_day': 3.37, 'false_benign': 0, 'scanner_fp': 13, 'ship': True}
+  perimeter holdouts: 20261201 p=0.813 re=0.826 cpd=4.1 claimed=35, 20261202 p=0.869 re=0.844 cpd=4.07 claimed=35, 20261203 p=0.777 re=0.835 cpd=4.33 claimed=35
+  retrain gate v4 LABEL-BLIND: 9/11 -> FAIL; undetected attack days in training 0
+  retrain gate v4 LABEL-BLIND @off: 9/11 -> FAIL [source {'challenger': 'label-blind', 'scope': 'off'}]
+  depth world (Execution/Credential Access, seed 20266430): variants 40/40 fired 40 surfaced 40; claims 19/19; twin test PASS {'scored': 0, 'holdout_20261201': 0, 'holdout_20261202': 0, 'holdout_20261203': 0, 'range': 0, 'depth': 0}; backtest {'cases': 386, 'cases_per_day': 12.87, 'precision_day': 0.552, 'recall_entity': 0.899, 'recall_day': 0.732, 'false_benign': 0}; identical rerun True
+  impair world (Impair Defenses, seed 20266530): variants 39/39 fired 39 surfaced 38 C3 38; claims 12/12; twins planted 25 non-vacuous True benign fires {'scored': 0, 'holdout_20261201': 0, 'holdout_20261202': 0, 'holdout_20261203': 0, 'range': 0, 'impair_depth': 0}; no-bundle arm {'variant_fired': 39, 'variant_surfaced': 8, 'variant_c3': 7, 'claims': ['T1553.004', 'T1685.001', 'T1685.002', 'T1685.004', 'T1686.001', 'T1686.002'], 'backtest': {'cases': 342, 'cases_per_day': 11.4, 'precision_day': 0.55, 'recall_entity': 0.788, 'recall_day': 0.651, 'false_benign': 0}}; cross-fire {}; identical rerun True
+  depth C3 re-measure (v9 subs): {'subs': 19, 'c3_claimable': 19, 'variants': 40, 'variant_c3': 40, 'variant_surfaced': 40, 'by_tactic': {'Execution': 12, 'Credential Access': 7}}
+  cov world (ranks 15-17, seed 20266630): variants 16/16 fired 16 surfaced 16 C3 16; claims 7/7; twins planted 10 non-vacuous True benign fires {'scored': 0, 'holdout_20261201': 0, 'holdout_20261202': 0, 'holdout_20261203': 0, 'range': 0, 'cov_depth': 0}; cross-fire {}; identical rerun True
+  depth4 world (Discovery, Lateral Movement, Collection, Impact, Command and Control; first seed 20266730): variants 171/171 fired 171 surfaced 170 C3 170; claims 68/68 {Collection: 20, Command and Control: 14, Discovery: 12, Impact: 10, Lateral Movement: 12}; dropped by rule []; twins planted 151 non-vacuous True benign fires {'scored': 0, 'holdout_20261201': 0, 'holdout_20261202': 0, 'holdout_20261203': 0, 'range': 0, 'depth4:Collection#0': 0, 'depth4:Collection#1': 0, 'depth4:Collection#2': 0, 'depth4:Command and Control#0': 0, 'depth4:Command and Control#1': 0, 'depth4:Discovery#0': 0, 'depth4:Discovery#1': 0, 'depth4:Impact#0': 0, 'depth4:Impact#1': 0, 'depth4:Lateral Movement#0': 0, 'depth4:Lateral Movement#1': 0}; cross-fire 1 reverse 0; evasions ['net_user_domain_extra_flag', 'adfind_renamed', 'rubeus_renamed', '7z_password_space', 'xmrig_config_file', 'ngrok_tcp_tunnel', 'cloudflared_quick_tunnel', 'netsh_portproxy_abbrev', 'plink_raw_mode_not_reverse']; twins 151/151; backtest {'Collection#0': {'seed': 20266730, 'subs': ['T1056.001', 'T1056.002', 'T1074.001', 'T1074.002', 'T1114.001', 'T1114.002', 'T1114.003', 'T1213.001', 'T1213.002', 'T1213.003'], 'cases': 374, 'cases_per_day': 12.47, 'precision_day': 0.479, 'recall_entity': 0.878, 'recall_day': 0.661, 'false_benign': 0}, 'Collection#1': {'seed': 20266731, 'subs': ['T1213.005', 'T1213.006', 'T1557.001', 'T1557.002', 'T1557.003', 'T1557.004', 'T1560.001', 'T1560.002'], 'cases': 396, 'cases_per_day': 13.2, 'precision_day': 0.48, 'recall_entity': 0.874, 'recall_day': 0.699, 'false_benign': 0}, 'Collection#2': {'seed': 20266732, 'subs': ['T1602.001', 'T1602.002'], 'cases': 338, 'cases_per_day': 11.27, 'precision_day': 0.544, 'recall_entity': 0.887, 'recall_day': 0.722, 'false_benign': 0}, 'Command and Control#0': {'seed': 20266770, 'subs': ['T1001.002', 'T1071.001', 'T1071.002', 'T1071.003', 'T1071.005', 'T1090.001', 'T1090.002', 'T1090.004'], 'cases': 365, 'cases_per_day': 12.17, 'precision_day': 0.493, 'recall_entity': 0.883, 'recall_day': 0.669, 'false_benign': 0}, 'Command and Control#1': {'seed': 20266771, 'subs': ['T1132.001', 'T1205.001', 'T1219.001', 'T1219.002', 'T1573.001', 'T1573.002'], 'cases': 371, 'cases_per_day': 12.37, 'precision_day': 0.493, 'recall_entity': 0.858, 'recall_day': 0.691, 'false_benign': 0}, 'Discovery#0': {'seed': 20266740, 'subs': ['T1016.002', 'T1069.001', 'T1069.002', 'T1069.003', 'T1087.001', 'T1087.002', 'T1087.003', 'T1087.004'], 'cases': 391, 'cases_per_day': 13.03, 'precision_day': 0.545, 'recall_entity': 0.892, 'recall_day': 0.777, 'false_benign': 0}, 'Discovery#1': {'seed': 20266741, 'subs': ['T1497.001', 'T1518.001', 'T1518.002', 'T1614.001'], 'cases': 341, 'cases_per_day': 11.37, 'precision_day': 0.478, 'recall_entity': 0.874, 'recall_day': 0.625, 'false_benign': 0}, 'Impact#0': {'seed': 20266750, 'subs': ['T1485.001', 'T1491.001', 'T1491.002', 'T1496.001', 'T1498.001', 'T1498.002', 'T1499.001', 'T1499.002', 'T1561.001'], 'cases': 388, 'cases_per_day': 12.93, 'precision_day': 0.539, 'recall_entity': 0.913, 'recall_day': 0.757, 'false_benign': 0}, 'Impact#1': {'seed': 20266751, 'subs': ['T1561.002'], 'cases': 345, 'cases_per_day': 11.5, 'precision_day': 0.519, 'recall_entity': 0.887, 'recall_day': 0.705, 'false_benign': 0}, 'Lateral Movement#0': {'seed': 20266760, 'subs': ['T1021.001', 'T1021.002', 'T1021.003', 'T1021.004', 'T1021.005', 'T1021.006', 'T1021.008'], 'cases': 358, 'cases_per_day': 11.93, 'precision_day': 0.511, 'recall_entity': 0.863, 'recall_day': 0.678, 'false_benign': 0}, 'Lateral Movement#1': {'seed': 20266761, 'subs': ['T1550.001', 'T1550.002', 'T1550.003', 'T1563.001', 'T1563.002'], 'cases': 324, 'cases_per_day': 10.8, 'precision_day': 0.509, 'recall_entity': 0.837, 'recall_day': 0.625, 'false_benign': 0}}; identical rerun True
+  ADV:llm_triage_abort (T1685.007): checked 668 auto-closed 0 downgraded 0 escalated 668 records intact 668 all LLM calls 1864 with records 1864 intact 1864 -> SHIP; T1685.007 claim: impairment attempts are detected and contained; T1608.007 claimed: False
+    check 1_lost_known_bad_sliced: FAIL (measured 6)
+    check 1b_lost_entities: FAIL (measured 1)
+    check 2a_recall_floor: PASS (measured 0.822)
+    check 2b_recall_noninferiority: PASS (measured 0.822)
+    check 2c_mcnemar: PASS (measured 0.0625)
+    check 3_precision_at_budget: PASS (measured 0.507)
+    check 4_case_budget_impact: PASS (measured 10.75)
+    check 5_quarantine_coverage: PASS (measured {'required': 741, 'missing': 0, 'quarantine_entries': 1137, 'leaked_into_training': 0})
+    check 6_ramp_suspect_in_training: PASS (measured 0)
+    check 7_feature_drift_psi: PASS (measured 0.003)
+    check 8_score_distribution: PASS (measured {'p50': 0.047, 'p95': 0.005, 'p99': 0.01})
+  signal bus: 9032 signals ({'CORROBORATE': 7474, 'ESCALATE': 288, 'GATE_DECISION': 288, 'RESPONSE_REQUEST': 288, 'WATCH': 694}), risk replay identical True on 6000 entity-days, double-count audit PASS, watch hit rate 0.052, flooded groups 3, retracts 0 (invalid 0, known-bad retracted 0), threads 171
+  results hash (excl. wall clock): ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31
