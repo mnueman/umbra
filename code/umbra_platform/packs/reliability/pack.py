@@ -23,7 +23,8 @@ from statistics import median
 
 from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 
-PACK_VERSION = "reliability-0.1.3"
+PACK_VERSION = "reliability-0.1.5"
+LEAK_NET_RATIO = 1.25        # a leak: today >= 1.25 x the median daily max of the previous 14 days
 RESTART_MIN_HISTORY = 3       # earlier days of the same kind needed before restarts are judged
 GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
 LEAK_MIN_DAYS = 4             # consecutive growth days before the leak detector reads
@@ -82,6 +83,10 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
             f["mem_growth_days"] = growth
             last7 = [days[x]["mem_max_mb"] for x in range(d - 6, d + 1) if x in days]
             f["mem_growth_pct_7d"] = round(100 * (r["mem_max_mb"] / max(1.0, min(last7)) - 1), 6)
+            # v0.1.5 (PREREG-PLATFORM-P2E): a leak stands well above the
+            # recent typical level; post-deploy warm-ups come back down.
+            prev14 = [days[x]["mem_max_mb"] for x in range(d - 14, d) if x in days]
+            f["mem_net_ratio_14d"] = round(r["mem_max_mb"] / max(1.0, median(prev14)), 6) if prev14 else 0.0
             f["oom_kills"] = int(r["oom_kills"])
             f["restarts"] = int(r["restarts"])
             free7 = [days[x]["disk_free_gb"] for x in range(d - 6, d + 1) if x in days]
@@ -125,7 +130,8 @@ DETECTORS = (
     _det("R_ERR", "ERR", "metrics", lambda r, c: F(r, "err_ratio"), "error_rate_change", novelty=True),
     _det("R_LAT", "LAT", "metrics", lambda r, c: F(r, "p99_ms"), "latency_drift", novelty=True),
     _det("R_MEM_LEAK", "SAT", "metrics",
-         lambda r, c: F(r, "mem_growth_pct_7d") if F(r, "mem_growth_days") >= LEAK_MIN_DAYS else 0.0,
+         lambda r, c: F(r, "mem_growth_pct_7d") if F(r, "mem_growth_days") >= LEAK_MIN_DAYS
+         and F(r, "mem_net_ratio_14d") >= LEAK_NET_RATIO else 0.0,
          "memory_leak"),
     _det("R_OOM", "LIFE", "orchestrator", lambda r, c: float(F(r, "oom_kills")), "oom_kill"),
     _det("R_RESTARTS", "LIFE", "orchestrator", lambda r, c: float(F(r, "crash_restarts") if F(r, "has_crash_field") else F(r, "restarts_excess")),
