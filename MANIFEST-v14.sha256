@@ -1,9 +1,10 @@
 dbe8957a344a6bff1415c8c9b5c24c492df52226f4f14d17a3f16eba5cd01428  ./.gitattributes
 c97f6847263ca1b495207011ba2fde836da8228edb654c214e486f62f098faa0  ./.gitignore
 cd7eff46c1b2c5437dc336ede83928c52ecbae2ab4cc0696cd202387e1298f06  ./CLAUDE.md
-ab2953fba6d0dae1adbd450c2b94183c722a05ad2e222508ccf70d92826f4064  ./HANDOFF-NOTES.md
-c483e2fdf1e8507028f9a962360b293c1be4b8d406a13a67cb2a5c2493c28491  ./INTEGRATION.md
+6c8ac3d03540d992aca18206b7af065c7f9507afc61fe0b91f290bd428d53da1  ./HANDOFF-NOTES.md
+e33bd7e31adf2f3e80e4cbb86ed7a909605325559ace606942009381b394a76b  ./INTEGRATION.md
 60ad22648a07d4f3c641b95eda03d42177a58f0619ae52c0661908adbad503fd  ./MANIFEST-v13.sha256
+9d8e56f7525617afee5bbf4c106dc0af5f23e9a80373e80d09ac664588431f81  ./RESUME-HERE.md
 e6bf1f224db96d662ccfd0008f3722b663debb501038fe8777b3456971ac5109  ./code/C3_RESULTS.json
 6493a17c69bbb3e51fd84e4f7c8a4ddb9d812dab5504d69acf752f9820b3db20  ./code/CLAUDE-DAY2-CHANGES.md
 f41ca232f482fccab224dc96acfc316ed21f895b240aed385e9606fdb8363887  ./code/CLAUDE-DAY3-CHANGES.md
@@ -65,7 +66,7 @@ b25250dc193165443b45c293f5418d1f3d65beb401d4e7857f91a02c3539ed40  ./code/tests/t
 f2aec1a0cd8ea62993e44727b845a9a3fa2bfb5b7deb6b5da05b8b02f5b20ccd  ./code/tests/test_v14_crawlfix.py
 5121db9e6ab24c6a2ff1a5b930ea5684a57e5f4efed11e359c8b8167d5627526  ./code/tests/test_v14_depth4.py
 19773be8a069a28b0dd7c6b096d3b5b69250011cb93831b315783cca735dee54  ./code/tests/test_v14_onboard_api.py
-6536adf66d3623799f3a32c123c6343b52e603ae9f174aa4619701d169073007  ./code/tests/test_v14_perimwire.py
+8945d9ac8087a5d19cab4c38fd83e562637f00ee33539f028f9cfff7ca7e7e5e  ./code/tests/test_v14_perimwire.py
 c745df4c5c296695b464213a084a398e43d0d7d4335ff562d031d7ec765bcb4a  ./code/tests/test_v14_public_api_docs.py
 a2f54ce3602a3d51eff492b14e6d0647431e54f8d3df7a2e583d39b37974cc50  ./code/tests/test_v14_source_hygiene.py
 15d4c0867190726f06b4d9fd1b11eadd833fe3b23a7c20d3621cb7868662fe45  ./code/tests/test_v6_claude.py
@@ -161,7 +162,7 @@ ff1a4bc5955d6ef6405ff60d2413a9b918465375d73fd1f24304d2713dcc2d5b  ./code/ui/buil
 33a60f63ebec83440d9cca751e300c43854956330438696cd2a634d44ed280d0  ./code/umbra_core/__init__.py
 43874ec8812b0fc25cafbe05eda1586902750f3af82ead4def5e75a10275eac6  ./code/umbra_core/adapters.py
 8628022f77d4ba6880116948cd4acb452bf35dc0249571b3ac3695424a76b747  ./code/umbra_core/agnostic.py
-71758db5a3bcf0714e47709b96195c4779a9c0c424f3e5b738ef9a7e51cdc5e8  ./code/umbra_core/api.py
+d06661337d45e972e525192adb3255d0dfba294b2a740feb529dee6578aa3e33  ./code/umbra_core/api.py
 75913709569922f9984afb473d4c30bd75d81defc16e428519566f6ba076f60f  ./code/umbra_core/assemble.py
 b79779f8e255401f81871f432bc1a4bc49a8a762f70a626478bb7d8404da13bd  ./code/umbra_core/attack_ids.json
 b50b653a0ae22919fe5a71cf0af5eeeb5f9d20ed2287358377dd3c8bb47fd304  ./code/umbra_core/attack_ids.py
@@ -239,4 +240,4 @@ a7d4a53c47abd58f1176676f648a909017df34c20fc5591d37b2ff48d2b9d56c  ./code/verify_
 f20eeb99293bac8e3165571108a7ffa338418389b3cc35d82f3f63ddf055548f  ./docs/MOSES-REQUIREMENTS.md
 f72936a1ebf236205cd64d6173d9d6b2cba51f7cfb73784e20ab18a3e1a5af5e  ./docs/PLATFORM-ARCHITECTURE.md
 39ad2489070dea17a941d842eb179be2127651566fce782eb7f34b2dd0c4a01e  ./docs/STATE-v13.md
-f77ef93647dafc0fbbf346853dced3ab139ed2f78567e1e01f5e68331fb3af8b  ./docs/STATE.md
+439808db2b31491c7d15fbbcf3f2522855ae115c111bbc3f41f4422075f87c19  ./docs/STATE.md
