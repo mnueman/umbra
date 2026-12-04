@@ -609,3 +609,19 @@ criteria pass; criterion 6 (validation deterministic) is the release runs.
 Predictions held: the new-RSS-feed twin stays a false positive (2 per
 seed), the exponential beacon and the 12 MB drip stay missed, the hex-IP
 host is caught after F7. Tests: tests/test_v14_crawlfix.py (23).
+
+## v14.2 release (Umbra Tool)
+
+Three validations of the release code (UMBRA_REAL_OPENSSH set): two on
+Windows 11 / Python 3.12.5 and one in a Linux / Python 3.13.18 container,
+numpy 2.5.5, scikit-learn 1.9.1: identical results hash
+ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31, overall
+72.7. Versus v14.1 (65916fb8...) the only differences are the expected
+ones: the v12 crawler source now turns on WEB_INTERNAL_FANOUT and
+WEB_CLUSTER_API (onboarding claims Discovery T1046 and T1613 there), and the
+wall-clock Efficiency figure (79.1 and 92.6 on the two runs, excluded from
+the hash). Full suite: 1306 passed, 0 failed.
+
+Two versions from here (Moses, Dec 4): this package is Umbra Tool. Umbra
+Platform is a separate deliverable (docs/PLATFORM-ARCHITECTURE.md), started
+on branch "platform" from this code.

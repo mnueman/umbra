@@ -14,7 +14,7 @@ Read INTEGRATION.md for the package itself.
 | False-benign rate | 100.0 |
 | Case budget | 100.0 |
 | Determinism / replay | 100.0 |
-| Efficiency | 77.1 |
+| Efficiency | 79.1 to 92.6 (wall-clock timing; varies with machine load, excluded from the hash) |
 | Coverage | 72.7 |
 | Precision at budget | 100.0 |
 | Adversarial | 100.0 |
@@ -22,8 +22,8 @@ Read INTEGRATION.md for the package itself.
 | Log-source agnostic | 72.7 |
 | **Overall** | **72.7** |
 
-Results hash (excl. wall clock), both runs: `65916fb8272ae3781fd919c333838885f5f0ca6b7da37c67836ea71a79351713`.
-Tests: 1211 pass. Weakest category: Coverage, Log-source agnostic (72.7).
+Results hash (excl. wall clock), two Windows runs and one Linux / Python 3.13 run: `ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31`.
+Tests: 1306 pass. Weakest category: Coverage, Log-source agnostic (72.7).
 
 ## What v14 delivered (the Dec 9 list)
 
@@ -35,7 +35,7 @@ Tests: 1211 pass. Weakest category: Coverage, Log-source agnostic (72.7).
 | d. Config versioned and hashed | DONE (pre-existing frozen config; every run manifest carries config and threshold hashes). |
 | e. Type hints and docstrings on public APIs | DONE for api, schemas, adapters, response, assemble, cmdline, pipeline. |
 | f. INTEGRATION.md | DONE, with per-agent measured limits. |
-| g. Full test suite passing | 1211 pass. |
+| g. Full test suite passing | 1306 pass. |
 | h. Release manifest | DONE: MANIFEST-v14.sha256 (tools/release_manifest.py write/verify). |
 | i. All 15 agents with real detectors, weakest first | 15/15 live. Depth added for Discovery, Lateral Movement, Collection, Impact (0 -> 12/14/20/10 pairs) and Command and Control (4 -> 18). Credential Access depth NOT attempted (safety stop, see below). |
 
