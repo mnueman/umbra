@@ -171,6 +171,7 @@ def detect_records(records: Sequence[DayRecord], registries: dict, cfg: Config =
     adapters.LLMProvider for the triage call (wrap it in RecordReplayLLM
     for replayable runs); None uses the deterministic stand-in."""
     from .pipeline import score_all
+    cfg = capability_gate(records, cfg, train_days)
     run = score_all(records, registries, cfg, train_days=train_days,
                     train_start=train_start, confirmed_bad=confirmed_bad,
                     llm=llm)
@@ -626,3 +627,32 @@ def onboard_source(sample_text: str, source_id: str, *, mapping: dict | None = N
         agents_off=tuple(sorted(tactics_with - on)),
         claimable=tuple(sorted(claim)),
         collected_no_detector=tuple(str(c) for c in sorted(classes - mapped)))
+
+
+def source_channels(records, cfg: Config = DEFAULT, train_days: int | None = None) -> frozenset:
+    """P-AUTHGRAPH: corroboration channels this source can produce: the
+    channel of every detector whose evidence fields are non-zero on at
+    least one TRAINING-window record (a pure function of the records)."""
+    from .detectors import CHANNEL, DETECTOR_ROOT_EVIDENCE
+    hi = cfg.train_days if train_days is None else train_days
+    train = [r for r in records if cfg.train_start <= r.day < hi]
+    present = set()
+    for r in train:
+        for f in {f for fs in DETECTOR_ROOT_EVIDENCE.values() for f in fs} - present:
+            if getattr(r, f, None):
+                present.add(f)
+    return frozenset(CHANNEL[d] for d, fs in DETECTOR_ROOT_EVIDENCE.items()
+                     if d in CHANNEL and fs & present)
+
+
+def capability_gate(records, cfg: Config = DEFAULT, train_days: int | None = None) -> Config:
+    """P-AUTHGRAPH (PREREG-P-AUTHGRAPH C): a source that can only produce a
+    few channels (e.g. authentication logs alone) cannot meet a fixed
+    3-channel requirement however strong the evidence. The requirement
+    becomes min(cfg.min_channels, max(2, channels the source can produce));
+    two families are still required. A source with every channel (the
+    synthetic world) keeps cfg unchanged (same object, same hash)."""
+    import dataclasses
+    n = len(source_channels(records, cfg, train_days))
+    need = min(cfg.min_channels, max(2, n))
+    return cfg if need == cfg.min_channels else dataclasses.replace(cfg, min_channels=need)

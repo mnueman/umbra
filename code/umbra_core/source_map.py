@@ -47,6 +47,11 @@ FIELD_MAP = {
     "distinct_hosts": (3002, "distinct dst_endpoint.hostname", ""),
     "dest_host": (3002, "dst_endpoint.hostname", ""),
     "rdp_logons": (3002, "logon_type_id=10 count", ""),
+    # P-AUTHGRAPH: authentication-graph novelty against the entity's history
+    "dest_hosts": (3002, "distinct dst_endpoint.hostname per user per day", ""),
+    "new_dest_hosts": (3002, "distinct dst_endpoint.hostname never used by the user before", ""),
+    "new_src_hosts": (3002, "distinct src_endpoint.hostname never used by the user before", ""),
+    "new_auth_types": (3002, "distinct auth_protocol never used by the user before", ""),
     "off_hours_logons": (3002, "time outside entity work hours", "needs HR/work-hours context"),
     "proc_execs": (1007, "activity_id=1 count", ""),
     "powershell": (1007, "process.name in powershell/pwsh count", ""),
