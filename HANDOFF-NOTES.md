@@ -964,3 +964,29 @@ worked; interface-counter CSV (ifHCInOctetsUtilPct, ifInErrorsRatio, ...)
 and probe JSON (target_device, rtt_avg_ms) yielded nothing. Token fallback
 (only when the exact vocabulary finds nothing; keys with a unit the gauges
 do not take are never guessed): all 4 now yield their measures.
+
+
+## REAL-NET-3 / P-FLOW, DEV result (PREREG-REAL-NET-3): not frozen, not merged
+
+Onboarding O1 (bytes vocabulary) works: bytes back now derived on Argus
+flows. P-FLOW peer features (fan-out, ports, no-response share, rhythm,
+rarity; robust z + rank gate; busiest 10-minute window) on DEV scenarios
+5, 7, 11: infected hosts with a case 0/5; findings on infected 2/5; cases on
+unlabelled background hosts 14. Diagnosis (dev only): a few background
+hosts in the same university network (P2P clients / scanners, e.g. 1,000+
+unanswered destinations and thousands of rare ports) are far more extreme
+than the lab bots (ranks 4 to 30 of about 100 on every feature, including
+C2 rhythm). Unsupervised peer anomaly finds the most abnormal hosts, which
+CTU-13 labels "background" (unknown), not the moderately unusual bots.
+Not tuned further on 5 infected hosts (overfitting). The test scenarios
+(6, 12, 4, 10, 13) are untouched. Next: a benchmark with a clean baseline
+period then attacks, where per-entity history (Umbra's 30-day baselines)
+applies: LANL (needs Moses's registration) or CSE-CIC-IDS2018 (AWS open
+data).
+Role-matched peers (dev experiment, no product change): restricting peers
+to client-like hosts (inbound fan-in <= 5) moves the scenario-11 bots to
+ranks 2-3 of 42 on no-response share, but the scenario-5 bot is itself
+server-like (excluded) and the scenario-7 bot stays mid-pack (ranks 4-26).
+Modest; not built on 5 infected hosts. The history-based benchmark (LANL)
+is the next real test.
+(Restored Dec 4 from branch realnet: the P-FLOW code itself stays unmerged, as decided.)
