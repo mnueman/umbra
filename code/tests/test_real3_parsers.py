@@ -62,7 +62,7 @@ def test_win_xml_with_single_quoted_namespace_parses():
     x = ("<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System>"
          "<Provider Name='Microsoft-Windows-Sysmon'/><EventID>1</EventID>"
          "<TimeCreated SystemTime='2023-01-21T13:02:33.687750100Z'/><Computer>ws01</Computer></System>"
-         "<EventData><Data Name='Image'>C:\Windows\System32\cmd.exe</Data>"
-         "<Data Name='CommandLine'>cmd.exe /c whoami</Data><Data Name='User'>CORP\alice</Data></EventData></Event>")
+         "<EventData><Data Name='Image'>C:\\Windows\\System32\\cmd.exe</Data>"
+         "<Data Name='CommandLine'>cmd.exe /c whoami</Data><Data Name='User'>CORP\\alice</Data></EventData></Event>")
     ev = ocsf.normalise(x + "\n")["events"]
     assert ev and ev[0]["class_uid"] == 1007 and ev[0]["cmd_line"] == "cmd.exe /c whoami"
