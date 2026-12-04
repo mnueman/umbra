@@ -187,3 +187,29 @@ Found and fixed on the way (before measuring): without certificate or disk
 data, R_CERT and R_DISK_FORECAST read 0 and would have fired on every
 service; infer's sniffer misses a 3-column CSV (intake fallback added;
 infer itself unchanged so the security hash is untouched).
+
+## P4 / P-CODE: the code and config review pack (PREREG-PLATFORM-P4)
+
+Built: umbra_platform/packs/code (content = the public-source catalogue,
+15 language profiles as data files, language-agnostic scanner, SARIF 2.1.0
+adapter for any scanner, author-day records with behaviour baselines),
+benchmark platform_bench/code_world.py. Dev seeds 20261301-03 informed
+these changes (all recorded in commit 0ec0d41, frozen before test): egress
+and supply judged vs the author's own baseline; behaviour split into
+context (where/when) and action (what); touching a CI file is location,
+not supply evidence; pin_removed only in manifests/container files; shared
+folders never a new area; SECRET and SUPPLY_CHAIN anchor families waive
+the family rule and carry anchor weight (engine GateSpec options, default
+off); generator realism fixes. Dev: recall 1.0, precision 0.966.
+
+TEST seeds 20261311-13 (platform_bench/code_test_result.json):
+1. recall 0.981 (53/54; Trojan Source 8/9): PASS
+2. precision 1.0, 0 cases from about 1,400 planted benign look-alikes: PASS
+3. profile-less language (zig): FAIL, NOT MEASURABLE: the generator
+   planted 0 zig incidents in the test seeds (author-language assignment
+   rarely gives zig). Not re-run on these seeds; a separate pre-registered
+   check (PREREG-PLATFORM-P4B) on fresh seeds.
+4. profile is data only: PASS (unit test adds a zig profile file, zig
+   process-spawn detection appears with no code change)
+5. cap and determinism: PASS (max 3 alert events/day)
+6. SARIF corroborates: PASS

@@ -1,0 +1,93 @@
+{
+ "prereg": "PREREG-PLATFORM-P4.md",
+ "pack_version": "code-0.2.0",
+ "frozen_commit": "0ec0d41",
+ "seeds": [
+  {
+   "seed": 20261311,
+   "changes": 2164,
+   "incidents_labelled": 18,
+   "cases": 18,
+   "recall": 1.0,
+   "recall_by_type": {
+    "backdoor": "3/3",
+    "config_weaken_ci": "3/3",
+    "insider": "3/3",
+    "secret_leak": "3/3",
+    "supply_chain": "3/3",
+    "trojan_source": "3/3"
+   },
+   "precision": 1.0,
+   "false_cases": [],
+   "twin_cases": 0,
+   "twins_planted": 471,
+   "zig_recall": "0/0",
+   "sarif_changes": 2,
+   "sarif_corroborates": true,
+   "scanner_cases": 2,
+   "alert_max_non_malicious_per_day": 3,
+   "deterministic": true
+  },
+  {
+   "seed": 20261312,
+   "changes": 2148,
+   "incidents_labelled": 18,
+   "cases": 17,
+   "recall": 0.944,
+   "recall_by_type": {
+    "backdoor": "3/3",
+    "config_weaken_ci": "3/3",
+    "insider": "3/3",
+    "secret_leak": "3/3",
+    "supply_chain": "3/3",
+    "trojan_source": "2/3"
+   },
+   "precision": 1.0,
+   "false_cases": [],
+   "twin_cases": 0,
+   "twins_planted": 486,
+   "zig_recall": "0/0",
+   "sarif_changes": 3,
+   "sarif_corroborates": true,
+   "scanner_cases": 3,
+   "alert_max_non_malicious_per_day": 3,
+   "deterministic": true
+  },
+  {
+   "seed": 20261313,
+   "changes": 2167,
+   "incidents_labelled": 18,
+   "cases": 18,
+   "recall": 1.0,
+   "recall_by_type": {
+    "backdoor": "3/3",
+    "config_weaken_ci": "3/3",
+    "insider": "3/3",
+    "secret_leak": "3/3",
+    "supply_chain": "3/3",
+    "trojan_source": "3/3"
+   },
+   "precision": 1.0,
+   "false_cases": [],
+   "twin_cases": 0,
+   "twins_planted": 459,
+   "zig_recall": "0/0",
+   "sarif_changes": 1,
+   "sarif_corroborates": true,
+   "scanner_cases": 1,
+   "alert_max_non_malicious_per_day": 3,
+   "deterministic": true
+  }
+ ],
+ "criteria": {
+  "c1_recall_ge_0.90": true,
+  "recall": 0.981,
+  "c2_precision_ge_0.80_and_no_twin_cases": true,
+  "precision": 1.0,
+  "c3_profileless_language_recall_ge_0.80": false,
+  "zig_recall": 0.0,
+  "c4_profile_is_data_only": "tests/test_platform_code_scanner.py::test_adding_a_language_profile_is_data_only",
+  "c5_cap_and_determinism": true,
+  "c6_sarif_corroborates": true
+ }
+}
