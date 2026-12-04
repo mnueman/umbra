@@ -586,6 +586,10 @@ def novel_counterparty(ev, ctx):
             return e["src_ip"]
         return None
     base, fleet = defaultdict(set), defaultdict(set)
+    # REAL-2B: entities with ANY event before the first scored day have
+    # history; counterparties ANY entity used before it form the org baseline
+    has_history = {_ent(e) for e in ev if e["day"] < ctx["first_scored_day"]}
+    org_seen = set()
     for e in ev:
         k = cp(e)
         if k is None:
@@ -593,6 +597,7 @@ def novel_counterparty(ev, ctx):
         fleet[k].add(_ent(e))
         if e["day"] < ctx["first_scored_day"]:
             base[_ent(e)].add(k)
+            org_seen.add(k)
     hit = defaultdict(set)
     for e in ev:
         k = cp(e)
@@ -601,7 +606,12 @@ def novel_counterparty(ev, ctx):
         # REAL-2 S4: "never used before" means nothing for an entity with no
         # baseline days (a new source, a short capture); multicast and the
         # Azure wire server (168.63.129.16, every Azure VM) are never novel.
-        if not base[_ent(e)] or _never_novel(k):
+        if _never_novel(k):
+            continue
+        # REAL-2B: an entity without history is judged against the ORG: a
+        # counterparty nobody ever used is novel when the org has a baseline;
+        # with no baseline at all (new source, short capture) stay silent
+        if _ent(e) not in has_history and (not org_seen or k in org_seen):
             continue
         if k not in base[_ent(e)] and len(fleet[k]) <= 1:
             hit[(_ent(e), e["day"])].add(k)

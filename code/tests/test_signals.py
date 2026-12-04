@@ -556,7 +556,12 @@ def test_bus_measurements_shape(scored):
     # v13 (Day 5 AM): 7474, measured; the P-MULTIDAY layer adds
     # multiday findings, so CORROBORATE rises with the case set.
     # Replay still identical.
-    assert m["bus_signals_by_kind"]["CORROBORATE"] == 7474
+    # REAL-2 / REAL-2B (Dec 4 2026): 7468, measured. The masquerade fix
+    # (file name of argv0, case-insensitive; a known binary is not flagged as
+    # another) and the case-insensitive LOLBin lookup change a few synthetic
+    # findings; the scored world's precision_day 0.538 and recall_entity
+    # 0.855 are unchanged. Replay still identical.
+    assert m["bus_signals_by_kind"]["CORROBORATE"] == 7468
     assert m["bus_risk_replay"]["identical"]
     assert m["bus_double_count_audit"]["pass"]
     assert m["bus_retract_audit"]["known_bad_retracted"] == 0
