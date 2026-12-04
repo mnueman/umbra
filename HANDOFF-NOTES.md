@@ -852,3 +852,23 @@ OTRF TEST on the merged code: technique recall 0.326 (not below REAL-2:
 REAL-4 criterion 4, OTRF part, PASS), off-label median 1, parse rate
 0.404 -> 0.502 (service installs, PowerShell 4103/800, WMI consumers, XML
 namespace quotes). Synthetic validation x2 + suite: see the next entry.
+
+## REAL-CODE-1 (PREREG-REAL-CODE-1): code pack on real open-source history
+
+60-day windows ending 2026-12-03 (aggregates only; per-author detail
+local): ruff 1,220 commits / 87 authors: 16 cases, 0.533 alert events per
+scored day; pydantic 213 / 43: 4 cases, 0.133; fastapi 411 / 8: 2 cases,
+0.067. Criterion 1 (<= 1.0 alert per day) PASS on all three.
+Criterion 2 (no case driven by a benign class) FAIL: hand review of the
+triggers: lockfile changed without its manifest 12 (routine lock refreshes
+by cargo update / uv lock / Renovate), governance files (CODEOWNERS etc.) 7,
+minified / zero-width / homoglyph lines 6 (ruff's own TEST FIXTURES for
+Unicode confusables), one high-entropy value in fastapi (docs/test). Real
+benign patterns the synthetic world did not model.
+Fixes identified (not built; Moses asked to stop testing after this round):
+(1) a lockfile-only refresh and bot authors (dependabot, renovate) are
+context, not supply-chain evidence; (2) obfuscation checks skip test /
+fixture paths like the secret checks already do; (3) governance-file edits
+count only with another action signal. Networks: no public labelled
+NetOps dataset known; the SRE pack's daily design does not fit public
+minute-level benchmarks (NAB) without the minute fast path (not built).
