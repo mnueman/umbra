@@ -133,3 +133,16 @@ def test_expired_item_requeues_on_later_evidence():
     m = by_case(A.build_incidents(cs, BD, daily_budget=1, queue_max_wait=1))
     assert m["low"] is m["low2"]                                          # one incident (gap 6 <= 7)
     assert m["low"].status == "alert" and m["low"].alert_day == 36    # expired on day 32, re-queued on 36
+
+
+def test_campaign_needs_identical_pattern_not_one_shared_technique():
+    """alerting-1.2.0 (ADDENDUM-18)."""
+    cs = [case("a", "u1", 30, tech=("T1", "T2")), case("b", "u2", 30, tech=("T1", "T3")),
+          case("c", "u3", 30, tech=("T1", "T4"))]
+    assert len(A.build_incidents(cs, BD)) == 3                       # share only T1: separate
+
+
+def test_new_entity_joining_a_campaign_escalates_once_per_day():
+    cs = [case(f"c{k}", f"u{k}", 30, tech=("T1110.003",)) for k in range(3)] +          [case(f"d{k}", f"w{k}", 31, tech=("T1110.003",)) for k in range(5)]
+    (i,) = A.build_incidents(cs, BD)
+    assert i.multi_entity and i.alert_day == 30 and i.escalation_days == (31,)   # 5 new hosts, 1 update

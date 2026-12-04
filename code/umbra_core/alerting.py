@@ -7,9 +7,10 @@ the same cases, dispositions and parameters give the same incidents.
 1. Incidents (deduplication). Cases on the same normalised entity (kind
    and id; a "host:" prefix and letter case ignored) whose days lie within
    WINDOW_DAYS of the previous case form one incident, across engines and
-   days. Incidents on >= CAMPAIGN_MIN_ENTITIES different entities that
-   share a technique and start within CAMPAIGN_START_DAYS of each other
-   merge into one campaign incident.
+   days. Incidents on >= CAMPAIGN_MIN_ENTITIES different entities with the
+   IDENTICAL technique set that start within CAMPAIGN_START_DAYS of each
+   other merge into one campaign incident (1.2.0: one shared technique
+   chained unrelated entities into a few huge incidents, measured).
 2. One global daily cap. At most DAILY_ALERT_BUDGET incidents become alerts
    per day, ranked by verdict severity (malicious > suspicious >
    needs_human), then max risk, then id. An incident not served waits up
@@ -18,8 +19,9 @@ the same cases, dispositions and parameters give the same incidents.
    explanation) is "explained" and uses no budget.
 2b. Escalation (alerting-1.1.0, PREREG-v14-ADDENDUM-17). Cases joining an
    incident that already alerted are absorbed (deduplicated) unless they
-   bring a technique not seen at the last served alert or a higher verdict
-   severity; then the incident raises an escalation, served through the
+   bring a technique or (1.2.0) an entity not seen at the last served
+   alert, or a higher verdict severity; then the incident raises an
+   escalation, served through the
    same cap and queue. alerting-1.0.0 alerted once and absorbed everything
    after: measured, that hid most attacks (strict retention 0.118 on the
    endpoint world), so it was replaced.
@@ -44,7 +46,7 @@ from typing import Iterable, Mapping, Sequence
 
 from .schemas import CaseV1, EntityRef, FindingV1, IncidentV1, content_id, sorted_unique
 
-ALERTING_VERSION = "alerting-1.1.0"   # 1.1.0: escalation (PREREG-v14-ADDENDUM-17)
+ALERTING_VERSION = "alerting-1.2.0"   # 1.1.0: escalation (ADDENDUM-17); 1.2.0: identical-pattern campaigns, new-entity escalation (ADDENDUM-18)
 WINDOW_DAYS = 7
 CAMPAIGN_MIN_ENTITIES = 3
 CAMPAIGN_START_DAYS = 1
@@ -201,8 +203,8 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
             cur.append(c)
         if cur:
             groups.append(cur)
-    # 1b. campaigns: groups sharing a technique, starting within
-    # CAMPAIGN_START_DAYS, on >= campaign_min_entities entities (union-find)
+    # 1b. campaigns: groups with the identical technique set, starting
+    # within CAMPAIGN_START_DAYS, on >= campaign_min_entities entities
     parent = list(range(len(groups)))
 
     def find(i):
@@ -214,8 +216,9 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
     ent = [entity_key(g[0].entity) for g in groups]
     by_tech = defaultdict(list)
     for gi, g in enumerate(groups):
-        for t in sorted({t for c in g for t in c.techniques}):
-            by_tech[t].append(gi)
+        pattern = tuple(sorted({t for c in g for t in c.techniques}))
+        if pattern:
+            by_tech[pattern].append(gi)
     for t in sorted(by_tech):
         idx = sorted(by_tech[t], key=lambda gi: (start[gi], gi))
         lo = 0
@@ -252,6 +255,7 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 by_day[cases_of[cid].day].append(cases_of[cid])
             st[inc.incident_id] = {"inc": inc, "by_day": by_day, "seen_t": set(), "seen_s": -1,
                                    "alert": None, "esc": [], "item": None, "upto_t": set(),
+                                   "seen_e": set(), "upto_e": set(),
                                    "upto_s": -1, "upto_r": 0.0}
         d0 = min(i.first_day for i in pend)
         d1 = max(i.last_day for i in pend) + queue_max_wait
@@ -262,10 +266,12 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 if not today:
                     continue
                 s["upto_t"] |= {x for c in today for x in c.techniques}
+                s["upto_e"] |= {entity_key(c.entity) for c in today}
                 s["upto_s"] = max(s["upto_s"], max(_sev(c) for c in today))
                 s["upto_r"] = max(s["upto_r"], max(float(c.risk) for c in today))
                 if s["item"] is None and ({x for c in today for x in c.techniques} - s["seen_t"]
                                           or max(_sev(c) for c in today) > s["seen_s"]
+                                          or {entity_key(c.entity) for c in today} - s["seen_e"]
                                           or s["alert"] is None and s["seen_s"] < 0):
                     s["item"] = day
             queue = []
@@ -286,6 +292,7 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 else:
                     s["esc"].append(day)
                 s["seen_t"], s["seen_s"], s["item"] = set(s["upto_t"]), s["upto_s"], None
+                s["seen_e"] = set(s["upto_e"])
         for iid, s in st.items():
             if s["alert"] is None:
                 final[iid] = replace(s["inc"], status="expired")

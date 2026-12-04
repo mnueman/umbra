@@ -31,6 +31,8 @@ from umbra_core import alerting as AL  # noqa: E402
 
 SCORED_START, SCORED_DAYS = 30, 30
 RELIABILITY_SEEDS = (20261233, 20261234, 20261235)
+RELIABILITY_HELDOUT = (20261236, 20261237, 20261238)   # ADDENDUM-18, never read before
+CRAWL_HELDOUT = (20261214, 20261215, 20261216)         # ADDENDUM-18, never read before
 
 
 # ---------------------------------------------------------------- generic
@@ -172,7 +174,7 @@ def perimeter_world():
     return list(out.cases), truth, {f.finding_id: f for f in out.findings}, BASE_DATE, eps, True
 
 
-def crawl_world():
+def crawl_world(seeds=None):
     """Pooled crawler benchmark: every (test seed, layout) run's agnostic
     cases, entities namespaced by run, days mapped onto the scored axis."""
     from umbra_core import infer as I
@@ -182,7 +184,7 @@ def crawl_world():
     from tools.crawl_bench_eval import _base_for
     cases, truth, fs, eps = [], {}, {}, set()
     first = CB.day_iso(CB.SCORED[0])
-    for s in CB.TEST_SEEDS:
+    for s in (seeds or CB.TEST_SEEDS):
         fetches, labels = CB.generate(s)
         for lay in CB.LAYOUTS:
             text = CB.render(fetches, lay)
@@ -212,7 +214,7 @@ def crawl_world():
     return cases, truth, fs, "", eps, True
 
 
-def reliability_world(platform_code: str):
+def reliability_world(platform_code: str, seeds=RELIABILITY_SEEDS):
     """Runs in a child process with the platform tree on the path after this
     tree (so umbra_core.alerting comes from here); returns pickled cases."""
     script = r'''
@@ -229,7 +231,7 @@ for k, seed in enumerate(json.loads(sys.argv[3])):
 sys.stdout.buffer.write(pickle.dumps(out))
 '''
     here = str(Path(__file__).resolve().parents[1])
-    p = subprocess.run([sys.executable, "-c", script, here, platform_code, json.dumps(RELIABILITY_SEEDS)],
+    p = subprocess.run([sys.executable, "-c", script, here, platform_code, json.dumps(list(seeds))],
                        capture_output=True, cwd=platform_code)
     if p.returncode:
         raise RuntimeError(p.stderr.decode()[-2000:])
@@ -255,8 +257,10 @@ def main(argv: list) -> int:
     plat = argv[argv.index("--platform-code") + 1] if "--platform-code" in argv else ""
     t0 = time.time()
     worlds = {"endpoint": endpoint_world, "perimeter": perimeter_world, "crawler": crawl_world}
+    worlds["crawler_heldout"] = lambda: crawl_world(CRAWL_HELDOUT)
     if plat:
         worlds["reliability"] = lambda: reliability_world(plat)
+        worlds["reliability_heldout"] = lambda: reliability_world(plat, RELIABILITY_HELDOUT)
     if "--worlds" in argv:
         keep = argv[argv.index("--worlds") + 1].split(",")
         worlds = {k: v for k, v in worlds.items() if k in keep}
@@ -264,7 +268,7 @@ def main(argv: list) -> int:
     for name, fn in worlds.items():
         w0 = time.time()
         cases, truth, fs, bd, eps, det = fn()
-        n_days = 4 if name == "crawler" else SCORED_DAYS
+        n_days = 4 if name.startswith("crawler") else SCORED_DAYS
         r = evaluate(name, cases, truth, fs, bd, SCORED_START, n_days, eps)
         r["deterministic"] = r["deterministic"] and det
         r["criteria"] = _criteria(r, AL.DAILY_ALERT_BUDGET)
