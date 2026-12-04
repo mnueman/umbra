@@ -223,6 +223,10 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
                             for e in procs + extra_views if e.get("cmd_line")})
         cmd_views = tuple(views_all[:MAX_CMD_VIEWS])
         dest_host = _pick([e.get("host", "") for e in logon_ev], H("dest_host"))
+        # P-AUTHGRAPH: every destination / source host and auth protocol of the day
+        ag_dst = {e.get("host", "") for e in logon_ev} - {""}
+        ag_src = {e.get("src_host") or e.get("src_ip") or "" for e in logon_ev} - {""}
+        ag_typ = {str(e.get("auth_type", "")) for e in logon_ev} - {"", "?"}
         api_name = _pick([e["api_operation"] for e in api], H("api_name"))
         dsts = [e["dst_ip"] for e in net]
         egress_dest = _pick(dsts, H("egress_dest"), prefer=intel)
@@ -264,6 +268,10 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
             categories=list(seqs.get(f"{ent}|{d}", []))[:SEQ_CAP],
             cmdline=cmdline,
             cmd_views=cmd_views, cmd_views_dropped=max(0, len(views_all) - MAX_CMD_VIEWS),
+            dest_hosts=len(ag_dst),
+            new_dest_hosts=sum(1 for h in ag_dst if H("dest_host").get(h, 0) == 0),
+            new_src_hosts=sum(1 for h in ag_src if H("src_host").get(h, 0) == 0),
+            new_auth_types=sum(1 for a in ag_typ if H("auth_type").get(a, 0) == 0),
             user_agent=next((e["user_agent"] for e in es if e.get("user_agent")), ""),
             benign_change=claims.get((ent, day), ""),
             change_ticket=(dest_host, day) in tickets,
@@ -298,6 +306,8 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
         for f, vals in (("process", {e.get("process", "") for e in procs}),
                         ("cmdline", {e.get("cmd_line", "") for e in procs}),
                         ("dest_host", {e.get("host", "") for e in logon_ev}),
+                        ("src_host", ag_src),
+                        ("auth_type", ag_typ),
                         ("api_name", {e["api_operation"] for e in api}),
                         ("egress_dest", set(dsts)),
                         ("persist_artifact", {e["job_name"] for e in persist}),
