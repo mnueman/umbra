@@ -347,11 +347,18 @@ class Renderer:
             if f.get("tls_sni_match"):
                 pcom["tls_cert_age_days"] = 1
             used = 0
-            if px_flags:
+            # A dual-use tool rides on the flagged request unless that
+            # request already carries an ordinary executable (trial 1 found
+            # a 1-visit malvertising record carrying both ad_redirect and
+            # the tool).
+            tool_alone = bool(f.get("px_dl_tool")) and bool(f.get("px_dl_exe"))
+            if px_flags or (f.get("px_dl_tool") and not tool_alone):
                 e = dict(pcom, url_path="/landing")
                 tags = []
                 if f.get("px_dl_exe"):
                     e["file_name"] = "setup.exe"
+                elif f.get("px_dl_tool"):
+                    e["file_name"] = "remotetool-setup.exe"
                 if f.get("px_script_fetch"):
                     e["content_type"] = "application/javascript"
                 if f.get("px_cred_form"):
@@ -368,7 +375,7 @@ class Renderer:
                     e["tags"] = tags
                 ev.append(e)
                 used += 1
-            if f.get("px_dl_tool"):
+            if tool_alone:
                 ev.append(dict(pcom, url_path="/dl", file_name="remotetool-setup.exe"))
                 used += 1
             if v - used < 0:
@@ -461,17 +468,20 @@ class Renderer:
                "url_host": svc, "http_method": "GET", "status_code": 200}
         ev, used = [], 0
         flags = [k for k in ("px_dl_exe", "px_cred_form", "px_script_fetch") if f.get(k)]
-        if flags:
+        tool_alone = bool(f.get("px_dl_tool")) and bool(f.get("px_dl_exe"))
+        if flags or (f.get("px_dl_tool") and not tool_alone):
             e = dict(com, url_path=f"/{seg}/item")
             if f.get("px_dl_exe"):
                 e["file_name"] = "invoice.exe"
+            elif f.get("px_dl_tool"):
+                e["file_name"] = "remotetool.exe"
             if f.get("px_script_fetch"):
                 e["content_type"] = "application/javascript"
             if f.get("px_cred_form"):
                 e["tags"] = ["credential_form"]
             ev.append(e)
             used += 1
-        if f.get("px_dl_tool"):
+        if tool_alone:
             ev.append(dict(com, url_path=f"/{seg}/tool", file_name="remotetool.exe"))
             used += 1
         if v - used < 0:
