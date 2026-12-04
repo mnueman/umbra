@@ -58,6 +58,38 @@ def list_packs() -> list[dict]:
                       "the mapping from scan_network_source and its sha256; optional maintenance [(device, day)]"}]
 
 
+def _language_notes(changes, languages) -> tuple:
+    """v1.0: say which configured languages have no profile, and which file
+    extensions no profile covers. Those files still get every language
+    neutral signal (secrets, egress hosts, supply chain, behaviour, SARIF);
+    only the per-language dangerous-call lists are missing. Add a profile
+    JSON (umbra_platform/packs/code/profiles/) to cover them."""
+    import posixpath
+    from collections import Counter
+    from .packs.code import scanner as S
+    prof = S.load_profiles()
+    known_ext = {e.lower() for p in prof.values() for e in p.get("extensions", [])}
+    asked = sorted({lang for langs in (languages or {}).values() for lang in langs} - set(prof))
+    exts = Counter()
+    for ch in changes or ():
+        for f in (ch.get("files") or []) if isinstance(ch, dict) else []:
+            ext = posixpath.splitext(str(f.get("path", "")).lower())[1] if isinstance(f, dict) else ""
+            if ext and ext not in known_ext and ext not in _NON_CODE_EXT:
+                exts[ext] += 1
+    out = ()
+    if asked:
+        out += (f"code: no language profile for {asked}; language-neutral signals only",)
+    if exts:
+        out += ("code: file types with no language profile (files changed): "
+                + ", ".join(f"{e} {n}" for e, n in sorted(exts.items(), key=lambda kv: (-kv[1], kv[0]))[:10]),)
+    return out
+
+
+_NON_CODE_EXT = frozenset((".md", ".txt", ".rst", ".json", ".yml", ".yaml", ".toml", ".lock", ".cfg", ".ini",
+                           ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".csv", ".xml", ".html", ".css",
+                           ".scss", ".gitignore", ".pdf", ".map", ".snap"))
+
+
 def _code_output(changes: list, base_date: str, cfg: Config, languages=None, sarif=None) -> RunOutputV1:
     """The code and config review pack (PREREG-PLATFORM-P4) in the tool's
     schemas. Entity = author ("user"); techniques = the pack's labels."""
@@ -102,7 +134,7 @@ def _code_output(changes: list, base_date: str, cfg: Config, languages=None, sar
                          "response": tool_api.RESPONSE_VERSION},
         input_sha256=content_hash({"changes": changes, "languages": languages or {}, "sarif": sarif or {}}),
         output_sha256=content_hash({"findings": findings, "cases": cases, "watchlist": watch}),
-        engines_run=("code",), notes=(f"code records: {len(world['records'])}",))
+        engines_run=("code",), notes=(f"code records: {len(world['records'])}",) + _language_notes(changes, languages))
     return RunOutputV1(findings=findings, cases=cases, manifest=manifest, watchlist=watch)
 
 

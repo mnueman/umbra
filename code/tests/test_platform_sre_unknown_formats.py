@@ -60,3 +60,13 @@ def test_unknown_network_formats_yield_measures():
         rows = NI.apply([(text, m, m["sha256"])], "2026-10-26")["rows"]
         got = {k for r in rows for k in r if k not in ("device", "day")}
         assert NET_EXPECT[name] <= got, (name, m["roles"], got)
+
+
+def test_code_pack_says_which_languages_it_cannot_read():
+    from umbra_platform import api
+    changes = [{"id": f"c{i}", "repo": "r", "author": "a", "time": f"2026-11-{i % 28 + 1:02d}T10:00:00Z",
+                "files": [{"path": "lib/app.ex", "added": ["System.cmd(x)"], "removed": []},
+                          {"path": "src/main.py", "added": ["print(1)"], "removed": []}]} for i in range(40)]
+    out = api.run(["code"], [], "2026-10-26", changes=changes, languages={"r": ["python", "elixir"]})
+    notes = " ".join(out.manifest.notes)
+    assert "no language profile for ['elixir']" in notes and ".ex 40" in notes and ".py" not in notes
