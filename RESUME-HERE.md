@@ -317,7 +317,9 @@ The validation runs for v14.3 were started twice on the Windows machine
 and did not complete before the session moved. To finish:
 1. `git checkout crawlbench`
 2. Full suite: `cd code && .venv/bin/python -m pytest tests/ -q -p no:cacheprovider`
-   (expect 1307 = 1306 + the new entity-kind test, all passing).
+   DONE on Windows (Dec 4 2026): 1307 passed, 0 failed (= 1306 + the new
+   entity-kind test), as predicted. Re-run on the Mac anyway as part of
+   reproducing the environment.
 3. Validation twice (+ Linux container); expect hash ead365d0... If it
    differs, diff results.json and report; do not assume.
 4. Update docs/STATE.md (test count), INTEGRATION.md (test count lines 72
