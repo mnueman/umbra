@@ -24,6 +24,30 @@ that way in everything you write.
 
 ## LATEST (Dec 4 2026 UTC, late session): read this before section 0
 
+**NEWEST (Dec 4, early morning ET), branch `platform` is THE codebase:**
+- ONE codebase verified: platform tree reproduces the tool's security hash
+  62333b3f (overall 72.7), suite 1521 green. `code/tools/build_profile.py
+  tool|platform` builds either deliverable from the same tree.
+- SRE pack is log-source agnostic (PREREG-PLATFORM-P5): raw logs in any
+  container -> rollups (packs/reliability/intake.py); parity exact on 6
+  seeds x 4 formats; through api/CLI/MCP. Pack 0.2.0: absent data stays
+  absent (cert/disk detectors would have fired on every service).
+- Code/config review pack (PREREG-PLATFORM-P4, P4B): language-agnostic
+  core + 15 language profiles as data files + SARIF adapter + behaviour
+  baselines; TEST seeds recall 0.981, precision 1.0, 0 cases from ~1,400
+  benign look-alikes; unknown language (zig) recall 0.81; through
+  api/CLI/MCP. Open: resurfacing on weak evidence (P4B criterion 3).
+- REAL data is now the main benchmark (PREREG-REAL-1): OTRF
+  Security-Datasets, 109 Windows recordings (manifest committed, data
+  NOT in git). Baseline technique recall 0.155 dev / 0.174 test: the
+  synthetic scorecard overstated real detection. First real recording
+  crashed detect_events (fixed). A dev-only diagnosis of every miss was
+  running (tools_local/real1_dev_diagnosis.*, outside git); fixes are
+  pre-registered and judged once on test.
+- NEVER push test/run logs or real-attack-derived files (Moses); enforced
+  by code/tests/test_repo_hygiene_no_logs.py. History left as is (Moses).
+
+
 Sections 0 to 11 describe the state at the first hand-off. Since then
 (newest first; every item is pushed to GitHub):
 
