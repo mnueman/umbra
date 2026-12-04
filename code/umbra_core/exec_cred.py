@@ -143,6 +143,25 @@ EXEC_VARIANTS = {
         ("kubectl_exec_shell", "kubectl exec -it pay-api-7f9 -n prod -- /bin/sh -c id",
          r"^kubectl\b.*exec\b.*--\s*/bin/(ba)?sh\b", "SYNTHETIC"),
     ],
+    # REAL-2 F5 (OTRF dev diagnosis): WMI process execution, local or remote
+    "T1047": [
+        ("wmic_process_call_create", "wmic.exe process call create \"cmd.exe /c whoami > C:\\Users\\Public\\o.txt\"",
+         r"^wmic(\.exe)?\b.*\bprocess\s+call\s+create\b", ""),
+        ("wmic_remote_node", "wmic.exe /node:10.0.0.12 /user:corp\\admin process list brief",
+         r"^wmic(\.exe)?\b.*\s/node:\s*\S+", ""),
+        ("ps_invoke_wmimethod_create", "powershell.exe Invoke-WmiMethod -Class Win32_Process -Name Create -ArgumentList calc.exe",
+         r"\b(invoke-wmimethod|invoke-cimmethod)\b.*\bwin32_process\b.*\bcreate\b", ""),
+    ],
+    # REAL-2 F12 (OTRF dev diagnosis): a scheduled task created to run a
+    # script host, an encoded command or a binary in a user-writable path
+    "T1053.005": [
+        ("schtasks_create_script_host",
+         "schtasks.exe /create /sc minute /mo 5 /tn Updater /tr \"powershell.exe -w hidden -enc SQBFAFgA\"",
+         r"^schtasks(\.exe)?\b.*\s/create\b.*\s/tr\s+\"?[^\"]*\b(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32)\b", ""),
+        ("schtasks_create_user_path",
+         "schtasks.exe /create /sc onlogon /tn Sync /tr C:\\Users\\Public\\sync.exe",
+         r"^schtasks(\.exe)?\b.*\s/create\b.*\s/tr\s+\"?[^\"]*\\(users|programdata|temp|appdata)\\", ""),
+    ],
 }
 
 CRED_VARIANTS = {
