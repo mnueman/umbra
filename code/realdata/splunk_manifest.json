@@ -1,0 +1,1852 @@
+{
+ "source": "https://github.com/splunk/attack_data (Apache-2.0)",
+ "prereg": "PREREG-REAL-3.md",
+ "datasets": {
+  "datasets/attack_techniques/T1003.001/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1003.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon_creddump.log",
+     "bytes": 65428,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "a37b69dce32eaff6b5c1fdb4bb9cbea6dec78a4fbd22cd41362ab0e377f075ef",
+     "local": "datasets__attack_techniques__T1003.001__atomic_red_team__windows-sysmon_creddump.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1003.001/atomic_red_team/procdump_windows-security.log",
+     "bytes": 14595,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "86be8a91228678b0639f5cc192722b40acb81f06eb998bbc34916cf08f436abd",
+     "local": "datasets__attack_techniques__T1003.001__atomic_red_team__procdump_windows-security.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1003.001/atomic_red_team/createdump_windows-sysmon.log",
+     "bytes": 10636,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "b898327b2b446ba63c13934d50c899eb4b2ee2c722a7c6c4a1dae6c515720001",
+     "local": "datasets__attack_techniques__T1003.001__atomic_red_team__createdump_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1003.001/atomic_red_team/windows-sysmon.log",
+     "bytes": 14235927,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "a1905850598f1e943708c3329190e29c6cb046389c1575cb2afd6369b5f269f1",
+     "local": "datasets__attack_techniques__T1003.001__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003.002/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1003.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003.002/atomic_red_team/windows-sysmon.log",
+     "bytes": 12789744,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "ae66c083bde9f793ebaa7f15807a99645b15d6f958894349e5026ced597665ea",
+     "local": "datasets__attack_techniques__T1003.002__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003.002/serioussam/serioussam.yml": {
+   "techniques": [
+    "T1003.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003.002/serioussam/windows-xml.log",
+     "bytes": 2347,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "5fee45165d56b7dc3d5c3f809b940b9a7daf29e71c71119fc2cc7b6f56518ea4",
+     "local": "datasets__attack_techniques__T1003.002__serioussam__windows-xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003.003/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1003.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003.003/atomic_red_team/4688_windows-security.log",
+     "bytes": 11176,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "81e1d4e381f4dc38b97c48f9fa5b0ab0b098810c321b7d4599029a9f22530259",
+     "local": "datasets__attack_techniques__T1003.003__atomic_red_team__4688_windows-security.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1003.003/atomic_red_team/windows-sysmon.log",
+     "bytes": 12883992,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "ee1c7cd9fa20013c82da17f8cb1998197c117ab4c209ab56203290bc90739fda",
+     "local": "datasets__attack_techniques__T1003.003__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003.004/NoLMHash/NoLMHash.yml": {
+   "techniques": [
+    "T1003.004"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003.004/NoLMHash/lsa-reg-settings-sysmon.log",
+     "bytes": 4336,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "8c8f63fb8ce8685f2b071f2249db601656036c21533601bcacd4ffb79ce7c894",
+     "local": "datasets__attack_techniques__T1003.004__NoLMHash__lsa-reg-settings-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003.006/impacket/impacket.yml": {
+   "techniques": [
+    "T1003.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003.006/impacket/windows-security-xml.log",
+     "bytes": 10491,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "7bf9e6a750c86f2baeb9e49cfc3f1f8172864abb90f6be5ba68525890689b7a8",
+     "local": "datasets__attack_techniques__T1003.006__impacket__windows-security-xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003.006/mimikatz/mimikatz.yml": {
+   "techniques": [
+    "T1003.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003.006/mimikatz/xml-windows-security.log",
+     "bytes": 16106,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "a6aae604a62bc25f84851071a28b5acf63bb23a7246749f38d69bf0b180ed2b2",
+     "local": "datasets__attack_techniques__T1003.006__mimikatz__xml-windows-security.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003/credential_extraction/credential_extraction.yml": {
+   "techniques": [
+    "T1003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003/credential_extraction/mimikatzwindows-sysmon.log",
+     "bytes": 1990,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "a414909e4bd23f96d8d1be73157a5c1bcb3d360a2db1949e81dc4cdb06b88879",
+     "local": "datasets__attack_techniques__T1003__credential_extraction__mimikatzwindows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1003/wdigest_enable/wdigest_enable.yml": {
+   "techniques": [
+    "T1003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1003/wdigest_enable/sysmon.log",
+     "bytes": 6213058,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c8ff8cfebf3357139e91a93390e82bf50dd00628f0ba077df46c11af4f03dd0e",
+     "local": "datasets__attack_techniques__T1003__wdigest_enable__sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1005/cache_smuggling/cache_smuggling.yml": {
+   "techniques": [
+    "T1005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1005/cache_smuggling/windows-security.log",
+     "bytes": 2595,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "4847e63277e963b028ae8310c3e3c0d1e1dca45e79884b3fb085ea11b156c490",
+     "local": "datasets__attack_techniques__T1005__cache_smuggling__windows-security.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1012/backup_product_key_registry/backup_product_key_registry.yml": {
+   "techniques": [
+    "T1012"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1012/backup_product_key_registry/backup_protection.log",
+     "bytes": 1254,
+     "source": "'XmlWinEventLog:Security'",
+     "sha256": "2b6423cb2660be00a9372e68e3cf380581c4cb85fae3fc3492261dea9de3675e",
+     "local": "datasets__attack_techniques__T1012__backup_product_key_registry__backup_protection.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1012/host_file_accessed/host_file_accessed.yml": {
+   "techniques": [
+    "T1012"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1012/host_file_accessed/hosts_accessed.log",
+     "bytes": 15393,
+     "source": "'XmlWinEventLog:Security'",
+     "sha256": "dab0cef35984e303f3a480ff3919663597468c143c4db0f1103e07122d180f63",
+     "local": "datasets__attack_techniques__T1012__host_file_accessed__hosts_accessed.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1014/T1014.yml": {
+   "techniques": [
+    "T1014"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1014/windows-sysmon.log",
+     "bytes": 204754,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "e44aca9a9cd11b241498ac117686e8b632a3387d11f664d769be918ab3a66bef",
+     "local": "datasets__attack_techniques__T1014__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1016/discovery_commands/discovery_commands.yml": {
+   "techniques": [
+    "T1016"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1016/discovery_commands/windows-sysmon.log",
+     "bytes": 14564062,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "90330baf06554a542d188162782c68140d3aa250f1e50f38b925ba26094507db",
+     "local": "datasets__attack_techniques__T1016__discovery_commands__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1018/AD_discovery/AD_discovery.yml": {
+   "techniques": [
+    "T1018"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1018/AD_discovery/windows-sysmon.log",
+     "bytes": 4853376,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "14e3617eac4e42926e56adcf5597fe3ca45f6a66e63facb5d408e9f718570e60",
+     "local": "datasets__attack_techniques__T1018__AD_discovery__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1018/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1018"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1018/atomic_red_team/windows-sysmon.log",
+     "bytes": 51733783,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "0eeaa25cc569a9a7b52e5775175e1d73605fc5848cf89e43c49d2fa93b669ba3",
+     "local": "datasets__attack_techniques__T1018__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1020/T1020.yml": {
+   "techniques": [
+    "T1020"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1020/windows-sysmon.log",
+     "bytes": 9123060,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "51570af79600ebe51b015976d68ef63581e8c4916c24891c21ccca7ef3bef8f0",
+     "local": "datasets__attack_techniques__T1020__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/bmc_creation/bmc_creation.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/bmc_creation/bmc_creation.log",
+     "bytes": 1092,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "02509f46c0827bf20cab033da354191ec78f76f78cee88ab469b800efa816089",
+     "local": "datasets__attack_techniques__T1021.001__bmc_creation__bmc_creation.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/execution_from_rdp_share/execution_from_rdp_share.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/execution_from_rdp_share/execution_from_rdp_share.log",
+     "bytes": 11222,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "0faecc0797d5b9c320965de44fa7d722abff0f8387df570f65da2e8cb7e7a923",
+     "local": "datasets__attack_techniques__T1021.001__execution_from_rdp_share__execution_from_rdp_share.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/mstsc_admini/mstsc_admini.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/mstsc_admini/mstsc_admin.log",
+     "bytes": 19709,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "2b4e043ffb2a24d2da86e1ef9b396fc53cc8169d4974434057d4d1a802eb7540",
+     "local": "datasets__attack_techniques__T1021.001__mstsc_admini__mstsc_admin.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/mstsc_rdp_cmd/mstsc_rdp_cmd.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/mstsc_rdp_cmd/mstsc_sysmon.log",
+     "bytes": 9893,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "d892e534679ed2509cab7d305841e9dc1bff77574aee64d1ab869c227d78931e",
+     "local": "datasets__attack_techniques__T1021.001__mstsc_rdp_cmd__mstsc_sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/rdp_creation/rdp_creation.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/rdp_creation/deafault_rdp_created.log",
+     "bytes": 1048,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "48db5e0511cab2055386df33d44309cc03fc81f61292ce939d2ceef18d8443a5",
+     "local": "datasets__attack_techniques__T1021.001__rdp_creation__deafault_rdp_created.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/rdp_session_established/rdp_session_established.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/rdp_session_established/4624_10_logon.log",
+     "bytes": 29431,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "03a9cef0403dda73c10b0b27f051e39d9dd7b3ab05514c59b1ef11fef60c56df",
+     "local": "datasets__attack_techniques__T1021.001__rdp_session_established__4624_10_logon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/susp_default_rdp_creation/susp_default_rdp_creation.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/susp_default_rdp_creation/default_rdp_dropped.log",
+     "bytes": 10937,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "23f802141a9dc33ca819fb13e03f4d3f3a55113dc08ea1b6cc8661432bec7818",
+     "local": "datasets__attack_techniques__T1021.001__susp_default_rdp_creation__default_rdp_dropped.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/terminal_server_reg_created/terminal_server_reg_created.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/terminal_server_reg_created/terminal_sever_client_Reg_created.log",
+     "bytes": 8021,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "5342e02893436798ee664d51b0c19098a395b99039e208d4e5e7f6f530cf6c82",
+     "local": "datasets__attack_techniques__T1021.001__terminal_server_reg_created__terminal_sever_client_Reg_created.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.001/unhide_file/unhide_file.yml": {
+   "techniques": [
+    "T1021.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.001/unhide_file/unhide_file.log",
+     "bytes": 24073,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "e01d3f22c954a724a0ce81fc3537dedc15a33699315190fecca6303390d0dc44",
+     "local": "datasets__attack_techniques__T1021.001__unhide_file__unhide_file.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.002/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.002/atomic_red_team/smbexec_windows-sysmon.log",
+     "bytes": 5577,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "2d29d8d01bb1d328a65e39963bd8c1945be271d40d9a2ca0507b8fc20bfd98cd",
+     "local": "datasets__attack_techniques__T1021.002__atomic_red_team__smbexec_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1021.002/atomic_red_team/windows-security-xml.log",
+     "bytes": 72912,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "0b840eb0315fcbfd330af2dcd30bf616c67c816ba8a7d12d23135c24f28b1014",
+     "local": "datasets__attack_techniques__T1021.002__atomic_red_team__windows-security-xml.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1021.002/atomic_red_team/wmiexec_windows-sysmon.log",
+     "bytes": 19764,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "09584b182588aaba8b5cabe6330d71decf7d0f6b3c8e541e9f606616d1d90817",
+     "local": "datasets__attack_techniques__T1021.002__atomic_red_team__wmiexec_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1021.002/atomic_red_team/4688_smbexec_windows-security.log",
+     "bytes": 1497,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "7955b3f4120d70399726ad877fa9612009a539eb09c4eb490009658ef86657f1",
+     "local": "datasets__attack_techniques__T1021.002__atomic_red_team__4688_smbexec_windows-security.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1021.002/atomic_red_team/4688_wmiexec_windows-security.log",
+     "bytes": 9869,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "43ef3b4cdf39ed51b5dadbc9e79d65cf2f64d6df20b28a0be612530afb9d1b61",
+     "local": "datasets__attack_techniques__T1021.002__atomic_red_team__4688_wmiexec_windows-security.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1021.002/atomic_red_team/windows-sysmon.log",
+     "bytes": 21361,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "39685d672931f6da05918b8bbdd7f359c90feb73d6b02eb26a331aa60512f5d0",
+     "local": "datasets__attack_techniques__T1021.002__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.002/executable_in_share/executable_in_share.yml": {
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.002/executable_in_share/windows_security_xml.log",
+     "bytes": 2278,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "a8cd46c28a06cf75085e6173482973e27125266bdd252b51987ce12a0214742b",
+     "local": "datasets__attack_techniques__T1021.002__executable_in_share__windows_security_xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.002/impacket_smbexec/impacket_smbexec.yml": {
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.002/impacket_smbexec/windows_security_xml.log",
+     "bytes": 3000,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "06b7b40323fab113527c77006629a59d6d9092f5871411b1c5d5ee9296456e14",
+     "local": "datasets__attack_techniques__T1021.002__impacket_smbexec__windows_security_xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.002/impacket_wmiexec/impacket_wmiexec.yml": {
+   "techniques": [
+    "T1021.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.002/impacket_wmiexec/windows_security_xml.log",
+     "bytes": 7016,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "353cf1d3cd134016227fbd33360860d1bca162e8560cee2fe3b992f0353cce92",
+     "local": "datasets__attack_techniques__T1021.002__impacket_wmiexec__windows_security_xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.003/excel_activemicrosoftapp/excel_activemicrosoftapp.yml": {
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.003/excel_activemicrosoftapp/sysmon_winprojexe.log",
+     "bytes": 11820,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "151c77e301c05f9dbb55db88002235c2eecc81cff6d3edd3a614e33d6d4fcad0",
+     "local": "datasets__attack_techniques__T1021.003__excel_activemicrosoftapp__sysmon_winprojexe.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.003/impacket/impacket.yml": {
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.003/impacket/windows-sysmon.log",
+     "bytes": 5525253,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "0a97b9195b8482c6d8da389fbe59c9afad269bced502abc8e2b6d3254505d344",
+     "local": "datasets__attack_techniques__T1021.003__impacket__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.003/lateral_movement/lateral_movement.yml": {
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.003/lateral_movement/windows_security_xml.log",
+     "bytes": 1413,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "d82650e0e80626ccd3cb4a8be95deffd003f24d90f0ea0ef6cd67018c20c13a2",
+     "local": "datasets__attack_techniques__T1021.003__lateral_movement__windows_security_xml.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1021.003/lateral_movement/windows-sysmon.log",
+     "bytes": 6710771,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "f5708b28b511e3036774f04d754e7d0a38bf6391a8f6602a42fb65e4460536f5",
+     "local": "datasets__attack_techniques__T1021.003__lateral_movement__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.003/lateral_movement_lolbas/lateral_movement_lolbas.yml": {
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.003/lateral_movement_lolbas/windows-sysmon.log",
+     "bytes": 5487612,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "da2b86cd70747a8be6befb0c7cc0206996d55f5c7adff411a6938378f211806a",
+     "local": "datasets__attack_techniques__T1021.003__lateral_movement_lolbas__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.003/lateral_movement_speechruntime/lateral_movement_speechruntime.yml": {
+   "techniques": [
+    "T1021.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.003/lateral_movement_speechruntime/windows-sysmon.log",
+     "bytes": 6525,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "cf3358ff725498d5371cc79967539a435aaf46b2c6fb4c944ebab61fccdf63ef",
+     "local": "datasets__attack_techniques__T1021.003__lateral_movement_speechruntime__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.006/compmgtm_access/compmgtm_access.yml": {
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.006/compmgtm_access/compmgmt_load.log",
+     "bytes": 4023,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "31159e87ede769315c099aada31b6632dd4f8a2fd982efdcda1daa879e2fdbc3",
+     "local": "datasets__attack_techniques__T1021.006__compmgtm_access__compmgmt_load.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.006/lateral_movement/lateral_movement.yml": {
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.006/lateral_movement/windows-sysmon.log",
+     "bytes": 5835542,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "6370f139b06c5de9e6b76ba81d9247c7c869879e74dfee1603f4d8b3682ab1c4",
+     "local": "datasets__attack_techniques__T1021.006__lateral_movement__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.006/lateral_movement_lolbas/lateral_movement_lolbas.yml": {
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.006/lateral_movement_lolbas/windows-sysmon.log",
+     "bytes": 6564240,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "9f1c677780ef9b423033b9c4b9d97a914c3bf1eada80a30c21834e8aba42ce81",
+     "local": "datasets__attack_techniques__T1021.006__lateral_movement_lolbas__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.006/lateral_movement_psh/lateral_movement_psh.yml": {
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.006/lateral_movement_psh/windows-sysmon.log",
+     "bytes": 6143107,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "8746e04aa131b0eae39270a260808688b9ff69da25271022566972eea19f2227",
+     "local": "datasets__attack_techniques__T1021.006__lateral_movement_psh__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.006/winrm_spawned_processes/winrm_spawned_processes.yml": {
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.006/winrm_spawned_processes/winrm_spawned_processes_security.log",
+     "bytes": 3841,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "d0b9388261ffc18693304b8b24f3a6f35e341a3825807776c428ca5d0d0bf355",
+     "local": "datasets__attack_techniques__T1021.006__winrm_spawned_processes__winrm_spawned_processes_security.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1021.006/winrm_spawned_processes/winrm_spawned_processes_sysmon.log",
+     "bytes": 5995,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "1bf58c58377b2a1febf12fd552b660faa989f5d08b3881c69f2cd83564e47d51",
+     "local": "datasets__attack_techniques__T1021.006__winrm_spawned_processes__winrm_spawned_processes_sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.006/wirm_execute_shell/wirm_execute_shell.yml": {
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.006/wirm_execute_shell/winrshost_pwh.log",
+     "bytes": 1178235,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "548ad04f39f8ec27feb9b17c8099168c145f2e06bff0141b6dff597ece2fd093",
+     "local": "datasets__attack_techniques__T1021.006__wirm_execute_shell__winrshost_pwh.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1021.006/wsman_trustedhost/wsman_trustedhost.yml": {
+   "techniques": [
+    "T1021.006"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1021.006/wsman_trustedhost/wsman_pwh.log",
+     "bytes": 988,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "17654c941a11e47ee26c7d316ec1c29b684b7dde95d1c23eb2c6473b318c1c66",
+     "local": "datasets__attack_techniques__T1021.006__wsman_trustedhost__wsman_pwh.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1027.010/manual_b64_decode_pwsh/manual_b64_decode_pwsh.yml": {
+   "techniques": [
+    "T1027.010"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1027.010/manual_b64_decode_pwsh/manual_b64_decode_pwsh.log",
+     "bytes": 28882,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "skipped": "local write refused (OSError: 22)"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1027.010/windows_cmd_encoded_chars/windows_cmd_encoded_chars.yml": {
+   "techniques": [
+    "T1027.010"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1027.010/windows_cmd_encoded_chars/windows_cmd_encoded_chars.log",
+     "bytes": 2372,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "17ae9d8009975dc43634a7df79f68ab4efbd98bf4efe7f4e8757d7849fefb81a",
+     "local": "datasets__attack_techniques__T1027.010__windows_cmd_encoded_chars__windows_cmd_encoded_chars.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1027.010/windows_cmd_evasive_commands/windows_cmd_evasive_commands.yml": {
+   "techniques": [
+    "T1027.010"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1027.010/windows_cmd_evasive_commands/windows_cmd_evasive_commands.log",
+     "bytes": 14562,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "9ff49fbf3e7679198a433c889d10457382142085ba88b4c6783d110d7e094778",
+     "local": "datasets__attack_techniques__T1027.010__windows_cmd_evasive_commands__windows_cmd_evasive_commands.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1027.010/windows_superscript_obfuscation/windows_superscript_obfuscation.yml": {
+   "techniques": [
+    "T1027.010"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1027.010/windows_superscript_obfuscation/windows_superscript_obfuscation.log",
+     "bytes": 4210,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "95b6d15f92b8580571d2827dd782c57293416707e52f3f9a06388efb8734f946",
+     "local": "datasets__attack_techniques__T1027.010__windows_superscript_obfuscation__windows_superscript_obfuscation.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1027/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1027"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1027/atomic_red_team/windows-sysmon.log",
+     "bytes": 11316256,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "43562f5040d3c1ec604fe917d6aaec43c8a48c073a3c49e439326e28845e5c38",
+     "local": "datasets__attack_techniques__T1027__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1027/trickbot_drop/data.yml": {
+   "techniques": [
+    "T1027"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1027/trickbot_drop/windows-sysmon.log",
+     "bytes": 2045,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "e6cf261224169519393a250df2653454db54b3ee795b22b9d3da8da6526b7ce3",
+     "local": "datasets__attack_techniques__T1027__trickbot_drop__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1033/AD_discovery/AD_discovery.yml": {
+   "techniques": [
+    "T1033"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1033/AD_discovery/windows-sysmon.log",
+     "bytes": 4627928,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "f978fbb3b83ae7af12808f2383423a00f252bc15adc85b5a835bbddda1505afb",
+     "local": "datasets__attack_techniques__T1033__AD_discovery__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1033/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1033"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1033/atomic_red_team/windows-sysmon.log",
+     "bytes": 11994992,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "7dc221cd808a62738dbe28d8eb1c3ba7d653d8098b82f745dfc18181148978b2",
+     "local": "datasets__attack_techniques__T1033__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1033/qakbot_discovery_cmdline/qakbot_discovery_cmdline.yml": {
+   "techniques": [
+    "T1033"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1033/qakbot_discovery_cmdline/sysmon.log",
+     "bytes": 17535231,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "7be091ede7f81f0ea38b87a74050ab8754de4143a773298851fab27d00c2a6cf",
+     "local": "datasets__attack_techniques__T1033__qakbot_discovery_cmdline__sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1033/query_remote_usage/query_remote_usage.yml": {
+   "techniques": [
+    "T1033"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1033/query_remote_usage/query_remote_usage.log",
+     "bytes": 8122,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c0abb08c7fd7ef9a21251f059932a16813c2fdad9c6cb05a0389fcd6aa166820",
+     "local": "datasets__attack_techniques__T1033__query_remote_usage__query_remote_usage.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1033/whoami_priv/whoami_priv.yml": {
+   "techniques": [
+    "T1033"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1033/whoami_priv/whoami-priv-sysmon.log",
+     "bytes": 3954,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "80dfb133854d6d3a390632871f9f7d72c40afc7fedf314a13a927d527ed29a74",
+     "local": "datasets__attack_techniques__T1033__whoami_priv__whoami-priv-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1035.009/suspicious_spawn_svchost/suspicious_spawn_svchost_old.yml": {
+   "techniques": [
+    "T1035.009"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1035.009/suspicious_spawn_svchost/susp_svchost_proc.log",
+     "bytes": 2039,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "826f2bc1212f2e323b41430c041e2608e02b915d03d061b5bb1cd199d75611a3",
+     "local": "datasets__attack_techniques__T1035.009__suspicious_spawn_svchost__susp_svchost_proc.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.002/outlook_attachment/right_to_left_override.yml": {
+   "techniques": [
+    "T1036.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.002/outlook_attachment/rtlo_events.log",
+     "bytes": 20550,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "70a4bd7a16359a4a59a68c4d60849be6ef1db1b0527db6df2e49aeb4ccf8339e",
+     "local": "datasets__attack_techniques__T1036.002__outlook_attachment__rtlo_events.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/atomic_red_team/windows-sysmon.log",
+     "bytes": 12615448,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c9e2c2d4c29fa0e6054617b0743cb2574b28aa03a6560d80e4a66a4ee607aa75",
+     "local": "datasets__attack_techniques__T1036.003__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/copy_sysmon/copy_sysmon.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/copy_sysmon/sysmon.log",
+     "bytes": 16340683,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c51aee2eef5d10ac1b9814ac48dc408d5cd9bcad3c848e0ec68b6f9a94ef4d75",
+     "local": "datasets__attack_techniques__T1036.003__copy_sysmon__sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/mpcmdrun/mpcmdrun.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/mpcmdrun/windows-security.log",
+     "bytes": 4257,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "70124eb11459b22ef8f0755bf1bd87cb7f459984c5a9f56b958e231d424b2262",
+     "local": "datasets__attack_techniques__T1036.003__mpcmdrun__windows-security.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/renamed_3rd_party_software/renamed_3rd_party_software.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/renamed_3rd_party_software/renamed_3rd_party_software.log",
+     "bytes": 4094,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "ce82892b197330266afe57e650841d9cd4fb83675943725386f114ea944d0957",
+     "local": "datasets__attack_techniques__T1036.003__renamed_3rd_party_software__renamed_3rd_party_software.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/renamed_command_interpreter/renamed_command_interpreter.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/renamed_command_interpreter/renamed_command_interpreter.log",
+     "bytes": 8138,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "9e53987a2828fe0cce719abee62df2eca8da92625fc29448f7a59825f50dbda7",
+     "local": "datasets__attack_techniques__T1036.003__renamed_command_interpreter__renamed_command_interpreter.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/renamed_lolbas_binary/renamed_lolbas_binary.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/renamed_lolbas_binary/renamed_lolbas_binary.log",
+     "bytes": 2026,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "f363825665776d98e8d4b3f0b411ab7159cd514001234b807e77a765faa5fdc8",
+     "local": "datasets__attack_techniques__T1036.003__renamed_lolbas_binary__renamed_lolbas_binary.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/renamed_python_binary/renamed_python_binary.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/renamed_python_binary/renamed_python_binary.log",
+     "bytes": 11591,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "ec3fa313bceda2f28d0f79c8cba900ab8570ed421f9f4e234cd912bff062fc10",
+     "local": "datasets__attack_techniques__T1036.003__renamed_python_binary__renamed_python_binary.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.003/samsam_extension/samsam_extension.yml": {
+   "techniques": [
+    "T1036.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.003/samsam_extension/windows-sysmon.log",
+     "bytes": 15926594,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "d5e36c38774af61b12a073e0333d277161f63308045a9087c17b23b60d2025ef",
+     "local": "datasets__attack_techniques__T1036.003__samsam_extension__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.005/process_in_programdata/process_in_programdata.yml": {
+   "techniques": [
+    "T1036.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.005/process_in_programdata/exec_programdata.log",
+     "bytes": 2024,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "7a7e9633dba344d6e5ed31460b870a2aed575eae0183393d49ccf7e695826f59",
+     "local": "datasets__attack_techniques__T1036.005__process_in_programdata__exec_programdata.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.008/masquerading_executable_as_non_exec_file_type/masquerading_executable_as_non_exec_file_type.yml": {
+   "techniques": [
+    "T1036.008"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.008/masquerading_executable_as_non_exec_file_type/non_exec_ext_but_exec_detected.log",
+     "bytes": 11937,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "eca1f193a3e5a521550ee6def74a333423ecba0e0666632971d64c7e6fb25ceb",
+     "local": "datasets__attack_techniques__T1036.008__masquerading_executable_as_non_exec_file_type__non_exec_ext_but_exec_detected.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036.009/32bit_process_execute_64bit/32bit_process_execute_64bit.yml": {
+   "techniques": [
+    "T1036.009"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036.009/32bit_process_execute_64bit/32bit_spawn_64bit.log",
+     "bytes": 2039,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "826f2bc1212f2e323b41430c041e2608e02b915d03d061b5bb1cd199d75611a3",
+     "local": "datasets__attack_techniques__T1036.009__32bit_process_execute_64bit__32bit_spawn_64bit.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/cmd_lolbas_usage/cmd_lolbas_usage.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/cmd_lolbas_usage/cmd_lolbas_usage.log",
+     "bytes": 125338,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "498b62af6fe8753e73d8973e4ff843aef2efca7a59d346d779d4258fddb258cb",
+     "local": "datasets__attack_techniques__T1036__cmd_lolbas_usage__cmd_lolbas_usage.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/debugger_execution/debugger_execution_old.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/debugger_execution/debugger.log",
+     "bytes": 9673,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "738a7150e94b4d761efe1021713027b068965e68d68493ed534ce6173b2e9659",
+     "local": "datasets__attack_techniques__T1036__debugger_execution__debugger.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/executables_suspicious_file_path/executables_suspicious_file_path.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/executables_suspicious_file_path/exec_susp_path2.log",
+     "bytes": 5479,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "ae3ae67e3f31e6600605b816a2d9a504b7acf7a70e8838fcec9e9dbeccc6ae6f",
+     "local": "datasets__attack_techniques__T1036__executables_suspicious_file_path__exec_susp_path2.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/msdtc_process_param/msdtc_process_param.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/msdtc_process_param/msdtc_a_sysmon.log",
+     "bytes": 1974,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "0cb72dd5c48a3e435b7fe3500c46106891c30a212d13fce1cf5915b7b4953a92",
+     "local": "datasets__attack_techniques__T1036__msdtc_process_param__msdtc_a_sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/netsupport_modules/netsupport_modules.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/netsupport_modules/net_support_module.log",
+     "bytes": 7793,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "8dfcc5222a610c12eebbbd305ef33779f6e454b3e5c7d4ed30f078b1389ff9bc",
+     "local": "datasets__attack_techniques__T1036__netsupport_modules__net_support_module.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/process_temp_path/process_temp_path.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/process_temp_path/process_temp_path.log",
+     "bytes": 8717,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "7b477eabe1afa5ed1fe0d249fe791eeb8910fb053f91e39b0dca6db245844e3c",
+     "local": "datasets__attack_techniques__T1036__process_temp_path__process_temp_path.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/suspicious_process_path/suspicious_process_path.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/suspicious_process_path/susp_path_sysmon1.log",
+     "bytes": 2014,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "e5d9dd394138305b60b75452ce71c2bcc508b8797e7e073267a1d431b141156b",
+     "local": "datasets__attack_techniques__T1036__suspicious_process_path__susp_path_sysmon1.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1036/write_to_recycle_bin/write_to_recycle_bin.yml": {
+   "techniques": [
+    "T1036"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1036/write_to_recycle_bin/windows-sysmon.log",
+     "bytes": 1506694,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c7c968a58f0be7ca323530e296d3fea132fc203388026425ea5eaf4e7fc1a31b",
+     "local": "datasets__attack_techniques__T1036__write_to_recycle_bin__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1037.001/logonscript_reg/logonscript_reg.yml": {
+   "techniques": [
+    "T1037.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1037.001/logonscript_reg/sysmon.log",
+     "bytes": 26519653,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "47f5cfe452ccfb39bdda44187c1c6057030834a31f21cce0c5ac54a176ce2827",
+     "local": "datasets__attack_techniques__T1037.001__logonscript_reg__sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1046/advanced_ip_port_scanner/advanced_ip_port_scanner.yml": {
+   "techniques": [
+    "T1046"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1046/advanced_ip_port_scanner/advanced_ip_port_scanner.log",
+     "bytes": 59641,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "3a4fb67d7aa2e86c0ecedb60c9d02c9b4a178a7a8fdf228c0535a965ce7dad6c",
+     "local": "datasets__attack_techniques__T1046__advanced_ip_port_scanner__advanced_ip_port_scanner.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1047/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1047/atomic_red_team/windows-sysmon.log",
+     "bytes": 11815541,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "64651720e10813aa57d0f25ce149005ab06039b1974dbc09818b1fb45fbbc196",
+     "local": "datasets__attack_techniques__T1047__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1047/execution_scrcons/execution_scrcons.yml": {
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1047/execution_scrcons/windows-sysmon.log",
+     "bytes": 20686548,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "6181de032b63ca66cbbd61e43dffd9ea5acc41713b8ccb0a163dfb4afd1d86f9",
+     "local": "datasets__attack_techniques__T1047__execution_scrcons__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1047/lateral_movement/lateral_movement.yml": {
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1047/lateral_movement/windows-sysmon.log",
+     "bytes": 5437888,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "4ed13872c41a8db35cd5c910a125bbd22345c8f6104b3d361eb05e5db11a2ad4",
+     "local": "datasets__attack_techniques__T1047__lateral_movement__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1047/lateral_movement_lolbas/lateral_movement_lolbas.yml": {
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1047/lateral_movement_lolbas/windows-sysmon.log",
+     "bytes": 5431535,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "3498742b7cd8d802b9bf7fec402f20b12ba5de2a837538af457938f1b0e92caa",
+     "local": "datasets__attack_techniques__T1047__lateral_movement_lolbas__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1047/susp_winrar/susp_winrar.yml": {
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1047/susp_winrar/blank123.log",
+     "bytes": 4342,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "57d7d9159fb48e074cd2954cbb2778ec1276502e9ca0bcd64d8f89cedea90fb4",
+     "local": "datasets__attack_techniques__T1047__susp_winrar__blank123.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1047/wmi_impersonate/wmi_impersonate.yml": {
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1047/wmi_impersonate/sysmon.log",
+     "bytes": 18588420,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c5959a3ea71f381f7a7b1916bf966fd7204e5e11fc76b7dba535d02a191fbc9f",
+     "local": "datasets__attack_techniques__T1047__wmi_impersonate__sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1047/wmic_classes/wmic_classes.yml": {
+   "techniques": [
+    "T1047"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1047/wmic_classes/wmic_cmd.log",
+     "bytes": 16015,
+     "source": "'XmlWinEventLog:Microsoft-Windows-Sysmon/Operational'",
+     "sha256": "4d4894fe9a4d6bc11315788d0cd4f83e5865a7fbb7be9c2441eedd451fe4f8e5",
+     "local": "datasets__attack_techniques__T1047__wmic_classes__wmic_cmd.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1048.003/cve-2023-23397/cve-2023-23397.yml": {
+   "techniques": [
+    "T1048.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1048.003/cve-2023-23397/webdav_windows-sysmon.log",
+     "bytes": 9680,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "30c3571061bf77f77fd40f523c402fbbda068ef71cc79a6485051fab933d2608",
+     "local": "datasets__attack_techniques__T1048.003__cve-2023-23397__webdav_windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1048.003/long_dns_queries/long_dns_queries.yml": {
+   "techniques": [
+    "T1048.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1048.003/long_dns_queries/windows-sysmon.log",
+     "bytes": 35488685,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "3706a06e1a45cf029c42444f2e7252a9f086e5cfabde143fab4eadd7a9683593",
+     "local": "datasets__attack_techniques__T1048.003__long_dns_queries__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1048.003/mass_file_creation/mass_file_creation.yml": {
+   "techniques": [
+    "T1048.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1048.003/mass_file_creation/windows-sysmon.log",
+     "bytes": 105661,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "798c9b571ec53e2fb1da62a8bd5d3103ef8c71575f0096c72e2f92f051a20e7a",
+     "local": "datasets__attack_techniques__T1048.003__mass_file_creation__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1048.003/nslookup_exfil/nslookup_exfil.yml": {
+   "techniques": [
+    "T1048.003"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1048.003/nslookup_exfil/windows-sysmon.log",
+     "bytes": 5663783,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "5d7d8b9acd80ad09e962446a328901b29ba760e3b94aeb6b8ad41f0caddae27f",
+     "local": "datasets__attack_techniques__T1048.003__nslookup_exfil__windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1048.003/nslookup_exfil/sysmon.log",
+     "bytes": 41144253,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "85fb42529bce83d0788a792a6b511cd84e70682fc531401a93d86174601c3a50",
+     "local": "datasets__attack_techniques__T1048.003__nslookup_exfil__sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1049/AD_discovery/AD_discovery.yml": {
+   "techniques": [
+    "T1049"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1049/AD_discovery/windows-sysmon.log",
+     "bytes": 4640111,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c81ad8f1e304bc38d72ed5137e6d2aa4c1d8347bddd152906daff79c8d773d2f",
+     "local": "datasets__attack_techniques__T1049__AD_discovery__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.002/lateral_movement/lateral_movement.yml": {
+   "techniques": [
+    "T1053.002"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.002/lateral_movement/windows-sysmon.log",
+     "bytes": 5502827,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "58aecee33a94c56aa4617bcc4d0b60331207209dc3549b8e80a40fc5403ce408",
+     "local": "datasets__attack_techniques__T1053.002__lateral_movement__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/asyncrat_highest_priv_schtasks/asyncrat_highest_priv_schtasks.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/asyncrat_highest_priv_schtasks/sysmon.log",
+     "bytes": 16999744,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "068cba2851e13e3708d353247c37891e2cdc5b78bc94f5d7099ada494ae644d9",
+     "local": "datasets__attack_techniques__T1053.005__asyncrat_highest_priv_schtasks__sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/atomic_red_team/4698_windows-security.log",
+     "bytes": 46373,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "caecdaf2af3ae17bb835f63f7bee7c7e6269f00d17aa6fe5423aaf8d0abb9c0a",
+     "local": "datasets__attack_techniques__T1053.005__atomic_red_team__4698_windows-security.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1053.005/atomic_red_team/4698_shell_windows-security.log",
+     "bytes": 9685,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "a3ad53ea74a834f1fc90f4844766c0be5ecd688e7768f4b4b5af25eb65a0ecff",
+     "local": "datasets__attack_techniques__T1053.005__atomic_red_team__4698_shell_windows-security.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1053.005/atomic_red_team/windows-sysmon.log",
+     "bytes": 11410982,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "d346ab6c75b3151217dfc2c4c166c951fc16d68c31b7d5a8f3e577d9545ff9f0",
+     "local": "datasets__attack_techniques__T1053.005__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/lateral_movement/lateral_movement.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/lateral_movement/windows-sysmon.log",
+     "bytes": 6297522,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "b2fba83212dba31492fe34b90786e9019437ab25da78e22bc9688021c5e36825",
+     "local": "datasets__attack_techniques__T1053.005__lateral_movement__windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1053.005/lateral_movement/windows-security-task.log",
+     "bytes": 3595,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "fdfe5a2436d1ed610384101a4b1291509f66d5130b4e6bc0f459f202e3a2831a",
+     "local": "datasets__attack_techniques__T1053.005__lateral_movement__windows-security-task.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/lateral_movement_lolbas/lateral_movement_lolbas.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/lateral_movement_lolbas/windows-sysmon.log",
+     "bytes": 5583791,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "722963980c277664e31993c1b4c4007906a014a9a718dd21cce04cf19e2ef799",
+     "local": "datasets__attack_techniques__T1053.005__lateral_movement_lolbas__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/scheduled_task_on_console/scheduled_task_on_console.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/scheduled_task_on_console/scheduled_task_on_console.log",
+     "bytes": 3176,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "ddae693ab57a5a81cc71a6161c88f3729e90d6da42a9109a68b780fdb230bd81",
+     "local": "datasets__attack_techniques__T1053.005__scheduled_task_on_console__scheduled_task_on_console.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/schtask_shutdown/schtask_shutdown.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/schtask_shutdown/windows-sysmon.log",
+     "bytes": 15400399,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "cafa411c6706fab418e8f26735a96298de18bc7d041d8702a8c2ad0c819eb98e",
+     "local": "datasets__attack_techniques__T1053.005__schtask_shutdown__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/schtask_system/schtask_system.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/schtask_system/windows-sysmon.log",
+     "bytes": 2142,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "598b761436a1a39b1561c3f0ce59cd8b0439601f4137c73aaf32a4f9bc35077e",
+     "local": "datasets__attack_techniques__T1053.005__schtask_system__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/schtasks/schtasks.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/schtasks/windows-sysmon.log",
+     "bytes": 626881,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "2af70b9815a95c0be345a10e7c833cbcd5c4dd6919040d7652396b008475acba",
+     "local": "datasets__attack_techniques__T1053.005__schtasks__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/svchost_lolbas_execution_process_spawn/data.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/svchost_lolbas_execution_process_spawn/windows-xml.log",
+     "bytes": 1045277,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "44d9f8b1c6d7e29221c87bfbc57e72a585d5a04f1d3686d6c012dfb9e587a342",
+     "local": "datasets__attack_techniques__T1053.005__svchost_lolbas_execution_process_spawn__windows-xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/taskschedule/taskschedule.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/taskschedule/sd_delete_windows-sysmon.log",
+     "bytes": 376865,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "dc674b9030db4675edb2c205c71e8366850e7c7dc8ab3d94de1001a2c35a691f",
+     "local": "datasets__attack_techniques__T1053.005__taskschedule__sd_delete_windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/winevent_scheduled_task_created_to_spawn_shell/data.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/winevent_scheduled_task_created_to_spawn_shell/windows-xml.log",
+     "bytes": 2829,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "a6c0a6f8cfffd860b8c3d41ff37f9b6d926ecd6a00ea1f77358569d39943384e",
+     "local": "datasets__attack_techniques__T1053.005__winevent_scheduled_task_created_to_spawn_shell__windows-xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1053.005/winevent_scheduled_task_with_suspect_name/winevent_scheduled_task_with_suspect_name.yml": {
+   "techniques": [
+    "T1053.005"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1053.005/winevent_scheduled_task_with_suspect_name/windows-xml.log",
+     "bytes": 3373,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "4af0e2d1b8dfae2e6e7cd18dcb85db50a028effc8d46f9fe3cfc21b633b2e6c0",
+     "local": "datasets__attack_techniques__T1053.005__winevent_scheduled_task_with_suspect_name__windows-xml.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1055.001/rasautou/rasautou.yml": {
+   "techniques": [
+    "T1055.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1055.001/rasautou/windows-sysmon.log",
+     "bytes": 118807,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "14017e4054137da4ab9a94f17ba71b5ac4a2750dfd0d56f24f269801747580e6",
+     "local": "datasets__attack_techniques__T1055.001__rasautou__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1055/cobalt_strike/cobalt_strike.yml": {
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1055/cobalt_strike/windows-sysmon_searchprotocolhost.log",
+     "bytes": 1489733,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "261129b0b1fc5237b6ac63b163ffd3e3674ce3dcdcfbc8fa6a3fe1116a239cc4",
+     "local": "datasets__attack_techniques__T1055__cobalt_strike__windows-sysmon_searchprotocolhost.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1055/cobalt_strike/windows-sysmon_dllhost.log",
+     "bytes": 9896197,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "5403695c743517b297d5efcec9c609c1a77bb8ac12632df549f0b7bffd2c4959",
+     "local": "datasets__attack_techniques__T1055__cobalt_strike__windows-sysmon_dllhost.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1055/msra/msra.yml": {
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1055/msra/msra-windows-sysmon.log",
+     "bytes": 15812,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "814f426f84e7a0f193d68828189e4d1691feed2005a4d70cc7b86ec2847cbe15",
+     "local": "datasets__attack_techniques__T1055__msra__msra-windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1055/msra/raw-msra-windows-sysmon.log",
+     "bytes": 5554384,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "498b7f8a9cf2934ddb66e3ebe6d98dfef7a4e044b8a5e8cfc4ece761cba1c806",
+     "local": "datasets__attack_techniques__T1055__msra__raw-msra-windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1055/named_pipes/named_pipes.yml": {
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1055/named_pipes/windows-sysmon.log",
+     "bytes": 39508,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "9c0237a14a9ee61476a5eaca97c406b0c249698bfef2049234609559d02de8c1",
+     "local": "datasets__attack_techniques__T1055__named_pipes__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1055/sliver/sliver.yml": {
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1055/sliver/notepad_windows-sysmon.log",
+     "bytes": 53340,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "fbe287c3ddfef130124e7565bb00baa79872b4c420e692d902510211994468ee",
+     "local": "datasets__attack_techniques__T1055__sliver__notepad_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1055/sliver/T1055_windows-sysmon.log",
+     "bytes": 8310,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "1d689c147913ff7f81668a72d37de72c4448ddb3e9a675adaa766cdd1a7fbd6c",
+     "local": "datasets__attack_techniques__T1055__sliver__T1055_windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1055/trickbot_inf/data.yml": {
+   "techniques": [
+    "T1055"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1055/trickbot_inf/windows-sysmon.log",
+     "bytes": 29704,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "2de2f8e7685c98f215c90f137b7a8279ce50b986a5aedc654c88853ec4d17b12",
+     "local": "datasets__attack_techniques__T1055__trickbot_inf__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1057/process_commandline_discovery/process_commandline_discovery.yml": {
+   "techniques": [
+    "T1057"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1057/process_commandline_discovery/wmic-cmdline-sysmon.log",
+     "bytes": 64487,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "5b7b4161a782df302abf11d6485e7b64489ec080aea94d05ed8ca0a6edd89f13",
+     "local": "datasets__attack_techniques__T1057__process_commandline_discovery__wmic-cmdline-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/atomic_red_team/atomic_red_team.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/atomic_red_team/captcha_windows-sysmon.log",
+     "bytes": 2153,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "2349326b9042ba212dc16a4764a2cd1fbfa318a792c5591594b77bbfd20ddc9e",
+     "local": "datasets__attack_techniques__T1059.001__atomic_red_team__captcha_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1059.001/atomic_red_team/windows-security-2.log",
+     "bytes": 1384,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "3223e7385a0325fc0a50d3103c1cc690aa57a4d04ec19a0259054af32d13448c",
+     "local": "datasets__attack_techniques__T1059.001__atomic_red_team__windows-security-2.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1059.001/atomic_red_team/enableat_windows-sysmon.log",
+     "bytes": 2285,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "277289fa911c6c7999f338f735c29a9811d03249e8d9584ec722af85aa051ded",
+     "local": "datasets__attack_techniques__T1059.001__atomic_red_team__enableat_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1059.001/atomic_red_team/windows-sysmon.log",
+     "bytes": 38928903,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "8f71b2a0ef81892551cd6a9ad115b8ec5c42d9f2071547b064c496511898c4e9",
+     "local": "datasets__attack_techniques__T1059.001__atomic_red_team__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/encoded_powershell/encoded_powershell.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/encoded_powershell/explorer_spawns_windows-sysmon.log",
+     "bytes": 13142,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "9200692ad74037b5234fe6f7da733d3e416b0ea8bb7f6d8ebb5bd16fc39b8b22",
+     "local": "datasets__attack_techniques__T1059.001__encoded_powershell__explorer_spawns_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1059.001/encoded_powershell/padded_windows-sysmon.log",
+     "bytes": 11135,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "0324ee4e5f2cb4c761e10862808c37a046097a2ad800d034490e3980c3e86dec",
+     "local": "datasets__attack_techniques__T1059.001__encoded_powershell__padded_windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1059.001/encoded_powershell/windows-sysmon.log",
+     "bytes": 2012605,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "b9c8438a0d8cd62714a38ed093fc583c3318d1cac768c6513ad40a3b8203fd05",
+     "local": "datasets__attack_techniques__T1059.001__encoded_powershell__windows-sysmon.log"
+    },
+    {
+     "path": "datasets/attack_techniques/T1059.001/encoded_powershell/windows-security.log",
+     "bytes": 1409,
+     "source": "XmlWinEventLog:Security",
+     "sha256": "9f4cc04679371d7e7699a85bb812adae3e2f000def8ac73213b868845e389371",
+     "local": "datasets__attack_techniques__T1059.001__encoded_powershell__windows-security.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/hidden_powershell/hidden_powershell.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/hidden_powershell/windows-sysmon.log",
+     "bytes": 32626602,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "bac9c10fe7ae07c2ede09014c44f92df074055d9764a92cde4161c0c8e19ef96",
+     "local": "datasets__attack_techniques__T1059.001__hidden_powershell__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/malicious_cmd_line_samples/malicious_cmd_line_samples.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/malicious_cmd_line_samples/windows-sysmon.log",
+     "bytes": 32017,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "skipped": "local write refused (OSError: 22)"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/msix_powershell/msix_powershell.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/msix_powershell/windows-sysmon.log",
+     "bytes": 7346,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "3f349b90eead3e2eda89bcc776b5f250f1ece2bd1a2c9d128ca79ad087d72e93",
+     "local": "datasets__attack_techniques__T1059.001__msix_powershell__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/powershell_execution_policy/powershell_execution_policy.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/powershell_execution_policy/windows-sysmon.log",
+     "bytes": 14601853,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "7854054b5fa788e7c430b7045ddbebb09be43300d2b0b2478cb893e70aaaca41",
+     "local": "datasets__attack_techniques__T1059.001__powershell_execution_policy__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/powershell_remotesigned/powershell_remotesigned.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/powershell_remotesigned/remotesigned_sysmon.log",
+     "bytes": 2017,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "a47baee10e74c0f675a26a9f3153a35109938a6570b9b75cb5047be03eea78c5",
+     "local": "datasets__attack_techniques__T1059.001__powershell_remotesigned__remotesigned_sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/powershell_script_block_logging/powershell_script_block_logging.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/powershell_script_block_logging/windows-sysmon.log",
+     "bytes": 18183460,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "04daf83b69e4b798e21f74fde0dc68d9de1732f139ce4a4463fcaa36d4995589",
+     "local": "datasets__attack_techniques__T1059.001__powershell_script_block_logging__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/powershell_testing/powershell_testing.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/powershell_testing/windows-sysmon.log",
+     "bytes": 13630939,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "fa2961e63bef58669c7a634b1466bfa540fc836730cffb2959bf6fc56ad01eb4",
+     "local": "datasets__attack_techniques__T1059.001__powershell_testing__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/powershell_xml_requests/powershell_xml_requests.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/powershell_xml_requests/windows-sysmon.log",
+     "bytes": 10784074,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "c9c7f3a36611ed52e40b4f29440a45a07f1aac601a340f5ee4bf07fe5afa97b8",
+     "local": "datasets__attack_techniques__T1059.001__powershell_xml_requests__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/sharphound/sharphound.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/sharphound/windows-sysmon.log",
+     "bytes": 14699348,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "29f4f1a561c219f2fe98db0e1269417a7632804c1431a9f1fadfccfba4f170c0",
+     "local": "datasets__attack_techniques__T1059.001__sharphound__windows-sysmon.log"
+    }
+   ]
+  },
+  "datasets/attack_techniques/T1059.001/soaphound/soaphound.yml": {
+   "techniques": [
+    "T1059.001"
+   ],
+   "files": [
+    {
+     "path": "datasets/attack_techniques/T1059.001/soaphound/sysmon_soaphound.log",
+     "bytes": 118213,
+     "source": "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational",
+     "sha256": "99d01ead83b5a6d435c25fc101a1886a698ca0880c8da769d6914bbd23a475cc",
+     "local": "datasets__attack_techniques__T1059.001__soaphound__sysmon_soaphound.log"
+    }
+   ]
+  }
+ }
+}

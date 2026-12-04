@@ -67,10 +67,15 @@ def fetch(tree: Path, data_dir: Path) -> None:
     for y, rec in picked.items():
         for f in rec["files"]:
             dest = data_dir / f["path"].replace("/", "__")
-            if not dest.exists():
-                dest.write_bytes(_get(MEDIA + f["path"]))
-            f["sha256"] = hashlib.sha256(dest.read_bytes()).hexdigest()
-            f["local"] = dest.name
+            try:
+                if not dest.exists():
+                    dest.write_bytes(_get(MEDIA + f["path"]))
+                f["sha256"] = hashlib.sha256(dest.read_bytes()).hexdigest()
+                f["local"] = dest.name
+            except OSError as ex:
+                # the local antivirus may refuse to write attack recordings
+                # (text logs of attacks); recorded, never worked around
+                f["skipped"] = f"local write refused ({type(ex).__name__}: {ex.errno})"
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps({"source": "https://github.com/splunk/attack_data (Apache-2.0)",
                                     "prereg": "PREREG-REAL-3.md", "datasets": picked}, indent=1) + "\n",
