@@ -23,7 +23,8 @@ from statistics import median
 
 from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 
-PACK_VERSION = "reliability-0.1.5"
+PACK_VERSION = "reliability-0.2.0"   # 0.2.0: absent measurements stay absent (PREREG-PLATFORM-P5)
+DEFAULT_SLO = 0.999                    # a target from configuration, never read from logs
 LEAK_NET_RATIO = 1.25        # a leak: today >= 1.25 x the median daily max of the previous 14 days
 RESTART_MIN_HISTORY = 3       # earlier days of the same kind needed before restarts are judged
 GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
@@ -51,11 +52,18 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
     fleet feature: the deploy diff-in-diff (a deploying service's error
     ratio change against the median change of services that did not
     deploy that day)."""
+    # v0.2.0 (PREREG-PLATFORM-P5): a measurement the source does not carry
+    # is ABSENT (key missing or None), never zero: the features built from
+    # it are not set and the detectors that read them do not run. Rows
+    # carrying every field compute exactly as v0.1.5 did.
+    def has(r, *ks):
+        return all(r.get(k) is not None for k in ks)
     by_svc = defaultdict(dict)
     for r in rows:
         if 0 <= int(r["day"]) < n_days:
             by_svc[str(r["service"])][int(r["day"])] = r
-    err = {s: {d: r["errors"] / max(1, r["requests"]) for d, r in days.items()} for s, days in by_svc.items()}
+    err = {s: {d: r["errors"] / max(1, r["requests"]) for d, r in days.items() if has(r, "errors", "requests")}
+           for s, days in by_svc.items()}
     change = defaultdict(dict)
     for s, days in err.items():
         for d, e in days.items():
@@ -63,7 +71,7 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
                 change[d][s] = e / max(days[d - 1], 1e-6)
     peer_med = {}
     for d, ch in change.items():
-        peers = [v for s, v in ch.items() if not by_svc[s][d].get("deploys")]
+        peers = [v for s, v in ch.items() if not by_svc[s][d].get("deploys")]   # absent = no deploy seen
         peer_med[d] = median(peers) if peers else 1.0
     recs = []
     for s in sorted(by_svc):
@@ -72,48 +80,61 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
         for d in sorted(days):
             r = days[d]
             f = {}
-            e = err[s][d]
-            f["err_ratio"] = round(e, 6)
-            win = [days[x] for x in range(d - 2, d + 1) if x in days]
-            bad = sum(x["errors"] for x in win) / max(1, sum(x["requests"] for x in win))
-            f["burn3"] = round(bad / max(1e-9, 1 - float(r["slo"])), 6)
-            f["p99_ms"] = float(r["p99_ms"])
+            if d in err[s]:
+                e = err[s][d]
+                f["err_ratio"] = round(e, 6)
+                win = [days[x] for x in range(d - 2, d + 1) if x in days and has(days[x], "errors", "requests")]
+                bad = sum(x["errors"] for x in win) / max(1, sum(x["requests"] for x in win))
+                slo = r["slo"] if has(r, "slo") else DEFAULT_SLO
+                f["burn3"] = round(bad / max(1e-9, 1 - float(slo)), 6)
+            if has(r, "p99_ms"):
+                f["p99_ms"] = float(r["p99_ms"])
             prev = days.get(d - 1)
-            growth = growth + 1 if prev and r["mem_max_mb"] >= prev["mem_max_mb"] * (1 + GROWTH_MIN_PCT / 100) else 0
-            f["mem_growth_days"] = growth
-            last7 = [days[x]["mem_max_mb"] for x in range(d - 6, d + 1) if x in days]
-            f["mem_growth_pct_7d"] = round(100 * (r["mem_max_mb"] / max(1.0, min(last7)) - 1), 6)
-            # v0.1.5 (PREREG-PLATFORM-P2E): a leak stands well above the
-            # recent typical level; post-deploy warm-ups come back down.
-            prev14 = [days[x]["mem_max_mb"] for x in range(d - 14, d) if x in days]
-            f["mem_net_ratio_14d"] = round(r["mem_max_mb"] / max(1.0, median(prev14)), 6) if prev14 else 0.0
-            f["oom_kills"] = int(r["oom_kills"])
-            f["restarts"] = int(r["restarts"])
-            free7 = [days[x]["disk_free_gb"] for x in range(d - 6, d + 1) if x in days]
-            sl = _slope(free7)
-            f["disk_days_to_full"] = round(r["disk_free_gb"] / -sl, 6) if sl < 0 else 1e9
-            f["disk_used_frac"] = round(1 - r["disk_free_gb"] / max(1e-9, r["disk_size_gb"]), 6)
-            f["cert_days_left"] = int(r["cert_days_left"])
-            f["deploy"] = int(bool(r["deploys"]))
+            if has(r, "mem_max_mb"):
+                growth = growth + 1 if prev and has(prev, "mem_max_mb") \
+                    and r["mem_max_mb"] >= prev["mem_max_mb"] * (1 + GROWTH_MIN_PCT / 100) else 0
+                f["mem_growth_days"] = growth
+                last7 = [days[x]["mem_max_mb"] for x in range(d - 6, d + 1) if x in days and has(days[x], "mem_max_mb")]
+                f["mem_growth_pct_7d"] = round(100 * (r["mem_max_mb"] / max(1.0, min(last7)) - 1), 6)
+                # v0.1.5 (PREREG-PLATFORM-P2E): a leak stands well above the
+                # recent typical level; post-deploy warm-ups come back down.
+                prev14 = [days[x]["mem_max_mb"] for x in range(d - 14, d) if x in days and has(days[x], "mem_max_mb")]
+                f["mem_net_ratio_14d"] = round(r["mem_max_mb"] / max(1.0, median(prev14)), 6) if prev14 else 0.0
+            else:
+                growth = 0
+            if has(r, "oom_kills"):
+                f["oom_kills"] = int(r["oom_kills"])
+            if has(r, "restarts"):
+                f["restarts"] = int(r["restarts"])
+            if has(r, "disk_free_gb", "disk_size_gb"):
+                free7 = [days[x]["disk_free_gb"] for x in range(d - 6, d + 1) if x in days and has(days[x], "disk_free_gb")]
+                sl = _slope(free7)
+                f["disk_days_to_full"] = round(r["disk_free_gb"] / -sl, 6) if sl < 0 else 1e9
+                f["disk_used_frac"] = round(1 - r["disk_free_gb"] / max(1e-9, r["disk_size_gb"]), 6)
+            if has(r, "cert_days_left"):
+                f["cert_days_left"] = int(r["cert_days_left"])
+            f["deploy"] = int(bool(r.get("deploys")))
             # deploy- and weekday-aware restart baseline (v0.1.2, PREREG-
             # PLATFORM-P2B): a rollout restarts pods by design and batch
             # jobs restart on a schedule, so compare with this service's
             # earlier days of the same kind (deploy or not, day of week).
             # Fewer than RESTART_MIN_HISTORY such days: no judgment.
             same = [days[x]["restarts"] for x in sorted(days)
-                    if x < d and bool(days[x]["deploys"]) == bool(r["deploys"]) and x % 7 == d % 7]
-            f["restarts_excess"] = (max(0, int(r["restarts"]) - int(median(same)))
-                                    if len(same) >= RESTART_MIN_HISTORY else 0)
+                    if x < d and has(days[x], "restarts")
+                    and bool(days[x].get("deploys")) == bool(r.get("deploys")) and x % 7 == d % 7]
+            if has(r, "restarts"):
+                f["restarts_excess"] = (max(0, int(r["restarts"]) - int(median(same)))
+                                        if len(same) >= RESTART_MIN_HISTORY else 0)
             # v0.1.3 (PREREG-PLATFORM-P2C): when the source reports the
             # termination reason, only failure restarts (non-zero exit, OOM
             # kill) are evidence; planned restarts (rollouts, scheduled
             # jobs) are not. Rows without the field keep the rule above.
-            if "crash_restarts" in r:
+            if has(r, "crash_restarts"):
                 f["crash_restarts"] = int(r["crash_restarts"])
                 f["has_crash_field"] = 1
             f["deploy_diffdiff"] = round(max(0.0, change[d].get(s, 1.0) - peer_med.get(d, 1.0)
                                              - DEPLOY_MIN_DELTA), 6) \
-                if r["deploys"] and s in change[d] else 0.0
+                if r.get("deploys") and s in change[d] else 0.0
             recs.append(Record(key=f"svc:{s}", kind="service", day=d, f=f))
     recs.sort(key=lambda x: (x.day, x.key))
     return {"records": recs, "train_days": train_days, "n_days": n_days}
@@ -137,12 +158,14 @@ DETECTORS = (
     _det("R_RESTARTS", "LIFE", "orchestrator", lambda r, c: float(F(r, "crash_restarts") if F(r, "has_crash_field") else F(r, "restarts_excess")),
          "crash_loop", novelty=True),
     _det("R_DISK_FORECAST", "CAP", "metrics",
-         lambda r, c: max(0.0, (FORECAST_HORIZON_DAYS - F(r, "disk_days_to_full")) / FORECAST_HORIZON_DAYS),
+         lambda r, c: max(0.0, (FORECAST_HORIZON_DAYS - F(r, "disk_days_to_full")) / FORECAST_HORIZON_DAYS)
+         if "disk_days_to_full" in r.f else 0.0,
          "disk_fill_forecast"),
     _det("R_DISK_USED", "SAT", "metrics", lambda r, c: F(r, "disk_used_frac"), "disk_saturation", novelty=True),
     _det("R_CERT", "CAP", "certs",
-         lambda r, c: float(CERT_WARN_DAYS + 1 - F(r, "cert_days_left")) if F(r, "cert_days_left") <= CERT_WARN_DAYS
-         else 0.0, "certificate_expiry", weight=2.5),
+         lambda r, c: float(CERT_WARN_DAYS + 1 - F(r, "cert_days_left"))
+         if "cert_days_left" in r.f and F(r, "cert_days_left") <= CERT_WARN_DAYS else 0.0,
+         "certificate_expiry", weight=2.5),
     _det("R_DEPLOY_REG", "CHG", "deploy", lambda r, c: F(r, "deploy_diffdiff"), "deploy_regression"),
 )
 
