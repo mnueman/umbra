@@ -109,6 +109,30 @@ def _pass(lanl: Path, users: set, keep_old, asm, counts: Counter) -> None:
         asm.add_day(buf)
 
 
+def _pass_file(path: Path, users: set, asm, counts: Counter) -> None:
+    """Stream one pre-filtered window file into the assembler, day by day."""
+    cur, buf = None, []
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        for n, ln in enumerate(fh, 1):
+            c = ln.rstrip("\n").split(",")
+            if len(c) < 9:
+                continue
+            d = new_day(int(c[0]) // 86400)
+            if d is None:
+                continue
+            if d != cur:
+                if buf:
+                    asm.add_day(buf)
+                cur, buf = d, []
+            buf.append({"class_uid": 3002, "source_format": "lanl", "line": n, "user": _user(c[1]),
+                        "day": _iso(d), "status": "success" if c[8].lower().startswith("succ") else "failure",
+                        "logon_type": c[6], "host": c[4].lower(), "src_host": c[3].lower(),
+                        "auth_type": c[5], "epoch": int(c[0])})
+            counts["events"] += 1
+    if buf:
+        asm.add_day(buf)
+
+
 def main(argv: list) -> int:
     lanl, out = Path(argv[0]), Path(argv[1])
     t0 = time.time()
@@ -120,8 +144,21 @@ def main(argv: list) -> int:
     red_users = {r["user"] for r in rt}
     users = select_users(lanl, red_users)
     asm, counts = EndpointAssembler(BASE), Counter()
-    _pass(lanl, users, lambda o: 30 <= o <= 57, asm, counts)    # training month first (new 0-27)
-    _pass(lanl, users, lambda o: 0 <= o <= 29, asm, counts)     # scored month (new 33-62)
+    # one full read: the selected users' lines go to two local files (one
+    # per window, outside git), then each window is streamed in day order
+    early, late = lanl / "_sel_old_0_29.txt.gz", lanl / "_sel_old_30_57.txt.gz"
+    if not (early.exists() and late.exists()):
+        with gzip.open(lanl / "auth.txt.gz", "rt", encoding="utf-8") as fh, \
+                gzip.open(early, "wt", encoding="utf-8") as fe, gzip.open(late, "wt", encoding="utf-8") as fl:
+            for ln in fh:
+                c1 = ln.find(",")
+                c2 = ln.find(",", c1 + 1)
+                if _user(ln[c1 + 1:c2]) not in users:
+                    continue
+                old = int(ln[:c1]) // 86400
+                (fe if old <= 29 else fl).write(ln)
+    _pass_file(late, users, asm, counts)     # training month first (new 0-27)
+    _pass_file(early, users, asm, counts)    # scored month (new 33-62)
     recs = asm.records
     run = api.detect_records(recs, {}, cfg, base_date=BASE)
     # ---- labels from here on
