@@ -47,6 +47,28 @@ visible against each entity's own history; the synthetic scorecard
 overstated real detection, and real data found crashes, parsing gaps and a
 structural "one command per day" flaw that were all fixed.
 
+## Unknown logs (synthetic, formats never seen by the code)
+
+| Check | Result |
+|---|---|
+| Security onboarding, 16 formats (PREREG-UNKNOWN-FORMATS-1) | dev 5/8 -> 8/8; judge (once) 6/8; total 14/16, bar 13 PASS. After the judge (labelled, not a fresh measure): 16/16 mapped right |
+| Same 16, events end to end (found after the judge) | 4 formats produced 0 events from a right mapping; fixed: 15/16 yield an event per line, DHCP context only |
+| SRE intake, 4 formats (CloudWatch, Datadog, logfmt, slash dates) | 3 bugs found (5xx lost, ns read as ms, slash dates refused); fixed, 4/4 |
+| Network intake, 4 formats (Juniper, MikroTik syslog, counter CSV, probe JSON) | syslog already worked; exports fixed, 4/4 |
+| Unknown format -> alert (Duo-style JSON, 60 days, injected spray) | no case before P-SRCNOVEL; alert after; quiet 60 days <= 1 alert |
+| Hostile input (139 fuzz cases + CLI on garbage files) | 0 crashes after fixes (CLI crashed on non-UTF-8 before) |
+| Scan + apply speed | about 60,000 lines/s, linear to 100,000 lines |
+
+## The LLM
+
+Every engine's cases (security, SRE, code, network) can pass one review
+layer (umbra_core/llm_review.py) when an LLM is supplied: the model gives a
+triage verdict and an explanation; code keeps the verdict; a missing,
+refused, out-of-schema or lower answer escalates to a human; the model never
+lowers a verdict, changes risk or acts. Before v1.0 only endpoint cases
+reached the LLM. Ready adapter: integrations/claude_llm.py (claude-opus-5-5),
+tested with fake clients only; no model was called in this project.
+
 ## Built since v14 (all measured, see HANDOFF-NOTES.md)
 
 alert layer for all groups (dedup, escalation, hard cap 10/day, digest,
