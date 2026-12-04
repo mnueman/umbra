@@ -1,18 +1,24 @@
-"""PREREG-REAL-LANL-1: LANL 2015 enterprise authentication (vague logs:
-valid accounts, no malware) through the product, streamed one day at a
-time (umbra_core.assemble.EndpointAssembler), labels read after detection.
+"""PREREG-REAL-LANL-1 (+ AMENDMENT): LANL 2015 enterprise authentication
+(vague logs: valid accounts, no malware) through the product, streamed one
+day at a time (umbra_core.assemble.EndpointAssembler); labels read only
+after detection.
 
     python code/tools/real_lanl.py <lanl_dir> <out.json>
 
-lanl_dir holds auth.txt.gz and redteam.txt.gz (Moses registers and
-downloads them; never in git). Selection (fixed in the prereg): every auth
-event whose SOURCE user is a red-team user or one of 2,000 other users
-drawn with random.Random(20261204).sample from the sorted users seen in the
-first 10,000,000 lines. Day = time // 86400; train days 0-29, scored 30-57.
+lanl_dir holds auth.txt.gz and redteam.txt.gz (never in git).
+Windows (amendment): the red team operates on days 1-29, so the
+red-team-free later month (old days 30-57) is the training window and old
+days 0-29 are scored, weekday-aligned: new = old - 30 (old 30-57 -> 0-27),
+new = old + 33 (old 0-29 -> 33-62); train_days 28, n_days 63.
+Selection: SOURCE user is a red-team user or one of 2,000 other users
+(random.Random(20261204).sample of the sorted users in the first 10M lines).
+Users split dev / test by sha256(user) first hex digit 0-7 / 8-f.
 """
 from __future__ import annotations
 
+import dataclasses
 import gzip
+import hashlib
 import json
 import random
 import sys
@@ -24,13 +30,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-BASE = "2026-01-05"          # a Monday standing in for LANL day 0 (real dates are withheld)
+BASE = "2026-01-05"
 SAMPLE_SEED, SAMPLE_N, SCAN_LINES = 20261204, 2000, 10_000_000
 SKIP_USERS = ("ANONYMOUS LOGON", "SYSTEM", "LOCAL SERVICE", "NETWORK SERVICE")
+TRAIN_DAYS, N_DAYS = 28, 63
+
+
+def new_day(old: int) -> int | None:
+    if 30 <= old <= 57:
+        return old - 30
+    if 0 <= old <= 29:
+        return old + 33
+    return None
 
 
 def _user(s: str) -> str:
     return s.split("@", 1)[0]
+
+
+def split_of(u: str) -> str:
+    return "dev" if hashlib.sha256(u.encode()).hexdigest()[0] in "01234567" else "test"
 
 
 def redteam(lanl: Path) -> list:
@@ -38,7 +57,7 @@ def redteam(lanl: Path) -> list:
     with gzip.open(lanl / "redteam.txt.gz", "rt", encoding="utf-8") as fh:
         for ln in fh:
             t, u, src, dst = ln.strip().split(",")
-            out.append({"time": int(t), "day": int(t) // 86400, "user": _user(u), "src": src, "dst": dst})
+            out.append({"day": int(t) // 86400, "user": _user(u)})
     return out
 
 
@@ -59,65 +78,85 @@ def _iso(day: int) -> str:
     return (date.fromisoformat(BASE) + timedelta(days=day)).isoformat()
 
 
-def stream_records(lanl: Path, users: set):
-    from umbra_core.assemble import EndpointAssembler
-    asm = EndpointAssembler(BASE)
-    cur, buf, n_kept = None, [], 0
+def _pass(lanl: Path, users: set, keep_old, asm, counts: Counter) -> None:
+    """One pass over auth.txt.gz feeding days whose OLD day satisfies keep_old."""
+    cur, buf = None, []
     with gzip.open(lanl / "auth.txt.gz", "rt", encoding="utf-8") as fh:
         for n, ln in enumerate(fh, 1):
+            comma = ln.find(",")
+            old = int(ln[:comma]) // 86400
+            if not keep_old(old):
+                continue
             c = ln.rstrip("\n").split(",")
             if len(c) < 9:
                 continue
             u = _user(c[1])
             if u not in users:
                 continue
-            day = int(c[0]) // 86400
-            if day != cur:
+            d = new_day(old)
+            if d is None:
+                continue
+            if d != cur:
                 if buf:
                     asm.add_day(buf)
-                cur, buf = day, []
-            buf.append({"class_uid": 3002, "source_format": "lanl", "line": n, "user": u, "day": _iso(day),
+                cur, buf = d, []
+            buf.append({"class_uid": 3002, "source_format": "lanl", "line": n, "user": u, "day": _iso(d),
                         "status": "success" if c[8].lower().startswith("succ") else "failure",
                         "logon_type": c[6], "host": c[4].lower(), "src_host": c[3].lower(),
                         "auth_type": c[5], "epoch": int(c[0])})
-            n_kept += 1
+            counts["events"] += 1
     if buf:
         asm.add_day(buf)
-    return asm.records, n_kept
 
 
 def main(argv: list) -> int:
     lanl, out = Path(argv[0]), Path(argv[1])
     t0 = time.time()
+    from umbra_core import api
+    from umbra_core.assemble import EndpointAssembler
+    from umbra_core.config import DEFAULT
+    cfg = dataclasses.replace(DEFAULT, train_days=TRAIN_DAYS, n_days=N_DAYS)
     rt = redteam(lanl)
     red_users = {r["user"] for r in rt}
     users = select_users(lanl, red_users)
-    recs, kept = stream_records(lanl, users)
-    from umbra_core import api
-    out_run = api.detect_records(recs, {}, base_date=BASE)
+    asm, counts = EndpointAssembler(BASE), Counter()
+    _pass(lanl, users, lambda o: 30 <= o <= 57, asm, counts)    # training month first (new 0-27)
+    _pass(lanl, users, lambda o: 0 <= o <= 29, asm, counts)     # scored month (new 33-62)
+    recs = asm.records
+    run = api.detect_records(recs, {}, cfg, base_date=BASE)
     # ---- labels from here on
     red_days = defaultdict(set)
     for r in rt:
-        if 30 <= r["day"] <= 57:
-            red_days[r["user"]].add(r["day"])
-    cases = [(c.entity.id, c.day) for c in out_run.cases]
-    case_users = defaultdict(set)
-    for u, d in cases:
-        case_users[u].add(d)
-    hit_user = {u for u, ds in red_days.items() if any(d in case_users[u] or d + 1 in case_users[u] for d in ds)}
-    pairs = {(u, d) for u, ds in red_days.items() for d in ds}
-    hit_pairs = {(u, d) for u, d in pairs if d in case_users[u] or d + 1 in case_users[u]}
-    nonred_cases = [(u, d) for u, d in cases if u not in red_days]
+        d = new_day(r["day"])
+        if d is not None and d >= TRAIN_DAYS:
+            red_days[r["user"]].add(d)
+    case_days, watch_days = defaultdict(set), defaultdict(set)
+    for c in run.cases:
+        case_days[c.entity.id].add(c.day)
+    for w in run.watchlist:
+        watch_days[w.entity.id].add(w.day)
+
+    def measure(sp: str) -> dict:
+        reds = {u: ds for u, ds in red_days.items() if split_of(u) == sp}
+        sel = {u for u in users if split_of(u) == sp}
+        hit = {u for u, ds in reds.items() if any(d in case_days[u] or d + 1 in case_days[u] for d in ds)}
+        watch = {u for u, ds in reds.items() if any(d in watch_days[u] or d + 1 in watch_days[u] for d in ds)}
+        nonred = [(u, d) for u in sel - set(red_days) for d in case_days[u]]
+        return {"red_users_scored": len(reds), "red_users_with_case": len(hit),
+                "user_recall": round(len(hit) / max(1, len(reds)), 3),
+                "red_users_on_watchlist": len(watch - hit),
+                "users_selected": len(sel), "cases_on_non_red_users": len(nonred),
+                "non_red_cases_per_day": round(len(nonred) / 30, 2)}
     det = defaultdict(Counter)
-    for f in out_run.findings:
+    for f in run.findings:
         det["red" if f.entity.id in red_days else "other"][f.detector_id] += 1
-    res = {"prereg": "PREREG-REAL-LANL-1.md", "users_selected": len(users), "red_users": len(red_users),
-           "red_users_active_scored": len(red_days), "events_kept": kept, "records": len(recs),
-           "user_recall": round(len(hit_user) / max(1, len(red_days)), 3),
-           "pair_recall": round(len(hit_pairs) / max(1, len(pairs)), 3),
-           "cases": len(cases), "cases_per_day": round(len(cases) / 28, 2),
-           "cases_on_non_red_users_per_day": round(len(nonred_cases) / 28, 2),
-           "alerts": sum(1 for i in out_run.incidents if i.status == "alert"),
+    res = {"prereg": "PREREG-REAL-LANL-1.md + AMENDMENT + PREREG-P-AUTHGRAPH.md",
+           "events_kept": counts["events"], "records": len(recs), "users_selected": len(users),
+           "red_users_total": len(red_users),
+           "min_channels_used": api.capability_gate(recs, cfg, TRAIN_DAYS).min_channels,
+           "source_channels": sorted(api.source_channels(recs, cfg, TRAIN_DAYS)),
+           "dev": measure("dev"), "test": measure("test"),
+           "cases_total": len(run.cases), "alerts": sum(1 for i in run.incidents if i.status == "alert"),
            "detectors_on_red": det["red"].most_common(12), "detectors_on_other": det["other"].most_common(12),
            "seconds": round(time.time() - t0, 1)}
     out.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
