@@ -1,0 +1,134 @@
+{
+ "prereg": "PREREG-v14-ADDENDUM-24.md",
+ "sustain_window": 3,
+ "alerting_version": "alerting-1.5.0",
+ "worlds": [
+  {
+   "world": "scored",
+   "seed": 20261130,
+   "episodes": 165,
+   "episodes_with_case": 136,
+   "episodes_no_case": 29,
+   "watchlist": 178,
+   "promoted": 102,
+   "promoted_precision": 0.431,
+   "case_precision": 0.538,
+   "recovered": 2,
+   "recovered_share": 0.069,
+   "recovered_episodes": [
+    "u075|slowramp|1",
+    "u100|impact|1"
+   ],
+   "retention_with_case_before": 1.0,
+   "retention_with_case_after": 0.9926,
+   "alert_events_per_day_before": 7.37,
+   "alert_events_per_day_after": 8.13,
+   "max_non_malicious_per_day_after": 9,
+   "missed_due_to_cap_after": 3,
+   "deterministic": true,
+   "seconds": 10.5,
+   "criteria": {
+    "c1_recovered_ge_25pct": false,
+    "c2_promoted_precision_ge_case": false,
+    "c3_capped_and_no_retention_loss": false,
+    "c4_deterministic": true
+   }
+  },
+  {
+   "world": "holdout_20261201",
+   "seed": 20261201,
+   "episodes": 165,
+   "episodes_with_case": 140,
+   "episodes_no_case": 25,
+   "watchlist": 137,
+   "promoted": 67,
+   "promoted_precision": 0.448,
+   "case_precision": 0.517,
+   "recovered": 2,
+   "recovered_share": 0.08,
+   "recovered_episodes": [
+    "u040|ramp|1",
+    "u062|impact|1"
+   ],
+   "retention_with_case_before": 0.9857,
+   "retention_with_case_after": 0.9786,
+   "alert_events_per_day_before": 7.47,
+   "alert_events_per_day_after": 7.83,
+   "max_non_malicious_per_day_after": 9,
+   "missed_due_to_cap_after": 10,
+   "deterministic": true,
+   "seconds": 10.2,
+   "criteria": {
+    "c1_recovered_ge_25pct": false,
+    "c2_promoted_precision_ge_case": false,
+    "c3_capped_and_no_retention_loss": false,
+    "c4_deterministic": true
+   }
+  },
+  {
+   "world": "holdout_20261202",
+   "seed": 20261202,
+   "episodes": 165,
+   "episodes_with_case": 141,
+   "episodes_no_case": 24,
+   "watchlist": 145,
+   "promoted": 67,
+   "promoted_precision": 0.642,
+   "case_precision": 0.492,
+   "recovered": 3,
+   "recovered_share": 0.125,
+   "recovered_episodes": [
+    "u036|impact|1",
+    "u072|impact|1",
+    "u184|slowramp|1"
+   ],
+   "retention_with_case_before": 0.9787,
+   "retention_with_case_after": 0.9716,
+   "alert_events_per_day_before": 7.4,
+   "alert_events_per_day_after": 7.97,
+   "max_non_malicious_per_day_after": 10,
+   "missed_due_to_cap_after": 17,
+   "deterministic": true,
+   "seconds": 10.4,
+   "criteria": {
+    "c1_recovered_ge_25pct": false,
+    "c2_promoted_precision_ge_case": true,
+    "c3_capped_and_no_retention_loss": false,
+    "c4_deterministic": true
+   }
+  },
+  {
+   "world": "holdout_20261203",
+   "seed": 20261203,
+   "episodes": 165,
+   "episodes_with_case": 136,
+   "episodes_no_case": 29,
+   "watchlist": 147,
+   "promoted": 69,
+   "promoted_precision": 0.261,
+   "case_precision": 0.52,
+   "recovered": 3,
+   "recovered_share": 0.103,
+   "recovered_episodes": [
+    "u005|ramp|1",
+    "u006|impact|1",
+    "u031|impact|1"
+   ],
+   "retention_with_case_before": 0.9853,
+   "retention_with_case_after": 0.9853,
+   "alert_events_per_day_before": 7.37,
+   "alert_events_per_day_after": 8.07,
+   "max_non_malicious_per_day_after": 9,
+   "missed_due_to_cap_after": 14,
+   "deterministic": true,
+   "seconds": 9.9,
+   "criteria": {
+    "c1_recovered_ge_25pct": false,
+    "c2_promoted_precision_ge_case": false,
+    "c3_capped_and_no_retention_loss": true,
+    "c4_deterministic": true
+   }
+  }
+ ],
+ "all_pass": false
+}

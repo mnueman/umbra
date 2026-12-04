@@ -713,3 +713,17 @@ Measured (tools/effcpu_result.json): idle run Efficiency 94.6, overall
 72.7; loaded run (full test suite in parallel) Efficiency 90.0,
 overall 72.7; results hash ead365d0... on both (unchanged);
 the suite under load: 1316 passed. All three criteria PASS.
+
+## P-SUSTAIN (PREREG-v14-ADDENDUM-24): FAIL, not shipped
+
+Promote a watchlist entry when the same entity had another within 3 days
+(tools/sustain_eval.py, tools/sustain_result.json). Endpoint scored world
+and holdouts 20261201-03: recovered 2/29, 2/25, 3/24, 3/29 of the attack
+episodes that had no case (7 to 12%, needed 25%); promoted precision 0.431,
+0.448, 0.642, 0.261 vs case precision 0.538, 0.517, 0.492, 0.520 (below on
+3 of 4); retention of episodes that had cases fell slightly on 3 of 4
+(cap displacement). Deterministic. Persistence on the watchlist alone does
+not separate attacks from benign repeat behaviour here; it would add noise
+for little recall. Single-signal attacks stay on the watchlist (documented
+limit). Next idea, not yet tried: technique-specific single-signal rules
+(spray = many accounts, one source) rather than a generic persistence rule.
