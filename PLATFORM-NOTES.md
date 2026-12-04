@@ -143,3 +143,18 @@ Next idea (new prereg, fresh seeds): judge a leak by net growth ABOVE the
 post-warm-up plateau (memory keeps rising after the warm-up bump settles),
 or require the leak signal to persist past the warm-up window, instead of
 discarding warm-up days.
+
+## P2e result (pack v0.1.5, PREREG-PLATFORM-P2E, sha256 558d2f2f...): PASS
+
+One rule on top of v0.1.3: the leak detector also needs today's daily max
+memory >= 1.25 x the median of the previous 14 days (a leak keeps climbing;
+post-deploy warm-ups come back down). New seeds 20261233-35: ALL criteria
+pass (14 cases each, precision 1.0, recall 1.0 with both leaks caught,
+0 false positives, certificate expiry and latency creep 0 cases and 6/6
+on the watchlist, deterministic, P0 parity holds). Continuity seeds
+20261221-32 are ALSO all clean (precision 1.0, recall 1.0, 0 single cases):
+the restart-noise and warm-up-stacking weaknesses are gone on all 15 seeds.
+CURRENT RELIABILITY PACK = v0.1.5. Seeds read so far: 20261220-35; use
+20261236+ for any future judgement.
+Caveat (unchanged): world and detectors share an author; the real test is
+a replay of real postmortems (never in this public repo).

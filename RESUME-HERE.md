@@ -470,8 +470,11 @@ gained the watchlist: still identical.
   - DECISION: reverted to v0.1.3 (missed incidents weigh more than an
     extra case). CURRENT RELIABILITY PACK = v0.1.3. Open weakness and the
     next idea (judge net growth above the post-warm-up plateau) are in
-    PLATFORM-NOTES.md. Seeds 20261221-32 have ALL been read: the next
-    judgement must use NEW seeds (e.g. 20261233+).
+    PLATFORM-NOTES.md.
+  - P2e (prereg sha256 558d2f2f...): leak must also stand >= 1.25x the
+    14-day median -> v0.1.5. New seeds 20261233-35: ALL criteria PASS;
+    continuity seeds 20261221-32 all clean too. CURRENT RELIABILITY PACK =
+    v0.1.5. Seeds 20261220-35 have been read: use 20261236+ next time.
 
 ### 8.5 Engine detail you must know before changing the core
 - `score()`: per detector raw on records of its kinds; optional novelty
