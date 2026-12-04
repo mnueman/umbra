@@ -683,3 +683,19 @@ Version history, every one measured, failures kept (tools/alert_economy_v1x0_res
   7.37 alert events/day vs 9.6 cases; FAIL crawler 0.87 to 0.91, combined 0.77.
 - 1.5.0 (novelty per entity: a host's first credential theft re-alerts even
   if a sibling host in the campaign did it first): see the next entry.
+- 1.5.0 (ADDENDUM-22): FAIL as pre-registered on crawler (0.870; fresh
+  seeds 20261223-25 pooled: 0.897) and combined (0.764). Endpoint,
+  perimeter, reliability (15 seeds): every criterion passes; endpoint 7.37
+  alert events/day vs 9.6 cases with retention 1.000, 0 attack cases ever
+  suppressed by feedback in any version since 1.3.0.
+  POST-HOC (not a pass, analysed after seeing the result,
+  tools/alert_economy_v150_crawler_per_fleet_posthoc.txt): each fresh
+  crawler seed on its own (one fleet, three log layouts) retains 0.956,
+  1.000, 0.971; every remaining miss is a same-entity, same-technique repeat
+  on the next day after a served alert (the intended deduplication). The
+  pooled failures come from stacking many fleets (and the same fleet
+  rendered three times) into one 10-per-day queue: the combined pool has
+  about 50 attack cases a day against a cap of 10.
+  OPEN DECISION for Moses: when real attack volume exceeds the cap, what
+  gives? Now: code-verdict malicious goes over the cap (counted), other
+  attack incidents wait 2 days and expire (counted, never silent).
