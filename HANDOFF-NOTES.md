@@ -810,3 +810,16 @@ Next fixes from the dev diagnosis, not yet built: parse service installs
 (7045 / 4697), PowerShell 4103 Payload and 800 text, Sysmon 8 remote
 threads, WMI subscriptions (5861, Sysmon 19-21), parent process; test-set
 gaps point the same way (T1033, T1082, T1204.002, T1055, T1543.003).
+
+## REAL-NET-1 baseline: CTU-13 botnet flows (vague network logs; PREREG-REAL-NET-1)
+
+Moses (Dec 4): real logs will not scream malware; detection must come from
+anomaly in vague logs. CTU-13 (5 scenarios <= 150 MB: 5, 6, 7, 11, 12;
+manifest code/realdata/ctu13_manifest.json, data outside git) through
+umbra_core.infer onboarding and api.detect_events.
+Result: 0 events on all 5 scenarios. The onboarding refused the StartTime
+column ("key name suggests the role but values disagree"): Argus / NetFlow
+exports write 2011/08/16 13:51:24.049047, and infer only recognised
+dash-separated dates. Safe (it flagged needs_review instead of guessing)
+but a whole flow source would detect nothing until a human fixed the
+mapping. Fix pre-registered as REAL-NET-2.
