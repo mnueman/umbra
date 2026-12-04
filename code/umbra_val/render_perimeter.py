@@ -211,12 +211,17 @@ class Renderer:
     the per-host fixed destinations, so the first-seen features come out
     exactly as the records say."""
 
-    def __init__(self, world: dict):
+    def __init__(self, world: dict, only_keys: set | None = None):
+        """only_keys: render only these actors (every day of each), for
+        fast tests. Every feature is computed from the actor's own events
+        except mail_linked_new_sender (needs the senders seen before), so
+        include the snd actors a test relies on."""
         self.world = world
         self.recs = project(world)
         self.by_day = defaultdict(list)
         for r in self.recs:
-            self.by_day[r.day].append(r)
+            if only_keys is None or r.key in only_keys:
+                self.by_day[r.day].append(r)
         self.fresh = 0
         hosts = sorted({r.key for r in self.recs if r.kind == "host"})
         self.host_idx = {h: i for i, h in enumerate(hosts)}

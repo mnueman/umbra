@@ -289,12 +289,21 @@ def brand_similarity(domain: str, brands: tuple = ORG_BRANDS) -> tuple[float, st
     sk = _skeleton(label)
     flat = sk.replace("-", "")
     for b in brands:
+        # v14 (Claude Opus 5.5): compare skeleton to skeleton. The candidate
+        # is skeletonised (k -> c, 0 -> o, rn -> m, ...) but the brand was
+        # compared raw, so a brand containing a skeleton character (any
+        # "k", "0", "1", "3", "4", "rn", "vv": acmebank, kraken) could never
+        # match anything. Invisible on the synthetic brands (umbracorp,
+        # umbrapay: skeleton unchanged); found when OrgProfile made the
+        # brand an input.
+        bs = _skeleton(b)
         if label == b and tld != "com":
             return 0.95, "tldswap"
-        if sk == b and label != b:
+        if sk == bs and label != b:
             return 0.97, "homoglyph"
-        if flat == b and "-" in label:
+        if flat == bs.replace("-", "") and "-" in label:
             return 0.93, "hyphenation"
+        b = bs
         dist = _dl(flat, b)
         if dist == 1:
             if 0.92 > best:
