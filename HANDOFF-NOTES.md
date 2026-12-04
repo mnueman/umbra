@@ -580,3 +580,32 @@ Measurement (tools/agnostic_verdict_eval.py, code/tools/agnostic_verdict_result.
   truth over the evaluation's 42 cases: malicious 5 attack / 0 other;
   suspicious 15 / 4; needs_human 12 / 6. Criterion 3 (validation hash
   unchanged) is checked by the release runs.
+
+## v14.2: crawler fetch logs (P-CRAWLBENCH ADDENDUM-13 sha256 f9ef3ff5..., P-CRAWLFIX ADDENDUM-14 sha256 72feb1e1...)
+
+Moses asked for a test on crawl fetch logs ("very important") and chose
+realistic synthetic data. umbra_val/crawl_bench.py: one crawl per seed in
+three real layouts; seeds dev 20261210, test 20261211-13.
+
+Trial 1 (frozen code, test seeds; tools/crawl_bench_trial1_result.json):
+heritrix 0 cases (0 events: infer read crawl.log as syslog); csv 558-598
+cases at precision 0.0, recall 0.0 (remote_ip mapped as src_ip, "fetcher"
+not a host key: every event's entity was the fetched site); jsonl 96 cases,
+precision 0.292, recall 0.833 (polite crawling = beacon + novelty; internal
+SSRF and cluster-API SSRF undetected). False-benign 0, API valid and
+deterministic.
+
+P-CRAWLFIX (written after reading trial 1, disclosed; fixes developed on
+the dev seed only): F1 column re-read of syslog-looking logs + low-
+cardinality token column as host; F2 fetcher / spider / agentid; F3
+remote_ip is the destination in a client-side fetch log; F4 WEB_BEACON path
+diversity; F5 WEB_INTERNAL_FANOUT; F6 WEB_CLUSTER_API (a first draft
+matched a public /containers/json-guide page; restricted to loopback /
+internal hosts before any test-seed run); F7 canonical_host for WEB_IMDS.
+Test seeds (tools/crawl_bench_result.json): heritrix 21 cases p0.905 r1.0;
+jsonl / csv 28-29 cases p0.929-0.931 r1.0; false-benign 0; API valid and
+deterministic; v12 agnostic sources identical before / after. All five
+criteria pass; criterion 6 (validation deterministic) is the release runs.
+Predictions held: the new-RSS-feed twin stays a false positive (2 per
+seed), the exponential beacon and the 12 MB drip stay missed, the hex-IP
+host is caught after F7. Tests: tests/test_v14_crawlfix.py (23).

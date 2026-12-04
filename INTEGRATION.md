@@ -419,6 +419,52 @@ against the RAW brand, so any brand containing k, 0, 1, 3, 4, rn or vv
 skeleton); the synthetic brands are their own skeletons, so no synthetic
 number moved (the validation hash is unchanged).
 
+## 5f. Crawler fetch logs (P-CRAWLBENCH / P-CRAWLFIX)
+
+A crawler is an internet-facing fetcher an attacker can steer (server-side
+request forgery through submitted URLs) or take over; its own fetch log is
+often the only record. `umbra_val/crawl_bench.py` is a realistic synthetic
+benchmark: one crawl per seed (24 workers, 20000 sites, about 250000
+fetches, 14 days) rendered in three real layouts (Heritrix 3 crawl.log,
+a crawler service's JSON lines, a CSV fetch export). Hard benign built
+in: one worker per site at a fixed crawl delay (periodic traffic to a host
+nobody else talks to: beacon shaped), thousands of new sites a day,
+internal health checks, results uploads, RSS polling. Attacks: metadata
+SSRF in six forms (incl. decimal and hex IP hosts, redirect), internal
+port sweep via SSRF, Docker / Kubernetes API via SSRF, four exfiltration
+variants, two beacons; evasive variants are labelled as such.
+
+Trial 1 (frozen v14.1, three held-out test seeds, identical on each):
+Heritrix 0 events (the sniffer read crawl.log as syslog), CSV precision
+0.0 and recall 0.0 (remote_ip taken as the source, the worker column not
+recognised), JSON precision 0.29 (polite crawling as beacons) and no
+detector for internal SSRF. Seven fixes (PREREG-v14-ADDENDUM-14),
+developed on the dev seed only, judged once on the test seeds:
+
+| Layout | Cases per seed | precision_case | recall_case (non-evasive) | false-benign |
+|---|---|---|---|---|
+| Heritrix crawl.log | 21 | 0.905 | 1.0 | 0 |
+| JSON lines | 28 to 29 | 0.929 to 0.931 | 1.0 | 0 |
+| CSV export | 28 to 29 | 0.929 to 0.931 | 1.0 | 0 |
+
+Fixes: whitespace-column logs mistaken for syslog are re-read as columns
+with the worker / thread as the entity; fetcher / spider / agentid name the
+host; remote_ip in a client-side fetch log (absolute URLs) is the
+destination; WEB_BEACON needs repeated resources (at most 3 distinct paths
+or 20% of fetches); new WEB_INTERNAL_FANOUT (8+ new internal host:port
+destinations in a day, T1046) and WEB_CLUSTER_API (Docker Engine API,
+in-cluster Kubernetes API, kubelet; T1613); WEB_IMDS canonicalises
+decimal / hex / octal / IPv4-mapped hosts. The five v12 unknown-format
+sources give identical numbers before and after.
+
+Left, as predicted: the 2 false positives per seed are a newly added RSS
+feed polled every 15 minutes (it IS beacon shaped; suppress with an
+allow-list or a change record, not a threshold); the exponential-sleep
+8-hour beacon and a 12 MB drip are missed; uploads are not visible in
+Heritrix logs at all (the format has no method or request size).
+Records: code/tools/crawl_bench_trial1_result.json (before),
+code/tools/crawl_bench_result.json (after).
+
 ## 6. Configuration
 
 `umbra_core/config.py` holds every threshold as a frozen, commented

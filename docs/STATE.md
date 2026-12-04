@@ -78,6 +78,11 @@ Tests: 1211 pass. Weakest category: Coverage, Log-source agnostic (72.7).
    cases use a fixed decision table (P-AGNVERDICT): on the agnostic
    evaluation, 5 of 5 "malicious" verdicts sit on labelled attacks, no
    attack is benign_explained, 43 API cases all valid.
+12. Crawler fetch logs (realistic synthetic benchmark, three real layouts):
+   before fixes Heritrix produced 0 events and CSV precision / recall were
+   0.0; after seven pre-registered fixes, on three held-out seeds,
+   precision 0.905 to 0.931 and recall 1.0 on every layout, false-benign 0,
+   no regression on the earlier sources (INTEGRATION.md 5f).
 
 ## Open items for the next run
 
