@@ -275,14 +275,23 @@ question, wrapped in record and replay; pointing it at your internal LLM
 server is one adapter. Over MCP the direction reverses: the team's agent
 and LLM call the platform; the platform's own explanations are optional.
 
-## 8. One repository or two
+## 8. Two versions: the tool and the platform
 
-Recommendation: one repository, several separately versioned packages
-(umbra-core, umbra-pack-security, umbra-pack-reliability, ...), one
-benchmark harness, one release manifest. "The tool" is then simply the
-core plus the security pack with the CLI preset. Two forks would duplicate
-the core and drift; the guarantees in section 2 only hold if there is one
-core.
+Decided (Moses, Dec 4 2026): two deliverables, kept deliberately separate.
+
+- Umbra Tool is today's self-contained package (v14.x): logs in, the
+  fifteen security agents run, cases out. It ships on its own and keeps
+  its shape.
+- Umbra Platform is a separate deliverable (v0.x) built from the tool's
+  core: core plus packs, the command line and the MCP server. Its security
+  pack is ported from the tool, not rewritten.
+
+The link between them is a test, not shared code: on the tool's synthetic
+worlds the platform's security pack must reproduce the tool's validation
+hash byte for byte, so both give identical answers on the same input and a
+fix in one is checked against the other before release. Open: whether the
+platform lives in its own repository or a sibling folder, and who keeps
+the two in step.
 
 ## 9. What stays with your environment (for the work agent)
 
@@ -297,7 +306,7 @@ stub today.
 
 | Phase | Scope | Acceptance |
 |---|---|---|
-| P0 | Carve the core / pack boundary; security becomes pack 1 | today's validation hash byte-identical; full suite green |
+| P0 | Start the platform from a copy of the tool; carve the core / pack boundary; security becomes pack 1 | the platform's security pack reproduces the tool's validation hash byte for byte; full suite green |
 | P1 | CLI and MCP server over the existing API | contract tests per tool; schema validation; no approve tool exists; determinism through the server |
 | P2 | Time-series engine (daily path) + reliability pack MVP: slow burn, leak, disk forecast, crash loops, cert expiry, deploy-correlated delta | synthetic incident world + NAB / AIOps KPI / SMD numbers reported per detector |
 | P3 | Minute-level fast path: burn rate, saturation, retries | detection and reset time measured; page volume against a budget |
@@ -305,7 +314,8 @@ stub today.
 
 ## 11. Decisions for you and your manager
 
-1. One repo with packages (recommended) or a separate platform repo.
+1. Settled: two versions (tool and platform). Open: own repository or a
+   sibling folder, and who keeps the two in step.
 2. Which SRE use cases matter first (the daily path is cheaper and safer
    to start with; the fast path needs real-time metric access).
 3. Whether the MCP server is local only (stdio) for the first teams or a
