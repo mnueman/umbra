@@ -176,7 +176,7 @@ def parse_actiontrail(line: str, n: int) -> list:
 # v10: auditd with name_format set prefixes "node=<host> " (common when
 # several hosts forward to one collector); the node keeps their serials
 # apart.
-_AUDIT = re.compile(r"^(?:node=\S+ )?type=(\w+) msg=audit\((\d+\.\d+):(\d+)\):\s*(.*)$")
+_AUDIT = re.compile(r"^(?:node=\S+ )?type=(\w+) msg=audit\((\d+\.\d+|\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}(?:\.\d+)?):(\d+)\)\s*:\s*(.*)$")
 _AUDIT_NODE = re.compile(r"^node=(\S+) ")
 
 
@@ -201,36 +201,89 @@ def parse_auditd_lines(lines: list) -> tuple:
     """auditd splits one event over several records sharing a serial; join
     them first. Returns (events, parsed_line_numbers)."""
     groups, used = defaultdict(dict), set()
+    views = []
     for n, line in lines:
         m = _AUDIT.match(line.strip())
         if not m:
             continue
         used.add(n)
         typ, ts, serial, rest = m.groups()
-        kv = {k: _audit_val(v) for k, v, _ in _KV.findall(rest)}
+        # only fields auditd may hex-encode are decoded (a numeric argc=73
+        # is not the text "s": found on real logs, REAL-LINUX-1)
+        kv = {k: (_audit_val(v) if (k in _AUDIT_HEX_KEYS or re.fullmatch(r"a\d+(\[\d+\])?", k))
+                  else (v[1:-1] if v.startswith('"') and v.endswith('"') else v))
+              for k, v, _ in _KV.findall(rest)}
+        if typ == "PROCTITLE":
+            # raw form: a quoted string or hex (NUL-separated argv);
+            # interpreted form (ausearch -i / ENRICHED): the command runs to
+            # the end of the record, spaces included
+            pm = re.search(r"\bproctitle=(.*)$", rest)
+            val = pm.group(1).strip() if pm else ""
+            if val and not val.startswith('"') and not re.fullmatch(r"[0-9A-Fa-f]+", val):
+                kv["proctitle"] = val
         g = groups[(audit_node(line), ts, serial)]
         g.setdefault("line", n)
         g[typ] = kv
         g["ts"] = ts
+        views.append((n, ts, typ, kv, (audit_node(line), ts, serial)))
     users = {}
     out = []
+    group_user = {}
     for (_node, _ts, _s), g in sorted(groups.items()):
         sc = g.get("SYSCALL", {})
         auid = sc.get("auid") or g.get("USER_LOGIN", {}).get("auid", "")
-        user = sc.get("AUID") or users.get(auid) or (f"uid:{auid}" if auid else "")
-        day = _day(g["ts"])
+        named = auid if auid and not re.fullmatch(r"\d+|unset|4294967295", auid) else ""
+        user = sc.get("AUID") or users.get(auid) or named or (f"uid:{auid}" if auid else "")
+        day = _audit_day(g["ts"])
+        group_user[(_node, _ts, _s)] = user
+        exe = {"process_path": sc["exe"]} if sc.get("exe") else {}
+        is_exec = sc.get("syscall") in ("execve", "59", "execveat", "322") if sc else True
         if "EXECVE" in g:
             ex = g["EXECVE"]
-            argc = int(ex.get("argc", 0))
-            argv = [ex.get(f"a{i}", "") for i in range(argc)]
+            argc = int(ex["argc"]) if str(ex.get("argc", "")).isdigit() else 0
+            argv = [ex.get(f"a{i}", "") for i in range(min(argc, 4096))] or \
+                [ex[k] for k in sorted((k for k in ex if re.fullmatch(r"a\d+", k)), key=lambda k: int(k[1:]))]
             out.append(_ev(1007, "auditd", g["line"], user, day,
                            process=(argv[0] if argv else sc.get("comm", "")),
-                           cmd_line=" ".join(argv)))
+                           cmd_line=" ".join(argv), **exe))
+        elif "PROCTITLE" in g and g["PROCTITLE"].get("proctitle"):
+            # REAL-LINUX-1: many hosts log PROCTITLE (+ SYSCALL) without an
+            # EXECVE record; the proctitle is the process's command line
+            cmd = " ".join(g["PROCTITLE"]["proctitle"].split())
+            out.append(_ev(1007, "auditd", g["line"], user, day, process=cmd.split(" ")[0],
+                           cmd_line=cmd, **({} if is_exec else {"activity": f"syscall:{sc.get('syscall', '')}"}),
+                           **exe))
+        elif sc and is_exec and (sc.get("exe") or sc.get("comm")):
+            out.append(_ev(1007, "auditd", g["line"], user, day,
+                           process=(sc.get("exe") or sc.get("comm", "")).rsplit("/", 1)[-1],
+                           cmd_line=sc.get("comm", ""), **exe))
         if "USER_LOGIN" in g:
             ul = g["USER_LOGIN"]
             out.append(_ev(3002, "auditd", g["line"], ul.get("acct", user), day,
                            status="success" if ul.get("res") == "success" else "failure"))
+    # P-SIGMA (Linux): every audit record as a rule view, in its own field
+    # names (type, a0, name, exe, key ...), for Sigma auditd rules. The
+    # endpoint assembler drops this class.
+    for n, ts, typ, kv, gk in views:
+        um = {k: str(v)[:MAX_VIEW_VALUE] for k, v in kv.items()}
+        um["type"] = typ
+        out.append(_ev(RULE_VIEW_CLASS, "auditd", n, group_user.get(gk, ""), _audit_day(ts),
+                       view_category="auditd", unmapped=um))
     return out, used
+
+
+_AUDIT_HEX_KEYS = frozenset({"proctitle", "name", "comm", "exe", "cmd", "data", "acct", "cwd",
+                             "path", "old-name", "new-name"})
+RULE_VIEW_CLASS = 99      # not an OCSF class: a rule-engine view of one raw record
+MAX_VIEW_VALUE = 20_000
+
+
+def _audit_day(ts: str) -> str:
+    """auditd timestamp: epoch seconds, or the interpreted MM/DD/YYYY HH:MM:SS.mmm."""
+    m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4}) .*", ts)
+    if m:
+        return f"{m.group(3)}-{m.group(1)}-{m.group(2)}"
+    return _day(ts)
 
 
 _MON = {m: i for i, m in enumerate(

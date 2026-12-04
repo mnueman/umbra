@@ -174,7 +174,9 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
     approved = set(reg.get("approved_tools", ()))
     intel = set(reg.get("intel_dests", ()))
     claims = claims or {}
-    evs = canonical_order(events)
+    # P-SIGMA: rule-view records (ocsf.RULE_VIEW_CLASS) are for the rule
+    # engine only; they never build an endpoint record
+    evs = canonical_order([e for e in events if e.get("class_uid") != 99])
     agg = aggregate(evs)
     seqs = sequences(evs, {}, collapse=True)
     by_key: dict = defaultdict(list)

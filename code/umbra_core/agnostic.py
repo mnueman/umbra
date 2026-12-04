@@ -137,6 +137,67 @@ API_SENSITIVE = [
 ]
 # P-CLOUDAUDIT: object-storage reads (AWS S3 / Alibaba OSS data events)
 OBJECT_READ = re.compile(r"(?i)^(s3|oss):getobject$")
+# P-LINUXCMD: Linux command lines (auditd EXECVE / PROCTITLE, any source
+# that yields a process command line), written from ATT&CK's Linux
+# techniques. (regex, sub, tactic, strong). strong=True is a RULE (anchors
+# a case alone); strong=False is routine admin work an attacker also does
+# (family "linux_admin", needs a second family). Every row fires only on
+# the FIRST use by the identity in the scored window (an admin who runs
+# useradd every week is not flagged for it). Revoked IDs use their ATT&CK
+# v19 successors (T1562.012 -> T1685.004, T1562.004 -> T1686).
+_L = r"(?:^|[\s/;|&(])"          # start of a command word
+LINUX_CMD_RULES = [
+    (re.compile(r"/dev/(?:tcp|udp)/\S+/\d+|" + _L + r"nc(?:at)?\s.*\s-[ec]\s|" + _L + r"bash\s+-i\b.*[>&]"),
+     "T1059.004", "Execution", True),
+    (re.compile(_L + r"(?:curl|wget)\b[^|;]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b"), "T1105", "Command and Control", True),
+    (re.compile(r"\bhistory\s+-c\b|\bunset\s+HISTFILE\b|\bHISTSIZE=0\b|"
+                r"(?:rm|shred|truncate)\b.*\.(?:bash|zsh)_history|>\s*\S*\.bash_history"), "T1070.003", "Stealth", True),
+    (re.compile(r"--no-preserve-root|" + _L + r"shred\s|"
+                + _L + r"dd\s(?=.*\bif=/dev/(?:zero|u?random)\b)(?=.*\bof=)"),   # dd arguments in any order
+     "T1485", "Impact", True),
+    (re.compile(r"\b(?:systemctl|service)\s+(?:stop|disable|mask)\s+auditd\b|\bauditctl\s+(?:-D\b|-e\s*0\b)"),
+     "T1685.004", "Impair Defenses", True),
+    (re.compile(r"\bufw\s+disable\b|\biptables\s+(?:-F\b|--flush\b)|"
+                r"\b(?:systemctl|service)\s+(?:stop|disable|mask)\s+(?:firewalld|ufw|iptables|nftables)\b|"
+                r"\bnft\s+flush\s+ruleset\b|\bsetenforce\s+0\b"), "T1686", "Impair Defenses", True),
+    (re.compile(r"/etc/g?shadow\b|" + _L + r"unshadow\b"), "T1003.008", "Credential Access", True),
+    (re.compile(r"NOPASSWD|(?:>>|\btee\b|sed\s+-i|" + _L + r"cp\s|" + _L + r"mv\s|\bvisudo\b).*/etc/sudoers"),
+     "T1548.003", "Privilege Escalation", True),
+    (re.compile(r"(?:>>|>|\btee\b|" + _L + r"cp\s|" + _L + r"mv\s).*authorized_keys"), "T1098.004", "Persistence", True),
+    (re.compile(_L + r"(?:useradd|adduser)\b"), "T1136.001", "Persistence", False),
+    (re.compile(r"\busermod\b.*\s-[a-zA-Z]*G\s*\S*(?:sudo|wheel|root|admin)"), "T1098", "Persistence", False),
+    (re.compile(_L + r"crontab\s+(?:-e\b|-r\b|(?!-)\S+\s*$)|/etc/cron"), "T1053.003", "Persistence", False),
+    (re.compile(_L + r"(?:insmod|modprobe|rmmod)\b"), "T1547.006", "Persistence", False),
+    (re.compile(r"(?:>>|>|\btee\b|sed\s+-i).*(?:\.bashrc|\.bash_profile|\.profile|/etc/profile|\.zshrc|"
+                r"/etc/bash\.bashrc)"), "T1546.004", "Persistence", False),
+    (re.compile(_L + r"(?:xclip|xsel|wl-paste)\b"), "T1115", "Collection", False),
+    (re.compile(_L + r"(?:find\s.*-i?name|grep\s.*-[a-zA-Z]*E)\s.*(?:id_rsa|id_dsa|id_ecdsa|id_ed25519|"
+                r"\\?\.pem|\\?\.key|\\?\.gpg|\\?\.asc|\\?\.ppk|\\?\.p12|\\?\.pfx)"),
+     "T1552.004", "Credential Access", False),
+    (re.compile(r"\bchmod\s+(?:[ugo]*\+s|[2467][0-7]{3})\b"), "T1548.001", "Privilege Escalation", False),
+    (re.compile(r"/etc/systemd/system/\S+\.service|\bsystemctl\s+enable\b"), "T1543.002", "Persistence", False),
+]
+# P-LINUXCMD: audit records with no command line. A security service
+# stopped (auditd SERVICE_STOP unit=...), and activity on sensitive paths
+# (auditd PATH name=..., typically from -w watch rules).
+LINUX_SECURITY_UNITS = [
+    (re.compile(r"^auditd$"), "T1685.004", "Impair Defenses"),
+    (re.compile(r"^(?:firewalld|ufw|iptables|ip6tables|nftables)$"), "T1686", "Impair Defenses"),
+    (re.compile(r"^(?:apparmor|selinux|falco|osqueryd|wazuh-agent|falcon-sensor|clamav-daemon|"
+                r"clamav-freshclam|sysmon|auditbeat|elastic-agent|splunkforwarder|SplunkForwarder)$"),
+     "T1685", "Impair Defenses"),
+]
+LINUX_SENSITIVE_PATHS = [
+    (re.compile(r"^/etc/sudoers(?:\.d(?:/.*)?)?$"), "T1548.003", "Privilege Escalation"),
+    (re.compile(r"^/etc/profile(?:\.d(?:/.*)?)?$|/\.bashrc$|/\.bash_profile$|/\.profile$|/\.zshrc$|"
+                r"^/etc/bash\.bashrc$"), "T1546.004", "Persistence"),
+    (re.compile(r"/authorized_keys2?$"), "T1098.004", "Persistence"),
+    (re.compile(r"^/etc/g?shadow$"), "T1003.008", "Credential Access"),
+    (re.compile(r"^(?:/etc/cron|/var/spool/cron)"), "T1053.003", "Persistence"),
+    (re.compile(r"^/etc/systemd/system/.+\.service$"), "T1543.002", "Persistence"),
+    (re.compile(r"^/etc/ld\.so\.preload$"), "T1574.006", "Persistence"),
+    (re.compile(r"^/etc/pam\.d/"), "T1556.003", "Credential Access"),
+]
 BULK_REPO = re.compile(r"^(git\.clone|repo\.download_zip|repo\.download|git\.fetch)$")
 DESTROY_OPS = {"repo.destroy": ("T1485", "Impact"), "org.remove_member": ("T1531", "Impact")}
 def canonical_host(h: str) -> str:
@@ -429,6 +490,132 @@ def device_cmd(ev, ctx):
                 out.append(_f("DEVICE_CMD_RULE", _ent(e), e["day"], 1.0,
                               {"cmd": e["cmd_line"][:120], "host": e.get("host", "")}, sub=sub, tactic=tac))
     return out
+
+
+@detector("LINUX_CMD_RULE", {1007: ("cmd_line",)}, "multi", "multi", "DS0017 Command Execution", "rule")
+def linux_cmd(ev, ctx):
+    """P-LINUXCMD: LINUX_CMD_RULES on process command lines, first use per
+    (identity, rule) in the scored window; one finding per (identity, day,
+    rule)."""
+    seen = defaultdict(set)
+    for e in ev:
+        if e["class_uid"] == 1007 and e["day"] < ctx["first_scored_day"]:
+            cmd = e.get("cmd_line", "")
+            for i, (rx, _s, _t, _st) in enumerate(LINUX_CMD_RULES):
+                if rx.search(cmd):
+                    seen[_ent(e)].add(i)
+    hits = {}
+    for e in ev:
+        if e["class_uid"] != 1007 or e["day"] < ctx["first_scored_day"] or e.get("change_ref"):
+            continue
+        cmd = e.get("cmd_line", "")
+        ent = _ent(e)
+        for i, (rx, sub, tac, strong) in enumerate(LINUX_CMD_RULES):
+            if i not in seen[ent] and (ent, e["day"], i) not in hits and rx.search(cmd):
+                hits[(ent, e["day"], i)] = (sub, tac, strong, cmd[:120])
+    out = []
+    for (ent, day, i), (sub, tac, strong, cmd) in sorted(hits.items()):
+        f = _f("LINUX_CMD_RULE", ent, day, 1.0, {"rule": i, "cmd": cmd}, sub=sub, tactic=tac)
+        f["family"] = "rule" if strong else "linux_admin"
+        out.append(f)
+    return out
+
+
+def _view_unit(um: dict) -> str:
+    m = re.search(r"\bunit=([\w@.\-]+)", " ".join(str(v) for v in um.values()))
+    return m.group(1) if m else ""
+
+
+@detector("LINUX_SECURITY_STOP", {99: ("view_category",)}, "multi", "Impair Defenses",
+          "DS0019 Service Metadata", "rule")
+def linux_security_stop(ev, ctx):
+    """P-LINUXCMD: auditd SERVICE_STOP of a security service (audit,
+    firewall, MAC, EDR / AV agents). A RULE: stopping these is rare and is
+    what an intruder does before acting."""
+    hits = {}
+    for e in ev:
+        if e["class_uid"] != 99 or e["day"] < ctx["first_scored_day"]:
+            continue
+        um = e.get("unmapped") or {}
+        if um.get("type") != "SERVICE_STOP":
+            continue
+        unit = _view_unit(um)
+        for rx, sub, tac in LINUX_SECURITY_UNITS:
+            if rx.match(unit) and (_ent(e), e["day"], unit) not in hits:
+                hits[(_ent(e), e["day"], unit)] = (sub, tac)
+    return [_f("LINUX_SECURITY_STOP", ent, day, 1.0, {"unit": unit}, sub=sub, tactic=tac)
+            for (ent, day, unit), (sub, tac) in sorted(hits.items())]
+
+
+@detector("LINUX_SENSITIVE_PATH", {99: ("view_category",)}, "multi", "multi",
+          "DS0022 File Modification", "linux_admin")
+def linux_sensitive_path(ev, ctx):
+    """P-LINUXCMD: audit PATH records on sensitive Linux paths, first use
+    per (identity, path rule) in the scored window. Routine for admins, so
+    it needs a second family before a case opens."""
+    def rows(scored):
+        for e in ev:
+            if e["class_uid"] != 99 or (e["day"] >= ctx["first_scored_day"]) != scored:
+                continue
+            um = e.get("unmapped") or {}
+            if um.get("type") != "PATH":
+                continue
+            name = str(um.get("name", ""))
+            for i, (rx, sub, tac) in enumerate(LINUX_SENSITIVE_PATHS):
+                if rx.search(name):
+                    yield e, i, sub, tac, name
+    seen = {(_ent(e), i) for e, i, *_ in rows(False)}
+    hits = {}
+    for e, i, sub, tac, name in rows(True):
+        k = (_ent(e), e["day"], i)
+        if (_ent(e), i) not in seen and k not in hits:
+            hits[k] = (sub, tac, name)
+    return [_f("LINUX_SENSITIVE_PATH", ent, day, 1.0, {"path": name[:200]}, sub=sub, tactic=tac)
+            for (ent, day, _i), (sub, tac, name) in sorted(hits.items())]
+
+
+def _sigma_findings(ev, ctx, name: str, cls: int) -> list:
+    """P-SIGMA: the community Sigma ruleset (umbra_core.sigma, Linux rules)
+    on events of one class. One finding per (entity, day, rule). A high or
+    critical rule is family "rule" (it can anchor a case, like Umbra's own
+    rules); a medium rule is family "sigma" and needs a second family.
+    The technique is the rule's most specific ATT&CK tag."""
+    from . import sigma
+    rules = sigma.load_pack()["rules"]
+    hits: dict = {}
+    seen: dict = {}      # exact: same rule-visible fields -> same matches
+    for e in ev:
+        if e["class_uid"] != cls or e["day"] < ctx["first_scored_day"] or e.get("change_ref"):
+            continue
+        key = sigma.match_key(e)
+        if key not in seen:
+            seen[key] = sigma.match_event(e, rules)
+        for r in seen[key]:
+            k = (_ent(e), e["day"], r["id"])
+            if k not in hits:
+                hits[k] = [r, 0, (e.get("cmd_line") or json.dumps(e.get("unmapped", {}), sort_keys=True))[:120]]
+            hits[k][1] += 1
+    out = []
+    for (ent, day, _rid), (r, n, cmd) in sorted(hits.items()):
+        techs = r["techniques"]
+        sub = max(techs, key=lambda t: (t.count("."), t)) if techs else "none"
+        tac = r["tactics"][0] if r["tactics"] else "Execution"
+        f = _f(name, ent, day, 1.0, {"rule": r["id"], "title": r["title"][:120],
+                                     "level": r["level"], "events": n, "cmd": cmd},
+               sub=sub, tactic=tac)
+        f["family"] = "rule" if r["level"] in ("high", "critical") else "sigma"
+        out.append(f)
+    return out
+
+
+@detector("SIGMA_RULE", {1007: ("cmd_line",)}, "multi", "multi", "DS0017 Command Execution", "rule")
+def sigma_rule(ev, ctx):
+    return _sigma_findings(ev, ctx, "SIGMA_RULE", 1007)
+
+
+@detector("SIGMA_VIEW_RULE", {99: ("view_category",)}, "multi", "multi", "DS0017 Command Execution", "rule")
+def sigma_view_rule(ev, ctx):
+    return _sigma_findings(ev, ctx, "SIGMA_VIEW_RULE", 99)
 
 
 @detector("API_SENSITIVE_RARE", {6003: ("api_operation", "user")}, "multi", "multi",

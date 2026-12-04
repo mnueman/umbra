@@ -1,0 +1,5807 @@
+{
+"meta": {
+"attribution": "Rules by the SigmaHQ project and their individual authors (each rule's id identifies it in the SigmaHQ repository). Compiled, not modified in meaning.",
+"commit": "9688134317a26242bf6e3a1a047e2a4451fcd648",
+"compiled": 97,
+"license": "Detection Rule License (DRL) 1.1, https://github.com/SigmaHQ/Detection-Rule-License",
+"refused": {
+"field LogonId": 2,
+"keyword selection": 4,
+"level informational": 6,
+"level low": 47,
+"status experimental": 20
+},
+"selection": "status in ('stable', 'test'), level in ('medium', 'high', 'critical')",
+"source": "SigmaHQ/sigma rules/linux/process_creation + rules/linux/auditd"
+},
+"rules": [
+{
+"category": "process_creation",
+"condition": "all of selection_* and not 1 of filter_optional_*",
+"id": "00b90cc1-17ec-402c-96ad-3a8117d7a582",
+"level": "medium",
+"selections": {
+"filter_optional_localhost": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"://localhost",
+"://127.0.0.1"
+]
+]
+]
+],
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" --form",
+" --upload-file ",
+" --data ",
+" --data-"
+]
+]
+],
+[
+[
+"CommandLine",
+[
+"re"
+],
+[
+"\\s-[FTd]\\s"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/curl"
+]
+]
+]
+]
+},
+"tactics": [
+"Command and Control",
+"Exfiltration"
+],
+"techniques": [
+"T1105",
+"T1567"
+],
+"title": "Suspicious Curl File Upload - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "0326c3c8-7803-4a0f-8c5c-368f747f7c3e",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"execve_hijack"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/sudo"
+]
+]
+]
+]
+},
+"tactics": [
+"Privilege Escalation",
+"Stealth"
+],
+"techniques": [],
+"title": "Triple Cross eBPF Rootkit Execve Hijack"
+},
+{
+"category": "auditd",
+"condition": "1 of cmd*",
+"id": "071d5e5a-9cef-47ec-bc4e-a42e34d8d0ed",
+"level": "critical",
+"selections": {
+"cmd1": [
+[
+[
+"a1",
+[
+"startswith"
+],
+[
+"--cpu-priority"
+]
+]
+]
+],
+"cmd2": [
+[
+[
+"a2",
+[
+"startswith"
+],
+[
+"--cpu-priority"
+]
+]
+]
+],
+"cmd3": [
+[
+[
+"a3",
+[
+"startswith"
+],
+[
+"--cpu-priority"
+]
+]
+]
+],
+"cmd4": [
+[
+[
+"a4",
+[
+"startswith"
+],
+[
+"--cpu-priority"
+]
+]
+]
+],
+"cmd5": [
+[
+[
+"a5",
+[
+"startswith"
+],
+[
+"--cpu-priority"
+]
+]
+]
+],
+"cmd6": [
+[
+[
+"a6",
+[
+"startswith"
+],
+[
+"--cpu-priority"
+]
+]
+]
+],
+"cmd7": [
+[
+[
+"a7",
+[
+"startswith"
+],
+[
+"--cpu-priority"
+]
+]
+]
+]
+},
+"tactics": [
+"Privilege Escalation"
+],
+"techniques": [
+"T1068"
+],
+"title": "Possible Coin Miner CPU Priority Param"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "08f26069-6f80-474b-8d1f-d971c6fedea0",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/userdel"
+]
+]
+]
+]
+},
+"tactics": [
+"Impact"
+],
+"techniques": [
+"T1531"
+],
+"title": "User Has Been Deleted Via Userdel"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "093d68c7-762a-42f4-9f46-95e79142571a",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/zsh"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/nice"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1083"
+],
+"title": "Shell Execution via Nice - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "0cf7a157-8879-41a2-8f55-388dd23746b7",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -name .htpasswd",
+" -perm -4000 "
+]
+]
+]
+]
+},
+"tactics": [
+"Credential Access",
+"Reconnaissance"
+],
+"techniques": [
+"T1552.001",
+"T1592.004"
+],
+"title": "Linux Recon Indicators"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "0f79c4d2-4e1f-4683-9c36-b5469a665e06",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" /etc/sudoers"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/cat",
+"/ed",
+"/egrep",
+"/emacs",
+"/fgrep",
+"/grep",
+"/head",
+"/less",
+"/more",
+"/nano",
+"/tail"
+]
+]
+]
+]
+},
+"tactics": [
+"Reconnaissance"
+],
+"techniques": [
+"T1592.004"
+],
+"title": "Access of Sudoers File Content"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "106d7cbd-80ff-4985-b682-a7043e5acb72",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"comm",
+[],
+[
+"insmod"
+]
+],
+[
+"exe",
+[],
+[
+"/usr/bin/kmod"
+]
+],
+[
+"type",
+[],
+[
+"SYSCALL"
+]
+]
+]
+]
+},
+"tactics": [
+"Persistence",
+"Privilege Escalation"
+],
+"techniques": [
+"T1547.006"
+],
+"title": "Loading of Kernel Module via Insmod"
+},
+{
+"category": "process_creation",
+"condition": "all of selection*",
+"id": "1182f3b3-e716-4efa-99ab-d2685d04360f",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/rm",
+"/unlink",
+"/shred"
+]
+]
+]
+],
+"selection_history": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/.bash_history",
+"/.zsh_history"
+]
+]
+],
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+"_history",
+".history",
+"zhistory"
+]
+]
+]
+]
+},
+"tactics": [
+"Impact"
+],
+"techniques": [
+"T1565.001"
+],
+"title": "History File Deletion"
+},
+{
+"category": "auditd",
+"condition": "1 of cmd*",
+"id": "1543ae20-cbdf-4ec1-8d12-7664d667a825",
+"level": "medium",
+"selections": {
+"cmd1": [
+[
+[
+"a0",
+[],
+[
+"chmod"
+]
+],
+[
+"a1",
+[],
+[
+"777"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+],
+"cmd2": [
+[
+[
+"a0",
+[],
+[
+"chmod"
+]
+],
+[
+"a1",
+[],
+[
+"u+s"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+],
+"cmd3": [
+[
+[
+"a0",
+[],
+[
+"cp"
+]
+],
+[
+"a1",
+[],
+[
+"/bin/ksh"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+],
+"cmd4": [
+[
+[
+"a0",
+[],
+[
+"cp"
+]
+],
+[
+"a1",
+[],
+[
+"/bin/sh"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059.004"
+],
+"title": "Suspicious Commands Linux"
+},
+{
+"category": "auditd",
+"condition": "path and 1 of name_*",
+"id": "1bac86ba-41aa-4f62-9d6b-405eac99b485",
+"level": "medium",
+"selections": {
+"name_1": [
+[
+[
+"name",
+[
+"startswith"
+],
+[
+"/usr/lib/systemd/system/",
+"/etc/systemd/system/"
+]
+]
+]
+],
+"name_2": [
+[
+[
+"name",
+[
+"contains"
+],
+[
+"/.config/systemd/user/"
+]
+]
+]
+],
+"path": [
+[
+[
+"nametype",
+[],
+[
+"CREATE"
+]
+],
+[
+"type",
+[],
+[
+"PATH"
+]
+]
+]
+]
+},
+"tactics": [
+"Persistence",
+"Privilege Escalation"
+],
+"techniques": [
+"T1543.002"
+],
+"title": "Systemd Service Creation"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "22236d75-d5a0-4287-bf06-c93b1770860f",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" qdisc ",
+" filter "
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" tc ",
+" enp0s3 "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/sudo"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [
+"T1014"
+],
+"title": "Triple Cross eBPF Rootkit Install Commands"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "259df6bc-003f-4306-9f54-4ff1a08fa38e",
+"level": "high",
+"selections": {
+"selection_content": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"fdopen(",
+"::Socket::INET"
+]
+]
+],
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"Socket",
+"connect",
+"open",
+"exec"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -e "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/perl"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Potential Perl Reverse Shell Execution"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "2992ac4d-31e9-4325-99f2-b18a73221bb2",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"vm process",
+"kill"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Impact"
+],
+"techniques": [
+"T1059.012",
+"T1529"
+],
+"title": "ESXi VM Kill Via ESXCLI"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "2d2f44ff-4611-4778-a8fc-323a0e9850cc",
+"level": "high",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/zsh"
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" -c ",
+"os.system("
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/python",
+"/python2",
+"/python3"
+]
+]
+],
+[
+[
+"Image",
+[
+"contains"
+],
+[
+"/python2.",
+"/python3."
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Inline Python Execution - Spawn Shell Via OS System Library"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "2fade0b6-7423-4835-9d4f-335b39b83867",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/bash",
+"/csh",
+"/dash",
+"/fish",
+"/ksh",
+"/sh",
+"/zsh"
+]
+],
+[
+"ParentImage",
+[
+"startswith"
+],
+[
+"/tmp/"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Shell Execution Of Process Located In Tmp Directory"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "30bcce26-51c5-49f2-99c8-7b59e3af36c7",
+"level": "medium",
+"selections": {
+"selection_flag": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -c "
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/bash",
+"/csh",
+"/dash",
+"/fish",
+"/ksh",
+"/sh",
+"/zsh"
+]
+]
+]
+],
+"selection_paths": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/tmp/"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Execution Of Script Located In Potentially Suspicious Directory"
+},
+{
+"category": "process_creation",
+"condition": "selection and not 1 of filter_optional_*",
+"id": "312b42b1-bded-4441-8b58-163a3af58775",
+"level": "medium",
+"selections": {
+"filter_optional_nextcloud": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/usr/bin/nextcloud"
+]
+]
+]
+],
+"selection": [
+[
+[
+"Image",
+[
+"startswith"
+],
+[
+"/tmp/"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [
+"T1036"
+],
+"title": "Potentially Suspicious Execution From Tmp Folder"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "31545105-3444-4584-bebf-c466353230d2",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -t "
+]
+],
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+".service"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/touch"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [
+"T1070.006"
+],
+"title": "Touch Suspicious Service File"
+},
+{
+"category": "auditd",
+"condition": "1 of selection*",
+"id": "323ff3f5-0013-4847-bbd4-250b5edb62cc",
+"level": "medium",
+"selections": {
+"selection1": [
+[
+[
+"a0",
+[],
+[
+"iptables"
+]
+],
+[
+"a1",
+[
+"contains"
+],
+[
+"DROP"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+],
+"selection2": [
+[
+[
+"a0",
+[],
+[
+"firewall-cmd"
+]
+],
+[
+"a1",
+[
+"contains"
+],
+[
+"remove"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+],
+"selection3": [
+[
+[
+"a0",
+[],
+[
+"ufw"
+]
+],
+[
+"a1",
+[
+"contains"
+],
+[
+"delete"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+],
+"selection4": [
+[
+[
+"a0",
+[],
+[
+"nft"
+]
+],
+[
+"a1",
+[
+"contains"
+],
+[
+"delete",
+"flush"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1686"
+],
+"title": "Modify System Firewall"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "32e62bc7-3de0-4bb1-90af-532978fe42c0",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" -c ",
+"import",
+"pty",
+"socket",
+"spawn",
+".connect"
+]
+],
+[
+"Image",
+[
+"contains"
+],
+[
+"python"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Python Reverse Shell Execution Via PTY And Socket Modules"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "33e814e0-1f00-4e43-9c34-31fb7ae2b174",
+"level": "medium",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" get",
+" list"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"network"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery",
+"Execution"
+],
+"techniques": [
+"T1007",
+"T1033",
+"T1059.012"
+],
+"title": "ESXi Network Configuration Discovery Via ESXCLI"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "34979410-e4b5-4e5d-8cfb-389fdff05c12",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -i "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/chattr"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1222.002"
+],
+"title": "Remove Immutable File Attribute"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "38eb1dbb-011f-40b1-a126-cf03a0210563",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" set"
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"system",
+"syslog",
+"config"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Impair Defenses"
+],
+"techniques": [
+"T1059.012",
+"T1685",
+"T1690"
+],
+"title": "ESXi Syslog Configuration Change Via ESXCLI"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "3be619f4-d9ec-4ea8-a173-18fdd01996ab",
+"level": "medium",
+"selections": {
+"selection_img": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/iptables",
+"/xtables-legacy-multi",
+"/iptables-legacy-multi",
+"/ip6tables",
+"/ip6tables-legacy-multi"
+]
+]
+]
+],
+"selection_params": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-F",
+"-Z",
+"-X"
+]
+]
+]
+],
+"selection_ufw": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"ufw-logging-deny",
+"ufw-logging-allow",
+"ufw6-logging-deny",
+"ufw6-logging-allow"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1686"
+],
+"title": "Flush Iptables Ufw Chain"
+},
+{
+"category": "process_creation",
+"condition": "(selection_file and 1 of selection_command_*) or 1 of selection_unique_*",
+"id": "3fcc9b35-39e4-44c0-a2ad-9e82b6902b31",
+"level": "high",
+"selections": {
+"selection_command_cp": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/dev/null"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/cp"
+]
+]
+]
+],
+"selection_command_ln": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-sf ",
+"-sfn ",
+"-sfT "
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"/dev/null ",
+"/var/log/syslog"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/ln"
+]
+]
+]
+],
+"selection_command_mv": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/mv"
+]
+]
+]
+],
+"selection_command_rm": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -r ",
+" -f ",
+" -rf ",
+"/var/log/syslog"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/rm"
+]
+]
+]
+],
+"selection_command_shred": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-u "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/shred"
+]
+]
+]
+],
+"selection_command_truncate": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-s ",
+"-c ",
+"--size"
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"0 ",
+"/var/log/syslog"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/truncate"
+]
+]
+]
+],
+"selection_command_unlink": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/unlink"
+]
+]
+]
+],
+"selection_file": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/var/log/syslog"
+]
+]
+]
+],
+"selection_unique_journalctl": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"journalctl --vacuum",
+"journalctl --rotate"
+]
+]
+]
+],
+"selection_unique_other": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" > /var/log/syslog",
+" >/var/log/syslog",
+" >| /var/log/syslog",
+": > /var/log/syslog",
+":> /var/log/syslog",
+":>/var/log/syslog",
+">|/var/log/syslog"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1685.006"
+],
+"title": "Syslog Clearing or Removal Via System Utilities"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "457df417-8b9d-4912-85f3-9dbda39c3645",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/tmp/"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/nohup"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Suspicious Nohup Execution"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "47b3bbd4-1bf7-48cc-84ab-995362aaa75a",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"bash 0<&1",
+"dash 0<&1",
+"sh 0<&1"
+]
+],
+[
+"ParentCommandLine",
+[
+"all",
+"contains"
+],
+[
+" -p ",
+"help"
+]
+],
+[
+"ParentImage",
+[
+"endswith"
+],
+[
+"/git"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Shell Execution via Git - Linux"
+},
+{
+"category": "auditd",
+"condition": "1 of selection_*",
+"id": "49aae26c-450e-448b-911d-b3c13d178dfc",
+"level": "high",
+"selections": {
+"selection_path_events": [
+[
+[
+"name",
+[],
+[
+"/etc/pam.d/system-auth",
+"/etc/pam.d/password-auth"
+]
+],
+[
+"type",
+[],
+[
+"PATH"
+]
+]
+]
+],
+"selection_tty_events": [
+[
+[
+"type",
+[],
+[
+"TTY",
+"USER_TTY"
+]
+]
+]
+]
+},
+"tactics": [
+"Collection",
+"Credential Access"
+],
+"techniques": [
+"T1003",
+"T1056.001"
+],
+"title": "Linux Keylogging with Pam.d"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "4b09c71e-4269-4111-9cdd-107d8867f0cc",
+"level": "high",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/zsh"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -u "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/flock"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1083"
+],
+"title": "Shell Execution via Flock - Linux"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "4b3cb710-5e83-4715-8c45-8b2b5b3e5751",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"name",
+[],
+[
+"/etc/ld.so.preload"
+]
+],
+[
+"type",
+[],
+[
+"PATH"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Persistence",
+"Privilege Escalation",
+"Stealth"
+],
+"techniques": [
+"T1574.006"
+],
+"title": "Modification of ld.so.preload"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "4cad6c64-d6df-42d6-8dae-eb78defdc415",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"of=",
+"/proc/",
+"/mem"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/dd"
+]
+]
+]
+]
+},
+"tactics": [
+"Privilege Escalation",
+"Stealth"
+],
+"techniques": [
+"T1055.009"
+],
+"title": "Potential Linux Process Code Injection Via DD Utility"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "4e25af4b-246d-44ea-8563-e42aacab006b",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-display"
+]
+],
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+":1"
+]
+],
+[
+"Image",
+[
+"contains"
+],
+[
+"xterm"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Potential Xterm Reverse Shell"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "53059bc0-1472-438b-956a-7508a94a91f0",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"type",
+[],
+[
+"SERVICE_STOP"
+]
+],
+[
+"unit",
+[],
+[
+"firewalld",
+"iptables",
+"ufw"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1686"
+],
+"title": "Disable System Firewall"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "5f1573a7-363b-4114-9208-ad7a61de46eb",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"vm process"
+]
+],
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+" list"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery",
+"Execution"
+],
+"techniques": [
+"T1007",
+"T1033",
+"T1059.012"
+],
+"title": "ESXi VM List Discovery Via ESXCLI"
+},
+{
+"category": "process_creation",
+"condition": "selection and not 1 of filter_main_*",
+"id": "6419afd1-3742-47a5-a7e6-b50386cd15f8",
+"level": "medium",
+"selections": {
+"filter_main_apt_key": [
+[
+[
+"CommandLine",
+[
+"startswith"
+],
+[
+"chmod 700 /tmp/apt-key-gpghome."
+]
+]
+]
+],
+"filter_main_landscape": [
+[
+[
+"CommandLine",
+[],
+[
+"chmod 0775 /etc/landscape/"
+]
+]
+]
+],
+"filter_main_mkinitramfs": [
+[
+[
+"CommandLine",
+[
+"startswith"
+],
+[
+"chmod 755 /var/tmp/mkinitramfs"
+]
+]
+]
+],
+"filter_main_postinst": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/etc/"
+]
+],
+[
+"ParentCommandLine",
+[
+"all",
+"contains"
+],
+[
+"/var/lib/dpkg/info/",
+".postinst configure"
+]
+]
+]
+],
+"filter_main_ubuntu_apparmor": [
+[
+[
+"CommandLine",
+[],
+[
+"chmod 644 /etc/apparmor.d/tunables/home.d/ubuntu"
+]
+]
+]
+],
+"filter_main_update_shells": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"chmod --reference=/etc/shells"
+]
+],
+[
+"ParentCommandLine",
+[
+"endswith"
+],
+[
+"/update-shells"
+]
+]
+]
+],
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/tmp/",
+"/.Library/",
+"/etc/",
+"/opt/"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/chmod"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1222.002"
+],
+"title": "Chmod Targeting Sensitive Directories"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "6a50f16c-3b7b-42d1-b081-0fdd3ba70a73",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-aG root",
+"-aG sudoers"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/usermod"
+]
+]
+]
+]
+},
+"tactics": [
+"Persistence",
+"Privilege Escalation"
+],
+"techniques": [],
+"title": "User Added To Root/Sudoers Group Using Usermod"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "6adfbf8f-52be-4444-9bac-81b539624146",
+"level": "high",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/zsh"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" . ",
+"-exec"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/find"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1083"
+],
+"title": "Shell Execution via Find - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "6b14bac8-3e3a-4324-8109-42f0546a347f",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/tmp/"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"crontab"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Persistence",
+"Privilege Escalation"
+],
+"techniques": [
+"T1053.003"
+],
+"title": "Scheduled Cron Task/Job - Linux"
+},
+{
+"category": "process_creation",
+"condition": "1 of selection_tool_* and selection_keyword",
+"id": "700fb7e8-2981-401c-8430-be58e189e741",
+"level": "medium",
+"selections": {
+"selection_keyword": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"nmap",
+" nc",
+"netcat",
+"wireshark",
+"tshark",
+"openconnect",
+"proxychains",
+"socat"
+]
+]
+]
+],
+"selection_tool_apt": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"install"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/apt",
+"/apt-get"
+]
+]
+]
+],
+"selection_tool_dpkg": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"--install",
+"-i"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/dpkg"
+]
+]
+]
+],
+"selection_tool_rpm": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-i"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/rpm"
+]
+]
+]
+],
+"selection_tool_yum": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"localinstall",
+"install"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/yum"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1553.004"
+],
+"title": "Suspicious Package Installed - Linux"
+},
+{
+"category": "auditd",
+"condition": "1 of selection_*",
+"id": "759d0d51-bc99-4b5e-9add-8f5b2c8e7512",
+"level": "medium",
+"selections": {
+"selection_add_user_record_type": [
+[
+[
+"type",
+[],
+[
+"ADD_USER"
+]
+]
+]
+],
+"selection_syscall_record_type": [
+[
+[
+"exe",
+[
+"endswith"
+],
+[
+"/useradd"
+]
+],
+[
+"type",
+[],
+[
+"SYSCALL"
+]
+]
+]
+]
+},
+"tactics": [
+"Persistence"
+],
+"techniques": [
+"T1136.001"
+],
+"title": "Creation Of An User Account"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "7692f583-bd30-4008-8615-75dab3f08a99",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/myprobe/enable",
+"/myretprobe/enable"
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"echo 1 >",
+"/sys/kernel/debug/tracing/events/kprobes/"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Stealth"
+],
+"techniques": [],
+"title": "Enable BPF Kprobes Tracing"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "7ab8f73a-fcff-428b-84aa-6a5ff7877dea",
+"level": "high",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+":!/",
+":!$",
+":!..",
+":lua ",
+":py ",
+":shell",
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/csh",
+"/bin/ksh",
+"/bin/zsh",
+"/bin/tmux"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" --cmd ",
+" -c"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/rvim",
+"/vi",
+"/vim",
+"/vimdiff"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery",
+"Execution"
+],
+"techniques": [
+"T1059",
+"T1083"
+],
+"title": "Vim GTFOBin Abuse - Linux"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "7f734ed0-4f47-46c0-837f-6ee62505abd9",
+"level": "high",
+"selections": {
+"selection_flags": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -c ",
+" -e "
+]
+]
+]
+],
+"selection_nc": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/nc.openbsd",
+"/nc.traditional",
+"/nc",
+"/ncat",
+"/netcat.openbsd",
+"/netcat.traditional",
+"/netcat"
+]
+]
+]
+],
+"selection_shell": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" ash",
+" bash",
+" bsh",
+" csh",
+" ksh",
+" pdksh",
+" sh",
+" tcsh",
+"/bin/ash",
+"/bin/bash",
+"/bin/bsh",
+"/bin/csh",
+"/bin/ksh",
+"/bin/pdksh",
+"/bin/sh",
+"/bin/tcsh",
+"/bin/zsh",
+"$IFSash",
+"$IFSbash",
+"$IFSbsh",
+"$IFScsh",
+"$IFSksh",
+"$IFSpdksh",
+"$IFSsh",
+"$IFStcsh",
+"$IFSzsh"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Potential Netcat Reverse Shell Execution"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "808146b2-9332-4d78-9416-d7e47012d83d",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"name",
+[],
+[
+"/var/run/aepmonend.pid",
+"/var/run/auditd.lock",
+"/var/run/cma.lock",
+"/var/run/console-kit.pid",
+"/var/run/consolekit.pid",
+"/var/run/daemon.pid",
+"/var/run/hald-addon.pid",
+"/var/run/hald-smartd.pid",
+"/var/run/haldrund.pid",
+"/var/run/hp-health.pid",
+"/var/run/hpasmlit.lock",
+"/var/run/hpasmlited.pid",
+"/var/run/kdevrund.pid",
+"/var/run/lldpad.lock",
+"/var/run/mcelog.pid",
+"/var/run/system.pid",
+"/var/run/uvp-srv.pid",
+"/var/run/vmtoolagt.pid",
+"/var/run/xinetd.lock"
+]
+],
+[
+"type",
+[],
+[
+"PATH"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059",
+"T1106"
+],
+"title": "BPFDoor Abnormal Process ID or Lock File Accessed"
+},
+{
+"category": "process_creation",
+"condition": "selection and not 1 of filter_main_*",
+"id": "80915f59-9b56-4616-9de0-fd0dea6c12fe",
+"level": "medium",
+"selections": {
+"filter_main_dmseg": [
+[
+[
+"CommandLine",
+[
+"startswith"
+],
+[
+"rm -f -- /var/log//dmesg"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/rm"
+]
+]
+]
+],
+"filter_main_legit_systat": [
+[
+[
+"CommandLine",
+[
+"startswith"
+],
+[
+"rm -f /var/log/sysstat/"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/rm"
+]
+]
+]
+],
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/var/log",
+"/var/spool/mail"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/rm",
+"/rmdir",
+"/shred",
+"/unlink"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1685.006"
+],
+"title": "Linux Logs Clearing Attempts"
+},
+{
+"category": "process_creation",
+"condition": "1 of selection_parent_* and selection_child_processes and not 1 of filter_optional_*",
+"id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
+"level": "high",
+"selections": {
+"filter_optional_ip_neigh": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"ip neigh show"
+]
+],
+[
+"ParentImage",
+[
+"endswith"
+],
+[
+"/node"
+]
+]
+]
+],
+"selection_child_processes": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/whoami",
+"/ifconfig",
+"/ip",
+"/bin/uname",
+"/bin/cat",
+"/bin/crontab",
+"/hostname",
+"/iptables",
+"/netstat",
+"/pwd",
+"/route"
+]
+]
+]
+],
+"selection_parent_general": [
+[
+[
+"ParentImage",
+[
+"endswith"
+],
+[
+"/httpd",
+"/lighttpd",
+"/nginx",
+"/apache2",
+"/node",
+"/caddy"
+]
+]
+]
+],
+"selection_parent_tomcat": [
+[
+[
+"ParentCommandLine",
+[
+"all",
+"contains"
+],
+[
+"/bin/java",
+"tomcat"
+]
+]
+]
+],
+"selection_parent_websphere": [
+[
+[
+"ParentCommandLine",
+[
+"all",
+"contains"
+],
+[
+"/bin/java",
+"websphere"
+]
+]
+]
+]
+},
+"tactics": [
+"Persistence"
+],
+"techniques": [
+"T1505.003"
+],
+"title": "Linux Webshell Indicators"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "8344c0e5-5783-47cc-9cf9-a0f7fd03e6cf",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-perm -4000",
+"-perm -2000",
+"-perm 0777",
+"-perm -222",
+"-perm -o w",
+"-perm -o x",
+"-perm -u=s",
+"-perm -g=s"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/find"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1083"
+],
+"title": "Potential Discovery Activity Using Find - Linux"
+},
+{
+"category": "process_creation",
+"condition": "1 of selection_*",
+"id": "84c9e83c-599a-458a-a0cb-0ecce44e807a",
+"level": "medium",
+"selections": {
+"selection_ufw_disable": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"ufw ",
+"disable"
+]
+]
+]
+],
+"selection_ufw_init": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" force-stop",
+" stop",
+" flush"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/ufw-init"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1686"
+],
+"title": "UFW Disable Attempt"
+},
+{
+"category": "process_creation",
+"condition": "1 of selection_img_* and selection_paths and not 1 of filter_main_*",
+"id": "86157017-c2b1-4d4a-8c33-93b8e67e4af4",
+"level": "medium",
+"selections": {
+"filter_main_mdadm.conf": [
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+"/etc/mdadm/mdadm.conf"
+]
+],
+[
+"CommandLine",
+[
+"startswith"
+],
+[
+"sed -i /^*",
+"sed -ne s/^"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/bin/sed"
+]
+]
+]
+],
+"selection_img_1": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+">"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/cat",
+"/echo",
+"/grep",
+"/head",
+"/more",
+"/tail"
+]
+]
+]
+],
+"selection_img_2": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/emacs",
+"/nano",
+"/sed",
+"/vi",
+"/vim"
+]
+]
+]
+],
+"selection_paths": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/login",
+"/bin/passwd",
+"/boot/",
+"/etc/*.conf",
+"/etc/cron.",
+"/etc/crontab",
+"/etc/hosts",
+"/etc/init.d",
+"/etc/sudoers",
+"/opt/bin/",
+"/sbin",
+"/usr/bin/",
+"/usr/local/bin/"
+]
+]
+]
+]
+},
+"tactics": [
+"Impact"
+],
+"techniques": [
+"T1565.001"
+],
+"title": "Potential Suspicious Change To Sensitive/Critical Files"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "8737b7f6-8df3-4bb7-b1da-06019b99b687",
+"level": "high",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/zsh",
+"sh 0<&2 1>&2",
+"sh 1>&2 0<&2"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"ProxyCommand=;",
+"permitlocalcommand=yes",
+"localhost"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/ssh"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Shell Invocation Via Ssh - Linux"
+},
+{
+"category": "process_creation",
+"condition": "all of selection*",
+"id": "880973f3-9708-491c-a77b-2a35a1921158",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"startswith"
+],
+[
+"sh -c ",
+"bash -c "
+]
+]
+]
+],
+"selection_exec": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"| bash ",
+"| sh ",
+"|bash ",
+"|sh "
+]
+]
+],
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+"| bash",
+"| sh",
+"|bash",
+" |sh"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [
+"T1140"
+],
+"title": "Linux Shell Pipe to Shell"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "8a46f16c-8c4c-82d1-b121-0fdd3ba70a84",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/groupdel"
+]
+]
+]
+]
+},
+"tactics": [
+"Impact"
+],
+"techniques": [
+"T1531"
+],
+"title": "Group Has Been Deleted Via Groupdel"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "8c1a5675-cb85-452f-a298-b01b22a51856",
+"level": "high",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/zsh"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"BEGIN {system"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/awk",
+"/gawk",
+"/mawk",
+"/nawk"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Suspicious Invocation of Shell via AWK - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "9069ea3c-b213-4c52-be13-86506a227ab1",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" --cpu-priority=",
+"--donate-level=0",
+" -o pool.",
+" --nicehash",
+" --algo=rx/0 ",
+"stratum+tcp://",
+"stratum+udp://",
+"sh -c /sbin/modprobe msr allow_writes=on",
+"LS1kb25hdGUtbGV2ZWw9",
+"0tZG9uYXRlLWxldmVsP",
+"tLWRvbmF0ZS1sZXZlbD",
+"c3RyYXR1bSt0Y3A6Ly",
+"N0cmF0dW0rdGNwOi8v",
+"zdHJhdHVtK3RjcDovL",
+"c3RyYXR1bSt1ZHA6Ly",
+"N0cmF0dW0rdWRwOi8v",
+"zdHJhdHVtK3VkcDovL"
+]
+]
+]
+]
+},
+"tactics": [
+"Impact"
+],
+"techniques": [
+"T1496"
+],
+"title": "Linux Crypto Mining Indicators"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "9691f58d-92c1-4416-8bf3-2edd753ec9cf",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"system"
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" permission ",
+" set",
+"Admin"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Persistence",
+"Privilege Escalation"
+],
+"techniques": [
+"T1059.012",
+"T1098"
+],
+"title": "ESXi Admin Permission Assigned To Account Via ESXCLI"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "977ef627-4539-4875-adf4-ed8f780c4922",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"name",
+[],
+[
+"/etc/audit/*",
+"/etc/libaudit.conf",
+"/etc/audisp/*"
+]
+],
+[
+"type",
+[],
+[
+"PATH"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1685"
+],
+"title": "Auditing Configuration Changes on Linux Host"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "97de11cd-4b67-4abf-9a8b-1020e670aa9e",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"re"
+],
+[
+"-(W|R)\\s?(\\s|\"|')([0-9a-fA-F]{2}\\s?){2,20}(\\s|\"|')"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1046"
+],
+"title": "Pnscan Binary Data Transmission Activity"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "999c3b12-0a8c-40b6-8e13-dd7d62b75c7a",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" /tmp/"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/mkfifo"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Potentially Suspicious Named Pipe Created Via Mkfifo"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "9b5de532-a757-4d70-946c-1f3e44f48b4d",
+"level": "high",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/bash,-s",
+"/bin/dash,-s",
+"/bin/fish,-s",
+"/bin/sh,-s",
+"/bin/zsh,-s"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-wrapper"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/c89",
+"/c99",
+"/gcc"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1083"
+],
+"title": "Shell Execution GCC  - Linux"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "9d4548fa-bba0-4e88-bd66-5d5bf516cda0",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"a0",
+[],
+[
+"cp"
+]
+],
+[
+"a1",
+[],
+[
+"/bin/sh"
+]
+],
+[
+"a2",
+[
+"endswith"
+],
+[
+"/crond"
+]
+],
+[
+"type",
+[],
+[
+"execve"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [
+"T1036.003"
+],
+"title": "Masquerading as Linux Crond Process"
+},
+{
+"category": "process_creation",
+"condition": "1 of selection_*",
+"id": "a015e032-146d-4717-8944-7a1884122111",
+"level": "high",
+"selections": {
+"selection_c2_framework_cobaltstrike": [
+[
+[
+"Image",
+[
+"contains"
+],
+[
+"/cobaltstrike",
+"/teamserver"
+]
+]
+]
+],
+"selection_c2_frameworks": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/crackmapexec",
+"/havoc",
+"/merlin-agent",
+"/merlinServer-Linux-x64",
+"/msfconsole",
+"/msfvenom",
+"/ps-empire server",
+"/ps-empire",
+"/sliver-client",
+"/sliver-server",
+"/Villain.py"
+]
+]
+]
+],
+"selection_exploit_tools": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/aircrack-ng",
+"/bloodhound-python",
+"/bpfdos",
+"/ebpfki",
+"/evil-winrm",
+"/hashcat",
+"/hoaxshell.py",
+"/hydra",
+"/john",
+"/ncrack",
+"/nxc-ubuntu-latest",
+"/pidhide",
+"/pspy32",
+"/pspy32s",
+"/pspy64",
+"/pspy64s",
+"/setoolkit",
+"/sqlmap",
+"/writeblocker"
+]
+]
+]
+],
+"selection_linpeas": [
+[
+[
+"Image",
+[
+"contains"
+],
+[
+"/linpeas"
+]
+]
+]
+],
+"selection_scanners": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/autorecon",
+"/httpx",
+"/legion",
+"/naabu",
+"/netdiscover",
+"/nuclei",
+"/recon-ng"
+]
+]
+]
+],
+"selection_scanners_sniper": [
+[
+[
+"Image",
+[
+"contains"
+],
+[
+"/sniper"
+]
+]
+]
+],
+"selection_web_enum": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/dirb",
+"/dirbuster",
+"/eyewitness",
+"/feroxbuster",
+"/ffuf",
+"/gobuster",
+"/wfuzz",
+"/whatweb"
+]
+]
+]
+],
+"selection_web_vuln": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/joomscan",
+"/nikto",
+"/wpscan"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Resource Development"
+],
+"techniques": [
+"T1587"
+],
+"title": "Linux HackTool Execution"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "a39d7fa7-3fbd-4dc2-97e1-d87f546b1bbc",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"exe",
+[
+"startswith"
+],
+[
+"/tmp/",
+"/var/www/",
+"/home/*/public_html/",
+"/usr/local/apache2/",
+"/usr/local/httpd/",
+"/var/apache/",
+"/srv/www/",
+"/home/httpd/html/",
+"/srv/http/",
+"/usr/share/nginx/html/",
+"/var/lib/pgsql/data/",
+"/usr/local/mysql/data/",
+"/var/lib/mysql/",
+"/var/vsftpd/",
+"/etc/bind/",
+"/var/named/"
+]
+],
+[
+"type",
+[],
+[
+"SYSCALL"
+]
+]
+]
+]
+},
+"tactics": [
+"Resource Development"
+],
+"techniques": [
+"T1584",
+"T1587"
+],
+"title": "Program Executions in Suspicious Folders"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "a5b977d6-8a81-4475-91b9-49dbfcd941f7",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"a0",
+[
+"contains"
+],
+[
+"chattr"
+]
+],
+[
+"a1",
+[
+"contains"
+],
+[
+"-i"
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1222.002"
+],
+"title": "Remove Immutable File Attribute - Auditd"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "a94cdd87-6c54-4678-a6cc-2814ffe5a13d",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"name",
+[],
+[
+"/etc/shells",
+"/etc/profile",
+"/etc/profile.d/*",
+"/etc/bash.bashrc",
+"/etc/bashrc",
+"/etc/zsh/zprofile",
+"/etc/zsh/zshrc",
+"/etc/zsh/zlogin",
+"/etc/zsh/zlogout",
+"/etc/csh.cshrc",
+"/etc/csh.login",
+"/root/.bashrc",
+"/root/.bash_profile",
+"/root/.profile",
+"/root/.zshrc",
+"/root/.zprofile",
+"/home/*/.bashrc",
+"/home/*/.zshrc",
+"/home/*/.bash_profile",
+"/home/*/.zprofile",
+"/home/*/.profile",
+"/home/*/.bash_login",
+"/home/*/.bash_logout",
+"/home/*/.zlogin",
+"/home/*/.zlogout"
+]
+],
+[
+"type",
+[],
+[
+"PATH"
+]
+]
+]
+]
+},
+"tactics": [
+"Persistence",
+"Privilege Escalation"
+],
+"techniques": [
+"T1546.004"
+],
+"title": "Unix Shell Configuration Modification"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "b28e4eb3-8bbc-4f0c-819f-edfe8e2f25db",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"system ",
+"account ",
+"add "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Persistence"
+],
+"techniques": [
+"T1059.012",
+"T1136"
+],
+"title": "ESXi Account Creation Via ESXCLI"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "b86d356d-6093-443d-971c-9b07db583c68",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -A ",
+" --user-agent "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/curl"
+]
+]
+]
+]
+},
+"tactics": [
+"Command and Control"
+],
+"techniques": [
+"T1071.001"
+],
+"title": "Suspicious Curl Change User Agents - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "b8bdac18-c06e-4016-ac30-221553e74f59",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" ash",
+" bash",
+" bsh",
+" csh",
+" ksh",
+" pdksh",
+" sh",
+" tcsh"
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" -e",
+"rsocket",
+"TCPSocket"
+]
+],
+[
+"Image",
+[
+"contains"
+],
+[
+"ruby"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Potential Ruby Reverse Shell"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "ba592c6d-6888-43c3-b8c6-689b8fe47337",
+"level": "medium",
+"selections": {
+"selection_base64": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"base64 "
+]
+]
+]
+],
+"selection_exec": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"| bash ",
+"| sh ",
+"|bash ",
+"|sh "
+]
+]
+],
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+" |sh",
+"| bash",
+"| sh",
+"|bash"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [
+"T1140"
+],
+"title": "Linux Base64 Encoded Pipe to Shell"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "bb382fd5-b454-47ea-a264-1828e4c766d6",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"APT::Update::Pre-Invoke::="
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/apt",
+"/apt-get"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1083"
+],
+"title": "Shell Invocation via Apt - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "bed978f8-7f3a-432b-82c5-9286a9b3031a",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/bash",
+"/bin/dash",
+"/bin/fish",
+"/bin/sh",
+"/bin/zsh"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/env"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059.004"
+],
+"title": "Shell Invocation via Env Command - Linux"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "c0d3734d-330f-4a03-aae2-65dacc6a8222",
+"level": "critical",
+"selections": {
+"selection": [
+[
+[
+"SYSCALL",
+[],
+[
+"execve",
+"execveat"
+]
+],
+[
+"euid",
+[],
+[
+"33"
+]
+],
+[
+"type",
+[],
+[
+"SYSCALL"
+]
+]
+]
+]
+},
+"tactics": [
+"Persistence"
+],
+"techniques": [
+"T1505.003"
+],
+"title": "Webshell Remote Command Execution"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "c2e234de-03a3-41e1-b39a-1e56dc17ba67",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" -r"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"crontab"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [],
+"title": "Remove Scheduled Cron Task/Job"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "c4042d54-110d-45dd-a0e1-05c47822c937",
+"level": "medium",
+"selections": {
+"selection_cli_import": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"import pty",
+"from pty "
+]
+]
+]
+],
+"selection_cli_spawn": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"spawn"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/python",
+"/python2",
+"/python3"
+]
+]
+],
+[
+[
+"Image",
+[
+"contains"
+],
+[
+"/python2.",
+"/python3."
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Python Spawning Pretty TTY Via PTY Module"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "c6714a24-d7d5-4283-a36b-3ffd091d5f7e",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"ash",
+"bash",
+"bsh",
+"csh",
+"ksh",
+"pdksh",
+"sh",
+"tcsh",
+"zsh"
+]
+],
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" -r ",
+"fsockopen"
+]
+],
+[
+"Image",
+[
+"contains"
+],
+[
+"/php"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [],
+"title": "Potential PHP Reverse Shell"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "c830f15d-6f6e-430f-8074-6f73d6807841",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"name",
+[],
+[
+"/etc/syslog.conf",
+"/etc/rsyslog.conf",
+"/etc/syslog-ng/syslog-ng.conf"
+]
+],
+[
+"type",
+[],
+[
+"PATH"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1685"
+],
+"title": "Logging Configuration Changes on Linux Host"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "cb39d16b-b3b6-4a7a-8222-1cf24b686ffc",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"a0",
+[],
+[
+"wget"
+]
+],
+[
+"a1",
+[
+"startswith"
+],
+[
+"--post-file="
+]
+],
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+]
+},
+"tactics": [
+"Exfiltration"
+],
+"techniques": [
+"T1048.003"
+],
+"title": "Data Exfiltration with Wget"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "cf610c15-ed71-46e1-bdf8-2bd1a99de6c4",
+"level": "medium",
+"selections": {
+"selection_img": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/wget"
+]
+]
+]
+],
+"selection_output": [
+[
+[
+"CommandLine",
+[
+"re"
+],
+[
+"\\s-O\\s"
+]
+]
+],
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"--output-document"
+]
+]
+]
+],
+"selection_path": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/tmp/"
+]
+]
+]
+]
+},
+"tactics": [
+"Command and Control"
+],
+"techniques": [
+"T1105"
+],
+"title": "Download File To Potentially Suspicious Directory Via Wget"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "cfec9d29-64ec-4a0f-9ffe-0fdb856d5446",
+"level": "medium",
+"selections": {
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" clone "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/git"
+]
+]
+]
+],
+"selection_keyword": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"exploit",
+"Vulns",
+"vulnerability",
+"RCE",
+"RemoteCodeExecution",
+"Invoke-",
+"CVE-",
+"poc-",
+"ProofOfConcept",
+"proxyshell",
+"log4shell",
+"eternalblue",
+"eternal-blue",
+"MS17-"
+]
+]
+]
+]
+},
+"tactics": [
+"Reconnaissance"
+],
+"techniques": [
+"T1593.003"
+],
+"title": "Suspicious Git Clone - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "d292e0af-9a18-420c-9525-ec0ac3936892",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/bin/sh",
+"bash",
+"dash",
+"ksh",
+"zsh",
+"csh",
+"fish",
+"curl",
+"wget",
+"python"
+]
+],
+[
+"ParentImage",
+[
+"endswith"
+],
+[
+"/java"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Suspicious Java Children Processes"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "d54c2f06-aca9-4e2b-81c9-5317858f4b79",
+"level": "medium",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" get",
+" list"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"vsan"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery",
+"Execution"
+],
+"techniques": [
+"T1007",
+"T1033",
+"T1059.012"
+],
+"title": "ESXi VSAN Information Discovery Via ESXCLI"
+},
+{
+"category": "process_creation",
+"condition": "all of selection*",
+"id": "d7821ff1-4527-4e33-9f84-d0d57fa2fb66",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/cat",
+"/head",
+"/tail",
+"/more"
+]
+]
+]
+],
+"selection_history": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/.bash_history",
+"/.zsh_history"
+]
+]
+],
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+"_history",
+".history",
+"zhistory"
+]
+]
+]
+]
+},
+"tactics": [
+"Reconnaissance"
+],
+"techniques": [
+"T1592.004"
+],
+"title": "Print History File Contents"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "db1ac3be-f606-4e3a-89e0-9607cbe6b98a",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+" --"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/capsh"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059"
+],
+"title": "Capsh Shell Invocation - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection and not 1 of filter_main_* and not 1 of filter_optional_*",
+"id": "de25eeb8-3655-4643-ac3a-b662d3f26b6b",
+"level": "medium",
+"selections": {
+"filter_main_legit_snapd": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"--no-reload disable snap-snapd-",
+" stop snap-snapd-"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"filter_main_ssh_preinstall": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+" stop ",
+"ssh."
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+],
+[
+"ParentCommandLine",
+[
+"contains"
+],
+[
+"tmp.ci/preinst upgrade"
+]
+]
+]
+],
+"filter_main_ubuntu_upgrade": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+],
+[
+"ParentCommandLine",
+[
+"contains"
+],
+[
+"/dpkg/info/ubuntu-pro-client.prerm upgrade"
+]
+]
+]
+],
+"filter_optional_aws_agent": [
+[
+[
+"CommandLine",
+[
+"endswith"
+],
+[
+"snap.amazon-ssm-agent.amazon-ssm-agent.service"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" stop ",
+" disable "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/service",
+"/systemctl",
+"/chkconfig"
+]
+]
+]
+]
+},
+"tactics": [
+"Impact",
+"Impair Defenses"
+],
+"techniques": [
+"T1489",
+"T1685"
+],
+"title": "Disable Or Stop Services"
+},
+{
+"category": "auditd",
+"condition": "selection and keywords",
+"id": "df3fcaea-2715-4214-99c5-0056ea59eb35",
+"level": "high",
+"selections": {
+"keywords": [
+[
+[
+"",
+[
+"all"
+],
+[
+"grep",
+"password"
+]
+]
+]
+],
+"selection": [
+[
+[
+"type",
+[],
+[
+"EXECVE"
+]
+]
+]
+]
+},
+"tactics": [
+"Credential Access"
+],
+"techniques": [
+"T1552.001"
+],
+"title": "Credentials In Files - Linux"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "e34cfa0c-0a50-4210-9cb3-5632d08eb041",
+"level": "high",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"apached",
+"frpc",
+"sshd.sh",
+"zone.arm"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/grep"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery"
+],
+"techniques": [
+"T1082"
+],
+"title": "Potential GobRAT File Discovery Via Grep"
+},
+{
+"category": "process_creation",
+"condition": "1 of selection*",
+"id": "e3a8a052-111f-4606-9aee-f28ebeb76776",
+"level": "medium",
+"selections": {
+"selection_carbonblack_1": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"cbdaemon",
+"stop"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/service"
+]
+]
+]
+],
+"selection_carbonblack_2": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"cbdaemon",
+"off"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/chkconfig"
+]
+]
+]
+],
+"selection_carbonblack_3": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"cbdaemon",
+"stop"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"selection_carbonblack_4": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"cbdaemon",
+"disable"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"selection_crowdstrike_1": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"stop",
+"falcon-sensor"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"selection_crowdstrike_2": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"disable",
+"falcon-sensor"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"selection_firewall_1": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"firewalld",
+"stop"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"selection_firewall_2": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"firewalld",
+"disable"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/systemctl"
+]
+]
+]
+],
+"selection_iptables_1": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"iptables",
+"stop"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/service"
+]
+]
+]
+],
+"selection_iptables_2": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"ip6tables",
+"stop"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/service"
+]
+]
+]
+],
+"selection_iptables_3": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"iptables",
+"stop"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/chkconfig"
+]
+]
+]
+],
+"selection_iptables_4": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"ip6tables",
+"stop"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/chkconfig"
+]
+]
+]
+],
+"selection_selinux": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"0"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/setenforce"
+]
+]
+]
+]
+},
+"tactics": [
+"Impair Defenses"
+],
+"techniques": [
+"T1686"
+],
+"title": "Disabling Security Tools"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "e4ffe466-6ff8-48d4-94bd-e32d1a6061e2",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/nohup"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059.004"
+],
+"title": "Nohup Execution"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "e80273e1-9faf-40bc-bd85-dbaff104c4e9",
+"level": "medium",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" get",
+" list"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"system"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery",
+"Execution"
+],
+"techniques": [
+"T1007",
+"T1033",
+"T1059.012"
+],
+"title": "ESXi System Information Discovery Via ESXCLI"
+},
+{
+"category": "process_creation",
+"condition": "selection and 1 of anomaly*",
+"id": "ea3ecad2-db86-4a89-ad0b-132a10d2db55",
+"level": "medium",
+"selections": {
+"anomaly1": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"-c import ",
+"base64",
+"pty.spawn"
+]
+]
+]
+],
+"anomaly2": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"whoami",
+"iptables",
+"/ncat",
+"/nc",
+"/netcat"
+]
+]
+]
+],
+"selection": [
+[
+[
+"ParentCommandLine",
+[],
+[
+"bash -i"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution",
+"Stealth"
+],
+"techniques": [
+"T1036",
+"T1059.004"
+],
+"title": "Interactive Bash Suspicious Children"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "ec52985a-d024-41e3-8ff6-14169039a0b3",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"hidepid=2",
+" -o "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/mount"
+]
+]
+]
+]
+},
+"tactics": [
+"Credential Access",
+"Stealth"
+],
+"techniques": [
+"T1564"
+],
+"title": "Mount Execution With Hidepid Parameter"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "f41dada5-3f56-4232-8503-3fb7f9cf2d60",
+"level": "medium",
+"selections": {
+"selection_cli": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+" get",
+" list"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"storage"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/esxcli"
+]
+]
+]
+]
+},
+"tactics": [
+"Discovery",
+"Execution"
+],
+"techniques": [
+"T1007",
+"T1033",
+"T1059.012"
+],
+"title": "ESXi Storage Information Discovery Via ESXCLI"
+},
+{
+"category": "auditd",
+"condition": "selection",
+"id": "f7158a64-6204-4d6d-868a-6e6378b467e0",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"key",
+[],
+[
+"susp_activity"
+]
+]
+]
+]
+},
+"tactics": [
+"Command and Control"
+],
+"techniques": [],
+"title": "Suspicious C2 Activities"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "f8341cb2-ee25-43fa-a975-d8a5a9714b39",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"--unsafe"
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"bpftrace"
+]
+]
+]
+]
+},
+"tactics": [
+"Execution"
+],
+"techniques": [
+"T1059.004"
+],
+"title": "BPFtrace Unsafe Option Usage"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "f9b3edc5-3322-4fc7-8aa3-245d646cc4b7",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"all",
+"contains"
+],
+[
+"-register ",
+"-code ",
+"-id ",
+"-region "
+]
+],
+[
+"Image",
+[
+"endswith"
+],
+[
+"/amazon-ssm-agent"
+]
+]
+]
+]
+},
+"tactics": [
+"Command and Control",
+"Persistence"
+],
+"techniques": [
+"T1219.002"
+],
+"title": "Potential Linux Amazon SSM Agent Hijacking"
+},
+{
+"category": "process_creation",
+"condition": "all of selection_*",
+"id": "fa4aaed5-4fe0-498d-bbc0-08e3346387ba",
+"level": "high",
+"selections": {
+"selection_file": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"passwd",
+"shadow"
+]
+]
+]
+],
+"selection_img": [
+[
+[
+"Image",
+[
+"endswith"
+],
+[
+"/cp"
+]
+]
+]
+],
+"selection_path": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"/tmp/"
+]
+]
+]
+]
+},
+"tactics": [
+"Credential Access"
+],
+"techniques": [
+"T1552.001"
+],
+"title": "Copy Passwd Or Shadow From TMP Path"
+},
+{
+"category": "process_creation",
+"condition": "selection",
+"id": "fe2f9663-41cb-47e2-b954-8a228f3b9dff",
+"level": "medium",
+"selections": {
+"selection": [
+[
+[
+"CommandLine",
+[
+"contains"
+],
+[
+"IyEvYmluL2Jhc2",
+"IyEvYmluL2Rhc2",
+"IyEvYmluL3pza",
+"IyEvYmluL2Zpc2",
+"IyEvYmluL3No"
+]
+]
+]
+]
+},
+"tactics": [
+"Stealth"
+],
+"techniques": [
+"T1140"
+],
+"title": "Linux Base64 Encoded Shebang In CLI"
+}
+]
+}
