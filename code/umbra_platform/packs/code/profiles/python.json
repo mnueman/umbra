@@ -1,0 +1,47 @@
+{
+ "profile_version": "1",
+ "language": "python",
+ "extensions": [
+  ".py",
+  ".pyw",
+  ".pyi",
+  ".pyx"
+ ],
+ "shebangs": [
+  "python"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?<![.\\w])eval\\s*\\(",
+   "(?<![.\\w])exec\\s*\\(",
+   "(?<![.\\w])compile\\s*\\([^)]*[\\\"'](exec|eval)[\\\"']",
+   "\\b__import__\\s*\\(",
+   "\\bimportlib\\.import_module\\s*\\(",
+   "\\bctypes\\.(CDLL|WinDLL|cdll|windll)\\b"
+  ],
+  "process_spawn": [
+   "\\bos\\.(system|popen|exec[lv]p?e?|spawn[lv]p?e?|posix_spawnp?)\\s*\\(",
+   "\\bsubprocess\\.(run|call|check_call|check_output|Popen|getoutput|getstatusoutput)\\s*\\(",
+   "\\bpty\\.spawn\\s*\\(",
+   "\\bshell\\s*=\\s*True\\b",
+   "\\basyncio\\.create_subprocess_(shell|exec)\\s*\\("
+  ],
+  "unsafe_deserialize": [
+   "\\b(c?[Pp]ickle|_pickle|dill|cloudpickle|joblib)\\.loads?\\s*\\(",
+   "\\bmarshal\\.loads?\\s*\\(",
+   "\\byaml\\.(load|load_all)\\s*\\((?![^)]*Loader\\s*=\\s*(yaml\\.)?(Safe|CSafe)Loader)",
+   "\\byaml\\.(unsafe_load|full_load)\\s*\\(",
+   "\\bjsonpickle\\.decode\\s*\\(",
+   "\\bshelve\\.open\\s*\\(",
+   "\\btorch\\.load\\s*\\((?![^)]*weights_only\\s*=\\s*True)"
+  ],
+  "network_egress": [
+   "\\b(requests|httpx|aiohttp)\\.(get|post|put|patch|delete|request|ClientSession|Client|AsyncClient)\\b",
+   "\\burllib\\.request\\.(urlopen|Request)\\s*\\(|(?<![.\\w])urlopen\\s*\\(",
+   "\\bsocket\\.(socket|create_connection)\\s*\\(",
+   "\\bhttp\\.client\\.HTTPS?Connection\\s*\\(",
+   "\\b(ftplib\\.FTP|smtplib\\.SMTP|paramiko\\.SSHClient|telnetlib\\.Telnet)\\b"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

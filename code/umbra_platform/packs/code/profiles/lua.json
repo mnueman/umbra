@@ -1,0 +1,26 @@
+{
+ "profile_version": "1",
+ "language": "lua",
+ "extensions": [
+  ".lua"
+ ],
+ "shebangs": [
+  "lua",
+  "luajit"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?<![.:\\w])(loadstring|load|dofile|loadfile)\\s*\\("
+  ],
+  "process_spawn": [
+   "\\bos\\.execute\\s*\\(",
+   "\\bio\\.popen\\s*\\("
+  ],
+  "unsafe_deserialize": [],
+  "network_egress": [
+   "\\bsocket\\.(tcp|udp|connect)\\b",
+   "\\bhttp\\.request\\s*\\("
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

@@ -1,0 +1,42 @@
+{
+ "profile_version": "1",
+ "language": "csharp",
+ "extensions": [
+  ".cs",
+  ".csx",
+  ".vb",
+  ".fs",
+  ".fsx",
+  ".cshtml",
+  ".razor"
+ ],
+ "shebangs": [
+  "dotnet-script"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "\\bCSharpScript\\.(EvaluateAsync|RunAsync|Create)\\b",
+   "\\bAssembly\\.(Load|LoadFrom|LoadFile|UnsafeLoadFrom)\\s*\\(",
+   "\\bActivator\\.CreateInstance\\s*\\(",
+   "\\b(CodeDomProvider|CSharpCodeProvider)\\b",
+   "\\.InvokeMember\\s*\\(",
+   "\\bMarshal\\.GetDelegateForFunctionPointer\\b"
+  ],
+  "process_spawn": [
+   "\\bProcess\\.Start\\s*\\(",
+   "\\bnew\\s+ProcessStartInfo\\s*\\(",
+   "\\bUseShellExecute\\s*=\\s*true\\b"
+  ],
+  "unsafe_deserialize": [
+   "\\b(BinaryFormatter|SoapFormatter|NetDataContractSerializer|LosFormatter|ObjectStateFormatter)\\b",
+   "\\bTypeNameHandling\\s*=\\s*TypeNameHandling\\.(All|Auto|Objects|Arrays)\\b",
+   "\\bJavaScriptSerializer\\s*\\(\\s*new\\s+SimpleTypeResolver"
+  ],
+  "network_egress": [
+   "\\bnew\\s+(HttpClient|WebClient|TcpClient|UdpClient|Socket)\\s*\\(",
+   "\\bWebRequest\\.Create\\s*\\(",
+   "\\.(GetAsync|PostAsync|SendAsync|GetStringAsync|DownloadString|DownloadData|DownloadFile|UploadString|UploadData)\\s*\\("
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

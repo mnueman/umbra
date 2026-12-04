@@ -1,0 +1,31 @@
+{
+ "profile_version": "1",
+ "language": "go",
+ "extensions": [
+  ".go"
+ ],
+ "shebangs": [],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "\\bplugin\\.Open\\s*\\(",
+   "\\.MethodByName\\s*\\(",
+   "\\b(yaegi|goja|otto)\\b",
+   "\\bunsafe\\.Pointer\\b"
+  ],
+  "process_spawn": [
+   "\\bexec\\.Command(Context)?\\s*\\(",
+   "\\bsyscall\\.(Exec|ForkExec|StartProcess)\\s*\\(",
+   "\\bos\\.StartProcess\\s*\\("
+  ],
+  "unsafe_deserialize": [
+   "\\bgob\\.NewDecoder\\s*\\("
+  ],
+  "network_egress": [
+   "\\bhttp\\.(Get|Post|PostForm|Head|NewRequest(WithContext)?)\\s*\\(",
+   "\\bnet\\.(Dial|DialTimeout|DialTCP|DialUDP|DialIP|Listen)\\s*\\(",
+   "\\bhttp\\.Client\\s*\\{",
+   "\\btls\\.Dial\\s*\\("
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

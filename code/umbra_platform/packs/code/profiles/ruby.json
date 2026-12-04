@@ -1,0 +1,45 @@
+{
+ "profile_version": "1",
+ "language": "ruby",
+ "extensions": [
+  ".rb",
+  ".rake",
+  ".gemspec",
+  ".erb",
+  ".ru"
+ ],
+ "shebangs": [
+  "ruby"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?<![.\\w])eval\\s*[(\\\"']",
+   "\\b(instance_eval|class_eval|module_eval|instance_exec|class_exec)\\b",
+   "\\bbinding\\.eval\\b",
+   "\\b(public_send|send|__send__)\\s*\\(\\s*params",
+   "\\.constantize\\b"
+  ],
+  "process_spawn": [
+   "(?<![.\\w])(system|exec|spawn)\\s*(\\(|[\\\"'`%])",
+   "`[^`\\n]+`",
+   "%x[({\\[|!]",
+   "\\bIO\\.popen\\s*\\(",
+   "\\bOpen3\\.(popen[23e]?|capture[23e]?|pipeline\\w*)\\s*\\(",
+   "(?<![.\\w])open\\s*\\(\\s*[\\\"']\\|",
+   "\\bKernel\\.(system|exec|spawn)\\b"
+  ],
+  "unsafe_deserialize": [
+   "\\bMarshal\\.(load|restore)\\s*\\(",
+   "\\b(YAML|Psych)\\.(load|unsafe_load)\\s*\\(",
+   "\\bOj\\.load\\s*\\(",
+   "\\bJSON\\.load\\s*\\("
+  ],
+  "network_egress": [
+   "\\bNet::(HTTP|FTP|SMTP|Telnet)\\b",
+   "\\b(TCPSocket|UDPSocket)\\.(new|open)\\b",
+   "\\bURI\\.open\\b|\\bopen-uri\\b",
+   "\\b(HTTParty|Faraday|RestClient|Excon|Typhoeus)\\b"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

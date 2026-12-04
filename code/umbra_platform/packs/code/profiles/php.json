@@ -1,0 +1,39 @@
+{
+ "profile_version": "1",
+ "language": "php",
+ "extensions": [
+  ".php",
+  ".phtml",
+  ".php5",
+  ".php7",
+  ".phar",
+  ".inc"
+ ],
+ "shebangs": [
+  "php"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?<![\\w>:$])eval\\s*\\(",
+   "(?<![\\w>:$])assert\\s*\\(\\s*\\$",
+   "\\bcreate_function\\s*\\(",
+   "\\bpreg_replace\\s*\\(\\s*[\\\"'][^\\\"']*/[a-zA-Z]*e[a-zA-Z]*[\\\"']",
+   "\\b(include|require)(_once)?\\s*\\(?\\s*\\$",
+   "\\bcall_user_func(_array)?\\s*\\(\\s*\\$"
+  ],
+  "process_spawn": [
+   "(?<![\\w>:$])(system|exec|shell_exec|passthru|popen|proc_open|pcntl_exec)\\s*\\(",
+   "`[^`\\n]*\\$[^`\\n]*`"
+  ],
+  "unsafe_deserialize": [
+   "(?<![\\w>:$])unserialize\\s*\\(",
+   "\\bphar://"
+  ],
+  "network_egress": [
+   "\\b(curl_init|curl_exec|fsockopen|pfsockopen|stream_socket_client)\\s*\\(",
+   "\\bfile_get_contents\\s*\\(\\s*[\\\"']?(https?|ftp)://",
+   "\\bfile_get_contents\\s*\\(\\s*\\$"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

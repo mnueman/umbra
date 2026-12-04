@@ -1,0 +1,33 @@
+{
+ "profile_version": "1",
+ "language": "kotlin",
+ "extensions": [
+  ".kt",
+  ".kts"
+ ],
+ "shebangs": [
+  "kotlin"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "\\bScriptEngineManager\\b",
+   "\\bClass\\.forName\\s*\\(",
+   "::class\\.java\\.(getMethod|getDeclaredMethod)\\s*\\(",
+   "\\bSystem\\.load(Library)?\\s*\\("
+  ],
+  "process_spawn": [
+   "\\bRuntime\\.getRuntime\\s*\\(\\s*\\)\\s*\\.exec\\s*\\(",
+   "\\bProcessBuilder\\s*\\("
+  ],
+  "unsafe_deserialize": [
+   "\\bObjectInputStream\\s*\\(",
+   "\\.readObject\\s*\\(\\s*\\)"
+  ],
+  "network_egress": [
+   "\\bURL\\s*\\([^)]*\\)\\s*\\.(openConnection|readText|openStream)\\s*\\(",
+   "\\b(OkHttpClient|HttpClient)\\s*[({]",
+   "\\bSocket\\s*\\("
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

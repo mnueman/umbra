@@ -1,0 +1,38 @@
+{
+ "profile_version": "1",
+ "language": "shell",
+ "extensions": [
+  ".sh",
+  ".bash",
+  ".zsh",
+  ".ksh",
+  ".fish"
+ ],
+ "shebangs": [
+  "sh",
+  "bash",
+  "zsh",
+  "ksh",
+  "dash",
+  "fish"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?<![\\w-])eval\\s",
+   "(?<![\\w-])(source|\\.)\\s+<\\(",
+   "\\bbase64\\s+(-d|--decode)\\b[^|\\n]*\\|\\s*(ba|z|da)?sh\\b"
+  ],
+  "process_spawn": [
+   "\\b(curl|wget)\\b[^|\\n]*\\|\\s*(sudo\\s+)?(ba|z|da|k)?sh\\b",
+   "\\b(bash|sh|zsh)\\s+-c\\s",
+   "\\b(nohup|setsid|disown)\\b",
+   "\\bchmod\\s+(\\+x|[0-7]?777)\\b"
+  ],
+  "unsafe_deserialize": [],
+  "network_egress": [
+   "\\b(curl|wget|nc|ncat|netcat|socat|telnet|scp|rsync|ftp|sftp)\\s",
+   "/dev/(tcp|udp)/"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

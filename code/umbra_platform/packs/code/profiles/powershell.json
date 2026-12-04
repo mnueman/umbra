@@ -1,0 +1,39 @@
+{
+ "profile_version": "1",
+ "language": "powershell",
+ "extensions": [
+  ".ps1",
+  ".psm1",
+  ".psd1"
+ ],
+ "shebangs": [
+  "pwsh",
+  "powershell"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?i)\\b(Invoke-Expression|iex)\\b(?!-)",
+   "(?i)\\[ScriptBlock\\]::Create\\s*\\(",
+   "(?i)\\bAdd-Type\\b",
+   "(?i)\\[(System\\.)?Reflection\\.Assembly\\]::Load(File|From)?\\s*\\(",
+   "(?i)\\s-(EncodedCommand|enc|ec)\\s+[A-Za-z0-9+/=]{20,}"
+  ],
+  "process_spawn": [
+   "(?i)\\bStart-Process\\b",
+   "(?i)\\b(Invoke-Command|Invoke-WmiMethod|Invoke-CimMethod)\\b",
+   "(?i)\\[(System\\.)?Diagnostics\\.Process\\]::Start\\s*\\(",
+   "(?i)(^|[;|]\\s*)&\\s*\\$\\w+"
+  ],
+  "unsafe_deserialize": [
+   "(?i)\\bImport-Clixml\\b",
+   "(?i)\\[(System\\.)?Management\\.Automation\\.PSSerializer\\]::Deserialize\\b",
+   "(?i)\\bBinaryFormatter\\b"
+  ],
+  "network_egress": [
+   "(?i)\\b(Invoke-WebRequest|Invoke-RestMethod|iwr|irm|Start-BitsTransfer)\\b(?!-)",
+   "(?i)\\bNew-Object\\s+(System\\.)?Net\\.(WebClient|Sockets\\.TcpClient)\\b",
+   "(?i)\\.(DownloadString|DownloadFile|DownloadData)\\s*\\("
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

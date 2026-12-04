@@ -1,0 +1,41 @@
+{
+ "profile_version": "1",
+ "language": "c_cpp",
+ "extensions": [
+  ".c",
+  ".h",
+  ".cc",
+  ".cpp",
+  ".cxx",
+  ".hpp",
+  ".hh",
+  ".hxx",
+  ".m",
+  ".mm"
+ ],
+ "shebangs": [],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "\\bdlopen\\s*\\(",
+   "\\bLoadLibrary(Ex)?[AW]?\\s*\\(",
+   "\\b(dlsym|GetProcAddress)\\s*\\(",
+   "\\bmprotect\\s*\\([^)]*PROT_EXEC|\\bVirtualProtect\\s*\\(|\\bVirtualAlloc\\s*\\([^)]*PAGE_EXECUTE"
+  ],
+  "process_spawn": [
+   "(?<![\\w.>:])system\\s*\\(",
+   "(?<![\\w.>:])_?popen\\s*\\(",
+   "\\bexec(l|lp|le|v|vp|ve|vpe)\\s*\\(",
+   "\\b(fork|vfork|posix_spawnp?)\\s*\\(",
+   "\\b(CreateProcess[AW]?|ShellExecute(Ex)?[AW]?|WinExec)\\s*\\("
+  ],
+  "unsafe_deserialize": [
+   "\\bboost::archive::\\w+_iarchive\\b"
+  ],
+  "network_egress": [
+   "(?<![\\w.>:])(socket|connect|getaddrinfo|gethostbyname)\\s*\\(",
+   "\\bcurl_easy_(init|perform)\\s*\\(",
+   "\\b(WSAStartup|InternetOpen[AW]?|WinHttpOpen|URLDownloadToFile[AW]?)\\s*\\("
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

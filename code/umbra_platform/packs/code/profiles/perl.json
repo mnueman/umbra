@@ -1,0 +1,35 @@
+{
+ "profile_version": "1",
+ "language": "perl",
+ "extensions": [
+  ".pl",
+  ".pm",
+  ".t",
+  ".cgi"
+ ],
+ "shebangs": [
+  "perl"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?<![\\w>:$])eval\\s*[(\\\"'$]",
+   "\\b(require|do)\\s+\\$"
+  ],
+  "process_spawn": [
+   "(?<![\\w>:$])(system|exec)\\s*[(\\\"']",
+   "`[^`\\n]+`",
+   "\\bqx\\s*[({\\[/|!]",
+   "(?<![\\w>:$])open\\s*\\(\\s*\\w*\\s*,\\s*[\\\"'][^\\\"']*\\|"
+  ],
+  "unsafe_deserialize": [
+   "\\bStorable::(thaw|retrieve)\\b|(?<![\\w>:$])(thaw|retrieve)\\s*\\(",
+   "\\bYAML::(Load|LoadFile)\\b"
+  ],
+  "network_egress": [
+   "\\bLWP::(UserAgent|Simple)\\b",
+   "\\bIO::Socket::(INET|SSL|IP)\\b",
+   "\\bHTTP::Tiny\\b"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

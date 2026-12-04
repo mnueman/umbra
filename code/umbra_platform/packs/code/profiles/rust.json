@@ -1,0 +1,28 @@
+{
+ "profile_version": "1",
+ "language": "rust",
+ "extensions": [
+  ".rs"
+ ],
+ "shebangs": [],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "\\b(libloading::)?Library::new\\s*\\(",
+   "\\bunsafe\\s*\\{",
+   "\\btransmute\\s*(::<[^>]*>)?\\s*\\("
+  ],
+  "process_spawn": [
+   "\\b(std::process::)?Command::new\\s*\\(",
+   "\\bCommandExt\\b"
+  ],
+  "unsafe_deserialize": [
+   "\\bserde_pickle::(from_slice|from_reader)\\b"
+  ],
+  "network_egress": [
+   "\\breqwest::(get|Client|blocking)\\b",
+   "\\b(TcpStream|UdpSocket|TcpListener)::(connect|bind)\\s*\\(",
+   "\\b(hyper|ureq|surf|isahc)::"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

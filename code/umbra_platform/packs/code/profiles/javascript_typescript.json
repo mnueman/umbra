@@ -1,0 +1,54 @@
+{
+ "profile_version": "1",
+ "language": "javascript_typescript",
+ "extensions": [
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".jsx",
+  ".ts",
+  ".mts",
+  ".cts",
+  ".tsx",
+  ".vue",
+  ".svelte"
+ ],
+ "shebangs": [
+  "node",
+  "deno",
+  "bun"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "(?<![.\\w$])eval\\s*\\(",
+   "\\bnew\\s+Function\\s*\\(",
+   "\\bset(Timeout|Interval)\\s*\\(\\s*[\\\"'`]",
+   "\\bvm\\.(runIn\\w*Context|Script|compileFunction|SourceTextModule)\\b",
+   "(?<![.\\w$])import\\s*\\(\\s*[^\\\"'`\\s)]",
+   "(?<![.\\w$])require\\s*\\(\\s*[^\\\"'`\\s)]"
+  ],
+  "process_spawn": [
+   "\\brequire\\s*\\(\\s*[\\\"'](node:)?child_process[\\\"']\\s*\\)",
+   "\\bfrom\\s+[\\\"'](node:)?child_process[\\\"']",
+   "\\b(child_process|cp|childProcess)\\.(exec|execSync|execFile|execFileSync|spawn|spawnSync|fork)\\s*\\(",
+   "(?<![.\\w$])(execSync|execFileSync|spawnSync|execFile)\\s*\\(",
+   "\\b(Deno\\.(run|Command)|Bun\\.(spawn|spawnSync))\\b",
+   "\\bshelljs\\b|\\bexeca\\s*\\("
+  ],
+  "unsafe_deserialize": [
+   "\\b(node-serialize|funcster|cryo)\\b",
+   "(?<![.\\w$])unserialize\\s*\\(",
+   "\\byaml\\.load\\s*\\((?![^)]*schema\\s*:\\s*(yaml\\.)?(FAILSAFE|JSON|CORE)_SCHEMA)",
+   "\\bv8\\.deserialize\\s*\\("
+  ],
+  "network_egress": [
+   "(?<![.\\w$])fetch\\s*\\(",
+   "\\baxios(\\.(get|post|put|patch|delete|request|create))?\\s*\\(",
+   "\\b(https?|net|tls|dgram|http2)\\.(request|get|connect|createConnection|createSocket)\\s*\\(",
+   "\\bnew\\s+(XMLHttpRequest|WebSocket|EventSource)\\s*\\(",
+   "\\bnavigator\\.sendBeacon\\s*\\(",
+   "\\b(got|superagent|needle|node-fetch|undici)\\b"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

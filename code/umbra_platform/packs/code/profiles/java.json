@@ -1,0 +1,40 @@
+{
+ "profile_version": "1",
+ "language": "java",
+ "extensions": [
+  ".java",
+  ".jsp",
+  ".jspx"
+ ],
+ "shebangs": [],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "\\bScriptEngineManager\\b|\\.getEngineByName\\s*\\(",
+   "\\bClass\\.forName\\s*\\(",
+   "\\.(getMethod|getDeclaredMethod)\\s*\\(",
+   "\\bdefineClass\\s*\\(|\\bURLClassLoader\\b",
+   "\\bSystem\\.load(Library)?\\s*\\(",
+   "\\bSpelExpressionParser\\b|\\bOgnl\\.(getValue|parseExpression)\\b|\\bMVEL\\.eval\\b"
+  ],
+  "process_spawn": [
+   "\\bRuntime\\.getRuntime\\s*\\(\\s*\\)\\s*\\.exec\\s*\\(",
+   "\\bnew\\s+ProcessBuilder\\s*\\("
+  ],
+  "unsafe_deserialize": [
+   "\\bnew\\s+ObjectInputStream\\s*\\(",
+   "\\.readObject\\s*\\(\\s*\\)",
+   "\\bXMLDecoder\\b",
+   "\\.fromXML\\s*\\(",
+   "\\b(enableDefaultTyping|activateDefaultTyping)\\s*\\(",
+   "\\bnew\\s+Yaml\\s*\\(\\s*\\)",
+   "\\bSerializationUtils\\.deserialize\\s*\\("
+  ],
+  "network_egress": [
+   "\\bnew\\s+(java\\.net\\.)?(URL|Socket|ServerSocket|DatagramSocket)\\s*\\(",
+   "\\.openConnection\\s*\\(",
+   "\\bHttpClient\\.(newHttpClient|newBuilder)\\s*\\(",
+   "\\b(OkHttpClient|RestTemplate|WebClient|CloseableHttpClient)\\b"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}

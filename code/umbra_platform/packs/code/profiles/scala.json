@@ -1,0 +1,34 @@
+{
+ "profile_version": "1",
+ "language": "scala",
+ "extensions": [
+  ".scala",
+  ".sc"
+ ],
+ "shebangs": [
+  "scala"
+ ],
+ "dangerous_calls": {
+  "dynamic_exec": [
+   "\\bmkToolBox\\s*\\(|\\bToolBox\\b",
+   "\\bClass\\.forName\\s*\\(",
+   "\\bIMain\\b|\\bscala\\.tools\\.nsc\\.interpreter\\b"
+  ],
+  "process_spawn": [
+   "\\bimport\\s+scala\\.sys\\.process\\b",
+   "[\\\"']\\s*\\.\\s*!{1,2}",
+   "\\bProcess\\s*\\(\\s*(Seq|List|[\\\"'])",
+   "\\bRuntime\\.getRuntime\\s*\\(\\s*\\)\\s*\\.exec\\s*\\("
+  ],
+  "unsafe_deserialize": [
+   "\\bObjectInputStream\\s*\\(",
+   "\\.readObject\\s*\\(\\s*\\)"
+  ],
+  "network_egress": [
+   "\\bSource\\.fromURL\\s*\\(",
+   "\\bnew\\s+(java\\.net\\.)?(URL|Socket)\\s*\\(",
+   "\\b(sttp\\.client\\w*|akka\\.http|pekko\\.http)\\b"
+  ]
+ },
+ "source": "platform_bench/p4/code_catalogue.py DANGEROUS_CALL_LEXICON (public sources cited there)"
+}
