@@ -619,6 +619,39 @@ def novel_counterparty(ev, ctx):
             for (ent, day), ks in sorted(hit.items())]
 
 
+@detector("NOVEL_SOURCE", {0: ()}, "none", "support", "DS0028 / DS0029 (first-seen external source)",
+          "novelty")
+def novel_source(ev, ctx):
+    """P-SRCNOVEL (PREREG-P-SRCNOVEL.md), support-only: an EXTERNAL source
+    address that never appeared as a source in any baseline-day event,
+    judged against the whole org (not one user). Emitted on the address
+    and on its /24 key, the keys source-keyed detectors (AUTH_SPRAY, scans)
+    use. Never surfaces alone; it is the second family a source-keyed
+    finding needs. Silent with no org baseline, and for internal space."""
+    seen, org_has_baseline = set(), False
+    for e in ev:
+        if e["day"] < ctx["first_scored_day"] and e.get("src_ip"):
+            org_has_baseline = True
+            seen.add(e["src_ip"])
+            if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", e["src_ip"]):
+                seen.add("net:" + ".".join(e["src_ip"].split(".")[:3]) + ".0/24")
+    if not org_has_baseline:
+        return []
+    hit = Counter()
+    for e in ev:
+        s = e.get("src_ip")
+        if not s or e["day"] < ctx["first_scored_day"] or e["class_uid"] not in (3002, 4001, 4002):
+            continue
+        if _internal(s) or _never_novel(s) or s in seen:
+            continue
+        hit[(s, e["day"])] += 1
+        if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", s):
+            net = "net:" + ".".join(s.split(".")[:3]) + ".0/24"
+            if net not in seen:
+                hit[(net, e["day"])] += 1
+    return [_f("NOVEL_SOURCE", k, d, 1.0, {"events": n}) for (k, d), n in sorted(hit.items())]
+
+
 @detector("OFF_HOURS", {0: ()}, "none", "support", "event time vs the entity's own baseline hours", "temporal")
 def off_hours(ev, ctx):
     """Support-only: an entity active (>= 5 events) in clock hours it never
