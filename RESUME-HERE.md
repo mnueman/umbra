@@ -24,6 +24,19 @@ that way in everything you write.
 
 ## LATEST (Dec 4 2026 UTC, late session): read this before section 0
 
+**END GAME (Moses, Dec 4, ~3 AM ET): "lets do the tests on real public data but
+after these thats it on the tests. I can test on the real logs when i move the
+code over to that machine."** Remaining, in order:
+1. LANL (files downloading into ~/Downloads: auth.txt.gz, redteam.txt.gz):
+   merge branch `authgraph` (PREREG-P-AUTHGRAPH, built BEFORE LANL was
+   opened), validate (hash must equal the merged run), then
+   `python code/tools/real_lanl.py <dir with the two files> <out.json>` once
+   (PREREG-REAL-LANL-1; users split dev/test by sha256 first hex 0-7/8-f).
+2. Record results (numbers only) in HANDOFF-NOTES.md and docs/STATE.md.
+3. Release: `python code/tools/package_release.py ~/Downloads v1.0` from a
+   clean tree (tool + platform zips, manifests verified, code PDFs).
+No further test rounds after that. docs/STATE.md has the full honest state.
+
 **PRIORITY NOW (Moses, Dec 4): anomaly detection in VAGUE logs.** "Your
 not going to see Mimikatz ... our form of detection is via anomaly ...
 very vague network logs where we see irregular patterns." Real benchmarks:
