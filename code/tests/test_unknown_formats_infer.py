@@ -73,3 +73,28 @@ def test_post_judge_domain_user_and_spaced_headers():
     assert "domain_user" in value_types("CORP" + chr(92) + "bob.ng")
     rows = U.evaluate([U.paloalto_csv, U.dhcp_csv])
     assert all(r["primary"] for r in rows)
+
+
+def test_mapped_formats_produce_events_not_just_mappings():
+    """infer-1.2.0: a right mapping that yields no events is a total miss
+    for detection. Every format with an entity yields events for every
+    line; DHCP (no user, no destination) is context only and yields none."""
+    for f in U.FORMATS:
+        text, _ = f(random.Random(f"{U.SEED}:{f.__name__}"))
+        m = infer.scan(text, f.__name__)["mapping"]
+        ev = infer.apply_mapping(text.splitlines(), m, approval=m["sha256"])["events"]
+        lines = {e["line"] for e in ev}
+        if f is U.dhcp_csv:
+            assert not ev
+        else:
+            assert len(lines) >= 300, (f.__name__, len(lines))
+
+
+def test_auth_source_needs_evidence_and_never_guesses_success():
+    text, _ = U.azure_signin(random.Random(3))        # numeric result codes
+    m = infer.scan(text, "az")["mapping"]
+    assert m.get("auth_source")
+    ev = infer.apply_mapping(text.splitlines(), m, approval=m["sha256"])["events"]
+    assert ev and {e["status"] for e in ev} == {"unknown"}
+    text, _ = U.fortinet_kv(random.Random(3))         # firewall with a user column: not an auth source
+    assert not infer.scan(text, "fw")["mapping"].get("auth_source")

@@ -52,7 +52,7 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 
-INFER_VERSION = "infer-1.1.1"   # 1.1.0: W3C #Fields, slash dates, null tokens, vocabulary (UNKNOWN-FORMATS-1); 1.1.1 (post-judge): DOMAIN\\user, spaced headers
+INFER_VERSION = "infer-1.2.0"   # 1.2.0: source-level auth evidence, vendor key prefixes   # 1.1.0: W3C #Fields, slash dates, null tokens, vocabulary (UNKNOWN-FORMATS-1); 1.1.1 (post-judge): DOMAIN\\user, spaced headers
 _DATE_TYPES = ("date", "iso_ts", "epoch_s", "epoch_ms", "syslog_ts", "slash_ts", "slash_date")
 ROLE_MIN_SHARE = 0.80    # a role needs >= 80% of non-empty values of the right type
 SAMPLE_MAX = 5000        # records profiled per field (first N, in file order)
@@ -160,7 +160,7 @@ _LEX = [
     ("http_method", r"^(method|httpmethod|requestmethod|verb|csmethod|reqmethod)$"),
     ("url", r"^(url|uri|requesturi|requesturl|path|requestpath|target|fullurl|link|cs_uri|csuristem|"
             r"location|href|fetchurl|pageurl)$"),
-    ("status_code", r"^(statuscode|httpstatus|code|responsecode|scstatus|respcode|status|httpcode)$"),
+    ("status_code", r"^(statuscode|httpstatus|code|responsecode|scstatus|respcode|status|httpcode|responsestatus)$"),
     ("user_agent", r"^(useragent|ua|agent|httpuseragent|csuseragent|browser)$"),
     ("api_operation", r"^(action|operation|eventname|event|eventtype|api|method|operationname|"
                       r"activity|methodname|actionname|verb|type|what)$"),
@@ -215,10 +215,27 @@ def _norm_key(k: str) -> str:
     return re.sub(r"[^a-z0-9_]", "", k.lower().split(".")[-1]).replace("_", "")
 
 
+_VENDOR_PREFIX = re.compile(r"^(client|server|edge|origin|http|request|req|response|resp|event|log|cs|sc)(?=[a-z])")
+
+
 def _key_roles(k: str) -> list:
     nk = _norm_key(k)
     full = re.sub(r"[^a-z0-9]", "", k.lower())
-    return [r for r, rx in _LEX if rx.match(nk) or rx.match(full)]
+    out = [r for r, rx in _LEX if rx.match(nk) or rx.match(full)]
+    if out:
+        return out
+    # infer-1.2.0: vendor names stack prefixes (Cloudflare ClientRequestURI,
+    # EdgeResponseStatus); strip up to two known prefixes and look again
+    s = nk
+    for _ in range(2):
+        s2 = _VENDOR_PREFIX.sub("", s)
+        if s2 == s:
+            break
+        s = s2
+        out = [r for r, rx in _LEX if rx.match(s)]
+        if out:
+            return out
+    return []
 
 # ------------------------------------------------------------ containers
 
@@ -356,11 +373,18 @@ _FT_TOK = [
     ("dst", re.compile(r"\b((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}|\d{1,3}(?:\.\d{1,3}){3}):(\d{1,5})\b")),
     ("exe", re.compile(r"\b([\w.-]+\.exe)\b")),
     ("user", re.compile(r"\bfor (?:invalid user )?([\w.@-]{1,64}) from\b")),
-    ("user", re.compile(r"\b(?:invalid user|user=|user) ?([A-Za-z0-9_][\w.@-]{0,63})\b")),
+    ("user", re.compile(r"\b(?:invalid user|user=|user) ?[\"']?([A-Za-z0-9_][\w.@-]{0,63})\b")),
     ("result", re.compile(r"\b(Failed|failure|Accepted|Invalid|refused|denied|succeeded|successful)\b")),
 ]
 _RESULT_WORD = {"Failed": "failed", "failure": "failure", "Invalid": "failed", "refused": "rejected",
                 "denied": "denied", "Accepted": "accepted", "succeeded": "succeeded", "successful": "success"}
+# infer-1.1.2: database / service auth wording (PostgreSQL "connection authorized",
+# "password authentication failed"); used only when no other result word matched
+_AUTH_RESULT_RX = re.compile(r"\b(authentication failed|login failed|logon failed|authorized|authenticated)\b",
+                             re.IGNORECASE)
+_NOT_AUTHORIZED = re.compile(r"(?i)\b(un|not |non-)authori[sz]ed\b")
+_AUTH_RESULT = {"authentication failed": "failed", "login failed": "failed", "logon failed": "failed",
+                "authorized": "accepted", "authenticated": "accepted"}
 
 
 def _freetext_record(s: str) -> dict:
@@ -391,6 +415,10 @@ def _freetext_record(s: str) -> dict:
                 rec.setdefault("msg.user", m.group(1))
         elif name == "result":
             rec["msg.result"] = _RESULT_WORD[m.group(1)]
+    if "msg.result" not in rec:
+        m = _AUTH_RESULT_RX.search(s)
+        if m and not _NOT_AUTHORIZED.search(s):
+            rec["msg.result"] = _AUTH_RESULT[m.group(1).lower()]
     if rec.get("msg.ts") == "":
         rec.pop("msg.ts")
     rec["_text"] = s[:400]
@@ -673,6 +701,10 @@ def propose_mapping(fields: dict, source_name: str, container: dict, date_order:
             continue
         if all(r in assigned for r in need):
             classes.append({"class_uid": cls, "name": name, "roles": list(need)})
+    auth_why = _auth_source_evidence(fields)
+    if auth_why and "user" in assigned and not any(c["class_uid"] == 3002 for c in classes):
+        classes.append({"class_uid": 3002, "name": "Authentication (the source says so: " + auth_why + ")",
+                        "roles": ["user"]})
     unmapped = sorted(f for f in fields if f not in used and not fields[f].get("constant"))
     constants = sorted(f for f in fields if fields[f].get("constant"))
     body = {"version": INFER_VERSION, "source": source_name,
@@ -680,6 +712,8 @@ def propose_mapping(fields: dict, source_name: str, container: dict, date_order:
             "roles": dict(sorted(assigned.items())), "why": dict(sorted(why.items())),
             "classes": classes, "unmapped_fields": unmapped, "constant_fields": constants,
             "needs_review": sorted(review, key=lambda x: (x["role"], x["field"]))}
+    if auth_why and "user" in assigned:
+        body["auth_source"] = auth_why
     tf = assigned.get("time") or assigned.get("time_date")
     if tf and max(fields[tf]["types"].get("slash_ts", 0), fields[tf]["types"].get("slash_date", 0)) >= ROLE_MIN_SHARE:
         order, ambiguous = ((date_order, False) if date_order in ("mdy", "dmy")
@@ -694,6 +728,24 @@ def propose_mapping(fields: dict, source_name: str, container: dict, date_order:
     body["sha256"] = hashlib.sha256(canon.encode()).hexdigest()
     body["status"] = "PROPOSED"
     return body
+
+
+_AUTH_KEY = re.compile(r"(signin|signon|login|logon|authn|authentication|mfa|factor|sso)")
+
+
+def _auth_source_evidence(fields: dict) -> str:
+    """Why this source is an authentication trail, or "" when it is not
+    shown to be: a field NAME in the auth vocabulary, or a field (constant
+    ones included) whose sampled values are mostly sign-in / auth words.
+    A firewall or proxy log with a user column has neither."""
+    for f in sorted(fields):
+        if _AUTH_KEY.search(re.sub(r"[^a-z]", "", f.lower())):
+            return f"field {f}"
+    for f in sorted(fields):
+        vals = fields[f].get("sample_values") or ()
+        if vals and sum(1 for v in vals if _AUTH_OP.search(str(v))) >= 0.5 * len(vals):
+            return f"values of {f}"
+    return ""
 
 
 def _date_order(values) -> tuple:
@@ -735,6 +787,7 @@ def mapping_hash(mapping: dict) -> str:
 _MON = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
 _AUTH_OP = re.compile(r"(?i)(log ?in|log ?on|sign.?in|auth|session\.start|sso|mfa|password|invalid user|pam_unix)")
 _FAIL = re.compile(r"(?i)^(deny|denied|drop(ped)?|reject(ed)?|block(ed)?|fail(ed|ure)?|error)$")
+_OK = re.compile(r"(?i)^(accept(ed)?|allow(ed)?|permit(ted)?|success(ful)?|succeeded|ok|pass(ed)?|true)$")
 
 
 def _ts(v: str, year: int, order: str = "mdy"):
@@ -795,6 +848,7 @@ def apply_mapping(lines: list, mapping: dict, approval: str, year: int = 2026) -
     events, unparsed, n_lines = [], [], 0
     last_auth = {}   # attempt dedupe, see below
     order = mapping.get("date_order", "mdy")
+    auth_src = bool(mapping.get("auth_source"))
     for n, rec in records(lines, sn):
         n_lines += 1
         if not rec:
@@ -867,11 +921,13 @@ def apply_mapping(lines: list, mapping: dict, approval: str, year: int = 2026) -
                                    **{k: v for k, v in base.items() if k != "outcome"}))
             elif cid == 4001 and g("dst_ip") and (g("src_ip") or g("dst_port")):
                 evs.append(_ev(4001, fmt, n, user, day, **dict(base, blocked=fail)))
-            elif cid == 3002 and user and out_word and (
-                    "api_operation" not in R and "src_ip" not in R or _AUTH_OP.search(
+            elif cid == 3002 and user and (out_word or auth_src) and (
+                    auth_src or "api_operation" not in R and "src_ip" not in R or _AUTH_OP.search(
                         g("api_operation") + " " + rec.get("syslog.app", "")
                         + " " + rec.get("_text", ""))):
-                evs.append(_ev(3002, fmt, n, user, day, status="failure" if fail else "success",
+                st = ("failure" if fail else "success") if out_word and (fail or _OK.match(out_word)) \
+                    else ("failure" if fail else "success") if out_word and not auth_src else "unknown"
+                evs.append(_ev(3002, fmt, n, user, day, status=st,
                                **{k: v for k, v in base.items() if k != "outcome"}))
         # One authentication ATTEMPT often writes 2-3 lines (sshd: "Invalid
         # user x from ip" then "Failed password for invalid user x from ip",

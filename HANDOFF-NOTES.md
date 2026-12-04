@@ -926,3 +926,15 @@ integrations/claude_llm.py: optional Claude adapter (claude-opus-5-5,
 structured output, server-side refusal fallback, prompt-injection
 wrapping); OFF unless passed in; wrap in RecordReplayLLM for determinism.
 Tested with fake clients only (no network, no key used in this project).
+- FOUND after the judge (not pre-registered, stated plainly): the PRIMARY
+  metric scored the field mapping only. Checking events end to end, 4 of
+  16 formats produced ZERO events from a right mapping (Azure sign-ins with
+  numeric result codes, Duo JSON, Cloudflare, DHCP), and Postgres free text
+  lost its failed logins. infer-1.1.2 / 1.2.0: auth result wording in free
+  text, quoted user names, source-level auth evidence (a field name or
+  values in the auth vocabulary, constants included: never a firewall with
+  a user column), vendor key prefixes (ClientRequestURI). Now 15/16 formats
+  yield an event for every line; DHCP is context only (no user, no
+  destination) and yields none by design. Numeric result codes give status
+  "unknown", never a guessed success. Scan + apply: about 60,000 lines/s,
+  linear to 100,000 lines. 764 onboarding tests green.
