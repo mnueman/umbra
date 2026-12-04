@@ -759,3 +759,29 @@ not separate attacks from benign repeat behaviour here; it would add noise
 for little recall. Single-signal attacks stay on the watchlist (documented
 limit). Next idea, not yet tried: technique-specific single-signal rules
 (spray = many accounts, one source) rather than a generic persistence rule.
+
+## REAL-1 baseline: OTRF Security-Datasets (PREREG-REAL-1), the first real benchmark
+
+109 real Windows attack recordings (MIT licence, sha256-pinned in
+code/realdata/otrf_manifest.json; data outside git), split dev 59 / test
+50 by id hash before any data was seen. Through the product's own path
+(ocsf.normalise -> api.detect_events). Result: code/tools/real1_baseline_result.json.
+
+| measure | dev | test |
+|---|---|---|
+| real events normalised | 0.417 | 0.404 |
+| labelled technique detected | 0.155 | 0.174 |
+| ... where a detector exists | 0.243 | 0.222 |
+| labelled tactic detected | 0.483 | 0.370 |
+| off-label findings per recording (median) | 5 | 5 |
+
+Findings: (1) the first real recording CRASHED detect_events (no baseline
+days -> IsolationForest on an empty array); fixed, regression test. (2)
+about 60% of real Windows events are not mapped (registry, file, image
+load, WMI and others), so many detectors never see their input: the
+biggest lever. (3) rule_masquerade is the top off-label source on real
+hosts (52 dev), then NOVEL_COUNTERPARTY (49), rule_log_clear (15),
+rule_cmdline_obfuscation (13). (4) gaps: T1047, T1562.002, T1033, T1082,
+T1204.002, T1105 and others. The synthetic scorecard (72.7) overstated
+real-world detection; fixes come from dev only, each pre-registered, judged
+once on test.

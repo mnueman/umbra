@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tarfile
 import time
 import zipfile
 from collections import Counter, defaultdict
@@ -66,10 +67,17 @@ def evaluate(rid: str, rec: dict, data_dir: Path) -> dict:
     for f in rec["files"]:
         if "error" in f:
             continue
-        zf = zipfile.ZipFile(data_dir / rid / f["name"])
-        for n in zf.namelist():
-            if n.endswith((".json", ".log", ".txt")):
-                texts.append(zf.read(n).decode("utf-8", "replace"))
+        path = data_dir / rid / f["name"]
+        if zipfile.is_zipfile(path):
+            zf = zipfile.ZipFile(path)
+            for n in zf.namelist():
+                if n.lower().endswith((".json", ".log", ".txt", ".csv")):
+                    texts.append(zf.read(n).decode("utf-8", "replace"))
+        elif tarfile.is_tarfile(path):
+            with tarfile.open(path) as tf:
+                for m in tf.getmembers():
+                    if m.isfile() and m.name.lower().endswith((".json", ".log", ".txt", ".csv")):
+                        texts.append(tf.extractfile(m).read().decode("utf-8", "replace"))
     if not texts:
         return {"id": rid, "skipped": "no host file"}
     text = "\n".join(texts)
