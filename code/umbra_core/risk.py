@@ -296,6 +296,8 @@ RULE_ANCHOR_TWIN_VERDICTS = {
 }
 RULE_ANCHOR_QUALIFYING = frozenset(
     d for d, (q, _r) in RULE_ANCHOR_TWIN_VERDICTS.items() if q)
+# REAL-LANL-2: the pivot detector anchors at the channel bar (cfg flag)
+PIVOT_ANCHOR_QUALIFYING = frozenset({"pivot_src_fanout"})
 
 # v8 P1 (research B6): root-evidence fields of the LOGGING gap
 # measurement, used when the gap itself is the second corroborating
@@ -357,9 +359,12 @@ def rule_anchor_met(window: list, channels: set, families: set,
     if len(families) < 2 or len(channels) != 2:
         return False
     anchors = [f for f in window
-               if f.family == "RULE" and f.pct >= 1.0
+               if ((f.family == "RULE" and f.pct >= 1.0
+                    and f.detector_id in RULE_ANCHOR_QUALIFYING)
+                   or (getattr(cfg, "pivot_anchor_enabled", False)
+                       and f.detector_id in PIVOT_ANCHOR_QUALIFYING
+                       and f.pct >= cfg.channel_min_pct))
                and f.channel not in ("seq", "multi")
-               and f.detector_id in RULE_ANCHOR_QUALIFYING
                and f.channel in channels]
     if not anchors:
         return False
@@ -667,4 +672,12 @@ def build_cases(findings_by_entity_day: dict, records_by_key: dict,
         # on insertion order (determinism must not rest on dict order).
         cs.sort(key=lambda c: (-c.risk, c.user_id))
         kept.extend(cs[: cfg.daily_case_budget])
+        # REAL-LANL-2: the victims of one pivot (a source host that newly
+        # served many accounts that day) are one campaign, not N rival
+        # cases; the per-entity budget cut them (measured on LANL dev
+        # users: 5 red-team accounts dropped on the campaign day). They
+        # are kept; the alert layer groups them and its global daily cap
+        # still bounds what a human is shown.
+        if getattr(cfg, "pivot_budget_exempt", False):
+            kept.extend(c for c in cs[cfg.daily_case_budget:] if "pivot" in c.channels)
     return sorted(kept, key=lambda c: (c.day, -c.risk, c.user_id))

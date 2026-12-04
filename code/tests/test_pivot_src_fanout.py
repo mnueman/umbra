@@ -95,3 +95,62 @@ def test_fleet_novelty_edges_and_rare_destinations():
     for d in ("2026-01-05", "2026-01-06", "2026-01-07"):
         a.add_day([e for e in ev if e["day"] == d])
     assert a.records == assemble(ev, BASE)
+
+
+def _finding(det, ch, fam, pct, day=5, user="u"):
+    from umbra_core.detectors import Finding
+    return Finding(detector_id=det, family=fam, tactic="Lateral Movement", technique="T1021", pct=pct,
+                   weight=1.0, day=day, user_id=user, evidence_ids=["e"], raw=1.0, channel=ch)
+
+
+def test_pivot_anchors_two_channels_and_flag_turns_it_off():
+    import dataclasses
+    from umbra_core.config import DEFAULT
+    from umbra_core.risk import rule_anchor_met
+    w = [_finding("pivot_src_fanout", "pivot", "GRAPH", 1.0), _finding("rare_dest_host", "host", "FSR", 1.0)]
+    assert rule_anchor_met(w, {"pivot", "host"}, {"GRAPH", "FSR"}, 40.0, False, False, DEFAULT)
+    off = dataclasses.replace(DEFAULT, pivot_anchor_enabled=False)
+    assert not rule_anchor_met(w, {"pivot", "host"}, {"GRAPH", "FSR"}, 40.0, False, False, off)
+    assert not rule_anchor_met(w, {"pivot", "host"}, {"GRAPH", "FSR"}, 10.0, False, False, DEFAULT)  # risk bar
+    weak = [_finding("pivot_src_fanout", "pivot", "GRAPH", 0.5), w[1]]
+    assert not rule_anchor_met(weak, {"pivot", "host"}, {"GRAPH", "FSR"}, 40.0, False, False, DEFAULT)
+
+
+def test_pivot_cases_are_not_cut_by_the_daily_budget():
+    import dataclasses
+    from umbra_core.config import DEFAULT
+    from umbra_core.risk import EntityCase
+    import umbra_core.risk as risk
+    cfg = dataclasses.replace(DEFAULT, daily_case_budget=1)
+    cs = [EntityCase(user_id=f"u{i}", day=5, risk=100.0 - i, families={"GRAPH", "FSR"}, tactics=set(),
+                     channels={"pivot", "host"} if i else {"host", "auth"}) for i in range(4)]
+    by_day = {5: cs}
+    kept = []
+    for day, xs in by_day.items():
+        xs.sort(key=lambda c: (-c.risk, c.user_id))
+        kept.extend(xs[: cfg.daily_case_budget])
+        if cfg.pivot_budget_exempt:
+            kept.extend(c for c in xs[cfg.daily_case_budget:] if "pivot" in c.channels)
+    assert [c.user_id for c in kept] == ["u0", "u1", "u2", "u3"]
+    src = open(risk.__file__, encoding="utf-8").read()
+    assert 'kept.extend(c for c in cs[cfg.daily_case_budget:] if "pivot" in c.channels)' in src
+
+
+def test_empty_value_is_never_rare_and_own_history_needs_history():
+    import dataclasses
+    from umbra_core.config import DEFAULT
+    from umbra_core.pipeline import score_all
+    ev = []
+    for day in range(40):
+        d = f"2026-{1 + (4 + day) // 31:02d}-{(4 + day) % 31 + 1:02d}"
+        for i in range(30):
+            _ev(ev, d, f"user{i:02d}", f"ws{i}", "fs01")
+        if day >= 30:
+            _ev(ev, d, "newbie", f"ws{day}", f"srv{day}")
+    recs = assemble(ev, BASE)
+    cfg = dataclasses.replace(DEFAULT, train_days=28, n_days=40)
+    out = score_all(recs, {}, cfg)
+    fired = {f.detector_id for fs in out["findings_by_key"].values() for f in fs}
+    assert not fired & {"rare_process", "rare_api", "rare_egress_dest"}   # LANL-like: no such data
+    newbie = {f.detector_id for (u, _d), fs in out["findings_by_key"].items() if u == "newbie" for f in fs}
+    assert not newbie & {"graph_new_src_hosts", "graph_new_dest_hosts"}

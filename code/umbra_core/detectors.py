@@ -469,6 +469,7 @@ GRAPH_COUNT_FEATURE = {
     "graph_fleet_new_edges": "fleet_new_edges",
     "graph_rare_dests": "fleet_rare_dests",
 }
+GRAPH_OWN_HISTORY = frozenset({"graph_new_src_hosts", "graph_new_dest_hosts"})
 PEER_FEATURE = {
     "peer_egress": "egress_mb",
     "peer_failed_logons": "failed_logons",
@@ -718,6 +719,15 @@ class DetectorBank:
             if req is not None and getattr(rec, req) <= 0:
                 out[det_id] = 0.0
                 continue
+            if not getattr(rec, field):
+                # REAL-LANL-2: an empty value is "nothing happened", never
+                # "rare" (the same rule RARE_REQUIRES states for two of
+                # these). Measured on LANL dev users: a source with no
+                # process / API / egress data made rare_process, rare_api
+                # and rare_egress_dest fire together on every entity with
+                # a short history, 34 of 85 false cases.
+                out[det_id] = 0.0
+                continue
             counts = b.rarity_counts.get((rec.user_id, field), {})
             out[det_id] = rarity(counts, getattr(rec, field))
         for det_id, feat in VOL_FEATURE.items():
@@ -731,7 +741,11 @@ class DetectorBank:
         n_new, n_all = rec.pivot_src_new_accounts, rec.pivot_src_accounts
         out["pivot_src_fanout"] = float(n_new * n_new / n_all) if n_all > 0 else 0.0
         for det_id, feat in GRAPH_COUNT_FEATURE.items():
-            out[det_id] = float(getattr(rec, feat))
+            # novelty against the entity's OWN history needs a history: an
+            # entity with no baseline day sees everything as new (fleet
+            # novelty, pivot and rare destinations still apply to it)
+            own = det_id in GRAPH_OWN_HISTORY and rec.user_id not in b.trained_users
+            out[det_id] = 0.0 if own else float(getattr(rec, feat))
         out["seq_cred_then_lat"] = self._seq_raw(rec, ("cred_access", "lateral"))
         out["seq_anomaly"] = self._seq_raw(rec, None)
         out["seq_burst"] = self._seq_burst(rec)

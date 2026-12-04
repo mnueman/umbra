@@ -202,6 +202,7 @@ class Baselines:
         self.fitted_days: tuple = (0, 0)
         # v3: quarantine + training-set provenance (retrain gate check 5).
         self.trained_keys: set = set()  # (user, day) pairs that trained
+        self.trained_users: frozenset = frozenset()
         self.quarantine_version: str = ""
 
     def fit(self, records: list[DayRecord],
@@ -240,6 +241,9 @@ class Baselines:
         # Provenance: the exact training set, for gate check 5's
         # set-difference proof (quarantine ∩ trained == empty).
         self.trained_keys = {(r.user_id, r.day) for r in train}
+        # P-FLEETGRAPH: entities with at least one baseline day (novelty
+        # against an entity's OWN history needs that history to exist)
+        self.trained_users = frozenset(u for u, _ in self.trained_keys)
         self.fitted_days = (lo, hi)
         n = TREND_SHORT_DAYS
 

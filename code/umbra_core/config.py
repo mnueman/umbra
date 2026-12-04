@@ -588,6 +588,15 @@ class Config:
     # check (default ON with the anchor).
     rule_anchor_enabled: bool = RULE_ANCHOR_ENABLED
     rule_anchor_ancestry_check: bool = RULE_ANCHOR_ANCESTRY_CHECK
+    # REAL-LANL-2 (PREREG-REAL-LANL-2): a pivot finding (a source host that
+    # newly served many accounts the same day, corroborated ACROSS accounts
+    # by construction) anchors the 2-channel rule like a RULE at pct 1.0,
+    # at the ordinary channel bar. Same rule otherwise: risk >= bar, 2
+    # families, exactly 2 channels, ancestry-disjoint second channel.
+    pivot_anchor_enabled: bool = True
+    # REAL-LANL-2: cases carrying pivot evidence are not cut by the
+    # per-entity daily case budget (one campaign; alert layer caps humans)
+    pivot_budget_exempt: bool = True
     # v8: signal bus knobs (frozen; the flood limit and fusion threshold
     # are analyst-controlled, never tuned on the scored world).
     bus_flood_limit: int = BUS_FLOOD_LIMIT
