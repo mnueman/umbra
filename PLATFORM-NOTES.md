@@ -213,3 +213,18 @@ TEST seeds 20261311-13 (platform_bench/code_test_result.json):
    process-spawn detection appears with no code change)
 5. cap and determinism: PASS (max 3 alert events/day)
 6. SARIF corroborates: PASS
+
+P4B (PREREG-PLATFORM-P4B, fresh seeds 20261321-23, zig_authors=5;
+platform_bench/code_p4b_result.json):
+1. profile-less language (zig) recall 0.812 (13/16): PASS. secret leak,
+   backdoor, supply chain, insider all caught with NO zig profile; Trojan
+   Source missed every time, exactly as predicted before running (no
+   profile = obfuscation evidence only, one family).
+2. recall 0.95 / 0.905 / 0.947, precision 0.95 / 1.0 / 1.0: PASS.
+3. 0 benign look-alike cases: FAIL. One case (dev05, day 46) whose
+   evidence is the labelled insider activity of day 43 (force push, mass
+   deletion, odd hour, new area; still inside the 7-day risk window) plus
+   one routine network call on day 46: a resurfacing of a real incident 3
+   days later on weak new evidence, counted because a minified-vendor twin
+   fell on that day. The shared alert layer would fold it into the same
+   incident; the pack-level resurface rule is the place to fix it (open).
