@@ -887,3 +887,22 @@ client library, CI edits): not a documented benign class, so criterion 2
 PASSES as written, but it is honestly a false alarm (a legitimate major
 rewrite looks unusual). Remaining dev cases (ruff 7) are dominated by
 unusual-area / unusual-hour context plus dangerous calls in non-test code.
+
+## UNKNOWN-FORMATS-1 (PREREG-UNKNOWN-FORMATS-1): onboarding on never-seen formats
+
+16 synthetic formats from public layouts (tools/unknown_formats.py), dev 8 /
+judge 8. Evaluator aligned with the prereg BEFORE any code change: roles
+scored are time, user, src_ip, dst_ip, action/operation (my first draft also
+scored "outcome", which the prereg does not list); a time split into date +
+clock columns counts as time.
+- Dev before: PRIMARY 5/8 (IIS W3C, nginx JSON user, pipe-delimited
+  day-first dates failed). infer-1.1.0 (W3C #Fields, slash dates with order
+  from values / chronology / operator, null tokens, vocabulary): dev 8/8;
+  all 611 existing onboarding tests unchanged.
+- Judge, once, after the freeze: PRIMARY 6/8, ALL ROLES 6/8. Total 14/16:
+  criterion (>= 13/16) PASS. Deterministic on all 16.
+- Judge misses: Palo Alto headerless CSV (user written domain\user is not
+  typed as a user); Windows DHCP CSV (header names with spaces, "IP
+  Address", defeat header detection, so time and IP are unnamed).
+  Fixes after the judge are allowed but cannot be scored on these formats
+  again; they are marked post-judge.
