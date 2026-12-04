@@ -95,3 +95,34 @@ def test_mcp_runs_the_reliability_pack():
     assert s["alerts"] and len(s["alerts"]) <= len(s["cases"])
     assert {c for a in s["alerts"] for c in a["case_ids"]} <= {c["case_id"] for c in s["cases"]}
     assert s["alert_summary"]["max_non_malicious_per_day"] <= 10
+
+
+def test_mcp_reliability_from_raw_logs():
+    """P-RELAGN through MCP: onboard (from a sample) returns the SRE mapping;
+    run_detection accepts raw sources with the mapping's sha256 as approval.
+    The MCP text cap is 2,000,000 characters per source: bulk 60-day loads go
+    through the library API or CLI, so this uses a 5-service subset."""
+    from umbra_platform import api as P
+    from platform_bench import reliability_render as R
+    from platform_bench.reliability_world import generate
+    rows = [r for r in generate(20261233)[0] if r["service"] in ("svc-00", "svc-01", "svc-02", "svc-03", "svc-04")]
+    rendered = R.render(rows, "json")
+    assert len(rendered["metrics"]) < 2_000_000
+    srv = build_server()
+    maps = []
+    for name in ("metrics", "events"):
+        sample = "\n".join(rendered[name].splitlines()[:2000]) + "\n"
+        (o,) = _call(srv, [("onboard_source", {"sample_text": sample, "source_id": name})])
+        assert not o.is_error
+        maps.append(o.structured_content["reliability_mapping"])
+    srcs = [{"text": rendered[n], "mapping": m, "approval": m["sha256"]} for n, m in zip(("metrics", "events"), maps)]
+    slos = {x["service"]: x["slo"] for x in rows}
+    (r,) = _call(srv, [("run_detection", {"packs": ["reliability"], "events": [], "base_date": R.BASE_DATE,
+                                          "reliability_sources": srcs, "slos": slos})])
+    assert not r.is_error
+    direct = P.run(["reliability"], [], R.BASE_DATE, metrics_rows=rows)
+    assert [c["case_id"] for c in r.structured_content["cases"]] == [c.case_id for c in direct.cases]
+    bad = [dict(s, approval="0" * 64) for s in srcs]
+    (r2,) = _call(srv, [("run_detection", {"packs": ["reliability"], "events": [], "base_date": R.BASE_DATE,
+                                           "reliability_sources": bad})])
+    assert r2.is_error

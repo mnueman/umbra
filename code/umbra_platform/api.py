@@ -44,6 +44,14 @@ def list_packs() -> list[dict]:
              "input": "metrics_rows: one dict per service per day (see packs/reliability/pack.py)"}]
 
 
+def scan_reliability_source(text: str, source_name: str) -> dict:
+    """Propose a field -> SRE role mapping for one raw source (any container
+    format); review it, then pass (text, mapping, mapping["sha256"]) in
+    run(..., reliability_sources=[...]). PREREG-PLATFORM-P5."""
+    from .packs.reliability import intake
+    return intake.scan(text, source_name)
+
+
 def reliability_thresholds_sha256() -> str:
     """Hash of the reliability pack's detectors (ids, families, channels,
     weights, novelty), gate and scoring constants."""
@@ -192,7 +200,8 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
         context=None, claims: dict | None = None, health: dict | None = None, cfg: Config = DEFAULT,
         confirmed_bad: frozenset = frozenset(), llm=None, perimeter=None,
         perimeter_events=None, metrics_rows: list | None = None,
-        suppressions=(), demoted_detectors: frozenset = frozenset()) -> RunOutputV1:
+        suppressions=(), demoted_detectors: frozenset = frozenset(),
+        reliability_sources: list | None = None, slos: dict | None = None) -> RunOutputV1:
     """Run the named packs on one input. "security" = the endpoint and
     agnostic engines on events, plus the perimeter part (on the platform
     core) when PerimeterInputs are given. "reliability" = the SRE pack on
@@ -210,6 +219,14 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
     if unknown or not packs:
         raise ValueError(f"unknown or no packs {unknown}; available: {sorted(known)}")
     rel = None
+    if "reliability" in packs and metrics_rows is None and reliability_sources is not None:
+        # P-RELAGN: raw logs from any source -> rollups, each source with the
+        # mapping proposed by scan_reliability_source and its sha256 as approval
+        from .packs.reliability import intake
+        got = intake.apply(list(reliability_sources), base_date, slos=slos)
+        if got["refused"]:
+            raise ValueError(f"reliability sources refused (approval is not the mapping's sha256): {got['refused']}")
+        metrics_rows = got["rows"]
     if "reliability" in packs:
         if metrics_rows is None:
             raise ValueError("the reliability pack needs metrics_rows (daily per-service rollups)")

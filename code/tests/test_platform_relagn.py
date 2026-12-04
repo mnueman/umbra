@@ -54,3 +54,20 @@ def test_absent_cert_and_disk_never_fire():
     r = engine.run(pack(), w)
     dets = {t[0] for c in r["cases"] + r["watchlist"] for t in c["findings"]}
     assert not dets & {"R_CERT", "R_DISK_FORECAST", "R_DISK_USED"}
+
+
+def test_platform_run_accepts_raw_reliability_sources():
+    from umbra_platform import api as P
+    from platform_bench import reliability_render as R
+    from platform_bench.reliability_world import generate
+    rows = generate(20261233)[0]
+    slos = {r["service"]: r["slo"] for r in rows}
+    rendered = R.render(rows, "kv")
+    srcs = []
+    for name in ("metrics", "events"):
+        m = P.scan_reliability_source(rendered[name], name)
+        srcs.append((rendered[name], m, m["sha256"]))
+    a = P.run(["reliability"], [], R.BASE_DATE, reliability_sources=srcs, slos=slos)
+    b = P.run(["reliability"], [], R.BASE_DATE, metrics_rows=rows)
+    assert [(c.entity.id, c.day, c.families) for c in a.cases] == [(c.entity.id, c.day, c.families) for c in b.cases]
+    assert a.incidents and len(a.incidents) == len(b.incidents)

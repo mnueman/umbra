@@ -115,15 +115,22 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
     def onboard_source(sample_text: Annotated[str, Field(max_length=2_000_000)],
                        source_id: Annotated[str, Field(min_length=1, max_length=128)]) -> dict[str, Any]:
         """What one log source can support: detectors on and off (with the
-        missing fields named), agents on, claimable ATT&CK pairs."""
+        missing fields named), agents on, claimable ATT&CK pairs; plus
+        "reliability_mapping": the SRE pack's proposed field mapping for the
+        same text (pass it back with its sha256 as approval in
+        run_detection's reliability_sources)."""
         limit.check()
-        return _plain(tool_api.onboard_source(sample_text, source_id))
+        out = _plain(tool_api.onboard_source(sample_text, source_id))
+        out["reliability_mapping"] = api.scan_reliability_source(sample_text, source_id)
+        return out
 
     @srv.tool(title="Run detection", annotations=RO)
     def run_detection(packs: Annotated[list[str], Field(min_length=1, max_length=8)],
                       events: Annotated[list[dict], Field(max_length=MAX_EVENTS)],
                       base_date: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")],
-                      metrics_rows: Annotated[list[dict] | None, Field(max_length=MAX_EVENTS)] = None
+                      metrics_rows: Annotated[list[dict] | None, Field(max_length=MAX_EVENTS)] = None,
+                      reliability_sources: Annotated[list[dict] | None, Field(max_length=16)] = None,
+                      slos: Annotated[dict[str, float] | None, Field(max_length=10_000)] = None
                       ) -> dict[str, Any]:
         """Run packs (security on normalised events; reliability on
         metrics_rows, one dict per service per day) over the baseline window
@@ -133,7 +140,16 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
         cases), an alert summary, and a case summary; read a case in full
         with get_case."""
         limit.check()
-        out = api.run(packs, events, base_date, {}, metrics_rows=metrics_rows)
+        srcs = None
+        if reliability_sources:
+            srcs = []
+            for s in reliability_sources:
+                text = str(s.get("text", ""))
+                if len(text) > 2_000_000:
+                    raise ValueError("a reliability source text is over 2,000,000 characters")
+                srcs.append((text, s.get("mapping") or {}, str(s.get("approval", ""))))
+        out = api.run(packs, events, base_date, {}, metrics_rows=metrics_rows,
+                      reliability_sources=srcs, slos=slos)
         run_id = store.put_run(out)
         return {"run_id": run_id, "schema": out.schema, "engines_run": list(out.manifest.engines_run),
                 "findings": len(out.findings), "watchlist": len(out.watchlist),
