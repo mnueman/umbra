@@ -167,6 +167,11 @@ def main(argv: list) -> int:
         d = new_day(r["day"])
         if d is not None and d >= TRAIN_DAYS:
             red_days[r["user"]].add(d)
+    alerted = defaultdict(set)          # entity -> alert days (what a human is shown)
+    for inc in run.incidents:
+        if inc.status == "alert":
+            for e in inc.entities:
+                alerted[e.id].update(range(inc.first_day, inc.last_day + 1))
     case_days, watch_days = defaultdict(set), defaultdict(set)
     for c in run.cases:
         case_days[c.entity.id].add(c.day)
@@ -179,8 +184,17 @@ def main(argv: list) -> int:
         hit = {u for u, ds in reds.items() if any(d in case_days[u] or d + 1 in case_days[u] for d in ds)}
         watch = {u for u, ds in reds.items() if any(d in watch_days[u] or d + 1 in watch_days[u] for d in ds)}
         nonred = [(u, d) for u in sel - set(red_days) for d in case_days[u]]
+        pairs = [(u, d) for u, ds in reds.items() for d in ds]
+        pair_hit = sum(1 for u, d in pairs if d in case_days[u] or d + 1 in case_days[u])
+        alert_hit = {u for u, ds in reds.items() if any(d in alerted[u] or d + 1 in alerted[u] for d in ds)}
+        nonred_alerts = sum(len(alerted[u]) for u in sel - set(red_days))
         return {"red_users_scored": len(reds), "red_users_with_case": len(hit),
                 "user_recall": round(len(hit) / max(1, len(reds)), 3),
+                "red_user_days": len(pairs), "red_user_days_with_case": pair_hit,
+                "user_day_recall": round(pair_hit / max(1, len(pairs)), 3),
+                "red_users_alerted": len(alert_hit),
+                "user_recall_alerted": round(len(alert_hit) / max(1, len(reds)), 3),
+                "alert_days_on_non_red_users": nonred_alerts,
                 "red_users_on_watchlist": len(watch - hit),
                 "users_selected": len(sel), "cases_on_non_red_users": len(nonred),
                 "non_red_cases_per_day": round(len(nonred) / 30, 2)}

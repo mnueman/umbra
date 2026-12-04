@@ -192,7 +192,52 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
     # own history so day N sees days 0..N-1 exactly as in one batch call
     hist: dict = _hist if _hist is not None else defaultdict(lambda: defaultdict(int))
     out: list[DayRecord] = []
+    # P-PIVOT: per source host, the accounts it served before today (fleet
+    # history, kept in hist under the source host with field SRC_SERVED)
+    # and the accounts it serves for the first time today. Computed once
+    # per day from the state at the START of the day; today's accounts
+    # join the history when the day ends, so batch and streaming agree.
+    pivot_day, pivot_new, pivot_pending = None, {}, []
+
+    def _pivot_flush():
+        for key, v in pivot_pending:
+            hist[key][v] += 1
+        pivot_pending.clear()
+
+    src_users: dict = defaultdict(lambda: defaultdict(set))   # day -> src -> accounts
+    day_edges: dict = defaultdict(set)                        # day -> {(src, dst)}
+    dst_users: dict = defaultdict(lambda: defaultdict(set))   # day -> dst -> accounts
+    for (d2, ent2), es2 in by_key.items():
+        if _is_user_entity(ent2):
+            for e in es2:
+                if e.get("class_uid") == 3002:
+                    s = e.get("src_host") or e.get("src_ip") or ""
+                    t = e.get("host") or ""
+                    if s:
+                        src_users[d2][s].add(ent2)
+                    if s and t:
+                        day_edges[d2].add((s, t))
+                    if t:
+                        dst_users[d2][t].add(ent2)
+
+    def _pivot_open(dd):
+        """Fleet state at the start of day dd is read; today's facts are
+        queued and join the history at the end of the day."""
+        today = src_users.get(dd, {})
+        new = {}
+        for s, us in today.items():
+            seen = hist.get((s, SRC_SERVED), {})
+            new[s] = {u for u in us if seen.get(u, 0) == 0}
+            pivot_pending.extend(((s, SRC_SERVED), u) for u in sorted(us))
+        pivot_pending.extend((FLEET_EDGES, ed) for ed in sorted(day_edges.get(dd, ())))
+        for t, us in sorted(dst_users.get(dd, {}).items()):
+            pivot_pending.extend(((t, DST_SERVED), u) for u in sorted(us))
+        return new
+
     for (d, ent) in sorted(by_key, key=lambda k: (k[0], k[1])):
+        if d != pivot_day:
+            _pivot_flush()
+            pivot_day, pivot_new = d, _pivot_open(d)
         es = by_key[(d, ent)]
         day = (date.fromisoformat(d) - b).days
         g = agg.get(f"{ent}|{d}", {})
@@ -272,6 +317,8 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
             new_dest_hosts=sum(1 for h in ag_dst if H("dest_host").get(h, 0) == 0),
             new_src_hosts=sum(1 for h in ag_src if H("src_host").get(h, 0) == 0),
             new_auth_types=sum(1 for a in ag_typ if H("auth_type").get(a, 0) == 0),
+            **_pivot_fields(ent, ag_src, H("src_host"), pivot_new, src_users.get(d, {})),
+            **(_fleet_fields(ent, logon_ev, ag_dst, H("dest_host"), hist) if _is_user_entity(ent) else {}),
             user_agent=next((e["user_agent"] for e in es if e.get("user_agent")), ""),
             benign_change=claims.get((ent, day), ""),
             change_ticket=(dest_host, day) in tickets,
@@ -315,7 +362,54 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
             for v in vals:
                 if v:
                     H(f)[v] += 1
+    _pivot_flush()
     return out
+
+
+SRC_SERVED = "\x00src_served"   # P-PIVOT history field (never a DayRecord field)
+
+
+FLEET_EDGES = ("\x00fleet", "\x00edges")   # P-FLEETGRAPH history key: (src, dst) -> days
+DST_SERVED = "\x00dst_served"               # P-FLEETGRAPH history field: dst -> accounts
+RARE_DST_MAX_ACCOUNTS = 2                   # a destination at most 2 other accounts ever used
+
+
+def _fleet_fields(ent: str, logon_ev: list, ag_dst: set, own_dst_hist: dict, hist: dict) -> dict:
+    """P-FLEETGRAPH: novelty against the WHOLE fleet's history (start of
+    day), not the entity's own: (source, destination) logon edges no
+    account ever used, and destinations new to the entity that at most
+    RARE_DST_MAX_ACCOUNTS other accounts ever used."""
+    edges = hist.get(FLEET_EDGES, {})
+    mine = {(e.get("src_host") or e.get("src_ip") or "", e.get("host") or "") for e in logon_ev}
+    new_edges = sum(1 for s, t in mine if s and t and edges.get((s, t), 0) == 0)
+    rare = 0
+    for t in ag_dst:
+        if own_dst_hist.get(t, 0):
+            continue
+        served = hist.get((t, DST_SERVED), {})
+        if len(served) - (1 if ent in served else 0) <= RARE_DST_MAX_ACCOUNTS:
+            rare += 1
+    return {"fleet_new_edges": new_edges, "fleet_rare_dests": rare}
+
+
+def _pivot_fields(ent: str, ag_src: set, own_src_hist: dict, pivot_new: dict, today: dict) -> dict:
+    """P-PIVOT: among the source hosts the entity used today for the FIRST
+    time, and that served the entity for the first time, the one with the
+    highest new^2 / total (accounts new to that host today, all accounts it
+    served today). A busy server adding a few accounts scores low; a
+    machine where nearly every account is new scores high."""
+    best = (0.0, 0, 0)
+    for s in sorted(ag_src):
+        if own_src_hist.get(s, 0) or ent not in pivot_new.get(s, ()):
+            continue
+        n_new, n_all = len(pivot_new[s]), len(today.get(s, ()))
+        if n_all:
+            best = max(best, (n_new * n_new / n_all, n_new, n_all))
+    return {"pivot_src_new_accounts": best[1], "pivot_src_accounts": best[2]}
+
+
+def _is_user_entity(ent: str) -> bool:
+    return not (ent.startswith("host:") or ent == "?" or re.match(r"^[0-9a-fA-F:.]+$", ent))
 
 
 class EndpointAssembler:

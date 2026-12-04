@@ -89,6 +89,18 @@ DETECTORS = {
     "vol_dest_breadth": ("VOL", "Lateral Movement", "T1021", 0.9),
     "vol_new_src_hosts": ("FSR", "Stealth", "T1078", 1.0),
     "vol_new_auth_types": ("FSR", "Lateral Movement", "T1550", 1.0),
+    # P-PIVOT: logged on from a source host that, the same day, also
+    # served many accounts it never served before (credential reuse /
+    # pass-the-hash pivot). A fleet fact, independent of the user's own
+    # volume history; reads pivot_src_new_accounts only.
+    "pivot_src_fanout": ("GRAPH", "Lateral Movement", "T1550", 1.0),
+    # P-FLEETGRAPH: raw counts calibrated against the fleet reference (the
+    # seasonal z of vol_new_* floors MAD at 1.0, so 1 to 3 new hosts on an
+    # entity whose median is 0 never reached the channel bar on LANL)
+    "graph_new_src_hosts": ("GRAPH", "Stealth", "T1078", 1.0),
+    "graph_new_dest_hosts": ("GRAPH", "Lateral Movement", "T1021", 1.0),
+    "graph_fleet_new_edges": ("GRAPH", "Lateral Movement", "T1021", 1.0),
+    "graph_rare_dests": ("GRAPH", "Lateral Movement", "T1021", 1.0),
     "vol_proc_execs": ("VOL", "Execution", "T1059", 0.8),
     "vol_file_mods": ("VOL", "Impact", "T1486", 1.0),
     "trend_failed_logons": ("TREND", "Credential Access", "T1110", 1.0),
@@ -172,6 +184,9 @@ CHANNEL = {
     "vol_rdp": "rdp", "vol_proc_execs": "exec", "vol_file_mods": "files",
     "vol_new_dest_hosts": "host_new", "vol_dest_breadth": "host_breadth",
     "vol_new_src_hosts": "auth_src", "vol_new_auth_types": "auth_proto",
+    "pivot_src_fanout": "pivot",
+    "graph_new_src_hosts": "auth_src", "graph_new_dest_hosts": "host_new",
+    "graph_fleet_new_edges": "edge_fleet", "graph_rare_dests": "dst_fleet",
     "seq_cred_then_lat": "seq", "seq_anomaly": "seq",
     "rare_persist_artifact": "persistence", "peer_persist": "persistence",
     "rare_elev_process": "elevation", "vol_uac": "elevation",
@@ -269,6 +284,11 @@ DETECTOR_ROOT_EVIDENCE = {
     "vol_dest_breadth": frozenset({"dest_hosts"}),
     "vol_new_src_hosts": frozenset({"new_src_hosts"}),
     "vol_new_auth_types": frozenset({"new_auth_types"}),
+    "pivot_src_fanout": frozenset({"pivot_src_new_accounts", "pivot_src_accounts"}),
+    "graph_new_src_hosts": frozenset({"new_src_hosts"}),
+    "graph_new_dest_hosts": frozenset({"new_dest_hosts"}),
+    "graph_fleet_new_edges": frozenset({"fleet_new_edges"}),
+    "graph_rare_dests": frozenset({"fleet_rare_dests"}),
     "vol_proc_execs": frozenset({"proc_execs"}),
     "vol_file_mods": frozenset({"file_mods"}),
     "trend_failed_logons": frozenset({"failed_logons"}),
@@ -441,6 +461,13 @@ VOL_FEATURE = {
     # v5 S8-A: reads discovery_queries like vol_discovery; _raw_scores
     # gates it to 0.0 when proc_execs is not flat (SYSCHECK_PROC_Z_MAX).
     "vol_system_checks": "discovery_queries",
+}
+# P-FLEETGRAPH: count detectors, raw = the count, fleet-calibrated
+GRAPH_COUNT_FEATURE = {
+    "graph_new_src_hosts": "new_src_hosts",
+    "graph_new_dest_hosts": "new_dest_hosts",
+    "graph_fleet_new_edges": "fleet_new_edges",
+    "graph_rare_dests": "fleet_rare_dests",
 }
 PEER_FEATURE = {
     "peer_egress": "egress_mb",
@@ -701,6 +728,10 @@ class DetectorBank:
         for det_id, feat in PEER_FEATURE.items():
             out[det_id] = b.peer_z(rec, feat)
         out["multi_entity_day"] = self._multi_raw(rec) if multi_raw is None else multi_raw
+        n_new, n_all = rec.pivot_src_new_accounts, rec.pivot_src_accounts
+        out["pivot_src_fanout"] = float(n_new * n_new / n_all) if n_all > 0 else 0.0
+        for det_id, feat in GRAPH_COUNT_FEATURE.items():
+            out[det_id] = float(getattr(rec, feat))
         out["seq_cred_then_lat"] = self._seq_raw(rec, ("cred_access", "lateral"))
         out["seq_anomaly"] = self._seq_raw(rec, None)
         out["seq_burst"] = self._seq_burst(rec)

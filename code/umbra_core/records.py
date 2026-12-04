@@ -126,6 +126,18 @@ class DayRecord:
     new_dest_hosts: int = 0
     new_src_hosts: int = 0
     new_auth_types: int = 0
+    # P-PIVOT: the most accounts that one source host the entity logged on
+    # FROM for the first time today also served for the first time today
+    # (the entity itself counted), and all accounts that host served today.
+    # A machine that starts using many accounts it never used before is
+    # credential reuse / pivoting.
+    pivot_src_new_accounts: int = 0
+    pivot_src_accounts: int = 0
+    # P-FLEETGRAPH: novelty against the whole fleet's history: logon edges
+    # (source host, destination host) no account ever used, and
+    # destinations new to the entity that at most 2 other accounts used
+    fleet_new_edges: int = 0
+    fleet_rare_dests: int = 0
     cmd_views_dropped: int = 0
 
     def key(self) -> str:

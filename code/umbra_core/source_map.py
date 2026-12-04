@@ -52,6 +52,12 @@ FIELD_MAP = {
     "new_dest_hosts": (3002, "distinct dst_endpoint.hostname never used by the user before", ""),
     "new_src_hosts": (3002, "distinct src_endpoint.hostname never used by the user before", ""),
     "new_auth_types": (3002, "distinct auth_protocol never used by the user before", ""),
+    # P-PIVOT / P-FLEETGRAPH: novelty against the whole fleet's logon history
+    "pivot_src_new_accounts": (3002, "accounts a source host the user first used today also served "
+                                     "for the first time today", ""),
+    "pivot_src_accounts": (3002, "all accounts that source host served today", ""),
+    "fleet_new_edges": (3002, "(src_endpoint, dst_endpoint) pairs no account used before", ""),
+    "fleet_rare_dests": (3002, "destinations new to the user that at most 2 other accounts used", ""),
     "off_hours_logons": (3002, "time outside entity work hours", "needs HR/work-hours context"),
     "proc_execs": (1007, "activity_id=1 count", ""),
     "powershell": (1007, "process.name in powershell/pwsh count", ""),
