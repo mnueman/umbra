@@ -1201,3 +1201,5 @@ defenses) while the dataset labels T1489 (service stop); counted as misses.
 Nothing was tuned on the test split. Parsing is the lasting gain: real
 auditd (interpreted format, PROCTITLE-only, SERVICE_STOP, PATH) now
 normalises; before, most real auditd recordings produced no events.
+
+REAL-LINUX-1 L4: synthetic validation every category identical (hash d5564270..., moved only by onboarding listings of the new Linux detectors); full suite 1,803 passed, 0 failed (mcp test skipped in this venv). PASS.
