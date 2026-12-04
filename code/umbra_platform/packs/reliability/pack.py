@@ -23,7 +23,8 @@ from statistics import median
 
 from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 
-PACK_VERSION = "reliability-0.1.1"
+PACK_VERSION = "reliability-0.1.2"
+RESTART_MIN_HISTORY = 3       # earlier days of the same kind needed before restarts are judged
 GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
 LEAK_MIN_DAYS = 4             # consecutive growth days before the leak detector reads
 FORECAST_HORIZON_DAYS = 14    # disk forecast reads when full within this many days
@@ -89,12 +90,15 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
             f["disk_used_frac"] = round(1 - r["disk_free_gb"] / max(1e-9, r["disk_size_gb"]), 6)
             f["cert_days_left"] = int(r["cert_days_left"])
             f["deploy"] = int(bool(r["deploys"]))
-            # deploy-aware restart baseline: a rollout restarts pods by
-            # design, so compare with this service's earlier days of the
-            # same kind (deploy days vs other days), median of each.
+            # deploy- and weekday-aware restart baseline (v0.1.2, PREREG-
+            # PLATFORM-P2B): a rollout restarts pods by design and batch
+            # jobs restart on a schedule, so compare with this service's
+            # earlier days of the same kind (deploy or not, day of week).
+            # Fewer than RESTART_MIN_HISTORY such days: no judgment.
             same = [days[x]["restarts"] for x in sorted(days)
-                    if x < d and bool(days[x]["deploys"]) == bool(r["deploys"])]
-            f["restarts_excess"] = max(0, int(r["restarts"]) - (int(median(same)) if same else 0))
+                    if x < d and bool(days[x]["deploys"]) == bool(r["deploys"]) and x % 7 == d % 7]
+            f["restarts_excess"] = (max(0, int(r["restarts"]) - int(median(same)))
+                                    if len(same) >= RESTART_MIN_HISTORY else 0)
             f["deploy_diffdiff"] = round(max(0.0, change[d].get(s, 1.0) - peer_med.get(d, 1.0)
                                              - DEPLOY_MIN_DELTA), 6) \
                 if r["deploys"] and s in change[d] else 0.0
