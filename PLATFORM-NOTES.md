@@ -44,3 +44,27 @@ detector co-fires). Fix on the dev seed, then run the test seeds ONCE.
 ## Next phases
 
 P2 finish (above) -> P3 minute-level fast path -> P4 network and config packs.
+
+## P2 result (Dec 4 2026, pack v0.1.1, test seeds 20261221-23 run ONCE)
+
+Dev-seed fixes first (v0.1.0 -> v0.1.1, dev precision 0.406 -> 1.0): a
+deploy-aware restart baseline (rollouts restart pods by design), a deploy
+regression effect size (error-ratio change >= 1.0 beyond unchanged
+peers, the canary-judge idea), and 3-sigma novelty for continuous
+metrics (2 sigma fired on noise).
+
+| Criterion | Result | |
+|---|---|---|
+| 1 P0 parity | holds (core unchanged since the watchlist re-check) | PASS |
+| 2 corroborated recall | 6/6 per type, 1.0 on all seeds | PASS |
+| 3 precision >= 0.70 | 0.941, 0.933, 1.0; at most 1 FP per twin type | PASS |
+| 4 single-family types | cert expiry 0 cases, 6/6 watchlist; latency creep 2/6 became CASES (6/6 also on the watchlist) | FAIL |
+| 5 determinism | identical | PASS |
+
+Criterion 4 failed. Cause (diagnosed, not tuned): residual restart noise
+(a weekly batch-restart Sunday; a deploy on a service with few earlier
+deploy days) fired R_RESTARTS (LIFE) inside the creep's 7-day window, so
+LAT + LIFE made two families. Next (new pre-registration, dev seed only):
+a day-of-week restart baseline or counting only crash restarts
+(non-zero exit), then a fresh set of test seeds.
+Record: code/platform_bench/reliability_test_result.json.
