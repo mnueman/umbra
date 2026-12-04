@@ -470,7 +470,15 @@ gained the watchlist: still identical.
   near misses (risk over the bar, too few families/channels) to watchlist.
 - P0 parity (`tools/platform_p0_parity.py`) must pass after ANY core change.
 
-### 8.6 EXACTLY WHERE I LEFT OFF (platform)
+### 8.6 DONE since this file was first written (Dec 4 2026, later the same day)
+The six steps below were completed on the Windows machine: the reliability
+pack is behind api.run / the CLI (--metrics) / MCP (metrics_rows); 324 tests
+pass; P0 parity holds; reliability results byte-identical to the P2b record.
+See PLATFORM-NOTES.md "P1 complete". The tool's v14.3 was also released
+(stageC 6bac410; Downloads/umbra-tool-v14.3.zip, sha256 4a6ccdb38b19265a...).
+Current next step for the platform: section 8.7 item 1 (restart noise).
+
+### 8.6 (historical) where I had left off (platform)
 Goal of the current step: expose the reliability pack through the
 platform's front door so a team calls security, reliability or both the
 same way.

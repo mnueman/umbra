@@ -306,9 +306,9 @@ stub today.
 
 | Phase | Scope | Acceptance |
 |---|---|---|
-| P0 | Start the platform from a copy of the tool; carve the core / pack boundary; security becomes pack 1 | the platform's security pack reproduces the tool's validation hash byte for byte; full suite green |
-| P1 | CLI and MCP server over the existing API | contract tests per tool; schema validation; no approve tool exists; determinism through the server |
-| P2 | Time-series engine (daily path) + reliability pack MVP: slow burn, leak, disk forecast, crash loops, cert expiry, deploy-correlated delta | synthetic incident world + NAB / AIOps KPI / SMD numbers reported per detector |
+| P0 (DONE Dec 4) | Start the platform from a copy of the tool; carve the core / pack boundary; security becomes pack 1 | the platform's security pack reproduces the tool's validation hash byte for byte; full suite green |
+| P1 (DONE Dec 4) | CLI and MCP server over the existing API | contract tests per tool; schema validation; no approve tool exists; determinism through the server |
+| P2 (MVP DONE Dec 4; see PLATFORM-NOTES.md) | Time-series engine (daily path) + reliability pack MVP: slow burn, leak, disk forecast, crash loops, cert expiry, deploy-correlated delta | synthetic incident world + NAB / AIOps KPI / SMD numbers reported per detector |
 | P3 | Minute-level fast path: burn rate, saturation, retries | detection and reset time measured; page volume against a budget |
 | P4 | Network and config packs | each with its own benchmark and twins |
 

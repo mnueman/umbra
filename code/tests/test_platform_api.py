@@ -21,15 +21,47 @@ def perimeter_slice():
     return BASE_DATE, perimeter_inputs(w), list(Renderer(w, only_keys=keys).days())
 
 
-def test_list_packs_names_security_and_its_engines():
+def test_list_packs_names_security_and_reliability():
     p = api.list_packs()
-    assert [x["id"] for x in p] == ["security"]
+    assert [x["id"] for x in p] == ["security", "reliability"]
     assert {x["id"] for x in p[0]["parts"]} == {"endpoint", "agnostic", "security.perimeter"}
+    assert p[1]["parts"][0]["detectors"] == 10
 
 
-def test_unknown_pack_is_refused():
+def test_unknown_pack_and_missing_rows_are_refused():
     with pytest.raises(ValueError):
-        api.run(["reliability"], [], "2026-11-02")
+        api.run(["networking"], [], "2026-11-02")
+    with pytest.raises(ValueError):
+        api.run(["reliability"], [], "2026-11-02")          # no metrics_rows
+
+
+@pytest.fixture(scope="module")
+def rel_rows():
+    from platform_bench.reliability_world import generate
+    return generate(20261224)[0]
+
+
+def test_reliability_through_the_front_door_equals_the_engine(rel_rows):
+    from umbra_core.schemas import validate_case
+    from umbra_platform.core import engine
+    from umbra_platform.packs.reliability import pack as rp
+    out = api.run(["reliability"], [], "2026-11-02", metrics_rows=rel_rows)
+    raw = engine.run(rp.pack(), rp.assemble(rel_rows))
+    assert [(c.entity.id, c.day, c.risk) for c in out.cases] ==            [(c["key"][4:], c["day"], float(c["risk"])) for c in raw["cases"]]
+    assert len(out.watchlist) == len(raw["watchlist"])
+    assert all(validate_case(c) == [] for c in out.cases + out.watchlist)
+    assert all(c.engine == "reliability" and c.entity.kind == "service" for c in out.cases)
+    assert all(not w.proposed_actions and w.surfaced_via == "watchlist" for w in out.watchlist)
+    assert out.manifest.engines_run == ("reliability",)
+    again = api.run(["reliability"], [], "2026-11-02", metrics_rows=rel_rows)
+    assert canonical_json(again) == canonical_json(out)
+
+
+def test_security_and_reliability_in_one_run(rel_rows):
+    both = api.run(["security", "reliability"], [], "2026-11-02", metrics_rows=rel_rows)
+    rel = api.run(["reliability"], [], "2026-11-02", metrics_rows=rel_rows)
+    assert both.manifest.engines_run == ("agnostic", "reliability")
+    assert [c.case_id for c in both.cases if c.engine == "reliability"] == [c.case_id for c in rel.cases]
 
 
 def test_platform_output_equals_the_tool_output_byte_for_byte(perimeter_slice):
@@ -54,3 +86,13 @@ def test_cli_packs_and_deterministic_run(tmp_path, capsys):
     assert cli(["run", "--pack", "security", "--events", str(ev), "--base-date", "2026-11-02", "--out", str(o1)]) == 0
     assert cli(["run", "--pack", "security", "--events", str(ev), "--base-date", "2026-11-02", "--out", str(o2)]) == 0
     assert o1.read_bytes() == o2.read_bytes()
+
+
+def test_cli_runs_the_reliability_pack(tmp_path, rel_rows):
+    m = tmp_path / "m.jsonl"
+    m.write_text("\n".join(json.dumps(r) for r in rel_rows) + "\n", encoding="utf-8")
+    o = tmp_path / "o.json"
+    assert cli(["run", "--pack", "reliability", "--metrics", str(m), "--base-date", "2026-11-02",
+                "--out", str(o)]) == 0
+    data = json.loads(o.read_text(encoding="utf-8"))
+    assert data["manifest"]["engines_run"] == ["reliability"] and len(data["cases"]) == 14

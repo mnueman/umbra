@@ -3,32 +3,129 @@
     list_packs()                       -> what can run, with versions
     run(packs, events, base_date, ...) -> RunOutputV1 (the tool's schema)
 
-Packs today: "security" (endpoint + agnostic engines as the tool runs them,
-perimeter part on the platform core). Its output must equal the tool's
-api.detect_events for the same input (tests/test_platform_api.py).
+Packs today:
+  "security"    endpoint + agnostic engines as the tool runs them, perimeter
+                part on the platform core. Its output equals the tool's
+                api.detect_events for the same input (tests/test_platform_api.py).
+  "reliability" the SRE pack (daily path) on the platform core, from daily
+                per-service metric rollups (metrics_rows); see
+                umbra_platform/packs/reliability/pack.py for the row fields.
 """
 from __future__ import annotations
 
+import dataclasses
 from typing import Iterable
 
 from umbra_core import api as tool_api
 from umbra_core.config import DEFAULT, Config
-from umbra_core.schemas import (SCHEMA_VERSION, CaseV1, RunManifestV1, RunOutputV1, VerdictV1,
-                                content_hash, content_id, sorted_unique)
+from umbra_core.schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, RunManifestV1, RunOutputV1,
+                                VerdictV1, content_hash, content_id, sorted_unique)
 
 from . import __version__
 from .core import engine
+from .packs.reliability import pack as reliability_pack
 from .packs.security import perimeter as security_perimeter
+
+MAX_METRIC_ROWS = 1_000_000
 
 
 def list_packs() -> list[dict]:
     """Every pack this build can run."""
     pk = security_perimeter.pack()
+    rp = reliability_pack.pack()
     return [{"id": "security", "version": __version__,
              "parts": [{"id": "endpoint", "engine": "umbra_core (tool engine)"},
                        {"id": "agnostic", "engine": "umbra_core (tool engine)"},
                        {"id": pk.id, "engine": "umbra_platform.core", "version": pk.version,
-                        "detectors": len(pk.detectors)}]}]
+                        "detectors": len(pk.detectors)}]},
+            {"id": "reliability", "version": rp.version,
+             "parts": [{"id": rp.id, "engine": "umbra_platform.core", "version": rp.version,
+                        "detectors": len(rp.detectors)}],
+             "input": "metrics_rows: one dict per service per day (see packs/reliability/pack.py)"}]
+
+
+def reliability_thresholds_sha256() -> str:
+    """Hash of the reliability pack's detectors (ids, families, channels,
+    weights, novelty), gate and scoring constants."""
+    rp = reliability_pack.pack()
+    dets = [(d.id, d.family, d.channel, d.weight, d.novelty, d.kinds) for d in rp.detectors]
+    return content_hash({"version": rp.version, "detectors": dets, "gate": dataclasses.asdict(rp.gate),
+                         "scoring": dataclasses.asdict(rp.scoring)})
+
+
+def _reliability_output(rows: list, base_date: str, cfg: Config) -> RunOutputV1:
+    """The reliability pack on the platform core, in the tool's schemas.
+    Cases propose playbook P0 (enrich, snapshot, open case; tier 0); the
+    verdict's reason_code carries the severity (page or ticket); auto-clear
+    is disabled. Watchlist entries: id prefix "w", no actions."""
+    if len(rows) > MAX_METRIC_ROWS:
+        raise ValueError(f"too many metric rows ({len(rows)} > {MAX_METRIC_ROWS})")
+    rp = reliability_pack.pack()
+    world = reliability_pack.assemble(rows, cfg.train_days, cfg.n_days)
+    r = engine.run(rp, world)
+
+    def fid(f):
+        return content_id("f", "reliability", f.detector_id, f.key, f.day, f.label)
+
+    lo, hi = int(world["train_days"]), int(world["n_days"])
+    referenced = {(t[0], c["key"], t[3], t[1]) for c in r["cases"] + r["watchlist"] for t in c["findings"]}
+    findings = []
+    for key in sorted(r["findings"]):
+        for f in r["findings"][key]:
+            if lo <= f.day < hi or (f.detector_id, f.key, f.day, f.label) in referenced:
+                findings.append(FindingV1(
+                    finding_id=fid(f), engine="reliability", detector_id=f.detector_id, family=f.family,
+                    channel=f.channel, agent=f.group, technique=f.label, sub_technique="",
+                    entity=EntityRef("service", f.key.split(":", 1)[1]), day=int(f.day),
+                    date=tool_api.day_to_date(f.day, base_date), pct=float(f.pct), raw=float(f.raw),
+                    weight=float(f.weight)))
+
+    def to_case(c, v, watch: bool) -> CaseV1:
+        ent = EntityRef("service", c["key"].split(":", 1)[1])
+        cid = content_id("w" if watch else "c", "reliability", c["key"], c["day"])
+        verdict = None
+        if v is not None:
+            verdict = VerdictV1(verdict=v["verdict"], confidence="medium", rubric=(), reason_code=v["severity"],
+                                injection_flag=False, residual_risk=float(c["risk"]), auto_clear="disabled",
+                                explanation=v["severity"])
+        return CaseV1(
+            case_id=cid, engine="reliability", entity=ent, day=int(c["day"]),
+            date=tool_api.day_to_date(c["day"], base_date), risk=float(c["risk"]),
+            families=sorted_unique(c["families"]), agents=("Reliability",),
+            channels=sorted_unique(c["channels"]), techniques=sorted_unique(c["subs"]),
+            finding_ids=sorted_unique(content_id("f", "reliability", t[0], c["key"], t[3], t[1])
+                                      for t in c["findings"]),
+            surfaced_via="watchlist" if watch else "corroborated", verdict=verdict,
+            proposed_actions=() if watch else tool_api.propose_actions(cid, ("P0",), ent, v["verdict"], "disabled"))
+
+    cases = tuple(to_case(c, v, False) for c, v in zip(r["cases"], r["verdicts"]))
+    watch = tuple(to_case(c, None, True) for c in r["watchlist"])
+    findings_t = tuple(findings)
+    manifest = RunManifestV1(
+        core_version=tool_api.__version__, schema=SCHEMA_VERSION, config_version=cfg.version,
+        config_sha256=tool_api.config_sha256(cfg),
+        thresholds_sha256={"reliability": reliability_thresholds_sha256()},
+        baseline_version=f"reliability train window days 0-{lo - 1}",
+        prompt_versions={"reliability_pack": rp.version, "response": tool_api.RESPONSE_VERSION},
+        input_sha256=content_hash({"metrics_rows": sorted((sorted(x.items()) for x in rows), key=repr)}),
+        output_sha256=content_hash({"findings": findings_t, "cases": cases, "watchlist": watch}),
+        engines_run=("reliability",), notes=(f"reliability records: {len(world['records'])}",))
+    return RunOutputV1(findings=findings_t, cases=cases, manifest=manifest, watchlist=watch)
+
+
+def _merge(a: RunOutputV1, b: RunOutputV1) -> RunOutputV1:
+    """Two pack outputs as one run (a first)."""
+    ma, mb = a.manifest, b.manifest
+    findings, cases, watch = a.findings + b.findings, a.cases + b.cases, a.watchlist + b.watchlist
+    manifest = RunManifestV1(
+        core_version=ma.core_version, schema=ma.schema, config_version=ma.config_version,
+        config_sha256=ma.config_sha256, thresholds_sha256={**ma.thresholds_sha256, **mb.thresholds_sha256},
+        baseline_version=f"{ma.baseline_version}; {mb.baseline_version}",
+        prompt_versions={**ma.prompt_versions, **mb.prompt_versions},
+        input_sha256=content_hash({"a": ma.input_sha256, "b": mb.input_sha256}),
+        output_sha256=content_hash({"findings": findings, "cases": cases, "watchlist": watch}),
+        engines_run=ma.engines_run + mb.engines_run, notes=ma.notes + mb.notes)
+    return RunOutputV1(findings=findings, cases=cases, manifest=manifest, watchlist=watch)
 
 
 def _perimeter_output(events, base_date: str, inputs, cfg: Config) -> RunOutputV1:
@@ -94,14 +191,32 @@ def _perimeter_output(events, base_date: str, inputs, cfg: Config) -> RunOutputV
 def run(packs: Iterable[str], events: list, base_date: str, registries: dict | None = None, *,
         context=None, claims: dict | None = None, health: dict | None = None, cfg: Config = DEFAULT,
         confirmed_bad: frozenset = frozenset(), llm=None, perimeter=None,
-        perimeter_events=None) -> RunOutputV1:
+        perimeter_events=None, metrics_rows: list | None = None) -> RunOutputV1:
     """Run the named packs on one input. "security" = the endpoint and
     agnostic engines on events, plus the perimeter part (on the platform
-    core) when PerimeterInputs are given. Unknown pack names raise."""
-    packs = list(packs)
-    unknown = [p for p in packs if p not in {x["id"] for x in list_packs()}]
-    if unknown:
-        raise ValueError(f"unknown packs {unknown}; available: {[x['id'] for x in list_packs()]}")
+    core) when PerimeterInputs are given. "reliability" = the SRE pack on
+    metrics_rows (required for it). Both: security first, then reliability,
+    as one run. Unknown pack names raise."""
+    packs = list(dict.fromkeys(packs))
+    known = {x["id"] for x in list_packs()}
+    unknown = [p for p in packs if p not in known]
+    if unknown or not packs:
+        raise ValueError(f"unknown or no packs {unknown}; available: {sorted(known)}")
+    rel = None
+    if "reliability" in packs:
+        if metrics_rows is None:
+            raise ValueError("the reliability pack needs metrics_rows (daily per-service rollups)")
+        rel = _reliability_output(metrics_rows, base_date, cfg)
+        if "security" not in packs:
+            return rel
+    out = _security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
+                    perimeter, perimeter_events)
+    return out if rel is None else _merge(out, rel)
+
+
+def _security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
+              perimeter, perimeter_events) -> RunOutputV1:
+    """The security pack, exactly as the tool's detect_events computes it."""
     out = tool_api.detect_events(events, base_date, registries or {}, context=context, claims=claims,
                                  health=health, cfg=cfg, confirmed_bad=confirmed_bad, llm=llm)
     if perimeter is None:

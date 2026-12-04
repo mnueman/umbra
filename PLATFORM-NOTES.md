@@ -86,3 +86,26 @@ seed 20261223 still turns 1 of its 2 latency creeps into a case. So over the
 weakness; the clean fresh-seed pass is partly the luck of 3 seeds. Next
 candidate (new pre-registration): only crash restarts (non-zero exit)
 count, or a per-service restart rate instead of a median.
+
+## P1 complete: the reliability pack behind the front door (Dec 4 2026)
+
+- api.list_packs() lists security and reliability (10 detectors).
+- api.run(packs, events, base_date, ..., metrics_rows=...): "reliability"
+  alone runs only the SRE pack (events may be empty); "security" alone is
+  the unchanged code path (still byte-identical to the tool); both = one run
+  (security first, then reliability, engines_run (..., "reliability")).
+- Conversion to the tool's schemas: engine "reliability" (schema enum
+  extended additively), entity kind "service", agent "Reliability",
+  technique = failure mode, verdict "suspicious" with reason_code = page or
+  ticket, auto-clear disabled, playbook P0; watchlist entries "w_" ids,
+  surfaced_via "watchlist", no actions. Thresholds hash
+  api.reliability_thresholds_sha256() in the manifest.
+- CLI: python -m umbra_platform run --pack reliability --metrics M.jsonl --base-date D
+- MCP: run_detection(packs, events, base_date, metrics_rows=None).
+- Checks: 324 tests pass (platform + hygiene); P0 parity all_pass; the
+  reliability measurement on the fresh seeds is byte-identical to the P2b
+  record (the conversion layer changes no detection).
+
+Next: (1) the residual restart-noise weakness (new prereg: crash restarts
+only), (2) P3 minute-level fast path, (3) port the endpoint and agnostic
+engines onto the core with tool parity, (4) P4 network and config packs.

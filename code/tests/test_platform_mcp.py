@@ -81,3 +81,13 @@ def test_rate_limit_never_changes_results_only_refuses():
         rl.check()
     t[0] = 61.0
     rl.check()
+
+
+def test_mcp_runs_the_reliability_pack():
+    from platform_bench.reliability_world import generate
+    rows = generate(20261224)[0]
+    (r,) = _call(build_server(), [("run_detection", {"packs": ["reliability"], "events": [],
+                                                     "base_date": "2026-11-02", "metrics_rows": rows})])
+    s = r.structured_content
+    assert not r.is_error and s["engines_run"] == ["reliability"]
+    assert len(s["cases"]) == 14 and all(c["engine"] == "reliability" for c in s["cases"])

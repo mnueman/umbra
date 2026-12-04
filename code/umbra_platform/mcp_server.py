@@ -121,12 +121,15 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
     @srv.tool(title="Run detection", annotations=RO)
     def run_detection(packs: Annotated[list[str], Field(min_length=1, max_length=8)],
                       events: Annotated[list[dict], Field(max_length=MAX_EVENTS)],
-                      base_date: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")]) -> dict[str, Any]:
-        """Run packs on normalised events (baseline window and scored days,
-        day 0 = base_date, a Monday). Returns a run_id handle and a case
-        summary; read a case in full with get_case."""
+                      base_date: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")],
+                      metrics_rows: Annotated[list[dict] | None, Field(max_length=MAX_EVENTS)] = None
+                      ) -> dict[str, Any]:
+        """Run packs (security on normalised events; reliability on
+        metrics_rows, one dict per service per day) over the baseline window
+        and scored days, day 0 = base_date, a Monday. Returns a run_id
+        handle and a case summary; read a case in full with get_case."""
         limit.check()
-        out = api.run(packs, events, base_date, {})
+        out = api.run(packs, events, base_date, {}, metrics_rows=metrics_rows)
         run_id = store.put_run(out)
         return {"run_id": run_id, "schema": out.schema, "engines_run": list(out.manifest.engines_run),
                 "findings": len(out.findings), "watchlist": len(out.watchlist),
