@@ -109,3 +109,16 @@ count, or a per-service restart rate instead of a median.
 Next: (1) the residual restart-noise weakness (new prereg: crash restarts
 only), (2) P3 minute-level fast path, (3) port the endpoint and agnostic
 engines onto the core with tool parity, (4) P4 network and config packs.
+
+## P2c result (pack v0.1.3, PREREG-PLATFORM-P2C, sha256 076db58f...)
+
+crash_restarts field (failure restarts only; planned restarts are not
+evidence). Fresh seeds 20261227-29: precision 1.0 / 1.0 / 1.0, recall 1.0,
+no false positives, all certificate expiries and latency creeps on the
+watchlist, deterministic, criterion 6 passes (no-field path identical to
+v0.1.2). Criterion 4 FAILS on 20261228: one latency creep became a case.
+Cause (diagnosed, not tuned): restart noise is gone; the second family was
+R_MEM_LEAK on stacked cache warm-ups (back-to-back deploys: +8% then +4%
+memory after each give 4+ consecutive growth days). The same cause explains
+the last false positive on old seed 20261222 (svc-30 day 41). Next: P2d,
+growth inside a post-deploy warm-up window does not count toward a leak.
