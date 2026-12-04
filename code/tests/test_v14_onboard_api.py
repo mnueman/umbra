@@ -32,13 +32,31 @@ def test_missing_fields_named_iff_not_runnable(sample):
         assert bool(d.missing) == (not d.runnable), (name, d)
 
 
-def test_agents_on_off_partition_the_tactics_that_have_detectors(sample):
+def _canon():
+    from umbra_core.config import TACTICS
+    return {t for t, *_ in TACTICS}
+
+
+def test_agents_are_always_among_the_15_tactics(sample):
+    """Agnostic detectors labelled "support" (corroboration only) or "multi"
+    (per-rule tactics) must never appear as agents (a "16th agent" was
+    reported before this fix)."""
     name, text = sample
     m = api.onboard_source(text, name)
-    with_det = {d.agent for d in m.detectors}
-    assert set(m.agents_on) | set(m.agents_off) == with_det
+    assert set(m.agents_on) <= _canon() and set(m.agents_off) <= _canon()
     assert not (set(m.agents_on) & set(m.agents_off))
-    assert set(m.agents_on) == {d.agent for d in m.detectors if d.runnable}
+    assert len(set(m.agents_on) | set(m.agents_off)) <= 15
+
+
+def test_agents_on_come_from_runnable_detectors(sample):
+    name, text = sample
+    m = api.onboard_source(text, name)
+    direct = {d.agent for d in m.detectors if d.runnable} & _canon()
+    assert direct <= set(m.agents_on)
+    from umbra_core.api import _agnostic_multi_tactics
+    via_multi = set().union(*[_agnostic_multi_tactics(d.detector_id) for d in m.detectors
+                              if d.runnable and d.engine == "agnostic" and d.agent == "multi"])
+    assert set(m.agents_on) == direct | (via_multi & _canon())
 
 
 def test_claims_only_from_runnable_detectors(sample):

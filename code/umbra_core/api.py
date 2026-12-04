@@ -318,6 +318,19 @@ def _perimeter_tactic(d: dict) -> str:
                 else "Resource Development")
 
 
+def _agnostic_multi_tactics(name: str) -> set:
+    """Tactics an agnostic "multi" detector can claim, read from its rule
+    table (not copied)."""
+    from . import agnostic
+    if name == "DEVICE_CMD_RULE":
+        return {t for _rx, _s, t in agnostic.DEVICE_CMD_RULES}
+    if name == "API_SENSITIVE_RARE":
+        return {t for _rx, _p, _s, t in agnostic.API_SENSITIVE}
+    if name == "API_MASS_DESTROY":
+        return {t for _s, t in agnostic.DESTROY_OPS.values()}
+    return set()
+
+
 def onboard_source(sample_text: str, source_id: str, *, mapping: dict | None = None,
                    approval: str | None = None, year: int = 2026) -> "SourceManifestV1":
     """The onboarding answer for one log source, measured from a sample.
@@ -376,8 +389,18 @@ def onboard_source(sample_text: str, source_id: str, *, mapping: dict | None = N
     for name in sorted(agnostic.DETECTORS):
         dets.append(DetectorCapability(name, "agnostic", agnostic.DETECTORS[name]["tactic"],
                                        name in agn["on"], tuple(agn["off"].get(name, ()))))
-    tactics_with = {x.agent for x in dets}
-    on = {x.agent for x in dets if x.runnable}
+    # Agents are the 15 ATT&CK tactics only. An agnostic detector labelled
+    # "support" (corroboration only) belongs to no agent; one labelled
+    # "multi" contributes the tactics of the rules in its table.
+    from .config import TACTICS
+    canon = {t for t, *_rest in TACTICS}
+
+    def _agents(x) -> set:
+        if x.engine == "agnostic" and x.agent == "multi":
+            return {t for t in _agnostic_multi_tactics(x.detector_id) if t in canon}
+        return {x.agent} & canon
+    tactics_with = set().union(*(_agents(x) for x in dets))
+    on = set().union(*(_agents(x) for x in dets if x.runnable))
     claim = set(ocsf.sub_capability(cap, classes)["supported"]) | set(agn["claimable_subs"])
     mapped = {c for c, _a, _n in FIELD_MAP.values() if isinstance(c, int)}
     return SourceManifestV1(
