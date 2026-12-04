@@ -872,3 +872,18 @@ fixture paths like the secret checks already do; (3) governance-file edits
 count only with another action signal. Networks: no public labelled
 NetOps dataset known; the SRE pack's daily design does not fit public
 minute-level benchmarks (NAB) without the minute fast path (not built).
+
+## REAL-CODE-2 (PREREG-REAL-CODE-2): real-history fixes, code pack 0.5.0
+
+F1 lockfile-only refreshes and F3 lone governance edits are context; F2
+obfuscation / dangerous-call checks skip test, fixture and generated
+paths. Synthetic P4D seeds: recall 1.0, precision 1.0 (unchanged). Dev
+repos (REAL-CODE-1's): cases ruff 16 -> 7, pydantic 4 -> 2, fastapi 2 -> 1.
+Judge, once, encode/httpx (60 days to 2026-11-26): only 6 commits in the
+window (weak evidence, said plainly; not swapped after the fact); 1 case,
+0.033 alert events per day: criterion 1 PASS. The case is the "Version 1.0"
+release commit (large rewrite with deletions, new network code in an HTTP
+client library, CI edits): not a documented benign class, so criterion 2
+PASSES as written, but it is honestly a false alarm (a legitimate major
+rewrite looks unusual). Remaining dev cases (ruff 7) are dominated by
+unusual-area / unusual-hour context plus dangerous calls in non-test code.
