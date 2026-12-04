@@ -990,3 +990,11 @@ server-like (excluded) and the scenario-7 bot stays mid-pack (ranks 4-26).
 Modest; not built on 5 infected hosts. The history-based benchmark (LANL)
 is the next real test.
 (Restored Dec 4 from branch realnet: the P-FLOW code itself stays unmerged, as decided.)
+- P-SRCNOVEL criterion 2 (loaded machine, both runs concurrent with other
+  jobs): every non-time category identical before / after (recall 82.6,
+  false-benign 100, budget 100 at 13.53 cases/day, precision at budget 100,
+  adversarial 100, auto-clear 100, coverage 75.2, log-source agnostic 72.7,
+  determinism 100). Efficiency 68.8 -> 65.2 (CPU 7.27 -> 7.67 s per 10k
+  events) while a full test suite ran alongside the "after" run: the overall
+  is lower on this pair, so criterion 2 is judged on the unloaded gate
+  validation (recorded below when it lands), not declared passed here.
