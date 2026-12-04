@@ -31,8 +31,13 @@ ATTACK_SUBS = {
     # v14 P-DEPTH5: the 23 in-scope C2 subs; 4 more (EXCLUDED_ELSEWHERE) are
     # claimed by the perimeter world, so the page lists 27.
     "Command and Control": set(['T1001.001', 'T1001.002', 'T1001.003', 'T1071.001', 'T1071.002', 'T1071.003', 'T1071.005', 'T1090.001', 'T1090.002', 'T1090.004', 'T1102.001', 'T1102.003', 'T1132.001', 'T1132.002', 'T1205.001', 'T1205.002', 'T1219.001', 'T1219.002', 'T1219.003', 'T1568.001', 'T1568.003', 'T1573.001', 'T1573.002']),
+    # v14 P-DEPTH6: 36 subs here; T1003.001-.008 (exec_cred) and the dual-tactic
+    # T1557.001-.004, T1056.001-.002 (Collection content) are claimed elsewhere: 50 on the page.
+    "Credential Access": set(['T1056.003', 'T1056.004', 'T1110.001', 'T1110.002', 'T1110.003', 'T1110.004', 'T1552.001', 'T1552.002', 'T1552.003', 'T1552.004', 'T1552.005', 'T1552.006', 'T1552.007', 'T1552.008', 'T1555.001', 'T1555.002', 'T1555.003', 'T1555.004', 'T1555.005', 'T1555.006', 'T1556.001', 'T1556.002', 'T1556.003', 'T1556.004', 'T1556.005', 'T1556.006', 'T1556.007', 'T1556.008', 'T1556.009', 'T1558.001', 'T1558.002', 'T1558.003', 'T1558.004', 'T1558.005', 'T1606.001', 'T1606.002']),
 }
-EXCLUDED_ELSEWHERE = {"Command and Control": set(['T1071.004', 'T1090.003', 'T1102.002', 'T1568.002'])}
+EXCLUDED_ELSEWHERE = {"Command and Control": set(['T1071.004', 'T1090.003', 'T1102.002', 'T1568.002']),
+                      "Credential Access": {f"T1003.00{i}" for i in range(1, 9)}
+                      | {"T1557.001", "T1557.002", "T1557.003", "T1557.004", "T1056.001", "T1056.002"}}
 BASELINE_PROCS = ("notepad.exe", "chrome.exe", "outlook.exe", "excel.exe", "powershell.exe",
                   "cmd.exe", "svchost.exe", "explorer.exe", "teams.exe", "code.exe",
                   "python.exe", "python3", "ssh", "bash", "net.exe", "aws", "az", "dd",
@@ -112,7 +117,9 @@ def test_network_literals_are_documentation_or_private_ranges():
     ip = re.compile(r"(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d.]*\d)")
     # documentation ranges, private 10/8, plus the non-host literals the
     # syntax itself needs: 0.0.0.0 (listen on all interfaces), loopback.
-    ok = ("192.0.2.", "198.51.100.", "203.0.113.", "10.", "0.0.0.0", "127.")
+    # P-DEPTH6 (ADDENDUM-21): 169.254.169.254 is the link-local metadata
+    # address IMDS credential theft (T1552.005) cannot be written without.
+    ok = ("192.0.2.", "198.51.100.", "203.0.113.", "10.", "0.0.0.0", "127.", "169.254.169.254")
     for _t, _s, _v, cmd, _tag in D.variant_rows():
         for m in ip.finditer(cmd):
             dotted = ".".join(m.groups())

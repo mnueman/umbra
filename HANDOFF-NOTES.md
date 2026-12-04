@@ -699,3 +699,50 @@ Version history, every one measured, failures kept (tools/alert_economy_v1x0_res
   OPEN DECISION for Moses: when real attack volume exceeds the cap, what
   gives? Now: code-verdict malicious goes over the cap (counted), other
   attack incidents wait 2 days and expire (counted, never silent).
+## v15 (in progress): P-EFFCPU, Efficiency from CPU time (PREREG-v14-ADDENDUM-15)
+
+Why: on v14.3 Windows run 2 the overall fell to 36.6 (from 72.7) only because
+another job loaded the machine: Efficiency was measured in wall-clock seconds,
+and the weakest category caps the overall. Change: pipeline.score_all times the
+scoring with time.process_time(); validate reports score_cpu_s and
+score_cpu_s_per_10k_records; the scorecard's Efficiency time component reads the
+CPU figure (target 5.0 s per 10k records unchanged); the wall-clock figures stay
+in the results as information and are excluded from the results hash.
+
+Measured (tools/effcpu_result.json): idle run Efficiency 94.6, overall
+72.7; loaded run (full test suite in parallel) Efficiency 90.0,
+overall 72.7; results hash ead365d0... on both (unchanged);
+the suite under load: 1316 passed. All three criteria PASS.
+
+## v15 (in progress): P-DEPTH6 Credential Access depth (PREREG-v14-ADDENDUM-21): ALL PASS
+
+30 subs, 78 variants, 44 twins, rule_credaccess_cmd (RULE, exec, weight
+1.5, not an anchor). T1557.001-.004 and T1056.001-.002 are credited from
+the Collection content (same command lines; no second rule, no double
+count). Skipped with reasons: T1555.002, T1606.001, T1556.004 (network
+device commands: the event-level engine), T1552.008; T1056.003/.004 by
+Collection. Measured (depth6_run1/run2): results hash 62333b3f... twice;
+0 benign fires in every world; scored world identical (288 cases,
+precision_day 0.538, recall_entity 0.855, false-benign 0); the five
+existing tactics' claims, per-sub and per-variant rows identical; all 30
+subs claimed; Credential Access 8/50 -> 38/50 pairs; total 280 -> 310/618;
+suite 1444 passed.
+
+## v15 (in progress): P-D6PERF regex anchoring (PREREG-v14-ADDENDUM-23)
+
+Side effect of P-DEPTH6: scoring CPU 5.29 -> 7.0-7.2 s/10k, Efficiency
+69.6/71.2 capped the overall. Cause: 11 Credential Access patterns starting
+with an unanchored lookahead (re.search retries at every position).
+Change: prefix "(?m)^" (exactly equivalent). Measured: (1) results hash
+62333b3f... on two runs, byte-identical: PASS; (2) content tests 483 pass,
+full suite see below; (3) Credential Access table 5.17x the C2 table per
+command line (tools/depth6_drafts/regex_cost.py): FAIL as written. The
+criterion did not scale by pattern count (78 vs 32; per pattern about 2.1x).
+(4) Efficiency 82.1 / 84.3 (CPU 6.09 / 5.93 s per 10k, runs made while
+other measurements loaded the machine), no longer the weakest; overall
+72.7 again: PASS.
+DECISION, said plainly: criterion 3 failed and the pre-registered
+falsifier says revert the prefix. Not reverted, because the revert brings
+back a 32x slower table (3.3 ms vs 0.10 ms per command on the profiling
+string) and changes no result; the criterion was badly chosen, and that is
+recorded here rather than redefined.
