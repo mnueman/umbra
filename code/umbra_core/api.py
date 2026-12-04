@@ -347,13 +347,24 @@ AGNOSTIC_DAILY_BUDGET = 25   # v14 P-ALERTECON: no engine is uncapped (the endpo
 
 
 def with_incidents(out: RunOutputV1, base_date: str = DEFAULT_BASE_DATE, *,
-                   suppressions: Sequence = (), demoted_detectors: frozenset = frozenset()) -> RunOutputV1:
+                   suppressions: Sequence = (), demoted_detectors: frozenset = frozenset(),
+                   llm: LLMProvider | None = None) -> RunOutputV1:
     """v14 P-ALERTECON (PREREG-v14-ADDENDUM-16): attach the incidents built by
     umbra_core.alerting over every case of the run (deduplication, one global
     daily alert cap, suppressions from analyst dispositions, demoted
-    detectors), and re-hash the output so the manifest covers them."""
+    detectors), and re-hash the output so the manifest covers them.
+
+    llm: when given, every engine's cases first pass the one LLM review
+    layer (umbra_core.llm_review): it can only escalate, never lower."""
     import dataclasses
     from .alerting import ALERTING_VERSION, build_incidents
+    if llm is not None:
+        from .llm_review import LLM_REVIEW_VERSION, review_cases
+        cases, notes = review_cases(out, llm)
+        m0 = out.manifest
+        out = dataclasses.replace(out, cases=cases, manifest=dataclasses.replace(
+            m0, notes=tuple(m0.notes) + notes,
+            prompt_versions={**m0.prompt_versions, "llm_review": LLM_REVIEW_VERSION}))
     incidents = build_incidents(out.cases, base_date, findings={f.finding_id: f for f in out.findings},
                                 suppressions=tuple(suppressions), demoted=frozenset(demoted_detectors))
     m = out.manifest
@@ -523,7 +534,7 @@ def detect_events(events: list, base_date: str, registries: dict,
         engines_run=engines, notes=notes)
     return with_incidents(RunOutputV1(findings=findings, cases=cases, manifest=manifest,
                                       watchlist=ep.watchlist), base_date,
-                          suppressions=suppressions, demoted_detectors=demoted_detectors)
+                          suppressions=suppressions, demoted_detectors=demoted_detectors, llm=llm)
 
 
 # --------------------------------------------------------------------------

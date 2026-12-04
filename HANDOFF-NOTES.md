@@ -910,3 +910,19 @@ clock columns counts as time.
   seen): DOMAIN\user typed as a user; spaced header names accepted. All 16
   formats then map right; 706 onboarding tests unchanged. A fresh test of
   1.1.1 needs formats nobody has looked at (Moses's machine).
+
+## LLM layer for every engine (v1.0)
+
+Found: the LLM was wired only into the endpoint engine's triage; cases
+from the event-level, perimeter, reliability, code and network engines
+never reached it (a test with a fake provider showed 0 calls on the sample
+run's 2 cases). Fix: umbra_core/llm_review.py, one review layer applied in
+with_incidents to every engine's cases (tool and platform runs): triage
+verdict (code keeps the verdict; a missing / refused / out-of-schema /
+lower model answer escalates to needs_human; never lowers, never touches
+risk) plus an explanation (display only). Budget 50 cases per run, fixed
+order, counted in the manifest. No LLM: byte-identical output to before.
+integrations/claude_llm.py: optional Claude adapter (claude-opus-5-5,
+structured output, server-side refusal fallback, prompt-injection
+wrapping); OFF unless passed in; wrap in RecordReplayLLM for determinism.
+Tested with fake clients only (no network, no key used in this project).

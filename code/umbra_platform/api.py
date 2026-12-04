@@ -365,7 +365,7 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
     for nxt in parts[1:]:
         out = _merge(out, nxt)
     return tool_api.with_incidents(out, base_date, suppressions=suppressions,
-                                   demoted_detectors=demoted_detectors)
+                                   demoted_detectors=demoted_detectors, llm=llm)
 
 
 def _security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
