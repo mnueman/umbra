@@ -19,8 +19,8 @@ the same cases, dispositions and parameters give the same incidents.
    explanation) is "explained" and uses no budget.
 2b. Escalation (alerting-1.1.0, PREREG-v14-ADDENDUM-17). Cases joining an
    incident that already alerted are absorbed (deduplicated) unless they
-   bring a technique or (1.2.0) an entity not seen at the last served
-   alert, or a higher verdict severity; then the incident raises an
+   bring a technique ON THAT ENTITY (1.5.0; before, any entity of the
+   incident) or (1.2.0) an entity not seen at the last served alert, or a higher verdict severity; then the incident raises an
    escalation, served through the
    same cap and queue. 1.4.0: an entity returning after at least
    RECUR_GAP_DAYS (one quiet day) is also new evidence; and an item whose
@@ -50,7 +50,7 @@ from typing import Iterable, Mapping, Sequence
 
 from .schemas import CaseV1, EntityRef, FindingV1, IncidentV1, content_id, sorted_unique
 
-ALERTING_VERSION = "alerting-1.4.0"   # 1.1.0: escalation (ADDENDUM-17); 1.2.0: identical-pattern campaigns, new-entity escalation (ADDENDUM-18); 1.3.0: suppress only what the analyst saw (ADDENDUM-19); 1.4.0: recurrence, malicious over the cap (ADDENDUM-20)
+ALERTING_VERSION = "alerting-1.5.0"   # 1.1.0: escalation (ADDENDUM-17); 1.2.0: identical-pattern campaigns, new-entity escalation (ADDENDUM-18); 1.3.0: suppress only what the analyst saw (ADDENDUM-19); 1.4.0: recurrence, malicious over the cap (ADDENDUM-20); 1.5.0: per-entity novelty (ADDENDUM-22)
 WINDOW_DAYS = 7
 CAMPAIGN_MIN_ENTITIES = 3
 CAMPAIGN_START_DAYS = 1
@@ -285,7 +285,7 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 today = s["by_day"].get(day)
                 if not today:
                     continue
-                s["upto_t"] |= {x for c in today for x in c.techniques}
+                s["upto_t"] |= {(entity_key(c.entity), x) for c in today for x in c.techniques}
                 s["upto_e"] |= {entity_key(c.entity) for c in today}
                 recur = any(day - s["last"][entity_key(c.entity)] >= RECUR_GAP_DAYS
                             for c in today if entity_key(c.entity) in s["last"])
@@ -294,7 +294,7 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 s["mal"] = s["mal"] or any(_sev(c) == SEVERITY["malicious"] for c in today)
                 s["upto_s"] = max(s["upto_s"], max(_sev(c) for c in today))
                 s["upto_r"] = max(s["upto_r"], max(float(c.risk) for c in today))
-                if s["item"] is None and ({x for c in today for x in c.techniques} - s["seen_t"]
+                if s["item"] is None and ({(entity_key(c.entity), x) for c in today for x in c.techniques} - s["seen_t"]
                                           or max(_sev(c) for c in today) > s["seen_s"]
                                           or {entity_key(c.entity) for c in today} - s["seen_e"]
                                           or recur and s["alert"] is not None

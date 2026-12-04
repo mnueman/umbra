@@ -183,3 +183,13 @@ def test_malicious_served_over_cap_noise_stays_capped():
     m = by_case(incs)
     assert all(m[f"m{k}"].status == "alert" and m[f"m{k}"].alert_day == 30 for k in range(3))
     assert s["max_non_malicious_per_day"] == 7 and s["by_status"]["expired"] == 6   # malicious rank first inside the cap
+
+
+def test_novelty_is_per_entity_inside_a_campaign():
+    """alerting-1.5.0 (ADDENDUM-22): a host's first credential theft re-alerts
+    even when a sibling host in the campaign already showed it."""
+    cs = [case(f"b{k}", f"w{k}", 30, tech=("T1071.001",)) for k in range(3)] +          [case("t0", "w0", 31, tech=("T1071.001", "T1552.005")),
+          case("t1", "w1", 32, tech=("T1071.001", "T1552.005")),
+          case("t2", "w2", 32, tech=("T1071.001", "T1552.005"))]       # same pattern on 3 hosts: one campaign
+    (i,) = A.build_incidents(cs, BD)
+    assert i.alert_day == 30 and i.escalation_days == (31, 32)
