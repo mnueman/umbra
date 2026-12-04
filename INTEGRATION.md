@@ -208,7 +208,15 @@ id.
   techniques, finding ids, `surfaced_via`, verdict, proposed actions).
   The same type carries `RunOutputV1.watchlist` entries (surfaced_via
   "watchlist", ids prefixed `w_`, no proposed actions).
-* `VerdictV1`: code verdict + rubric + the LLM completion record.
+* `VerdictV1`: code verdict + rubric + the LLM completion record. Every
+  case of every engine carries one: endpoint cases from the triage
+  decision table, perimeter cases from `perimeter.explain`, agnostic
+  cases from `agnostic.verdict` (benign_explained only from a change
+  ticket on that host and day; malicious when a frozen rule is
+  corroborated by a second family; suspicious for a rule alone or 3+
+  families; needs_human otherwise). On the agnostic evaluation the 5
+  malicious verdicts all sat on labelled attacks. Auto-clear is off
+  everywhere: no verdict closes a case.
 * `ProposedActionV1`: tier, reversibility, rollback, `requires_approval`,
   `approval_basis`, `blocked`, idempotency key. Nothing has executed.
 * `SourceManifestV1`: onboarding answer per source.

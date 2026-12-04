@@ -71,14 +71,18 @@ Tests: 1211 pass. Weakest category: Coverage, Log-source agnostic (72.7).
    (P-PERIMWIRE, all four criteria). The org (brands, domains,
    executives) is an input, which exposed a v7 bug: look-alike detection
    never matched a brand containing k, 0, 1, 3, 4, rn or vv. Fixed.
-10. `detect_events([])` used to crash inside the isolation forest; an
-   input with no endpoint records now skips that engine.
+10. Three crashes on realistic input fixed: `detect_events([])`; an input
+   whose records all sit in the baseline window (a newly onboarded
+   source); an input with no baseline-window record at all.
+11. Every case from every engine now carries a code verdict. Agnostic
+   cases use a fixed decision table (P-AGNVERDICT): on the agnostic
+   evaluation, 5 of 5 "malicious" verdicts sit on labelled attacks, no
+   attack is benign_explained, 43 API cases all valid.
 
 ## Open items for the next run
 
 - Credential Access depth (42 subs scoped) was NOT attempted: the drafting
   subagent was stopped by a safety classifier; not retried. 8/50 pairs.
-- Agnostic-engine cases carry no triage verdict yet (endpoint cases do).
 - Log-source agnostic precision 0.727 is the generator's own planted
   "hard benign" bait (vendor upload, app heartbeat, developer nmap); not
   tuned. Needs context (tickets, asset tags) in triage.
