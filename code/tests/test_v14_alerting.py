@@ -146,3 +146,22 @@ def test_new_entity_joining_a_campaign_escalates_once_per_day():
     cs = [case(f"c{k}", f"u{k}", 30, tech=("T1110.003",)) for k in range(3)] +          [case(f"d{k}", f"w{k}", 31, tech=("T1110.003",)) for k in range(5)]
     (i,) = A.build_incidents(cs, BD)
     assert i.multi_entity and i.alert_day == 30 and i.escalation_days == (31,)   # 5 new hosts, 1 update
+
+
+def test_suppression_never_hides_stronger_or_different_evidence():
+    """alerting-1.3.0 (ADDENDUM-19): only what the analyst saw is suppressed."""
+    def f(fid, det):
+        return FindingV1(finding_id=fid, engine="endpoint", detector_id=det, family="X", channel="x", agent="a",
+                         technique="T1078", sub_technique="", entity=EntityRef("user", "alice"), day=30, date="",
+                         pct=0.99, raw=1.0, weight=1.0)
+    fs = {"f1": f("f1", "D1"), "f2": f("f2", "D2"), "f3": f("f3", "D1")}
+    first_cases = [case("c1", "alice", 30, tech=("T1078",), risk=30.0, fids=("f1",))]
+    first = A.build_incidents(first_cases, BD, findings=fs)
+    rules = A.suppressions_from([A.Disposition(first[0].incident_id, "benign", 31)], first, first_cases, fs)
+    later = [case("same", "alice", 40, tech=("T1078",), risk=25.0, fids=("f3",)),
+             case("riskier", "alice", 41, tech=("T1078",), risk=60.0, fids=("f3",)),
+             case("newdet", "alice", 42, tech=("T1078",), risk=20.0, fids=("f2",)),
+             case("worse", "alice", 43, tech=("T1078",), risk=20.0, verdict="malicious", fids=("f3",))]
+    m = by_case(A.build_incidents(later, BD, findings=fs, suppressions=rules))
+    assert m["same"].status == "suppressed"
+    assert all(m[k].status == "alert" for k in ("riskier", "newdet", "worse"))

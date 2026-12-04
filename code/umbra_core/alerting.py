@@ -46,7 +46,7 @@ from typing import Iterable, Mapping, Sequence
 
 from .schemas import CaseV1, EntityRef, FindingV1, IncidentV1, content_id, sorted_unique
 
-ALERTING_VERSION = "alerting-1.2.0"   # 1.1.0: escalation (ADDENDUM-17); 1.2.0: identical-pattern campaigns, new-entity escalation (ADDENDUM-18)
+ALERTING_VERSION = "alerting-1.3.0"   # 1.1.0: escalation (ADDENDUM-17); 1.2.0: identical-pattern campaigns, new-entity escalation (ADDENDUM-18); 1.3.0: suppress only what the analyst saw (ADDENDUM-19)
 WINDOW_DAYS = 7
 CAMPAIGN_MIN_ENTITIES = 3
 CAMPAIGN_START_DAYS = 1
@@ -74,6 +74,9 @@ class Suppression:
     entity_kind: str
     entity_id: str
     techniques: tuple
+    detectors: tuple
+    max_risk: float
+    max_severity: int
     from_day: int
     until_day: int
     source_incident: str
@@ -93,17 +96,27 @@ def _sev(c: CaseV1) -> int:
     return SEVERITY.get(c.verdict.verdict if c.verdict else None, 1)
 
 
-def suppressions_from(dispositions: Iterable[Disposition], incidents: Sequence[IncidentV1]) -> tuple:
-    """Benign dispositions -> Suppression rules (one per entity of the incident)."""
+def suppressions_from(dispositions: Iterable[Disposition], incidents: Sequence[IncidentV1],
+                      cases: Sequence[CaseV1] = (), findings: Mapping[str, FindingV1] | None = None) -> tuple:
+    """Benign dispositions -> Suppression rules (one per entity of the
+    incident). 1.3.0: a rule also pins the detectors, max risk and max
+    severity the analyst saw; later evidence beyond any of them is not
+    suppressed."""
     by_id = {i.incident_id: i for i in incidents}
+    by_case = {c.case_id: c for c in cases}
+    findings = findings or {}
     out = []
     for d in sorted(dispositions, key=lambda x: (x.day, x.incident_id)):
         inc = by_id.get(d.incident_id)
         if inc is None or d.verdict != "benign":
             continue
+        cs = [by_case[c] for c in inc.case_ids if c in by_case]
+        dets = tuple(sorted({findings[f].detector_id for c in cs for f in c.finding_ids if f in findings}))
+        sev = max((_sev(c) for c in cs), default=SEVERITY.get(inc.severity, 1))
         for e in inc.entities:
             k, i = entity_key(e)
-            out.append(Suppression(k, i, tuple(inc.techniques), d.day + 1, d.day + SUPPRESS_DAYS, inc.incident_id))
+            out.append(Suppression(k, i, tuple(inc.techniques), dets, float(inc.max_risk), sev,
+                                   d.day + 1, d.day + SUPPRESS_DAYS, inc.incident_id))
     return tuple(out)
 
 
@@ -140,12 +153,14 @@ def _demoted(c: CaseV1, demoted: frozenset, findings: Mapping[str, FindingV1]) -
     return len({f.family for f in fs if f.detector_id not in demoted}) < 2
 
 
-def _suppressed(c: CaseV1, rules: Sequence[Suppression]) -> str:
+def _suppressed(c: CaseV1, rules: Sequence[Suppression], findings: Mapping[str, FindingV1]) -> str:
     k, i = entity_key(c.entity)
     tech = set(c.techniques)
+    dets = {findings[f].detector_id for f in c.finding_ids if f in findings}
     for s in rules:
         if s.entity_kind == k and s.entity_id == i and s.from_day <= c.day <= s.until_day \
-                and tech and tech <= set(s.techniques):
+                and tech and tech <= set(s.techniques) and dets <= set(s.detectors) \
+                and float(c.risk) <= s.max_risk and _sev(c) <= s.max_severity:
             return s.source_incident
     return ""
 
@@ -182,7 +197,7 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
     findings = findings or {}
     held, active = defaultdict(list), []
     for c in sorted(cases, key=lambda c: (c.day, c.case_id)):
-        src = _suppressed(c, suppressions)
+        src = _suppressed(c, suppressions, findings)
         if src:
             held[("suppressed", src)].append(c)
         elif _demoted(c, demoted, findings):

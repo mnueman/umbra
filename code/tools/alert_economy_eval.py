@@ -31,8 +31,10 @@ from umbra_core import alerting as AL  # noqa: E402
 
 SCORED_START, SCORED_DAYS = 30, 30
 RELIABILITY_SEEDS = (20261233, 20261234, 20261235)
-RELIABILITY_HELDOUT = (20261236, 20261237, 20261238)   # ADDENDUM-18, never read before
-CRAWL_HELDOUT = (20261214, 20261215, 20261216)         # ADDENDUM-18, never read before
+RELIABILITY_HELDOUT = (20261239, 20261240, 20261241)   # ADDENDUM-19 verdict seeds (20261236-38: ADDENDUM-18)
+CRAWL_HELDOUT = (20261217, 20261218, 20261219)         # ADDENDUM-19 verdict seeds (20261214-16: ADDENDUM-18)
+RELIABILITY_PREV_HELDOUT = (20261236, 20261237, 20261238)
+CRAWL_PREV_HELDOUT = (20261214, 20261215, 20261216)
 
 
 # ---------------------------------------------------------------- generic
@@ -68,7 +70,7 @@ def evaluate(name: str, cases: list, truth: dict, findings: dict, base_date: str
     first = [i for i in alerted if start <= i.alert_day < mid]
     disp = [AL.Disposition(i.incident_id, "malicious" if any(truth.get(cid) for cid in i.case_ids) else "benign",
                            i.alert_day) for i in first]
-    rules = AL.suppressions_from(disp, inc)
+    rules = AL.suppressions_from(disp, inc, cases, findings)
     demoted = AL.demoted_detectors(disp, inc, cases, findings)
     second_cases = [c for c in cases if c.day >= mid]
     base2 = AL.build_incidents(second_cases, base_date, findings=findings)
@@ -174,6 +176,21 @@ def perimeter_world():
     return list(out.cases), truth, {f.finding_id: f for f in out.findings}, BASE_DATE, eps, True
 
 
+def _crawl_episodes(labels: list) -> dict:
+    """label row -> episode id: (worker, variant, maximal run of consecutive
+    labelled days), the ADDENDUM-16 definition (ADDENDUM-19 harness fix)."""
+    days = defaultdict(set)
+    for lb in labels:
+        days[(lb["worker"], lb["variant"])].add(date.fromisoformat(lb["day"]))
+    out = {}
+    for i, lb in enumerate(labels):
+        k, d = (lb["worker"], lb["variant"]), date.fromisoformat(lb["day"])
+        while d - timedelta(days=1) in days[k]:
+            d -= timedelta(days=1)
+        out[i] = f"{lb['worker']}|{lb['variant']}|{d.isoformat()}"
+    return out
+
+
 def crawl_world(seeds=None):
     """Pooled crawler benchmark: every (test seed, layout) run's agnostic
     cases, entities namespaced by run, days mapped onto the scored axis."""
@@ -186,6 +203,7 @@ def crawl_world(seeds=None):
     first = CB.day_iso(CB.SCORED[0])
     for s in (seeds or CB.TEST_SEEDS):
         fetches, labels = CB.generate(s)
+        ep_of = _crawl_episodes(labels)
         for lay in CB.LAYOUTS:
             text = CB.render(fetches, lay)
             m = I.scan(text, f"crawl-{lay}")["mapping"]
@@ -206,11 +224,11 @@ def crawl_world(seeds=None):
                     if lay not in lb["repr_in"]:
                         continue
                     if _ent_match(CB.entity_in(lay, int(lb["worker"])), c.entity.id) and c.date == lb["day"]:
-                        ids.add(f"{tag}{i}")
+                        ids.add(f"{tag}{ep_of[i]}")
                 truth[nc.case_id] = frozenset(ids)
             for f in out.findings:
                 fs[tag + f.finding_id] = dataclasses.replace(f, finding_id=tag + f.finding_id)
-            eps |= {f"{tag}{i}" for i, lb in enumerate(labels) if lay in lb["repr_in"]}
+            eps |= {f"{tag}{ep_of[i]}" for i, lb in enumerate(labels) if lay in lb["repr_in"]}
     return cases, truth, fs, "", eps, True
 
 
@@ -257,9 +275,11 @@ def main(argv: list) -> int:
     plat = argv[argv.index("--platform-code") + 1] if "--platform-code" in argv else ""
     t0 = time.time()
     worlds = {"endpoint": endpoint_world, "perimeter": perimeter_world, "crawler": crawl_world}
+    worlds["crawler_prev_heldout"] = lambda: crawl_world(CRAWL_PREV_HELDOUT)
     worlds["crawler_heldout"] = lambda: crawl_world(CRAWL_HELDOUT)
     if plat:
         worlds["reliability"] = lambda: reliability_world(plat)
+        worlds["reliability_prev_heldout"] = lambda: reliability_world(plat, RELIABILITY_PREV_HELDOUT)
         worlds["reliability_heldout"] = lambda: reliability_world(plat, RELIABILITY_HELDOUT)
     if "--worlds" in argv:
         keep = argv[argv.index("--worlds") + 1].split(",")
