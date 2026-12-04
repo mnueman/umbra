@@ -41,14 +41,14 @@ from datetime import date
 
 from umbra_core import infer as I
 
-INTAKE_VERSION = "reliability-intake-1.0.0"
+INTAKE_VERSION = "reliability-intake-1.1.0"   # 1.1.0: vendor prefixes, 5xx counters, latency unit by magnitude, slash dates
 ROLE_MIN_SHARE = 0.80
 
 # normalised key (lowercase alnum) -> role; tried on the full key and on
 # its last dotted segment.
 _LEX = [
     ("time", r"^(ts|time|timestamp|eventtime|lasttimestamp|firsttimestamp|eventtimestamp|datetime|"
-             r"logtime|at|observedtimestamp|timeunixnano|date)$"),
+             r"logtime|at|observedtimestamp|timeunixnano|date|when)$"),
     ("service", r"^(service|servicename|svc|app|appname|application|job|container|containername|"
                 r"deployment|workload|component|involvedobjectname|kubernetescontainername|"
                 r"k8scontainername|k8sdeploymentname|serviceid|upstream)$"),
@@ -82,7 +82,8 @@ _LEX = [
 _LEX = [(r, re.compile(x)) for r, x in _LEX]
 _NUMERIC = ("int", "float")
 _ROLE_TYPES = {
-    "time": ("iso_ts", "epoch_s", "epoch_ms", "syslog_ts"), "service": ("word", "fqdn"), "status": ("http_status",),
+    "time": ("iso_ts", "epoch_s", "epoch_ms", "syslog_ts", "slash_ts"), "service": ("word", "fqdn"),
+    "status": ("http_status",), "latency_ns": _NUMERIC,
     "level": ("word",), "latency_ms": _NUMERIC, "latency_s": _NUMERIC, "requests": ("count",),
     "errors": ("count",), "p99_ms": _NUMERIC, "mem_mb": _NUMERIC, "mem_bytes": _NUMERIC,
     "mem_limit_mb": _NUMERIC, "mem_limit_bytes": _NUMERIC, "disk_free_gb": _NUMERIC,
@@ -105,9 +106,49 @@ def _keys(k: str) -> tuple:
     return full, last
 
 
+_SRE_PREFIX = re.compile(r"^(target|aws|elb|alb|lb|http|edge|origin|backend|upstream|client|server|request|"
+                         r"response|code)(?=[a-z0-9])")
+
+
 def _role_of_key(k: str) -> list:
     full, last = _keys(k)
-    return [r for r, rx in _LEX if rx.match(full) or rx.match(last)]
+    out = [r for r, rx in _LEX if rx.match(full) or rx.match(last)]
+    if out:
+        return out
+    # v1.0 (unknown SRE formats): vendors stack prefixes (CloudWatch
+    # TargetResponseTime, HTTPCode_Target_5XX_Count); a 5xx counter is errors
+    if re.search(r"5xx", full) and re.search(r"(count|total|sum)$", full):
+        return ["errors"]
+    s = last
+    for _ in range(3):
+        s2 = _SRE_PREFIX.sub("", s)
+        if s2 == s:
+            break
+        s = s2
+        out = [r for r, rx in _LEX if rx.match(s)]
+        if out:
+            return out
+    return []
+
+
+_UNIT_SUFFIX = re.compile(r"(ms|millis|milliseconds|seconds|secs|sec|us|micros|ns|nanos|nanoseconds)$")
+
+
+def _latency_unit(key: str, values: list) -> tuple:
+    """(role, why) for a latency key WITHOUT a unit in its name, from the
+    magnitude of its values: median >= 1e6 is nanoseconds (Datadog / OTel
+    span duration: 1e6 ms would be a 17 minute request), median < 30 with
+    fractional values is seconds (CloudWatch TargetResponseTime), else
+    milliseconds. Keys with a unit in the name are never re-read."""
+    nums = sorted(x for x in (_num(v) for v in values) if x is not None)
+    if not nums:
+        return "latency_ms", ""
+    med = nums[len(nums) // 2]
+    if med >= 1e6:
+        return "latency_ns", f"unit inferred: median {med:.3g} is implausible as ms; read as nanoseconds"
+    if med < 30 and any(x != int(x) for x in nums):
+        return "latency_s", f"unit inferred: median {med:.3g} with fractions; read as seconds"
+    return "latency_ms", ""
 
 
 _SCI = re.compile(r"^-?\d+(\.\d+)?[eE][-+]?\d+$")
@@ -147,20 +188,29 @@ def scan(text: str, source_name: str) -> dict:
     recs = I.records(lines, sn)
     share = defaultdict(Counter)
     nonempty = Counter()
+    values = defaultdict(list)
     for _n, r in recs[:I.SAMPLE_MAX]:
         for k, v in r.items():
             if k.startswith("_") or v is None or str(v).strip() == "":
                 continue
             nonempty[k] += 1
+            if len(values[k]) < 2000:
+                values[k].append(str(v))
             for t in _typed(str(v)):
                 share[k][t] += 1
-    roles, taken = {}, set()
+    roles, taken, notes = {}, set(), {}
     for k in sorted(nonempty):
         for role in _role_of_key(k):
             if role in taken:
                 continue
             ok = sum(share[k][t] for t in _ROLE_TYPES[role] if t in share[k])
             if ok and max(share[k][t] for t in _ROLE_TYPES[role] if t in share[k]) >= ROLE_MIN_SHARE * nonempty[k]:
+                if role == "latency_ms" and not _UNIT_SUFFIX.search(_keys(k)[1]):
+                    role, why = _latency_unit(k, values[k])
+                    if why:
+                        notes[k] = why
+                if role in taken:
+                    continue
                 roles[k] = role
                 taken.add(role)
                 break
@@ -180,6 +230,14 @@ def scan(text: str, source_name: str) -> dict:
          "delimiter": sn.get("delimiter"), "header": sn.get("header"),
          "roles": dict(sorted(roles.items())), "kinds": kinds,
          "needs_review": bool(missing) or not kinds, "missing": missing}
+    if notes:
+        m["unit_notes"] = dict(sorted(notes.items()))
+    tk = next((k for k, r in roles.items() if r == "time"), None)
+    if tk and share[tk].get("slash_ts", 0) >= ROLE_MIN_SHARE * nonempty[tk]:
+        order, ambiguous = I._date_order(values[tk])
+        m["date_order"] = order
+        if ambiguous:
+            m["date_order_ambiguous"] = True
     m["sha256"] = mapping_hash(m)
     return m
 
@@ -231,7 +289,7 @@ def apply(sources: list, base_date: str, slos: dict | None = None) -> dict:
         inv = {r: k for k, r in m["roles"].items()}
         has_events = has_events or "event" in m["kinds"]
         for _n, r in I.records(lines, sn):
-            ts = I._ts(r.get(inv["time"], ""), b0.year) if r else None
+            ts = I._ts(r.get(inv["time"], ""), b0.year, m.get("date_order", "mdy")) if r else None
             svc = str(r.get(inv["service"], "")).strip() if r else ""
             if ts is None or not svc:
                 unparsed += 1
@@ -254,6 +312,8 @@ def apply(sources: list, base_date: str, slos: dict | None = None) -> dict:
                 lat = _num(g("latency_ms"))
                 if lat is None and _num(g("latency_s")) is not None:
                     lat = _num(g("latency_s")) * 1000.0
+                if lat is None and _num(g("latency_ns")) is not None:
+                    lat = _num(g("latency_ns")) / 1e6
                 if lat is not None:
                     a["lat"].append(lat)
             if "gauge" in m["kinds"]:

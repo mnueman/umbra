@@ -938,3 +938,21 @@ Tested with fake clients only (no network, no key used in this project).
   destination) and yields none by design. Numeric result codes give status
   "unknown", never a guessed success. Scan + apply: about 60,000 lines/s,
   linear to 100,000 lines. 764 onboarding tests green.
+
+## SRE intake on unknown formats (reliability-intake-1.1.0)
+
+Probe (synthetic, 4 never-seen formats) found: CloudWatch's 5xx counter not
+recognised (error rate lost); Datadog span durations in NANOSECONDS read as
+milliseconds (latency off by 1e6, silently); slash-dated CSV refused (no
+time role). Fixes: vendor prefix stripping and 5xx counters; latency unit
+from magnitude ONLY for keys without a unit in the name (median >= 1e6 ->
+ns, < 30 with fractions -> s), always written to the mapping's unit_notes
+so the reviewer sees it; slash timestamps with the shared day/month order
+logic. All 4 map right and produce rows; platform tests green.
+
+## P-SRCNOVEL (PREREG-P-SRCNOVEL.md, sha256 69c3b2c7...)
+
+Found by an end-to-end test on a never-seen Duo-style format: a 40-account
+spray from one never-seen external IP raised no case (one evidence family
+on the source). NOVEL_SOURCE (support-only, first-seen external source vs
+the org baseline). Criterion 1 PASS. Criteria 2 and 3: see below.
