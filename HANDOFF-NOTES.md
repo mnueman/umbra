@@ -1181,3 +1181,23 @@ advice for Moses: log pods (create) at Request level in the audit policy so
 the pod spec (privileged, hostPath, hostNetwork) is visible.
 Limits: one lab cluster, compressed time (one round = one day), attacks
 written by the same author as the rules.
+
+### REAL-LINUX-1 (PREREG-REAL-LINUX-1.md, frozen before test): L2 FAILED
+Splunk attack_data Linux auditd, 60 datasets (23 dev / 37 test), measured
+once on test from commit bb62ea8.
+| | dev (23) | TEST (37) | criterion | |
+|---|---|---|---|---|
+| datasets that parse | 23 (was 6) | 37 | L1 all | PASS |
+| technique recall | 0.652 (was 0.0) | 0.270 | L2 >= 0.40 | FAIL |
+| technique in a case | 0.261 | 0.081 | reported | |
+| off-label findings, median | 0 | 0 | L3 <= 1 | PASS |
+Why test is lower: the test half is dominated by techniques the rules do
+not cover by design or that dev never showed: discovery (whoami, find,
+lsmod, network tools), at jobs (T1053.002), base64 decoding (T1140),
+hidden files (T1564.001), split exfiltration (T1030), password-store
+search (T1555.005), doas (T1548.003). Three misses are a label difference:
+osquery / sysmon / service stops were detected but tagged T1685 (impair
+defenses) while the dataset labels T1489 (service stop); counted as misses.
+Nothing was tuned on the test split. Parsing is the lasting gain: real
+auditd (interpreted format, PROCTITLE-only, SERVICE_STOP, PATH) now
+normalises; before, most real auditd recordings produced no events.
