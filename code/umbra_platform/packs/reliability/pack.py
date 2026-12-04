@@ -23,8 +23,7 @@ from statistics import median
 
 from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 
-PACK_VERSION = "reliability-0.1.4"
-WARMUP_DAYS = 2               # post-deploy cache warm-up: memory growth here is not a leak
+PACK_VERSION = "reliability-0.1.3"
 RESTART_MIN_HISTORY = 3       # earlier days of the same kind needed before restarts are judged
 GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
 LEAK_MIN_DAYS = 4             # consecutive growth days before the leak detector reads
@@ -79,13 +78,7 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
             f["burn3"] = round(bad / max(1e-9, 1 - float(r["slo"])), 6)
             f["p99_ms"] = float(r["p99_ms"])
             prev = days.get(d - 1)
-            grew = bool(prev) and r["mem_max_mb"] >= prev["mem_max_mb"] * (1 + GROWTH_MIN_PCT / 100)
-            # v0.1.4 (PREREG-PLATFORM-P2D): growth while caches warm after a
-            # rollout (deploy today or in the WARMUP_DAYS before) is
-            # expected: the counter neither advances nor resets.
-            warm = any(days.get(x, {}).get("deploys") for x in range(d - WARMUP_DAYS, d + 1))
-            if not warm:
-                growth = growth + 1 if grew else 0
+            growth = growth + 1 if prev and r["mem_max_mb"] >= prev["mem_max_mb"] * (1 + GROWTH_MIN_PCT / 100) else 0
             f["mem_growth_days"] = growth
             last7 = [days[x]["mem_max_mb"] for x in range(d - 6, d + 1) if x in days]
             f["mem_growth_pct_7d"] = round(100 * (r["mem_max_mb"] / max(1.0, min(last7)) - 1), 6)
