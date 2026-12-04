@@ -1,6 +1,14 @@
 """Command line: python -m umbra_platform <command>
 
     packs                                   list the packs this build can run
+    onboard --source RAW --name N [--out M.json]
+                                            what one raw log source supports (detectors on / off, missing
+                                            fields); for an UNKNOWN format also a proposed field mapping
+                                            to review (its "sha256" is the approval)
+    normalise --source RAW --out E.jsonl [--mapping M.json] [--year YYYY]
+                                            raw log -> normalised events (one JSON object per line) for
+                                            `run --pack security --events`; known formats need no mapping,
+                                            unknown formats only with a reviewed mapping
     run --pack security --events E.jsonl --base-date YYYY-MM-DD [--registries R.json] [--out O.json]
                                             run packs on normalised events (one JSON object per line)
     run --pack reliability --metrics M.jsonl --base-date YYYY-MM-DD [--out O.json]
@@ -28,10 +36,72 @@ from umbra_core.schemas import canonical_json
 from . import api
 
 
+def _onboard(a) -> int:
+    """Capability report for one raw source; unknown formats also get a
+    proposed mapping (infer.scan) to review before normalising."""
+    from umbra_core import infer
+    from umbra_core.api import onboard_source
+    from umbra_core.schemas import canonical
+    with open(a.source, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    rep = {"capability": canonical(onboard_source(text, a.name))}
+    from umbra_core import ocsf
+    known = ocsf.normalise(text)
+    rep["known_format_events"] = len(known["events"])
+    if not known["events"]:
+        rep["proposed_mapping"] = infer.scan(text, a.name)["mapping"]
+        rep["next"] = ("unknown format: review proposed_mapping, save it as M.json, then "
+                       "`normalise --source RAW --mapping M.json --out E.jsonl`")
+    else:
+        rep["next"] = "known format: `normalise --source RAW --out E.jsonl`"
+    out = json.dumps(rep, indent=1, sort_keys=True, default=str)
+    if a.out:
+        with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(out + "\n")
+    else:
+        print(out)
+    return 0
+
+
+def _normalise(a) -> int:
+    """Raw log -> OCSF events (JSON lines). Unknown formats only with a
+    reviewed mapping whose sha256 matches (an edited mapping is refused)."""
+    from umbra_core import infer, ocsf
+    with open(a.source, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    if a.mapping:
+        with open(a.mapping, encoding="utf-8") as fh:
+            m = json.load(fh)
+        res = infer.apply_mapping(text.splitlines(), m, approval=m.get("sha256", ""), year=a.year)
+        if res.get("status") == "REFUSED":
+            sys.stderr.write("mapping refused: its sha256 does not match (edited after approval?)\n")
+            return 2
+        events = res["events"]
+    else:
+        events = ocsf.normalise(text, year=a.year)["events"]
+        if not events:
+            sys.stderr.write("no known format recognised: run `onboard` and pass --mapping\n")
+            return 2
+    with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
+        for e in events:
+            fh.write(json.dumps(e, sort_keys=True) + "\n")
+    sys.stderr.write(f"{len(events)} events written to {a.out}\n")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="umbra_platform")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("packs")
+    ob = sub.add_parser("onboard")
+    ob.add_argument("--source", required=True)
+    ob.add_argument("--name", required=True)
+    ob.add_argument("--out")
+    nz = sub.add_parser("normalise")
+    nz.add_argument("--source", required=True)
+    nz.add_argument("--out", required=True)
+    nz.add_argument("--mapping")
+    nz.add_argument("--year", type=int, default=2026)
     sn = sub.add_parser("scan-network")
     sn.add_argument("--source", required=True)
     sn.add_argument("--name", required=True)
@@ -52,6 +122,10 @@ def main(argv=None) -> int:
     if a.cmd == "packs":
         print(json.dumps(api.list_packs(), indent=1, sort_keys=True))
         return 0
+    if a.cmd == "onboard":
+        return _onboard(a)
+    if a.cmd == "normalise":
+        return _normalise(a)
     if a.cmd == "scan-network":
         with open(a.source, encoding="utf-8") as fh:
             m = api.scan_network_source(fh.read(), a.name)
