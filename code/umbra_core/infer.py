@@ -63,7 +63,8 @@ _RX = {
     "ipv4": re.compile(r"^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$"),
     "ipv6": re.compile(r"^[0-9A-Fa-f:]{2,39}$"),
     "mac": re.compile(r"^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$"),
-    "iso_ts": re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$"),
+    # REAL-NET-2: Argus / NetFlow / firewall exports write 2011/08/16 13:51:24.049047
+    "iso_ts": re.compile(r"^\d{4}([-/])\d{2}\1\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$"),
     "date": re.compile(r"^\d{4}-\d{2}-\d{2}$"),
     "clock": re.compile(r"^\d{2}:\d{2}:\d{2}(\.\d+)?$"),
     "syslog_ts": re.compile(r"^[A-Z][a-z]{2}\s+\d{1,2}\s\d{2}:\d{2}:\d{2}$"),
@@ -672,7 +673,7 @@ def _ts(v: str, year: int):
     elif re.fullmatch(r"\d{9,10}(\.\d+)?", s):
         dt = datetime.fromtimestamp(float(s), tz=timezone.utc)
     else:
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$", s)
+        m = re.match(r"^(\d{4})[-/](\d{2})[-/](\d{2})[T ](\d{2}):(\d{2}):(\d{2})(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$", s)
         if m:
             y, mo, d, h, mi, se = (int(m.group(i)) for i in range(1, 7))
             frac = float(m.group(7) or 0)

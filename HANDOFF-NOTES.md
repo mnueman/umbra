@@ -823,3 +823,16 @@ exports write 2011/08/16 13:51:24.049047, and infer only recognised
 dash-separated dates. Safe (it flagged needs_review instead of guessing)
 but a whole flow source would detect nothing until a human fixed the
 mapping. Fix pre-registered as REAL-NET-2.
+
+## REAL-NET-2 (PREREG-REAL-NET-2): slash-dated timestamps accepted
+
+infer recognises YYYY/MM/DD HH:MM:SS[.f] (Argus / NetFlow exports).
+Criterion 1 PASS: all 5 CTU-13 scenarios onboard unattended (129,832 /
+558,919 / 114,077 / 107,251 / 325,471 events; no needs_review). Criterion 2
+(synthetic hash, suite): run after the REAL-2 validation completes.
+Anomaly baseline on vague flows (the real question): infected hosts with a
+case 0/15 (with any finding 2/15); known normal hosts with a case 0/29;
+3 cases on unlabelled background hosts. Umbra does not yet detect botnet
+behaviour in hours of NetFlow: nothing scores a host against its PEERS in
+the same network (fan-out, port diversity, connection rhythm, failure
+ratio, rare destinations). That is the next build (P-FLOW).
