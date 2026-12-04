@@ -730,6 +730,131 @@ def match(events: list) -> dict:
             "claimable_techniques_no_sub": [f"{t}|{s}" for t, s in techs]}
 
 
+
+# ---------------------------------------------------------------- P-FLOW
+# REAL-NET-3 (PREREG-REAL-NET-3): peer-based flow anomaly for VAGUE network
+# logs, where nothing screams malware. Each source host is scored, per day,
+# against every other host with at least FLOW_MIN_FLOWS flows that day (its
+# peers): robust z against the peers' median / MAD, and a rank gate (the
+# host must be among the top FLOW_TOP share, at least the single top host).
+# Pure functions of the input with sorted iteration: deterministic.
+FLOW_MIN_FLOWS = 50
+FLOW_Z = 4.0
+FLOW_TOP = 0.05            # dev (scenarios 5, 7, 11): 1% of ~80 peers was one host
+FLOW_TOP_MIN = 3
+FLOW_WINDOW_S = 600       # dev: bursts are diluted in daily totals; score the busiest window
+RHYTHM_MIN_CONN = 10
+RHYTHM_MAX_CV = 0.2
+
+
+def _flow_hosts(ev, ctx):
+    """{(src, day): [flow events]} for scored days, hosts with enough flows."""
+    per = defaultdict(list)
+    for e in ev:
+        if e["class_uid"] == 4001 and e.get("src_ip") and e.get("dst_ip") and e["day"] >= ctx["first_scored_day"]:
+            per[(e["src_ip"], e["day"])].append(e)
+    return {k: v for k, v in per.items() if len(v) >= FLOW_MIN_FLOWS}
+
+
+def _robust_outliers(vals: dict) -> dict:
+    """{key: value} within one day -> {key: z} for keys that pass both gates."""
+    if len(vals) < 5:
+        return {}
+    xs = sorted(vals.values())
+    med = xs[len(xs) // 2]
+    mad = sorted(abs(x - med) for x in xs)[len(xs) // 2] or 1e-9
+    k = max(FLOW_TOP_MIN, int(FLOW_TOP * len(xs)))
+    cut = xs[-k]
+    out = {}
+    for key in sorted(vals):
+        z = (vals[key] - med) / (1.4826 * mad)
+        if z >= FLOW_Z and vals[key] >= cut and vals[key] > med:
+            out[key] = round(z, 3)
+    return out
+
+
+def _peer_feature(ev, ctx, name, feature):
+    hosts = _flow_hosts(ev, ctx)
+    by_day = defaultdict(dict)
+    for (src, day), fl in sorted(hosts.items()):
+        # the host's value = its busiest FLOW_WINDOW_S window (windows with
+        # too few flows to judge are skipped; the whole day is a window too)
+        wins = defaultdict(list)
+        for e in fl:
+            if e.get("epoch") is not None:
+                wins[int(float(e["epoch"]) // FLOW_WINDOW_S)].append(e)
+        cands = [fl] + [w for _k, w in sorted(wins.items()) if len(w) >= FLOW_MIN_FLOWS // 5]
+        vals = [x for x in (feature(src, w, hosts, day) for w in cands) if x is not None]
+        if vals:
+            by_day[day][src] = max(vals)
+    out = []
+    for day in sorted(by_day):
+        for src, z in _robust_outliers(by_day[day]).items():
+            out.append(_f(name, src, day, z, {"value": by_day[day][src], "z": z, "peers": len(by_day[day])}))
+    return out
+
+
+@detector("FLOW_FANOUT", {4001: ("src_ip", "dst_ip")}, "T1046", "Discovery",
+          "DS0029 Network Traffic Flow", "breadth")
+def flow_fanout(ev, ctx):
+    return _peer_feature(ev, ctx, "FLOW_FANOUT", lambda s, fl, h, d: len({e["dst_ip"] for e in fl}))
+
+
+@detector("FLOW_PORTS", {4001: ("src_ip", "dst_port")}, "T1046", "Discovery",
+          "DS0029 Network Traffic Flow", "breadth")
+def flow_ports(ev, ctx):
+    return _peer_feature(ev, ctx, "FLOW_PORTS",
+                         lambda s, fl, h, d: len({e.get("dst_port") for e in fl if e.get("dst_port") is not None}) or None)
+
+
+@detector("FLOW_NORESP", {4001: ("src_ip", "dst_ip", "bytes_in")}, "T1046", "Discovery",
+          "DS0029 Network Traffic Flow", "failure")
+def flow_noresp(ev, ctx):
+    def share(s, fl, h, d):
+        known = [e for e in fl if "bytes_in" in e]
+        if len(known) < FLOW_MIN_FLOWS:
+            return None
+        return round(sum(1 for e in known if e["bytes_in"] == 0) / len(known), 6)
+    return _peer_feature(ev, ctx, "FLOW_NORESP", share)
+
+
+@detector("FLOW_RHYTHM", {4001: ("src_ip", "dst_ip", "epoch")}, "T1071.001", "Command and Control",
+          "DS0029 Network Traffic Flow", "periodicity")
+def flow_rhythm(ev, ctx):
+    def pairs(s, fl, h, d):
+        times = defaultdict(list)
+        for e in fl:
+            if e.get("epoch") is not None:
+                times[e["dst_ip"]].append(float(e["epoch"]))
+        n = 0
+        for dst in sorted(times):
+            ts = sorted(times[dst])
+            if len(ts) < RHYTHM_MIN_CONN:
+                continue
+            gaps = [b - a for a, b in zip(ts, ts[1:]) if b > a]
+            if len(gaps) < RHYTHM_MIN_CONN - 1:
+                continue
+            m = sum(gaps) / len(gaps)
+            sd = (sum((g - m) ** 2 for g in gaps) / len(gaps)) ** 0.5
+            if m > 0 and sd / m <= RHYTHM_MAX_CV:
+                n += 1
+        return n
+    return _peer_feature(ev, ctx, "FLOW_RHYTHM", pairs)
+
+
+@detector("FLOW_RARE", {4001: ("src_ip", "dst_ip")}, "T1071", "Command and Control",
+          "DS0029 Network Traffic Flow", "rarity")
+def flow_rare(ev, ctx):
+    def rare(s, fl, hosts, d):
+        users = defaultdict(set)
+        for (src, day), f2 in hosts.items():
+            if day == d:
+                for e in f2:
+                    users[e["dst_ip"]].add(src)
+        return sum(1 for dst in {e["dst_ip"] for e in fl} if users[dst] == {s})
+    return _peer_feature(ev, ctx, "FLOW_RARE", rare)
+
+
 def run(events: list, first_scored_day: str, enabled: list) -> list:
     ctx = {"first_scored_day": first_scored_day}
     out = []

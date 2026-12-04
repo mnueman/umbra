@@ -836,3 +836,21 @@ case 0/15 (with any finding 2/15); known normal hosts with a case 0/29;
 behaviour in hours of NetFlow: nothing scores a host against its PEERS in
 the same network (fan-out, port diversity, connection rhythm, failure
 ratio, rare destinations). That is the next build (P-FLOW).
+
+## REAL-NET-3 / P-FLOW, DEV result (PREREG-REAL-NET-3): not frozen, not merged
+
+Onboarding O1 (bytes vocabulary) works: bytes back now derived on Argus
+flows. P-FLOW peer features (fan-out, ports, no-response share, rhythm,
+rarity; robust z + rank gate; busiest 10-minute window) on DEV scenarios
+5, 7, 11: infected hosts with a case 0/5; findings on infected 2/5; cases on
+unlabelled background hosts 14. Diagnosis (dev only): a few background
+hosts in the same university network (P2P clients / scanners, e.g. 1,000+
+unanswered destinations and thousands of rare ports) are far more extreme
+than the lab bots (ranks 4 to 30 of about 100 on every feature, including
+C2 rhythm). Unsupervised peer anomaly finds the most abnormal hosts, which
+CTU-13 labels "background" (unknown), not the moderately unusual bots.
+Not tuned further on 5 infected hosts (overfitting). The test scenarios
+(6, 12, 4, 10, 13) are untouched. Next: a benchmark with a clean baseline
+period then attacks, where per-entity history (Umbra's 30-day baselines)
+applies: LANL (needs Moses's registration) or CSE-CIC-IDS2018 (AWS open
+data).
