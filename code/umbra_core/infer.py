@@ -52,7 +52,7 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 
-INFER_VERSION = "infer-1.1.0"   # 1.1.0: W3C #Fields, slash dates, null tokens, vocabulary (UNKNOWN-FORMATS-1)
+INFER_VERSION = "infer-1.1.1"   # 1.1.0: W3C #Fields, slash dates, null tokens, vocabulary (UNKNOWN-FORMATS-1); 1.1.1 (post-judge): DOMAIN\\user, spaced headers
 _DATE_TYPES = ("date", "iso_ts", "epoch_s", "epoch_ms", "syslog_ts", "slash_ts", "slash_date")
 ROLE_MIN_SHARE = 0.80    # a role needs >= 80% of non-empty values of the right type
 SAMPLE_MAX = 5000        # records profiled per field (first N, in file order)
@@ -84,6 +84,8 @@ _RX = {
     "fqdn": re.compile(r"^(?=.{4,253}$)([A-Za-z0-9-]{1,63}\.)+[A-Za-z]{2,63}\.?$"),
     "uuid": re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"),
     "word": re.compile(r"^[A-Za-z][A-Za-z0-9_.@-]{0,63}$"),
+    # Windows / firewall user-ID style DOMAIN\\user (Palo Alto, Windows events, NTLM)
+    "domain_user": re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\\[A-Za-z0-9_.$@-]{1,64}$"),
 }
 _SHELLISH = re.compile(r"(?i)(\s-{1,2}\w|\s/\w|\b(cmd|powershell|bash|sh|python|curl|wget|copy|"
                        r"no|show|conf(ig)?|set|delete|kubectl)\b.*\s)")
@@ -180,7 +182,7 @@ _ROLE_TYPES = {
     "time": ("iso_ts", "epoch_s", "epoch_ms", "syslog_ts", "slash_ts"),
     "time_date": ("date", "slash_date"),
     "time_clock": ("clock",),
-    "user": ("email", "word"),
+    "user": ("email", "word", "domain_user"),
     "src_ip": ("ipv4", "ipv6"),
     "dst_ip": ("ipv4", "ipv6", "fqdn"),
     "src_port": ("port_range",),
@@ -206,7 +208,7 @@ _ROLE_TYPES = {
 # Roles a VALUE TYPE alone may assign when no key matched (header-less
 # data). Only types that are unambiguous enough to name a role.
 _TYPE_ONLY = {"iso_ts": "time", "epoch_s": "time", "slash_ts": "time", "url": "url", "http_method": "http_method",
-              "email": "user", "command": "cmd_line"}
+              "email": "user", "command": "cmd_line", "domain_user": "user"}
 
 
 def _norm_key(k: str) -> str:
@@ -311,7 +313,13 @@ def sniff(lines: list) -> dict:
         # data row below it has a numeric or IP cell in a column where the
         # header has a word. Deterministic, no guessing beyond that.
         is_id = all(re.fullmatch(r"[A-Za-z_][\w.\-]*", c or "_") for c in first)
-        data_like = any(value_types(c) & {"int", "ipv4", "iso_ts", "float", "epoch_s"} for c in second)
+        # spaced column names (Windows DHCP "IP Address", "Host Name"): words only, no values
+        if not is_id and len(first) >= 3:
+            is_id = all(re.fullmatch(r"[A-Za-z_][\w.\-]*( [A-Za-z_][\w.\-()]*){0,3}", c or "_")
+                        and not value_types(c) & {"int", "ipv4", "iso_ts", "float", "slash_ts", "slash_date",
+                                                  "date", "clock"} for c in first)
+        data_like = any(value_types(c) & {"int", "ipv4", "iso_ts", "float", "epoch_s", "slash_ts", "slash_date",
+                                          "clock"} for c in second)
         if is_id and data_like and len(first) == len(second):
             out["header"] = first
     return out

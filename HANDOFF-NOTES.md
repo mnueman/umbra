@@ -906,3 +906,7 @@ clock columns counts as time.
   Address", defeat header detection, so time and IP are unnamed).
   Fixes after the judge are allowed but cannot be scored on these formats
   again; they are marked post-judge.
+- Post-judge (infer-1.1.1, NOT a fresh measurement: the judge formats were
+  seen): DOMAIN\user typed as a user; spaced header names accepted. All 16
+  formats then map right; 706 onboarding tests unchanged. A fresh test of
+  1.1.1 needs formats nobody has looked at (Moses's machine).

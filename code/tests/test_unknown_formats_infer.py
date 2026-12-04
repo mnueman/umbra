@@ -64,3 +64,12 @@ def test_scan_never_returns_raw_value_samples():
     text, _ = U.nginx_json(random.Random(1))
     s = infer.scan(text, "n")
     assert all("sample_values" not in v for v in s["fields"].values())
+
+
+def test_post_judge_domain_user_and_spaced_headers():
+    """infer-1.1.1 (post-judge, UNKNOWN-FORMATS-1 misses): DOMAIN\user is a
+    user; spaced CSV header names (Windows DHCP) are a header."""
+    from umbra_core.infer import value_types
+    assert "domain_user" in value_types("CORP" + chr(92) + "bob.ng")
+    rows = U.evaluate([U.paloalto_csv, U.dhcp_csv])
+    assert all(r["primary"] for r in rows)
