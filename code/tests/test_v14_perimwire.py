@@ -423,3 +423,16 @@ def test_peer_z_without_any_baseline_is_zero_not_a_crash():
     b.peer, b.org = {}, {}
     rec = type("R", (), {"team": "t", "failed_logons": 7})()
     assert b.peer_z(rec, "failed_logons") == 0.0
+
+
+def test_endpoint_cases_carry_the_entity_kind_of_their_key():
+    """v14.3 bug fix (found by the platform's MCP test): every endpoint
+    finding and case was labelled kind "user", hosts and IPs included."""
+    from umbra_core.api import entity_kind
+    assert entity_kind("host:crawl-03") == "host"
+    assert entity_kind("10.1.2.3") == "ip"
+    assert entity_kind("alice") == "user"
+    import inspect
+    from umbra_core import api
+    src = inspect.getsource(api.detect_records)
+    assert "entity_kind=entity_kind(c.user_id)" in src and "entity_kind=entity_kind(f.user_id)" in src
