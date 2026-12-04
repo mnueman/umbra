@@ -69,7 +69,7 @@ code/
   umbra_core/        THE PRODUCT. Imports nothing from umbra_val (tested).
                      Reads no ground-truth label (tested).
   umbra_val/         Harness: synthetic worlds, measurement, scorecard.
-  tests/             1306 tests; run them all before and after any change.
+  tests/             1307 tests; run them all before and after any change.
   tools/             Measurement and diagnostic scripts (not product code).
   PREREG-*.md        Hash-pinned pre-registrations of every measured change.
 ```
@@ -593,7 +593,7 @@ Per-agent limits:
 ```
 cd code
 python -m venv .venv && .venv/bin/pip install numpy==2.5.5 scikit-learn==1.9.1 pytest
-.venv/bin/python -m pytest tests/ -q          # 1306 tests, ~8 min
+.venv/bin/python -m pytest tests/ -q          # 1307 tests, ~9 min
 .venv/bin/python -m umbra_val.run             # full validation, ~12 to 20 min
 ```
 
