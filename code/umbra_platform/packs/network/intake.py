@@ -73,8 +73,8 @@ def _role_of_key(k: str) -> list:
     out = [r for r, rx in _LEX if rx.match(full) or rx.match(last)]
     if out:
         return out
-    if re.search(r"(us|micros|sec|seconds|ns)$", last):
-        return []                 # a unit the gauges do not take: never guessed
+    if re.search(r"(us|micros|sec|seconds|ns)$", last) or re.search(r"(?i)[_.\-](s|sec|secs|seconds|us|ns)$", k):
+        return []                 # a unit the gauges do not take: never guessed (latency_s too)
     return [r for r, rx in _TOKEN_RULES if rx.search(last)][:1]
 
 

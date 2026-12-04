@@ -52,7 +52,7 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 
-INFER_VERSION = "infer-1.2.0"   # 1.2.0: source-level auth evidence, vendor key prefixes   # 1.1.0: W3C #Fields, slash dates, null tokens, vocabulary (UNKNOWN-FORMATS-1); 1.1.1 (post-judge): DOMAIN\\user, spaced headers
+INFER_VERSION = "infer-1.2.1"   # 1.2.0: source-level auth evidence, vendor key prefixes   # 1.1.0: W3C #Fields, slash dates, null tokens, vocabulary (UNKNOWN-FORMATS-1); 1.1.1 (post-judge): DOMAIN\\user, spaced headers
 _DATE_TYPES = ("date", "iso_ts", "epoch_s", "epoch_ms", "syslog_ts", "slash_ts", "slash_date")
 ROLE_MIN_SHARE = 0.80    # a role needs >= 80% of non-empty values of the right type
 SAMPLE_MAX = 5000        # records profiled per field (first N, in file order)
@@ -373,7 +373,9 @@ _FT_TOK = [
     ("dst", re.compile(r"\b((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}|\d{1,3}(?:\.\d{1,3}){3}):(\d{1,5})\b")),
     ("exe", re.compile(r"\b([\w.-]+\.exe)\b")),
     ("user", re.compile(r"\bfor (?:invalid user )?([\w.@-]{1,64}) from\b")),
-    ("user", re.compile(r"\b(?:invalid user|user=|user) ?[\"']?([A-Za-z0-9_][\w.@-]{0,63})\b")),
+    ("user", re.compile(r"\b(?:invalid user|user=|user) ?\"([A-Za-z0-9_][\w.@-]{0,63})\"")),
+    ("user", re.compile(r"\b(?:invalid user|user=|user) ?'([A-Za-z0-9_][\w.@-]{0,63})'")),
+    ("user", re.compile(r"\b(?:invalid user|user=|user) ?([A-Za-z0-9_][\w.@-]{0,63})\b")),
     ("result", re.compile(r"\b(Failed|failure|Accepted|Invalid|refused|denied|succeeded|successful)\b")),
 ]
 _RESULT_WORD = {"Failed": "failed", "failure": "failure", "Invalid": "failed", "refused": "rejected",
@@ -382,7 +384,9 @@ _RESULT_WORD = {"Failed": "failed", "failure": "failure", "Invalid": "failed", "
 # "password authentication failed"); used only when no other result word matched
 _AUTH_RESULT_RX = re.compile(r"\b(authentication failed|login failed|logon failed|authorized|authenticated)\b",
                              re.IGNORECASE)
-_NOT_AUTHORIZED = re.compile(r"(?i)\b(un|not |non-)authori[sz]ed\b")
+_NOT_AUTHORIZED = re.compile(r"(?i)(\b(un|non-?)(authori[sz]ed|authenticated)\b|"
+                             r"\b(not|cannot|can't|couldn't|never|failed to)\b[\w\s'-]{0,15}?"
+                             r"\b(authori[sz]ed|authenticated)\b)")
 _AUTH_RESULT = {"authentication failed": "failed", "login failed": "failed", "logon failed": "failed",
                 "authorized": "accepted", "authenticated": "accepted"}
 
@@ -417,8 +421,9 @@ def _freetext_record(s: str) -> dict:
             rec["msg.result"] = _RESULT_WORD[m.group(1)]
     if "msg.result" not in rec:
         m = _AUTH_RESULT_RX.search(s)
-        if m and not _NOT_AUTHORIZED.search(s):
-            rec["msg.result"] = _AUTH_RESULT[m.group(1).lower()]
+        if m:
+            # a negated "authorized" / "authenticated" is a failure (review finding)
+            rec["msg.result"] = "failed" if _NOT_AUTHORIZED.search(s) else _AUTH_RESULT[m.group(1).lower()]
     if rec.get("msg.ts") == "":
         rec.pop("msg.ts")
     rec["_text"] = s[:400]
@@ -468,6 +473,9 @@ def records(lines: list, sn: dict) -> list:
         elif c == "freetext":
             rec = _freetext_record(s)
         elif c in ("csv", "tsv", "psv", "ssv"):
+            if hdr and s.startswith("#Fields:"):
+                hdr = s[len("#Fields:"):].split()     # W3C: a later directive changes the columns
+                continue
             if hdr and s.startswith("#"):
                 continue                          # W3C directive (or a commented line under a header)
             cells = _split(s, sn["delimiter"])
@@ -730,7 +738,16 @@ def propose_mapping(fields: dict, source_name: str, container: dict, date_order:
     return body
 
 
-_AUTH_KEY = re.compile(r"(signin|signon|login|logon|authn|authentication|mfa|factor|sso)")
+_AUTH_TOKENS = frozenset(("signin", "signon", "login", "logon", "authn", "authentication", "auth", "mfa",
+                          "factor", "sso", "signins", "logins", "logons"))
+
+
+def _name_tokens(name: str) -> set:
+    """Tokens of a field name (camelCase, snake, dotted), plus adjacent pairs
+    joined ("sign"+"In" -> "signin"); substrings never count (processor is
+    not sso, catalog_index is not login)."""
+    toks = [x.lower() for x in re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+", name)]
+    return set(toks) | {a + b for a, b in zip(toks, toks[1:])}
 
 
 def _auth_source_evidence(fields: dict) -> str:
@@ -739,9 +756,12 @@ def _auth_source_evidence(fields: dict) -> str:
     ones included) whose sampled values are mostly sign-in / auth words.
     A firewall or proxy log with a user column has neither."""
     for f in sorted(fields):
-        if _AUTH_KEY.search(re.sub(r"[^a-z]", "", f.lower())):
+        if _name_tokens(f) & _AUTH_TOKENS:
             return f"field {f}"
     for f in sorted(fields):
+        types = fields[f].get("types") or {}
+        if max((types.get(x, 0) for x in ("fqdn", "url", "email", "ipv4", "path")), default=0) >= 0.2:
+            continue          # a host or URL that contains "login" is not an auth trail
         vals = fields[f].get("sample_values") or ()
         if vals and sum(1 for v in vals if _AUTH_OP.search(str(v))) >= 0.5 * len(vals):
             return f"values of {f}"
@@ -830,11 +850,26 @@ def _ts(v: str, year: int, order: str = "mdy"):
     return dt.strftime("%Y-%m-%d"), dt.hour, dt.timestamp()
 
 
+def _mapping_shape_ok(m) -> bool:
+    c = m.get("container") if isinstance(m, dict) else None
+    return (isinstance(m, dict) and isinstance(c, dict) and isinstance(c.get("container"), str)
+            and isinstance(m.get("roles"), dict)
+            and all(isinstance(k, str) and isinstance(v, str) for k, v in m["roles"].items())
+            and isinstance(m.get("classes"), list)
+            and all(isinstance(x, dict) and isinstance(x.get("class_uid"), int) for x in m["classes"])
+            and isinstance(m.get("source", ""), str)
+            and (c.get("header") is None or isinstance(c.get("header"), list)))
+
+
 def apply_mapping(lines: list, mapping: dict, approval: str, year: int = 2026) -> dict:
     """Approved mapping + raw lines -> OCSF events (ocsf._ev shape) and
     parse accounting. Refuses (returns no events, status REFUSED) when the
     approval token is not the mapping's own sha256, or the mapping was
-    edited after approval (hash mismatch)."""
+    edited after approval (hash mismatch), or is not shaped like a mapping
+    scan() produced (v1.0 review finding: a malformed mapping crashed)."""
+    if not _mapping_shape_ok(mapping):
+        return {"status": "REFUSED", "why": "not a mapping produced by infer.scan (missing or malformed fields)",
+                "events": [], "lines": 0, "unparsed_lines": [], "formats": {}}
     h = mapping_hash(mapping)
     if approval != h or mapping.get("sha256") != h:
         return {"status": "REFUSED", "why": "approval token does not match the mapping sha256",

@@ -18,12 +18,15 @@ MAX_ABS = 1e15   # larger magnitudes are not measurements
 
 
 def _finite(v):
-    if isinstance(v, bool) or not isinstance(v, (int, float)):
-        try:
-            v = float(str(v).strip())
-        except (TypeError, ValueError):
-            return None
-    return v if math.isfinite(v) and abs(v) <= MAX_ABS else None
+    """A finite number within MAX_ABS, else None (huge ints included:
+    math.isfinite(10**400) raises OverflowError)."""
+    if isinstance(v, bool):
+        return None
+    try:
+        f = float(v) if isinstance(v, (int, float)) else float(str(v).strip())
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return v if math.isfinite(f) and abs(f) <= MAX_ABS else None
 
 
 def _iso_ok(s) -> bool:
@@ -36,10 +39,15 @@ def _iso_ok(s) -> bool:
         return False
 
 
-def sanitize_changes(changes) -> list:
+def sanitize_changes(changes, report: dict | None = None) -> list:
+    """Valid commits unchanged; malformed parts repaired; commits with no
+    author or no valid time dropped and counted in report["dropped"]."""
     out = []
+    rep = report if report is not None else {}
+    rep.setdefault("dropped", 0)
     for c in changes or ():
         if not isinstance(c, dict) or not c.get("author") or not _iso_ok(c.get("time")):
+            rep["dropped"] += 1
             continue
         ok = (isinstance(c.get("id"), str) and isinstance(c.get("author"), str)
               and isinstance(c.get("files"), list)
@@ -69,23 +77,33 @@ def sanitize_changes(changes) -> list:
     return out
 
 
-def sanitize_rows(rows, key: str, numeric: tuple, may_be_negative: tuple = ()) -> list:
+def sanitize_rows(rows, key: str, numeric: tuple, may_be_negative: tuple = (),
+                  report: dict | None = None) -> list:
+    """Valid rows unchanged; rows with no key or no valid day dropped and
+    counted in report["dropped"]; bad numeric fields removed (absent) and
+    counted in report["fields_removed"]."""
     out = []
+    rep = report if report is not None else {}
+    rep.setdefault("dropped", 0)
+    rep.setdefault("fields_removed", 0)
     for r in rows or ():
         if not isinstance(r, dict) or not isinstance(r.get(key), str) or not r.get(key):
+            rep["dropped"] += 1
             continue
         d = r.get("day")
         if isinstance(d, bool) or not isinstance(d, int):
             dv = _finite(d)
-            if dv is None or dv != int(dv):
+            if dv is None or float(dv) != int(dv):
+                rep["dropped"] += 1
                 continue
             d = int(dv)
-        if d < 0:
+        if d < 0 or d > 100_000:
+            rep["dropped"] += 1
             continue
         bad = [k for k in numeric if k in r and r[k] is not None
-               and (isinstance(r[k], bool) or not isinstance(r[k], (int, float)) or not math.isfinite(r[k])
-                    or abs(r[k]) > MAX_ABS
+               and (isinstance(r[k], bool) or not isinstance(r[k], (int, float)) or _finite(r[k]) is None
                     or (r[k] < 0 and k not in may_be_negative))]
+        rep["fields_removed"] += len(bad)
         if not bad and r.get("day") == d:
             out.append(r)
             continue

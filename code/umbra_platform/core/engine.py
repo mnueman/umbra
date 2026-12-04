@@ -20,15 +20,21 @@ from .spec import Finding, GateSpec, PackSpec
 RAW_LIMIT = 1e12   # v1.0: a raw score outside +-1e12 (or NaN / inf / an error) is input garbage
 
 
-def _safe_raw(d, r, ctx) -> float:
+def _safe_raw(d, r, ctx, errors=None) -> float:
     """A detector's raw value, bounded: one malformed record can never
     crash or dominate a run. Valid inputs are far inside the bound, so
-    results on them cannot move."""
+    results on them cannot move. Every replaced value is COUNTED per
+    detector in `errors` (reported in the run manifest notes), so a real
+    detector bug cannot hide behind the 0.0."""
     try:
         x = float(d.raw(r, ctx))
     except (TypeError, ValueError, ZeroDivisionError, OverflowError, KeyError, AttributeError):
+        if errors is not None:
+            errors[d.id] = errors.get(d.id, 0) + 1
         return 0.0
     if x != x or x in (float("inf"), float("-inf")):
+        if errors is not None:
+            errors[d.id] = errors.get(d.id, 0) + 1
         return 0.0
     return max(-RAW_LIMIT, min(RAW_LIMIT, x))
 
@@ -49,7 +55,8 @@ def score(pack: PackSpec, world: dict) -> dict:
     by_kd = defaultdict(list)
     raws = {}
     for d in pack.detectors:
-        vals = [(r, _safe_raw(d, r, ctx)) for r in recs if not d.kinds or r.kind in d.kinds]
+        vals = [(r, _safe_raw(d, r, ctx, world.setdefault("raw_errors", {})))
+                for r in recs if not d.kinds or r.kind in d.kinds]
         if d.novelty:
             hist = defaultdict(list)
             for r, x in vals:

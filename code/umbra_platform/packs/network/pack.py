@@ -23,13 +23,15 @@ PLANNED_FLAPS = 1
 
 def assemble(rows: list, maintenance=(), train_days: int = 30, n_days: int = 60) -> dict:
     from ...core.sanitize import sanitize_rows
-    rows = sanitize_rows(rows, "device", ("util_p95", "err_ratio", "discard_ratio", "conntrack_frac", "latency_ms",
+    san = {}
+    rows = sanitize_rows(rows, "device", report=san, numeric=("util_p95", "err_ratio", "discard_ratio", "conntrack_frac", "latency_ms",
                                           "dns_queries", "dns_servfail", "flaps", "bgp_drops", "config_changes"))
     maint = set()
     for m in maintenance or ():
         try:
             maint.add((str(m[0]), int(m[1])))
-        except (TypeError, ValueError, IndexError):
+        except (TypeError, ValueError, IndexError, OverflowError):
+            san["maintenance_dropped"] = san.get("maintenance_dropped", 0) + 1
             continue
     recs = []
     for r in rows:
@@ -62,7 +64,7 @@ def assemble(rows: list, maintenance=(), train_days: int = 30, n_days: int = 60)
             f["chg"] = 0 if (dev, day) in maint else int(r["config_changes"])
         recs.append(Record(key=f"device:{dev}", kind="device", day=day, f=f))
     recs.sort(key=lambda x: (x.day, x.key))
-    return {"records": recs, "train_days": train_days, "n_days": n_days}
+    return {"records": recs, "train_days": train_days, "n_days": n_days, "input_report": san}
 
 
 def _det(id_, family, channel, key, label, weight=1.5, novelty=False, transform=None):

@@ -110,11 +110,12 @@ def _normalise(a) -> int:
     with open(a.source, encoding="utf-8", errors="replace") as fh:
         text = fh.read()
     if a.mapping:
-        with open(a.mapping, encoding="utf-8", errors="replace") as fh:
-            m = json.load(fh)
-        res = infer.apply_mapping(text.splitlines(), m, approval=m.get("sha256", ""), year=a.year)
+        m = _read_json(a.mapping)
+        if not isinstance(m, dict):
+            raise _UsageError(f"{a.mapping}: a mapping is a JSON object (the proposed_mapping from onboard)")
+        res = infer.apply_mapping(text.splitlines(), m, approval=str(m.get("sha256", "")), year=a.year)
         if res.get("status") == "REFUSED":
-            sys.stderr.write("mapping refused: its sha256 does not match (edited after approval?)\n")
+            sys.stderr.write(f"mapping refused: {res.get('why', 'sha256 mismatch')}\n")
             return 2
         events = res["events"]
     else:
@@ -208,7 +209,8 @@ def _main(argv=None) -> int:
             m = _read_json(mp)
             nsrcs.append((text, m, m.get("sha256", "")))
     if a.maintenance:
-        maint = [tuple(x) for x in _read_json(a.maintenance) if isinstance(x, (list, tuple))]
+        mj = _read_json(a.maintenance)
+        maint = [tuple(x) if isinstance(x, list) else x for x in (mj if isinstance(mj, list) else [])]   # bad ones counted by the pack
     regs = {}
     if a.registries:
         regs = _read_json(a.registries)

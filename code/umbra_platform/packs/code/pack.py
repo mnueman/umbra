@@ -52,7 +52,8 @@ def assemble(changes: list, base_date: str, *, languages: dict | None = None, sa
     per repository (None = every shipped profile); sarif: {change_id:
     SARIF document} from any scanner."""
     from ...core.sanitize import sanitize_changes
-    changes = sanitize_changes(changes)          # v1.0: malformed commits never crash a run
+    san = {}
+    changes = sanitize_changes(changes, san)     # v1.0: malformed commits never crash a run (counted)
     b0 = date.fromisoformat(base_date)
     all_prof = S.load_profiles(extra_dir=extra_profiles)
     prof_for = {}
@@ -121,7 +122,7 @@ def assemble(changes: list, base_date: str, *, languages: dict | None = None, sa
             for a in sorted(authors) for d in range(n_days)]
     recs.sort(key=lambda r: (r.day, r.key))
     return {"records": recs, "train_days": train_days, "n_days": n_days, "hits": hits_of,
-            "profiles_sha256": S.profiles_sha256(all_prof)}
+            "profiles_sha256": S.profiles_sha256(all_prof), "input_report": san}
 
 
 def _det(id_, family, channel, key, label, weight=1.5, novelty=False):

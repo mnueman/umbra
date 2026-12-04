@@ -91,3 +91,14 @@ def test_sanitize_is_identity_on_valid_events_and_counts_the_rest():
     clean, rep = sanitize_events(bad)
     assert (rep["dropped_no_class"], rep["dropped_bad_day"], rep["not_a_dict"], rep["repaired"]) == (1, 1, 1, 1)
     assert clean == [{"class_uid": 3002, "day": "2026-12-01", "user": "", "line": 4}]
+
+
+def test_nan_inf_and_huge_numbers_never_crash_the_front_door():
+    from umbra_core.sanitize import sanitize_events
+    bad = [{"class_uid": 3002, "day": "2026-12-01", "bytes_out": float("nan"), "epoch": float("inf")},
+           {"class_uid": float("nan"), "day": "2026-12-01"}, {"class_uid": 3002.0, "day": "2026-12-01"},
+           {"class_uid": 3002, "day": "2026-12-01", "bytes_out": 10 ** 400}]
+    clean, rep = sanitize_events(bad)
+    assert rep["dropped_no_class"] == 1 and all(type(e["class_uid"]) is int for e in clean)
+    assert all("bytes_out" not in e and "epoch" not in e for e in clean)
+    assert api.detect_events(clean, "2026-10-26", {}).manifest is not None

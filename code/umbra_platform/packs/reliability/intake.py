@@ -139,7 +139,9 @@ def _latency_unit(key: str, values: list) -> tuple:
     magnitude of its values: median >= 1e6 is nanoseconds (Datadog / OTel
     span duration: 1e6 ms would be a 17 minute request), median < 30 with
     fractional values is seconds (CloudWatch TargetResponseTime), else
-    milliseconds. Keys with a unit in the name are never re-read."""
+    milliseconds. Keys with a unit in the name are never re-read.
+    Review finding: small fractional values (0.8) may be ms OR seconds, so
+    they are NOT guessed: the field is left unused (role "") with a note."""
     nums = sorted(x for x in (_num(v) for v in values) if x is not None)
     if not nums:
         return "latency_ms", ""
@@ -147,7 +149,8 @@ def _latency_unit(key: str, values: list) -> tuple:
     if med >= 1e6:
         return "latency_ns", f"unit inferred: median {med:.3g} is implausible as ms; read as nanoseconds"
     if med < 30 and any(x != int(x) for x in nums):
-        return "latency_s", f"unit inferred: median {med:.3g} with fractions; read as seconds"
+        return "", (f"unit unknown: median {med:.3g} with fractions could be ms or seconds; "
+                    f"not used (rename the field with its unit, e.g. _ms or _seconds)")
     return "latency_ms", ""
 
 
@@ -181,7 +184,7 @@ def _sniff(lines: list) -> dict:
     return sn
 
 
-def scan(text: str, source_name: str) -> dict:
+def scan(text: str, source_name: str, date_order: str | None = None) -> dict:
     """Propose a field -> role mapping for one source (deterministic)."""
     lines = text.splitlines()
     sn = _sniff(lines)
@@ -209,6 +212,8 @@ def scan(text: str, source_name: str) -> dict:
                     role, why = _latency_unit(k, values[k])
                     if why:
                         notes[k] = why
+                    if not role:
+                        break
                 if role in taken:
                     continue
                 roles[k] = role
@@ -234,10 +239,14 @@ def scan(text: str, source_name: str) -> dict:
         m["unit_notes"] = dict(sorted(notes.items()))
     tk = next((k for k, r in roles.items() if r == "time"), None)
     if tk and share[tk].get("slash_ts", 0) >= ROLE_MIN_SHARE * nonempty[tk]:
-        order, ambiguous = I._date_order(values[tk])
+        order, ambiguous = ((date_order, False) if date_order in ("mdy", "dmy")
+                            else I._date_order(values[tk]))
         m["date_order"] = order
         if ambiguous:
+            # review finding: an undecidable day/month order must not be
+            # applied silently; re-scan with date_order="dmy" / "mdy"
             m["date_order_ambiguous"] = True
+            m["needs_review"] = True
     m["sha256"] = mapping_hash(m)
     return m
 

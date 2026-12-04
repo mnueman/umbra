@@ -67,3 +67,22 @@ def test_cli_never_tracebacks_on_bad_files(tmp_path):
         p = subprocess.run([sys.executable, "-m", "umbra_platform", *c], cwd=code, capture_output=True, text=True)
         assert "Traceback" not in p.stderr, (c, p.stderr[-400:])
         assert p.returncode in (0, 1, 2), (c, p.returncode)
+
+
+def test_normalise_bad_mappings_exit_2_without_traceback(tmp_path):
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+    code = Path(__file__).resolve().parents[1]
+    src = tmp_path / "x.log"
+    src.write_text("a,b,c\n1,2,3\n", encoding="utf-8")
+    from umbra_core.infer import mapping_hash
+    selfhashed = {"roles": {}}
+    selfhashed["sha256"] = mapping_hash(selfhashed)
+    for content in ("{broken", "[1, 2]", json.dumps({"sha256": "x"}), json.dumps(selfhashed)):
+        mp = tmp_path / "m.json"
+        mp.write_text(content, encoding="utf-8")
+        p = subprocess.run([sys.executable, "-m", "umbra_platform", "normalise", "--source", str(src), "--out",
+                            str(tmp_path / "o.jsonl"), "--mapping", str(mp)], cwd=code, capture_output=True, text=True)
+        assert "Traceback" not in p.stderr and p.returncode == 2, (content, p.stderr[-300:])

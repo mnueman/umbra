@@ -998,3 +998,29 @@ is the next real test.
   events) while a full test suite ran alongside the "after" run: the overall
   is lower on this pair, so criterion 2 is judged on the unloaded gate
   validation (recorded below when it lands), not declared passed here.
+
+## Independent review of the v1.0 diff (subagent, Dec 4): 9 findings, all fixed
+
+A reviewer that had not seen my reasoning read the diff and confirmed most
+findings by running them:
+1. sanitize._num crashed on NaN / inf (JSON accepts NaN): fixed, counted.
+2. auth-source evidence matched SUBSTRINGS (processor -> "sso",
+   catalog_index -> "login") and host values (login.microsoftonline.com):
+   a proxy log became an auth trail. Now whole name tokens; value evidence
+   never from host / URL / email / IP fields.
+3. "not authenticated", "could not be authorized" read as success: now
+   failures.
+4. "the user's session" gave user "s": the quote must close.
+5. Platform runs reviewed cases with the LLM twice (budget 100, not 50):
+   budget is now per run, counting cases already reviewed.
+6. SRE intake applied an undecidable slash-date order silently: now
+   needs_review, with a date_order override.
+7. Latency unit guessed from magnitude was wrong for small ms values:
+   fractional values under 30 are no longer guessed (field unused, note
+   says why); network latency_s no longer taken as ms.
+8. CLI normalise still tracebacked on bad mapping files; apply_mapping now
+   refuses malformed mappings itself.
+9. Platform sanitizers dropped items silently and crashed on huge ints;
+   _safe_raw hid detector errors: all now counted in manifest notes.
+Minor: float class_uid, CLI maintenance drops, a later W3C #Fields
+directive: fixed. Regression tests added for each. 876 related tests green.

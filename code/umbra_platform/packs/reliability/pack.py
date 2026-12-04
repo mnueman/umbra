@@ -61,7 +61,8 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
     def has(r, *ks):
         return all(r.get(k) is not None for k in ks)
     from ...core.sanitize import sanitize_rows
-    rows = sanitize_rows(rows, "service", RELIABILITY_NUMERIC, may_be_negative=("cert_days_left",))
+    san = {}
+    rows = sanitize_rows(rows, "service", RELIABILITY_NUMERIC, may_be_negative=("cert_days_left",), report=san)
     by_svc = defaultdict(dict)
     for r in rows:
         if 0 <= int(r["day"]) < n_days:
@@ -141,7 +142,7 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
                 if r.get("deploys") and s in change[d] else 0.0
             recs.append(Record(key=f"svc:{s}", kind="service", day=d, f=f))
     recs.sort(key=lambda x: (x.day, x.key))
-    return {"records": recs, "train_days": train_days, "n_days": n_days}
+    return {"records": recs, "train_days": train_days, "n_days": n_days, "input_report": san}
 
 
 def _det(id_, family, channel, raw, label, weight=1.5, novelty=False):

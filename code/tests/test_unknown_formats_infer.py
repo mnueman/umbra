@@ -98,3 +98,17 @@ def test_auth_source_needs_evidence_and_never_guesses_success():
     assert ev and {e["status"] for e in ev} == {"unknown"}
     text, _ = U.fortinet_kv(random.Random(3))         # firewall with a user column: not an auth source
     assert not infer.scan(text, "fw")["mapping"].get("auth_source")
+
+
+def test_review_findings_infer_1_2_1():
+    """Independent review of v1.0 (Dec 4): substring auth evidence, negated
+    auth wording, "user's" as a user name, a changing W3C #Fields header."""
+    from umbra_core.infer import _freetext_record
+    assert _freetext_record("pam: user bob not authenticated")["msg.result"] == "failed"
+    assert _freetext_record("request could not be authorized for alice")["msg.result"] == "failed"
+    assert "msg.user" not in _freetext_record("the user's session expired")
+    proxy = "ts,user,src_ip,dst_ip,dst_port,processor,action" + NL + NL.join(
+        f"2026-11-0{d % 9 + 1}T10:00:0{d % 9}Z,u{d},10.0.0.{d},52.1.1.{d},443,cpu{d % 3},allow" for d in range(40))
+    m = infer.scan(proxy, "proxy")["mapping"]
+    assert not m.get("auth_source") and 3002 not in [c["class_uid"] for c in m["classes"]]
+    assert infer.apply_mapping(["x"], {"roles": None}, approval="")["status"] == "REFUSED"

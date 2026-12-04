@@ -58,6 +58,21 @@ def list_packs() -> list[dict]:
                       "the mapping from scan_network_source and its sha256; optional maintenance [(device, day)]"}]
 
 
+def _input_notes(world: dict) -> tuple:
+    """v1.0: input dropped or repaired by the platform sanitizers, and
+    detector values replaced because a record was malformed: counted in
+    the manifest, never silent."""
+    out = ()
+    rep = {k: v for k, v in (world.get("input_report") or {}).items() if v}
+    if rep:
+        out += ("input sanitized: " + ", ".join(f"{k} {v}" for k, v in sorted(rep.items())),)
+    errs = world.get("raw_errors") or {}
+    if errs:
+        out += ("detector values replaced (malformed records): "
+                + ", ".join(f"{k} {v}" for k, v in sorted(errs.items())),)
+    return out
+
+
 def _language_notes(changes, languages) -> tuple:
     """v1.0: say which configured languages have no profile, and which file
     extensions no profile covers. Those files still get every language
@@ -134,7 +149,7 @@ def _code_output(changes: list, base_date: str, cfg: Config, languages=None, sar
                          "response": tool_api.RESPONSE_VERSION},
         input_sha256=content_hash({"changes": changes, "languages": languages or {}, "sarif": sarif or {}}),
         output_sha256=content_hash({"findings": findings, "cases": cases, "watchlist": watch}),
-        engines_run=("code",), notes=(f"code records: {len(world['records'])}",) + _language_notes(changes, languages))
+        engines_run=("code",), notes=(f"code records: {len(world['records'])}",) + _input_notes(world) + _language_notes(changes, languages))
     return RunOutputV1(findings=findings, cases=cases, manifest=manifest, watchlist=watch)
 
 
@@ -185,16 +200,17 @@ def _network_output(sources: list, base_date: str, cfg: Config, maintenance=()) 
                          "response": tool_api.RESPONSE_VERSION},
         input_sha256=content_hash({"rows": got["rows"], "maintenance": sorted(map(list, maintenance))}),
         output_sha256=content_hash({"findings": findings, "cases": cases, "watchlist": watch}),
-        engines_run=("network",), notes=(f"network records: {len(world['records'])}",))
+        engines_run=("network",), notes=(f"network records: {len(world['records'])}",) + _input_notes(world))
     return RunOutputV1(findings=findings, cases=cases, manifest=manifest, watchlist=watch)
 
 
-def scan_reliability_source(text: str, source_name: str) -> dict:
+def scan_reliability_source(text: str, source_name: str, date_order: str | None = None) -> dict:
     """Propose a field -> SRE role mapping for one raw source (any container
     format); review it, then pass (text, mapping, mapping["sha256"]) in
-    run(..., reliability_sources=[...]). PREREG-PLATFORM-P5."""
+    run(..., reliability_sources=[...]). PREREG-PLATFORM-P5. date_order
+    ('mdy' / 'dmy') answers an undecidable slash-date order."""
     from .packs.reliability import intake
-    return intake.scan(text, source_name)
+    return intake.scan(text, source_name, date_order=date_order)
 
 
 def reliability_thresholds_sha256() -> str:
@@ -262,7 +278,7 @@ def _reliability_output(rows: list, base_date: str, cfg: Config) -> RunOutputV1:
         prompt_versions={"reliability_pack": rp.version, "response": tool_api.RESPONSE_VERSION},
         input_sha256=content_hash({"metrics_rows": sorted((sorted(x.items()) for x in rows), key=repr)}),
         output_sha256=content_hash({"findings": findings_t, "cases": cases, "watchlist": watch}),
-        engines_run=("reliability",), notes=(f"reliability records: {len(world['records'])}",))
+        engines_run=("reliability",), notes=(f"reliability records: {len(world['records'])}",) + _input_notes(world))
     return RunOutputV1(findings=findings_t, cases=cases, manifest=manifest, watchlist=watch)
 
 

@@ -22,7 +22,7 @@ fmts = {
 
 EXPECT = {
     "cloudwatch_csv": {"Timestamp": "time", "ServiceName": "service", "RequestCount": "requests",
-                       "HTTPCode_Target_5XX_Count": "errors", "TargetResponseTime": "latency_s"},
+                       "HTTPCode_Target_5XX_Count": "errors"},
     "datadog_json": {"timestamp": "time", "service": "service", "http.status_code": "status",
                      "duration": "latency_ns"},
     "logfmt_app": {"time": "time", "app": "service", "status": "status", "duration_ms": "latency_ms"},
@@ -38,6 +38,8 @@ def test_unknown_sre_formats_map_and_produce_rows():
         got = RI.apply([(text, m, m["sha256"])], "2026-10-26")
         assert not got["refused"] and len(got["rows"]) >= 3, (name, got["refused"])
     assert "duration" in RI.scan(fmts["datadog_json"], "d")["unit_notes"]       # the unit guess is visible
+    cw = RI.scan(fmts["cloudwatch_csv"], "c")      # 0.x latencies: ms or s? never guessed, said so
+    assert "TargetResponseTime" not in cw["roles"] and "unit unknown" in cw["unit_notes"]["TargetResponseTime"]
 
 
 # ---- network group (network-intake-1.1.0)

@@ -101,9 +101,15 @@ def review_cases(out: RunOutputV1, llm) -> tuple:
     if llm is None:
         return out.cases, ()
     findings = {f.finding_id: f for f in out.findings}
+    done = sum(1 for c in out.cases if _reviewed(c))
     todo = sorted((c for c in out.cases if not _reviewed(c)), key=lambda c: (-c.risk, c.case_id))
-    chosen = {c.case_id for c in todo[:MAX_REVIEWED]}
+    if not todo:
+        return out.cases, ()
+    # the budget is per RUN: a platform run reviews the security part first,
+    # then the merged output; cases already reviewed count against it
+    room = max(0, MAX_REVIEWED - done)
+    chosen = {c.case_id for c in todo[:room]}
     cases = tuple(review_case(c, findings, llm) if c.case_id in chosen else c for c in out.cases)
-    skipped = max(0, len(todo) - MAX_REVIEWED)
-    notes = (f"llm review ({LLM_REVIEW_VERSION}): {len(chosen)} case(s) reviewed, {skipped} over the per-run budget",)
+    notes = (f"llm review ({LLM_REVIEW_VERSION}): {done + len(chosen)} case(s) reviewed in this run, "
+             f"{len(todo) - len(chosen)} not reviewed (per-run budget {MAX_REVIEWED})",)
     return cases, notes

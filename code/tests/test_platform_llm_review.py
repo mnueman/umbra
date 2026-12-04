@@ -34,3 +34,15 @@ def test_code_pack_cases_are_reviewed_escalated_not_lowered():
         assert rank[c.verdict.verdict] >= rank[bv]
     # alerts are not reduced by a model that says "benign"
     assert sum(i.status == "alert" for i in out.incidents) >= sum(i.status == "alert" for i in base.incidents)
+
+
+def test_budget_is_per_run_across_the_platform_double_pass(monkeypatch):
+    from umbra_core import llm_review
+    monkeypatch.setattr(llm_review, "MAX_REVIEWED", 1)
+    g = generate(20261341, zig_authors=5)
+    kw = dict(changes=g["changes"], languages=g["languages"], sarif=g["sarif"])
+    llm = Downgrader()
+    out = api.run(["code"], [], g["base_date"], llm=llm, **kw)
+    assert len(out.cases) > 1
+    assert sum(1 for c in out.cases if c.verdict.llm_record) == 1
+    assert sum(1 for t, _e in llm.tasks if t == "triage_verdict") == 1
