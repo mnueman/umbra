@@ -63,7 +63,8 @@ _RX = {
     "ipv4": re.compile(r"^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$"),
     "ipv6": re.compile(r"^[0-9A-Fa-f:]{2,39}$"),
     "mac": re.compile(r"^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$"),
-    "iso_ts": re.compile(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$"),
+    # REAL-NET-2: Argus / NetFlow / firewall exports write 2011/08/16 13:51:24.049047
+    "iso_ts": re.compile(r"^\d{4}([-/])\d{2}\1\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$"),
     "date": re.compile(r"^\d{4}-\d{2}-\d{2}$"),
     "clock": re.compile(r"^\d{2}:\d{2}:\d{2}(\.\d+)?$"),
     "syslog_ts": re.compile(r"^[A-Z][a-z]{2}\s+\d{1,2}\s\d{2}:\d{2}:\d{2}$"),
@@ -138,10 +139,15 @@ _LEX = [
     ("dst_port", r"^(dstport|dport|msgdport|dp|destport|destinationport|serverport|idrespp|respp|port|dpt)$"),
     ("proto", r"^(proto|protocol|pr|ipproto|transport|prot)$"),
     ("bytes_out", r"^(bytes|byt|ibyt|bytesout|sentbyte|sentbytes|outbytes|origbytes|bytessent|"
-                  r"requestbytes|reqbytes|txbytes|out|sizeout|uploadbytes|cs_bytes|csbytes|uploaded)$"),
+                  r"requestbytes|reqbytes|txbytes|out|sizeout|uploadbytes|cs_bytes|csbytes|uploaded|"
+                  r"srcbytes|sbytes|origipbytes)$"),
     ("bytes_in", r"^(bytesin|rcvdbyte|rcvdbytes|inbytes|respbytes|bytesreceived|responsebytes|"
-                 r"rxbytes|size|sizein|downloadbytes|sc_bytes|scbytes|contentlength|bodybytes)$"),
-    ("packets", r"^(packets|pkts|ipkt|sentpkt|packetsout|outpkts|npkts)$"),
+                 r"rxbytes|size|sizein|downloadbytes|sc_bytes|scbytes|contentlength|bodybytes|"
+                 r"dstbytes|dbytes|respipbytes)$"),
+    # REAL-NET-3 O1: Argus / NetFlow name the flow total TotBytes; bytes back
+    # = total - out when the source gives no explicit reply byte count
+    ("bytes_total", r"^(totbytes|totalbytes|bytestotal|flowbytes)$"),
+    ("packets", r"^(packets|pkts|ipkt|sentpkt|packetsout|outpkts|npkts|totpkts|totalpackets)$"),
     ("outcome", r"^(action|result|outcome|status|disposition|verdict|decision|logstatus|eventoutcome|"
                 r"authresult|auth|success)$"),
     ("http_method", r"^(method|httpmethod|requestmethod|verb|csmethod|reqmethod)$"),
@@ -177,6 +183,7 @@ _ROLE_TYPES = {
     "proto": ("proto", "int"),
     "bytes_out": ("count",),
     "bytes_in": ("count",),
+    "bytes_total": ("count",),
     "packets": ("count",),
     "outcome": ("outcome", "http_status"),
     "http_method": ("http_method",),
@@ -672,7 +679,7 @@ def _ts(v: str, year: int):
     elif re.fullmatch(r"\d{9,10}(\.\d+)?", s):
         dt = datetime.fromtimestamp(float(s), tz=timezone.utc)
     else:
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$", s)
+        m = re.match(r"^(\d{4})[-/](\d{2})[-/](\d{2})[T ](\d{2}):(\d{2}):(\d{2})(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$", s)
         if m:
             y, mo, d, h, mi, se = (int(m.group(i)) for i in range(1, 7))
             frac = float(m.group(7) or 0)
@@ -740,6 +747,9 @@ def apply_mapping(lines: list, mapping: dict, approval: str, year: int = 2026) -
         for r in ("src_port", "dst_port", "bytes_out", "bytes_in", "packets"):
             if re.fullmatch(r"\d+", g(r)):
                 base[r] = int(g(r))
+        # REAL-NET-3 O1: bytes back derived from the flow total when not given
+        if "bytes_in" not in base and "bytes_out" in base and re.fullmatch(r"\d+", g("bytes_total")):
+            base["bytes_in"] = max(0, int(g("bytes_total")) - base["bytes_out"])
         cref = g("change_ref")
         if cref and cref not in ("-", "none", "null", "n/a"):
             base["change_ref"] = cref
