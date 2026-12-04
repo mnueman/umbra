@@ -144,6 +144,43 @@ WEBHOOK_SVC = "hooks.chat.example"
 FREE_CA = "FreeCA"
 CHANNELS = ("net", "dns_auth", "mail", "ct", "proxy", "dns_res")
 
+
+@dataclass(frozen=True)
+class OrgProfile:
+    """v14 (Claude Opus 5.5): the organisation-specific facts the perimeter
+    detectors compare against, as an explicit input instead of module
+    constants.
+
+    brands:  brand labels a look-alike domain imitates (no TLD), e.g.
+             ("examplecorp",). Read by brand_similarity (P_MAIL_LOOK,
+             P_CT_LOOK, P_PX_LOOK, P_CT_NRD, P_TLS_SELF and every _sim use).
+    domains: the org's own registrable mail / web domains, e.g.
+             ("examplecorp.com",). Exact matches and their subdomains are
+             never look-alikes; CT issuers seen on them in the baseline
+             window are the org's normal CAs (P_CT_ISSUER).
+    execs:   display names an attacker impersonates (P_IMPERSONATE).
+
+    SYNTHETIC_ORG below is the fictional org of the synthetic perimeter
+    world; a deployment passes its own profile (api.detect_events refuses
+    to run the perimeter engine without one)."""
+    brands: tuple = ()
+    domains: tuple = ()
+    execs: tuple = ()
+
+    def as_dict(self) -> dict:
+        """Canonical form for hashing into the run manifest."""
+        return {"brands": sorted(self.brands), "domains": sorted(self.domains),
+                "execs": sorted(self.execs)}
+
+
+SYNTHETIC_ORG = OrgProfile(brands=ORG_BRANDS, domains=ORG_DOMAINS, execs=EXECS)
+
+
+def _org(ctx) -> OrgProfile:
+    """The context's org profile; the synthetic org for harness worlds
+    built before v14 that carry none (the public API always sets one)."""
+    return (ctx or {}).get("org") or SYNTHETIC_ORG
+
 TACTIC_OF = {
     "T1595": "Reconnaissance", "T1590": "Reconnaissance", "T1589": "Reconnaissance",
     "T1592": "Reconnaissance", "T1598": "Reconnaissance",
@@ -242,15 +279,16 @@ def _dl(a: str, b: str) -> int:
     return d[la][lb]
 
 
-def brand_similarity(domain: str) -> tuple[float, str]:
+def brand_similarity(domain: str, brands: tuple = ORG_BRANDS) -> tuple[float, str]:
     """0..1 similarity of a domain to the org brands, plus the method that
-    matched. Code only. Exact org-owned domains are excluded by the caller."""
+    matched. Code only. Exact org-owned domains are excluded by the caller.
+    brands: the OrgProfile's brands (default: the synthetic org's)."""
     label = domain.split("/")[0].rsplit(".", 1)[0].lower()
     tld = domain.split("/")[0].rsplit(".", 1)[-1] if "." in domain else ""
     best, how = 0.0, ""
     sk = _skeleton(label)
     flat = sk.replace("-", "")
-    for b in ORG_BRANDS:
+    for b in brands:
         if label == b and tld != "com":
             return 0.95, "tldswap"
         if sk == b and label != b:
@@ -306,10 +344,11 @@ def _sim(r: PRec, ctx: dict) -> float:
     if r.kind != "dom" or _excluded_domain(r, ctx):
         return 0.0
     name = r.key.split(":", 1)[1]
-    base = name.split(".", 1)[1] if name.count(".") >= 2 and name.split(".", 1)[1] in ORG_DOMAINS else name
-    if base in ORG_DOMAINS:
+    org = _org(ctx)
+    base = name.split(".", 1)[1] if name.count(".") >= 2 and name.split(".", 1)[1] in org.domains else name
+    if base in org.domains:
         return 0.0
-    return brand_similarity(name)[0]
+    return brand_similarity(name, org.brands)[0]
 
 
 def _young(r: PRec) -> float:
@@ -388,7 +427,7 @@ def _det_table():
         mail_sub, weight=1.5, kinds=("dom",))
     add("P_IMPERSONATE", "RULE", "mail",
         lambda r, c: (4.0 + 2.0 * F(r, "mail_payment_lang") + 1.0 * F(r, "mail_reply_mismatch")
-                      + 1.0 * F(r, "mail_info_request")) if r.s.get("display") in EXECS else 0.0,
+                      + 1.0 * F(r, "mail_info_request")) if r.s.get("display") in _org(c).execs else 0.0,
         lambda r, c: "T1585.002", weight=2.0, kinds=("snd",))
     add("P_SND_NEW_ACCT", "PEER", "mail",
         lambda r, c: 2.0 * (F(r, "mail_payment_lang") + F(r, "mail_reply_mismatch") + F(r, "mail_info_request"))
@@ -421,7 +460,7 @@ def _det_table():
                       "T1590.002" if F(r, "dns_nx") > F(r, "fw_dst_ips") else "T1595.001"),
         weight=1.0, kinds=("net",))
     add("P_CT_ISSUER", "PEER", "ct",
-        lambda r, c: 4.0 if F(r, "ct_certs") and r.key.split(":", 1)[1].split(".", 1)[-1] in ORG_DOMAINS
+        lambda r, c: 4.0 if F(r, "ct_certs") and r.key.split(":", 1)[1].split(".", 1)[-1] in _org(c).domains
         and r.s.get("issuer") and r.s["issuer"] not in c["org_issuers"] else 0.0,
         lambda r, c: "T1584.001", weight=1.5, kinds=("dom",))
     add("P_PX_DANGLING_SERVED", "SEQ", "proxy",
@@ -470,7 +509,7 @@ def _det_table():
     add("P_ACCT_MAILLINK", "SEQ", "mail", lambda r, c: 4.0 * F(r, "mail_linked_new_sender"),
         lambda r, c: "T1583.006", weight=1.5, kinds=("acct",))
     add("P_TLS_SELF", "RULE", "proxy",
-        lambda r, c: 4.0 * F(r, "tls_self_signed") * (1.0 + brand_similarity(r.s.get("tls_cn", ""))[0]
+        lambda r, c: 4.0 * F(r, "tls_self_signed") * (1.0 + brand_similarity(r.s.get("tls_cn", ""), _org(c).brands)[0]
                                                     + _young(r))
         if not c["seen_dom"].get(r.key) else 0.0,
         lambda r, c: "T1587.003", weight=2.0, kinds=("dom",))
@@ -530,20 +569,32 @@ class PFinding:
     raw: float
 
 
+def _windows(world: dict) -> tuple:
+    """(train_days, n_days) of a world: the module defaults (30, 60) for the
+    synthetic worlds, or the values the caller set (api.detect_events sets
+    them from Config so the perimeter engine scores the same days as the
+    endpoint engine)."""
+    return int(world.get("train_days", TRAIN_DAYS)), int(world.get("n_days", N_DAYS))
+
+
 def _context(world: dict) -> dict:
-    """Train-window facts the detectors may use (no test-window peeking)."""
+    """Train-window facts the detectors may use (no test-window peeking).
+    v14: also carries the world's OrgProfile (world["org"], default the
+    synthetic org) and its train / total day counts."""
+    train_days, n_days = _windows(world)
+    org = world.get("org") or SYNTHETIC_ORG
     seen_net, seen_acct, seen_dom = {}, {}, {}
     first_day = {}
     org_issuers = set()
     for r in world["records"]:
         if r.key not in first_day or r.day < first_day[r.key]:
             first_day[r.key] = r.day
-        if r.day < TRAIN_DAYS and r.kind == "dom" and r.f.get("ct_certs") \
-                and r.key.split(":", 1)[1] in ORG_DOMAINS and r.s.get("issuer"):
+        if r.day < train_days and r.kind == "dom" and r.f.get("ct_certs") \
+                and r.key.split(":", 1)[1] in org.domains and r.s.get("issuer"):
             org_issuers.add(r.s["issuer"])
     vendor_nets = defaultdict(set)
     for r in world["records"]:
-        if r.day >= TRAIN_DAYS:
+        if r.day >= train_days:
             continue
         if r.kind == "net" and r.f.get("host_header_org"):
             seen_net[r.key] = True
@@ -557,13 +608,15 @@ def _context(world: dict) -> dict:
             "vendor_nets": {k: sorted(v) for k, v in sorted(vendor_nets.items())},
             "first_day": first_day, "org_issuers": sorted(org_issuers),
             "inventory": world["inventory"], "phish_sim": world["phish_sim"],
-            "secondaries": world["secondaries"]}
+            "secondaries": world["secondaries"], "org": org,
+            "train_days": train_days, "n_days": n_days}
 
 
 def score_findings(world: dict) -> dict:
     """Raw -> novelty adjustment -> percentile against the train-window fleet
     of the same actor kind. Returns findings by (key, day)."""
     ctx = _context(world)
+    TRAIN_DAYS = ctx["train_days"]  # noqa: N806 (shadows the module default on purpose)
     recs = world["records"]
     raws = {}
     for d in DETECTORS:
@@ -738,6 +791,7 @@ def build_cases(world: dict, findings: dict, gate: dict = None) -> list:
     # Default the co-occurrence span from the frozen module constant when
     # the caller does not set it (None = no limit, the v7 behaviour).
     gate.setdefault("span_days", PERIMETER_COOCCURRENCE_SPAN_DAYS)
+    TRAIN_DAYS, N_DAYS = _windows(world)  # noqa: N806 (shadow the module defaults on purpose)
     by_key = defaultdict(list)
     for (k, d), fs in findings.items():
         by_key[k].extend(fs)
@@ -794,7 +848,7 @@ def explain(case: dict, world: dict, rec: PRec) -> dict:
     verdict never lowers a score and nothing is closed (auto-clear OFF)."""
     k = case["key"]
     net = k.split(":", 1)[1] if k.startswith("net:") else None
-    for t in world["tickets"]:
+    for t in world.get("tickets", ()):
         if net == t["net"] and t["start"] <= case["day"] <= t["end"]:
             return {"verdict": "benign_explained", "reason": f"authorized_test {t['ticket']}"}
     if k.startswith("dom:"):
