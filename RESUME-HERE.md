@@ -332,12 +332,20 @@ and did not complete before the session moved. To finish:
    entity-kind test), as predicted. Re-run on the Mac anyway as part of
    reproducing the environment.
 3. Validation twice (+ Linux container); expect hash ead365d0...
-   PARTLY DONE on Dec 4: Linux / Python 3.13 container = ead365d0... (overall
-   72.7) and Windows run 1 = ead365d0...; Windows run 2 was still running
-   when the session moved (logs in handoff/runs/v143_run*.log). So v14.3
-   reproduces v14.2's hash as predicted; one more matching run (the Mac's,
-   if it matches; else Linux again) completes the "twice" rule. If a hash
-   differs, diff results.json and report; do not assume.
+   DONE on Dec 4: Windows run 1, Windows run 2 and the Linux / Python 3.13
+   container all = ead365d0... (identical to v14.2, as predicted). v14.3 is
+   validated; only steps 4 to 7 (docs, manifest, package) remain.
+   FINDING (open, scorecard design inherited from v13): Windows run 2 scored
+   overall 36.6 instead of 72.7 because it ran while the machine was busy
+   (tests + Linux container + extraction in parallel): Efficiency is
+   wall-clock based (13.674 s per 10k records vs target 5.0 s) and the
+   weakest category caps the overall. The hash is unaffected (it excludes
+   wall clock), but the headline number depends on machine load. Fix
+   options (pre-register whichever is chosen): measure CPU time instead of
+   wall time; or keep Efficiency out of the overall cap and report it
+   separately; or score Efficiency only on a pinned, idle reference run.
+   Until then, run validations on an idle machine when the overall number
+   matters, and judge determinism by the hash.
 4. Update docs/STATE.md (test count), INTEGRATION.md (test count lines 72
    and ~596), HANDOFF-NOTES.md (a "v14.3 release" section like the v14.2 one).
 5. From the repo root: `python code/tools/release_manifest.py write MANIFEST-v14.sha256`,
