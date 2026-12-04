@@ -52,8 +52,8 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 
-INFER_VERSION = "infer-1.0.1"
-_DATE_TYPES = ("date", "iso_ts", "epoch_s", "epoch_ms", "syslog_ts")
+INFER_VERSION = "infer-1.1.0"   # 1.1.0: W3C #Fields, slash dates, null tokens, vocabulary (UNKNOWN-FORMATS-1)
+_DATE_TYPES = ("date", "iso_ts", "epoch_s", "epoch_ms", "syslog_ts", "slash_ts", "slash_date")
 ROLE_MIN_SHARE = 0.80    # a role needs >= 80% of non-empty values of the right type
 SAMPLE_MAX = 5000        # records profiled per field (first N, in file order)
 
@@ -66,6 +66,9 @@ _RX = {
     # REAL-NET-2: Argus / NetFlow / firewall exports write 2011/08/16 13:51:24.049047
     "iso_ts": re.compile(r"^\d{4}([-/])\d{2}\1\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?$"),
     "date": re.compile(r"^\d{4}-\d{2}-\d{2}$"),
+    # UNKNOWN-FORMATS-1: 02/11/2026 08:02:22 and 11/02/26 (order decided per field, see _date_order)
+    "slash_ts": re.compile(r"^\d{1,2}/\d{1,2}/(\d{4}|\d{2})[ T:]\d{1,2}:\d{2}(:\d{2})?(\.\d+)?$"),
+    "slash_date": re.compile(r"^\d{1,2}/\d{1,2}/(\d{4}|\d{2})$"),
     "clock": re.compile(r"^\d{2}:\d{2}:\d{2}(\.\d+)?$"),
     "syslog_ts": re.compile(r"^[A-Z][a-z]{2}\s+\d{1,2}\s\d{2}:\d{2}:\d{2}$"),
     "int": re.compile(r"^-?\d+$"),
@@ -125,12 +128,14 @@ def value_types(v: str) -> set:
 _LEX = [
     ("time", r"^(ts|time|timestamp|ts_iso|eventtime|event_time|date_time|datetime|start|starttime|"
              r"first|firstswitched|created|createdat|published|logtime|receivedat|generatedat|"
-             r"requesttime|ttime|eventtimestamp|time_generated|occurred|occurredat|at)$"),
+             r"requesttime|ttime|eventtimestamp|time_generated|occurred|occurredat|at|when|"
+             r"creationtime|timeiso8601|edgestarttimestamp|requestreceivedtimestamp)$"),
     ("time_date", r"^(date|day|eventdate|logdate)$"),
     ("time_clock", r"^(clock|hhmmss|eventclock)$"),
     ("user", r"^(user|username|usr|uid|actor|actorlogin|actorname|principal|principalid|login|account|"
              r"accountname|userid|useridentity|subject|subjectusername|targetuser|srcuser|suser|"
-             r"duser|identity|email|actoremail|by|operator|admin|clientuser)$"),
+             r"duser|identity|email|actoremail|by|operator|admin|clientuser|remoteuser|csusername|"
+             r"userprincipalname|upn|who|loginname|logonname|accountid)$"),
     ("src_ip", r"^(src|srcip|srcaddr|sourceip|sourceaddress|sa|clientip|client|cip|remoteaddr|remoteip|"
                r"idorigh|origh|actorip|ipaddress|ip|callerip|requestip|from|fromip|peerip|srchost)$"),
     ("dst_ip", r"^(dst|dstip|dstaddr|destip|destinationip|destinationaddress|da|serverip|sip|"
@@ -156,7 +161,7 @@ _LEX = [
     ("status_code", r"^(statuscode|httpstatus|code|responsecode|scstatus|respcode|status|httpcode)$"),
     ("user_agent", r"^(useragent|ua|agent|httpuseragent|csuseragent|browser)$"),
     ("api_operation", r"^(action|operation|eventname|event|eventtype|api|method|operationname|"
-                      r"activity|methodname|actionname|verb|type)$"),
+                      r"activity|methodname|actionname|verb|type|what)$"),
     ("resource", r"^(repo|repository|resource|object|objectref|target|team|org|organization|"
                  r"resourcename|objectname|bucket|project|namespace|ns)$"),
     ("cmd_line", r"^(cmd|command|cmdline|commandline|processcommandline|args|cli|commandtext|"
@@ -172,8 +177,8 @@ _LEX = [(r, re.compile(x)) for r, x in _LEX]
 # Role -> value types that satisfy it (any one). Order matters only for
 # the confidence report.
 _ROLE_TYPES = {
-    "time": ("iso_ts", "epoch_s", "epoch_ms", "syslog_ts"),
-    "time_date": ("date",),
+    "time": ("iso_ts", "epoch_s", "epoch_ms", "syslog_ts", "slash_ts"),
+    "time_date": ("date", "slash_date"),
     "time_clock": ("clock",),
     "user": ("email", "word"),
     "src_ip": ("ipv4", "ipv6"),
@@ -200,7 +205,7 @@ _ROLE_TYPES = {
 }
 # Roles a VALUE TYPE alone may assign when no key matched (header-less
 # data). Only types that are unambiguous enough to name a role.
-_TYPE_ONLY = {"iso_ts": "time", "epoch_s": "time", "url": "url", "http_method": "http_method",
+_TYPE_ONLY = {"iso_ts": "time", "epoch_s": "time", "slash_ts": "time", "url": "url", "http_method": "http_method",
               "email": "user", "command": "cmd_line"}
 
 
@@ -257,7 +262,9 @@ def sniff(lines: list) -> dict:
     Each line votes for every container it parses as; the container with
     the most votes wins, ties broken by a fixed preference order."""
     votes = Counter()
-    sample = [ln for ln in lines if ln.strip()][:500]
+    fields_dir = next((ln.strip()[len("#Fields:"):].split() for ln in lines[:50]
+                       if ln.strip().startswith("#Fields:")), None)
+    sample = [ln for ln in lines if ln.strip() and not (fields_dir and ln.lstrip().startswith("#"))][:500]
     for ln in sample:
         s = ln.strip()
         if s.startswith("{"):
@@ -286,6 +293,9 @@ def sniff(lines: list) -> dict:
     pref = ["json", "syslog_kv", "kv", "syslog", "csv", "tsv", "psv", "ssv"]
     best = sorted(votes.items(), key=lambda kv: (-kv[1], pref.index(kv[0])))[0][0]
     out = {"container": best, "votes": dict(sorted(votes.items())), "header": None, "delimiter": None}
+    if fields_dir and best == "ssv" and all(len(_split(x, " ")) == len(fields_dir) for x in sample[:50]):
+        # W3C extended log (IIS, Exchange, proxies): the directive is the header
+        return {"container": "ssv", "votes": dict(sorted(votes.items())), "header": fields_dir, "delimiter": " "}
     if best in ("ssv", "psv"):
         delim = " " if best == "ssv" else "|"
         widths = Counter(len(_split(x, delim)) for x in sample)
@@ -422,6 +432,8 @@ def records(lines: list, sn: dict) -> list:
         elif c == "freetext":
             rec = _freetext_record(s)
         elif c in ("csv", "tsv", "psv", "ssv"):
+            if hdr and s.startswith("#"):
+                continue                          # W3C directive (or a commented line under a header)
             cells = _split(s, sn["delimiter"])
             if hdr and cells == hdr:
                 continue
@@ -444,6 +456,7 @@ def infer_fields(recs: list) -> dict:
     distinct = {}
     nonempty = Counter()
     roles_ok = {}
+    ordered = {}
     for _n, r in recs[:SAMPLE_MAX]:
         for k, v in r.items():
             if k in ("_text", "_pid"):
@@ -465,6 +478,9 @@ def infer_fields(recs: list) -> dict:
             ds = distinct.setdefault(k, set())
             if len(ds) < 2000:
                 ds.add(str(v))
+            ov = ordered.setdefault(k, [])
+            if len(ov) < 2000:
+                ov.append(str(v))
     out = {}
     for k in sorted(seen):
         ne = nonempty[k]
@@ -476,7 +492,8 @@ def infer_fields(recs: list) -> dict:
                   # date (found: a 2000-line FortiGate sample lost time_date).
                   "constant": ne >= 20 and len(distinct.get(k, ())) == 1
                   and max((types.get(k, {}).get(t, 0) / ne for t in _DATE_TYPES), default=0) < ROLE_MIN_SHARE,
-                  "key_roles": _key_roles(k)}
+                  "key_roles": _key_roles(k),
+                  "sample_values": ordered.get(k, [])}
     return out
 
 
@@ -499,7 +516,8 @@ def _role_candidates(fields: dict) -> list:
         # (FortiGate time=HH:MM:SS, W3C time) is the clock half.
         if "time" in roles_here and info["types"].get("clock", 0) >= ROLE_MIN_SHARE:
             roles_here = ["time_clock" if r == "time" else r for r in roles_here]
-        if "time_date" in roles_here and info["types"].get("date", 0) < ROLE_MIN_SHARE:
+        if "time_date" in roles_here and max(info["types"].get("date", 0),
+                                              info["types"].get("slash_date", 0)) < ROLE_MIN_SHARE:
             roles_here.remove("time_date")
         for role in roles_here:
             sh = _role_share(info, role)
@@ -594,7 +612,7 @@ _CLASS_RULES = [
 ]
 
 
-def propose_mapping(fields: dict, source_name: str, container: dict) -> dict:
+def propose_mapping(fields: dict, source_name: str, container: dict, date_order: str | None = None) -> dict:
     cands = _role_candidates(fields)
     assigned, why, review = {}, {}, []
     used = set()
@@ -654,10 +672,50 @@ def propose_mapping(fields: dict, source_name: str, container: dict) -> dict:
             "roles": dict(sorted(assigned.items())), "why": dict(sorted(why.items())),
             "classes": classes, "unmapped_fields": unmapped, "constant_fields": constants,
             "needs_review": sorted(review, key=lambda x: (x["role"], x["field"]))}
+    tf = assigned.get("time") or assigned.get("time_date")
+    if tf and max(fields[tf]["types"].get("slash_ts", 0), fields[tf]["types"].get("slash_date", 0)) >= ROLE_MIN_SHARE:
+        order, ambiguous = ((date_order, False) if date_order in ("mdy", "dmy")
+                            else _date_order(fields[tf].get("sample_values", ())))
+        body["date_order"] = order
+        if ambiguous:
+            body["needs_review"] = sorted(body["needs_review"] + [{
+                "role": "time", "field": tf, "share": 0.0,
+                "why": "slash dates with day and month both <= 12 in the sample: order assumed month first; "
+                       "confirm before approving"}], key=lambda x: (x["role"], x["field"]))
     canon = json.dumps(body, sort_keys=True, separators=(",", ":"))
     body["sha256"] = hashlib.sha256(canon.encode()).hexdigest()
     body["status"] = "PROPOSED"
     return body
+
+
+def _date_order(values) -> tuple:
+    """('dmy' | 'mdy', ambiguous?) for slash dates, values in FILE order.
+    1. A first part > 12 can only be a day (dmy); a second part > 12 only
+       a day (mdy).
+    2. Otherwise logs are (near) chronological: the order under which
+       consecutive timestamps are closer together wins, when it is at
+       least twice as tight as the other.
+    3. Otherwise ambiguous: 'mdy' (US-default vendors), flagged for review."""
+    first = second = 0
+    for v in values:
+        m = re.match(r"^(\d{1,2})/(\d{1,2})/", str(v).strip())
+        if m:
+            first, second = max(first, int(m.group(1))), max(second, int(m.group(2)))
+    if first > 12 and second <= 12:
+        return "dmy", False
+    if second > 12 and first <= 12:
+        return "mdy", False
+    gaps = {}
+    for order in ("mdy", "dmy"):
+        ts = [x[2] for x in (_ts(v if ":" in str(v) else f"{v} 00:00:00", 2026, order) for v in values) if x]
+        gaps[order] = sum(abs(b - a) for a, b in zip(ts, ts[1:])) if len(ts) >= 2 else None
+    g1, g2 = gaps["mdy"], gaps["dmy"]
+    if g1 is not None and g2 is not None:
+        if g2 * 2 <= g1:
+            return "dmy", False
+        if g1 * 2 <= g2:
+            return "mdy", False
+    return "mdy", True
 
 
 def mapping_hash(mapping: dict) -> str:
@@ -671,9 +729,20 @@ _AUTH_OP = re.compile(r"(?i)(log ?in|log ?on|sign.?in|auth|session\.start|sso|mf
 _FAIL = re.compile(r"(?i)^(deny|denied|drop(ped)?|reject(ed)?|block(ed)?|fail(ed|ure)?|error)$")
 
 
-def _ts(v: str, year: int):
-    """-> (YYYY-MM-DD, hour, epoch seconds float) or None. UTC."""
+def _ts(v: str, year: int, order: str = "mdy"):
+    """-> (YYYY-MM-DD, hour, epoch seconds float) or None. UTC. order is
+    the day / month order of slash dates ('mdy' or 'dmy')."""
     s = str(v).strip()
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})[ T:](\d{1,2}):(\d{2})(?::(\d{2}))?(\.\d+)?$", s)
+    if m:
+        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        y = y + 2000 if y < 100 else y
+        mo, d = (b, a) if order == "dmy" else (a, b)
+        try:
+            dt = datetime(y, mo, d, int(m.group(4)), int(m.group(5)), int(m.group(6) or 0), tzinfo=timezone.utc)
+        except ValueError:
+            return None
+        return dt.strftime("%Y-%m-%d"), dt.hour, dt.timestamp() + float(m.group(7) or 0)
     if re.fullmatch(r"\d{12,13}", s):
         dt = datetime.fromtimestamp(int(s) / 1000, tz=timezone.utc)
     elif re.fullmatch(r"\d{9,10}(\.\d+)?", s):
@@ -717,6 +786,7 @@ def apply_mapping(lines: list, mapping: dict, approval: str, year: int = 2026) -
     fmt = "inferred:" + mapping["source"]
     events, unparsed, n_lines = [], [], 0
     last_auth = {}   # attempt dedupe, see below
+    order = mapping.get("date_order", "mdy")
     for n, rec in records(lines, sn):
         n_lines += 1
         if not rec:
@@ -725,9 +795,9 @@ def apply_mapping(lines: list, mapping: dict, approval: str, year: int = 2026) -
         g = lambda role: str(rec.get(R[role], "")).strip() if role in R else ""
         t = None
         if "time" in R:
-            t = _ts(g("time"), year)
+            t = _ts(g("time"), year, order)
         elif "time_date" in R:
-            t = _ts(g("time_date") + " " + (g("time_clock") or "00:00:00"), year)
+            t = _ts(g("time_date") + " " + (g("time_clock") or "00:00:00"), year, order)
         if t is None and "syslog.ts" in rec:
             t = _ts(rec["syslog.ts"], year)
         if t is None:
@@ -877,20 +947,24 @@ def _column_entity(fields: dict, mapping: dict, source_name: str, sn: dict, recs
     return mapping
 
 
-def scan(text: str, source_name: str) -> dict:
+def scan(text: str, source_name: str, date_order: str | None = None) -> dict:
     """The onboarding scan for an unknown source sample: container, field
     profile, proposed mapping (PROPOSED, needs a human approval of its
-    sha256). Nothing is applied here."""
+    sha256). Nothing is applied here. date_order ('mdy' / 'dmy') is the
+    operator's answer for slash dates the data cannot decide."""
     lines = text.splitlines()
     sn = sniff(lines)
     recs = records(lines, sn)
     fields = infer_fields(recs)
-    mapping = propose_mapping(fields, source_name, sn)
+    mapping = propose_mapping(fields, source_name, sn, date_order)
     cols = _columns_reading(lines, sn, mapping)
     if cols is not None:
         sn, recs, fields, mapping = cols
-        mapping = propose_mapping(fields, source_name, sn)
+        mapping = propose_mapping(fields, source_name, sn, date_order)
         mapping = _column_entity(fields, mapping, source_name, sn, recs)
+    # the per-field value sample is internal (date order only): raw values
+    # never leave the scan
+    fields = {k: {x: y for x, y in v.items() if x != "sample_values"} for k, v in fields.items()}
     return {"container": sn, "records": len(recs),
             "parsed_records": sum(1 for _n, r in recs if r),
             "fields": fields, "mapping": mapping}

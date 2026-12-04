@@ -89,7 +89,7 @@ def _onboard(a) -> int:
     known = ocsf.normalise(text)
     rep["known_format_events"] = len(known["events"])
     if not known["events"]:
-        rep["proposed_mapping"] = infer.scan(text, a.name)["mapping"]
+        rep["proposed_mapping"] = infer.scan(text, a.name, date_order=a.date_order)["mapping"]
         rep["next"] = ("unknown format: review proposed_mapping, save it as M.json, then "
                        "`normalise --source RAW --mapping M.json --out E.jsonl`")
     else:
@@ -147,6 +147,8 @@ def _main(argv=None) -> int:
     ob.add_argument("--source", required=True)
     ob.add_argument("--name", required=True)
     ob.add_argument("--out")
+    ob.add_argument("--date-order", choices=("mdy", "dmy"),
+                    help="day/month order of slash dates when the data cannot decide (see needs_review)")
     nz = sub.add_parser("normalise")
     nz.add_argument("--source", required=True)
     nz.add_argument("--out", required=True)
