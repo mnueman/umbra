@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import re
 from datetime import date, timedelta
-from typing import TYPE_CHECKING, Sequence
+from typing import TYPE_CHECKING, Iterable, Sequence
 
 from . import __version__
 from .config import DEFAULT, Config
@@ -34,6 +34,8 @@ from .schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, RubricItem,
 if TYPE_CHECKING:  # annotations only; nothing imported at runtime
     from .adapters import ContextSource, LLMProvider
     from .detectors import Finding
+    from .perim_assemble import PerimeterAssembler, PerimeterInputs
+    from .perimeter import PFinding
     from .records import DayRecord
     from .risk import EntityCase
     from .triage import Verdict
@@ -204,6 +206,138 @@ def detect_records(records: Sequence[DayRecord], registries: dict, cfg: Config =
                        watchlist=watch)
 
 
+def _empty_endpoint(cfg: Config) -> RunOutputV1:
+    """v14: the endpoint part of a run whose events build no DayRecord (for
+    example a batch of perimeter telemetry only). Before v14 an empty input
+    crashed inside the isolation forest; now the endpoint engine simply
+    does not run and engines_run says so."""
+    manifest = RunManifestV1(
+        core_version=__version__, schema=SCHEMA_VERSION,
+        config_version=cfg.version, config_sha256=config_sha256(cfg),
+        thresholds_sha256=thresholds_sha256(), baseline_version="none (no endpoint records)",
+        prompt_versions={"triage_verdict": TRIAGE_PROMPT_VERSION,
+                         "explain_case": EXPLAIN_PROMPT_VERSION,
+                         "response": RESPONSE_VERSION},
+        input_sha256=content_hash({"records": []}), output_sha256=content_hash({}),
+        engines_run=())
+    return RunOutputV1(findings=(), cases=(), manifest=manifest, watchlist=())
+
+
+# --------------------------------------------------------------------------
+# perimeter engine entry point (v14)
+# --------------------------------------------------------------------------
+_PERIM_KIND = {"net": "network", "dom": "domain", "snd": "sender", "acct": "account",
+               "host": "host"}
+
+
+def perimeter_entity(key: str) -> EntityRef:
+    """Perimeter actor key ('net:a.b.c.0/24', 'dom:x.example', ...) ->
+    EntityRef (network / domain / sender / account / host)."""
+    kind, _, ident = key.partition(":")
+    return EntityRef(_PERIM_KIND.get(kind, "unknown"), ident)
+
+
+def _perim_fid(detector_id: str, key: str, day: int, sub: str) -> str:
+    return content_id("f", "perimeter", detector_id, key, day, sub)
+
+
+def to_perimeter_finding(f: PFinding, base_date: str = DEFAULT_BASE_DATE) -> FindingV1:
+    """perimeter.PFinding -> FindingV1 (engine "perimeter")."""
+    sub = f.sub or ""
+    return FindingV1(
+        finding_id=_perim_fid(f.detector_id, f.key, f.day, sub), engine="perimeter",
+        detector_id=f.detector_id, family=f.family, channel=f.channel, agent=f.tactic,
+        technique=sub.split(".")[0] if sub else "", sub_technique=sub if "." in sub else "",
+        entity=perimeter_entity(f.key), day=int(f.day), date=day_to_date(f.day, base_date),
+        pct=float(f.pct), raw=float(f.raw), weight=float(f.weight))
+
+
+def perimeter_thresholds_sha256() -> str:
+    """Hash of the perimeter engine's frozen gate and scoring constants."""
+    from . import perimeter as P
+    names = ("PERIM_GATE", "PERIM_GRID_HASH", "PERIMETER_COOCCURRENCE_SPAN_DAYS",
+             "PERIMETER_CT_LEAD_DAYS", "PERIM_SPAN_GRID_HASH", "BASELINE_MIN_DAYS",
+             "YOUNG_DOMAIN_DAYS", "WINDOW_DAYS", "HALF_LIFE_D", "MIN_PCT", "PACK_CAP",
+             "NOVELTY_SD", "FLEET_PREVALENCE", "DHA_MIN_UNKNOWN", "QUEUE_MAX_WAIT",
+             "PERIM_DAILY_BUDGET")
+    return content_hash({n: getattr(P, n) for n in names})
+
+
+def detect_perimeter(events: Iterable[dict] | PerimeterAssembler, base_date: str,
+                     inputs: PerimeterInputs,
+                     cfg: Config = DEFAULT) -> RunOutputV1:
+    """Run the perimeter engine (Recon, Resource Development and the
+    network subs of Initial Access, C2 and Exfiltration: 39 detectors) on
+    normalised perimeter events and return versioned output.
+
+    events: an iterable of perimeter events (the vocabulary in
+    umbra_core.perim_assemble) covering the baseline window and the scored
+    days, OR a PerimeterAssembler already fed day by day (for inputs too
+    large to hold in memory; it must have been built with the same
+    inputs). inputs: PerimeterInputs (org profile, service catalog, org
+    registries). The engine's gate, budget and percentiles are its own
+    frozen constants (perimeter_thresholds_sha256 in the manifest).
+
+    Cases: one per actor per surfaced day inside the perimeter daily
+    budget (8, of the team's 25), each with the code verdict from
+    perimeter.explain (registry-bound benign explanations: authorised test
+    tickets, the org's domain inventory) and the P0 playbook (enrich,
+    snapshot, open case; tier 0 only). Auto-clear is disabled: a
+    benign_explained verdict never closes a case."""
+    from .perim_assemble import PERIM_ASSEMBLE_VERSION, PerimeterAssembler, assemble_perimeter
+    from .perimeter import PERIM_GATE, build_cases, explain, score_findings, tactic_of
+    if isinstance(events, PerimeterAssembler):
+        if events.inputs != inputs:
+            raise ValueError("the PerimeterAssembler was built with different PerimeterInputs")
+        world = events.world()
+    else:
+        world = assemble_perimeter(events, base_date, inputs, cfg.train_days, cfg.n_days)
+    pf = score_findings(world)
+    raw_cases = build_cases(world, pf)
+    lo, hi = int(world["train_days"]), int(world["n_days"])
+    referenced = {(t[0], c["key"], t[3], t[1]) for c in raw_cases for t in c["findings"]}
+    findings = []
+    for key in sorted(pf):
+        for f in pf[key]:
+            if lo <= f.day < hi or (f.detector_id, f.key, f.day, f.sub) in referenced:
+                findings.append(to_perimeter_finding(f, base_date))
+    cases = []
+    for c in raw_cases:
+        ent = perimeter_entity(c["key"])
+        cid = content_id("c", "perimeter", c["key"], c["day"])
+        v = explain(c, world, None)
+        verdict = VerdictV1(
+            verdict=v["verdict"], confidence="high" if v["verdict"] == "benign_explained" else "medium",
+            rubric=(), reason_code=v["reason"] or None, injection_flag=False,
+            residual_risk=float(c["risk"]), auto_clear="disabled", explanation=v["reason"])
+        cases.append(CaseV1(
+            case_id=cid, engine="perimeter", entity=ent, day=int(c["day"]),
+            date=day_to_date(c["day"], base_date), risk=float(c["risk"]),
+            families=sorted_unique(c["families"]),
+            agents=sorted_unique(tactic_of(s) for s in c["subs"]),
+            channels=sorted_unique(c["channels"]), techniques=sorted_unique(c["subs"]),
+            finding_ids=sorted_unique(_perim_fid(t[0], c["key"], t[3], t[1]) for t in c["findings"]),
+            surfaced_via=("rule_anchor" if len(c["channels"]) < PERIM_GATE["min_channels"]
+                          else "perimeter_span"),
+            verdict=verdict,
+            proposed_actions=propose_actions(cid, ("P0",), ent, v["verdict"], "disabled")))
+    findings_t, cases_t = tuple(findings), tuple(cases)
+    in_hash = content_hash({"records": [(r.key, r.day, sorted(r.f.items()), sorted(r.s.items()))
+                                        for r in world["records"]],
+                            "inputs": inputs.as_dict(), "train_days": lo, "n_days": hi})
+    manifest = RunManifestV1(
+        core_version=__version__, schema=SCHEMA_VERSION,
+        config_version=cfg.version, config_sha256=config_sha256(cfg),
+        thresholds_sha256={"perimeter": perimeter_thresholds_sha256()},
+        baseline_version=f"perimeter train window days 0-{lo - 1}",
+        prompt_versions={"perim_assemble": PERIM_ASSEMBLE_VERSION, "response": RESPONSE_VERSION},
+        input_sha256=in_hash,
+        output_sha256=content_hash({"findings": findings_t, "cases": cases_t}),
+        engines_run=("perimeter",),
+        notes=(f"perimeter records: {len(world['records'])}",))
+    return RunOutputV1(findings=findings_t, cases=cases_t, manifest=manifest, watchlist=())
+
+
 def _record_view(r) -> dict:
     """The core fields of a DayRecord (labels excluded even when the
     caller passes a harness record carrying them)."""
@@ -248,23 +382,36 @@ def detect_events(events: list, base_date: str, registries: dict,
                   context: ContextSource | None = None, claims: dict | None = None,
                   health: dict | None = None, cfg: Config = DEFAULT,
                   confirmed_bad: frozenset = frozenset(),
-                  llm: LLMProvider | None = None) -> RunOutputV1:
+                  llm: LLMProvider | None = None,
+                  perimeter: PerimeterInputs | None = None,
+                  perimeter_events: Iterable[dict] | PerimeterAssembler | None = None
+                  ) -> RunOutputV1:
     """The full events path. events: normalised OCSF events covering the
     baseline window and the scored days (day index cfg.train_start to
     cfg.n_days - 1 counted from base_date, a Monday).
 
     Runs (1) the endpoint engine on DayRecords built by
     umbra_core.assemble (context, claims and the source-health feed are
-    passed through; see that module for every rule), and (2) the
-    agnostic engine directly on the events, with only the detectors the
-    events' measured attributes support (agnostic.match). Their findings
-    and cases are merged into one RunOutputV1, endpoint first."""
+    passed through; see that module for every rule), (2) the agnostic
+    engine directly on the events, with only the detectors the events'
+    measured attributes support (agnostic.match), and (3) when perimeter
+    (PerimeterInputs) is given, the perimeter engine (detect_perimeter) on
+    perimeter_events, or on events when perimeter_events is None.
+    perimeter_events may be a fed PerimeterAssembler for inputs too large
+    to hold in memory. Their findings and cases are merged into one
+    RunOutputV1: endpoint, agnostic, perimeter. Without perimeter the
+    output is byte-identical to v14 before the perimeter wiring. When the
+    events build no endpoint record the endpoint engine does not run (an
+    empty input used to crash it)."""
     from . import agnostic
     from .assemble import ASSEMBLE_VERSION, assemble, canonical_order
     records = assemble(events, base_date, context=context, registries=registries,
                        claims=claims, health=health)
-    ep = detect_records(records, registries, cfg, confirmed_bad=confirmed_bad,
-                        base_date=base_date, llm=llm)
+    if records:
+        ep = detect_records(records, registries, cfg, confirmed_bad=confirmed_bad,
+                            base_date=base_date, llm=llm)
+    else:
+        ep = _empty_endpoint(cfg)
     cap = agnostic.match(events)
     first = day_to_date(cfg.train_days, base_date)
     last = day_to_date(cfg.n_days - 1, base_date)
@@ -293,21 +440,33 @@ def detect_events(events: list, base_date: str, registries: dict,
     findings = ep.findings + a_findings
     cases = ep.cases + tuple(a_cases)
     m = ep.manifest
+    in_hash = content_hash({"events": [sorted(e.items()) for e in canonical_order(events)],
+                            "registries": registries, "health": sorted(
+                                (k, sorted(v.items())) for k, v in (health or {}).items()),
+                            "confirmed_bad": sorted(confirmed_bad)})
+    prompts = {**m.prompt_versions, "assemble": ASSEMBLE_VERSION, "agnostic": cap["version"]}
+    thresholds = dict(m.thresholds_sha256)
+    engines = (("endpoint",) if records else ()) + ("agnostic",)
+    notes = (f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",)
+    if perimeter is not None:
+        po = detect_perimeter(events if perimeter_events is None else perimeter_events,
+                              base_date, perimeter, cfg)
+        findings = findings + po.findings
+        cases = cases + po.cases
+        prompts.update(po.manifest.prompt_versions)
+        thresholds.update(po.manifest.thresholds_sha256)
+        engines = engines + ("perimeter",)
+        notes = notes + po.manifest.notes
+        in_hash = content_hash({"events_and_registries": in_hash,
+                                "perimeter": po.manifest.input_sha256})
     manifest = RunManifestV1(
         core_version=m.core_version, schema=m.schema,
         config_version=m.config_version, config_sha256=m.config_sha256,
-        thresholds_sha256=m.thresholds_sha256, baseline_version=m.baseline_version,
-        prompt_versions={**m.prompt_versions, "assemble": ASSEMBLE_VERSION,
-                         "agnostic": cap["version"]},
-        input_sha256=content_hash({"events": [sorted(e.items()) for e in
-                                              canonical_order(events)],
-                                   "registries": registries, "health": sorted(
-                                       (k, sorted(v.items())) for k, v in (health or {}).items()),
-                                   "confirmed_bad": sorted(confirmed_bad)}),
+        thresholds_sha256=thresholds, baseline_version=m.baseline_version,
+        prompt_versions=prompts, input_sha256=in_hash,
         output_sha256=content_hash({"findings": findings, "cases": cases,
                                     "watchlist": ep.watchlist}),
-        engines_run=("endpoint", "agnostic"),
-        notes=(f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",))
+        engines_run=engines, notes=notes)
     return RunOutputV1(findings=findings, cases=cases, manifest=manifest,
                        watchlist=ep.watchlist)
 
