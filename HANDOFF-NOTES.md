@@ -845,3 +845,10 @@ not have), T1036 (17), T1059 (11). This is Moses's point in numbers: most
 real attacks are quiet and need per-entity history; the history-based
 benchmark (LANL) is the priority. Criterion 4 (OTRF test, synthetic,
 suite) before any merge.
+
+## Merged state (Dec 4): REAL-2/2B + REAL-3/4 + P-STREAM + REAL-NET onboarding + re-freeze
+
+OTRF TEST on the merged code: technique recall 0.326 (not below REAL-2:
+REAL-4 criterion 4, OTRF part, PASS), off-label median 1, parse rate
+0.404 -> 0.502 (service installs, PowerShell 4103/800, WMI consumers, XML
+namespace quotes). Synthetic validation x2 + suite: see the next entry.
