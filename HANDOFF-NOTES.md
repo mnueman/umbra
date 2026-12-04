@@ -1109,3 +1109,62 @@ unseen accounts", not "unseen campaign".
 Parked, not shipped: Sigma rules on Windows events (local branch
 wip-sigma-windows). Moses: Umbra will never process Windows event logs, so
 Windows benchmarks (OTRF, Splunk) are no longer targets.
+
+## Moses's log sources (Dec 4) and what changed for them
+
+Moses: Umbra will NEVER process Windows event logs. His sources: identity /
+SSO, Linux / SSH / auditd, cloud audit (incl. Alibaba Cloud ActionTrail,
+management AND data events), network flow / firewall / DNS, and Kubernetes
+audit logs. Windows work (Sigma on Windows events) is parked on a local
+branch and not shipped; OTRF / Splunk are no longer targets.
+
+### P-CLOUDAUDIT (commit 15e1242)
+- ActionTrail was NOT recognised before (infer mapped only the time field).
+  Now a known format: ConsoleSignin -> authentication (failure on
+  errorCode), every other event -> API operation "Service:EventName" with
+  event_category (management / data), read / write, identity type, caller
+  IP (service hostnames and "Internal" are not addresses) and user agent.
+  The data-event structure is assumed to match management events with
+  eventCategory "Data" (the official data-events page returned no content
+  when fetched).
+- CloudTrail now keeps sourceIPAddress and userAgent (it dropped them, so
+  new-source and spray logic could not run on CloudTrail).
+- Cloud control-plane rows in API_SENSITIVE (vendor-neutral AWS / Alibaba
+  names): access keys and login profiles (T1098.001), policy attach
+  (T1098.003), trail stop / delete (T1685.002), MFA removal (T1556.006);
+  API_BULK_OBJECT_READ (S3 / OSS GetObject, floor 500 objects or 5x the
+  identity's own p95; design value, no tuning data exists).
+- tests/test_actiontrail_end_to_end.py: the planted attack gives 4 alerts,
+  the compromised RAM user "malicious" with T1098.001 / T1098.003 / T1530 /
+  T1685.002, the spray source T1110.003; 60 quiet days give 0 cases.
+- Synthetic: every scorecard category identical; the hash moves only
+  because onboarding lists the new detectors.
+- No public labelled cloud-audit dataset with benign background exists
+  (checked: invictus-ir aws_dataset, one hour, no background; flaws.cloud,
+  unlabelled), so cloud detection is measured on synthetic worlds only.
+
+### REAL-K8S-1 (PREREG-REAL-K8S-1.md, sha256 df5c452f...): ALL PASS
+Real kube-apiserver (k3s 1.33 in a container, audit level Metadata), four
+service-account identities plus the control plane, 42 rounds compressed to
+one day each, attacks with the stolen CI identity in rounds 33 and 38.
+11,327 audit events, 0 unparsed, 22 identities. K1 attacker alerted on both
+attack days; K2 2 of 5 techniques per day (T1552.007 secrets listing,
+T1098.006 cluster-admin binding); K3 0 alerts on any other identity (the 3
+counted days were the attacker's own incident spanning its two attacks);
+K4 0 unparsed. Missed: T1611 (privileged hostPath pod, invisible at
+Metadata level, expected), T1609 exec (the rule matched only CREATE but
+kube-apiserver 1.30+ logs websocket exec as GET: a real bug), T1528 token
+minting (no rule). Both fixed after the run and judged on new data
+(PREREG-REAL-K8S-2, fresh cluster, new seed, attacks in rounds 31 and 40).
+
+### LANL with process events (proc.txt.gz): negative result, not shipped as a claim
+Process starts of the same 2,098 users (7.27M events) merged with auth
+(tools/real_lanl.py --proc). Dev users only: without correction 22 / 43
+red-team users alerted but false case-days 4.70 / day (auth only: 17 / 43
+at 1.47). All the gain came through rare_process, which picks the rarest of
+k distinct processes of the day (a minimum over k draws). With the Sidak
+correction p' = 1 - (1 - p)^k (shipped: statistically right, k <= 1 leaves
+every existing record unchanged) the gain disappears: 17 / 43 at 2.90 / day.
+Process events did not improve LANL detection; test users were NOT spent on
+it. Lead for later: process names almost no other account runs (6.8x lift
+on dev) as a fleet feature.

@@ -105,13 +105,16 @@ def main(argv: list) -> int:
     false_cases = sorted((e, d) for e, ds in case_days.items() for d in ds
                          if d in scored and (e, d) not in attack_keys)
     false_alert_days = sorted((e, d) for e, ds in alert_days.items() for d in ds
-                              if d in scored and (e, d) not in attack_keys)
+                              if d in scored and e != ATTACKER)
+    attacker_other_alert_days = sorted(d for d in alert_days[ATTACKER]
+                                       if d in scored and (ATTACKER, d) not in attack_keys)
     identities = sorted({e["user"] for e in norm["events"] if e.get("user")})
-    res = {"prereg": "PREREG-REAL-K8S-1.md", "rounds": n_rounds, "audit_events": len(norm["events"]),
+    res = {"prereg": sys.argv[3] if len(sys.argv) > 3 else "PREREG-REAL-K8S-1.md", "rounds": n_rounds, "audit_events": len(norm["events"]),
            "dropped_before_round0": dropped, "unparsed_lines": len(norm["unparsed_lines"]),
            "identities": len(identities), "attack_rounds": per_attack,
            "false_cases": [list(x) for x in false_cases], "false_alert_days": [list(x) for x in false_alert_days],
            "false_alerts_per_scored_day": round(len(false_alert_days) / len(scored), 2),
+           "attacker_other_alert_days": attacker_other_alert_days,
            "alerts_total": sum(1 for i in run.incidents if i.status == "alert"),
            "seconds": round(time.time() - t0, 1)}
     outp.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
