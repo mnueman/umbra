@@ -275,6 +275,12 @@ RULE_ANCHOR_TWIN_VERDICTS = {
         "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-4 P-DEPTH4 is "
         "a coverage change: the rule corroborates, it never opens a case "
         "alone); planted twins are measured in the depth4 world."),
+    "rule_service_install": (False,
+        "Not pre-registered as an anchor (PREREG-REAL-3): a risky service "
+        "install corroborates; it never opens a case alone."),
+    "rule_wmi_subscription": (False,
+        "Not pre-registered as an anchor (PREREG-REAL-3): a WMI command or "
+        "script consumer corroborates; it never opens a case alone."),
     "rule_credaccess_cmd": (False,
         "Not pre-registered as an anchor (PREREG-v14-ADDENDUM-21 P-DEPTH6 is "
         "a coverage change: the rule corroborates, it never opens a case "

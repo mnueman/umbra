@@ -302,15 +302,34 @@ def _win_event(prov: str, eid: int, day: str, data: dict, n: int, fmt: str) -> l
         # launching command line (measured on the OTRF Empire capture:
         # powershell.exe -noP -sta -w 1 -enc ...).
         if eid == 4104:
-            text = data.get("ScriptBlockText", "")
+            texts = [data.get("ScriptBlockText", "")]
         else:
             h = re.search(r"Host Application\s*=\s*([^\r\n]+)", data.get("ContextInfo", ""))
-            text = h.group(1).strip() if h else ""
-        if not text:
-            return []
+            # REAL-3 P2: the 4103 Payload (CommandInvocation / ParameterBinding)
+            # carries module activity such as sekurlsa:: or Get-NetSession
+            texts = [h.group(1).strip() if h else "", data.get("Payload", "")]
         user = (data.get("AccountName") or data.get("UserID") or "").split("\\")[-1]
         return [_ev(1007, fmt, n, user, day, activity="script", process="powershell.exe",
+                    cmd_line=t[:8192]) for t in texts if t and t.strip()]
+    if not sysmon and eid == 800 and "PowerShell" in (data.get("SourceName", "") + prov):
+        # REAL-3 P2: classic PowerShell pipeline execution details (800)
+        text = data.get("Message", "") or data.get("ContextInfo", "")
+        if not text.strip():
+            return []
+        user = (data.get("UserId") or data.get("AccountName") or "").split("\\")[-1]
+        return [_ev(1007, fmt, n, user, day, activity="script", process="powershell.exe",
                     cmd_line=text[:8192])]
+    if not sysmon and eid in (7045, 4697):
+        # REAL-3 P1: service installs (System 7045, Security 4697): a
+        # "service_install" view whose text is the service image path
+        image = data.get("ImagePath") or data.get("ServiceFileName") or ""
+        if not image.strip():
+            return []
+        user = (data.get("AccountName") or data.get("SubjectUserName") or "").split("\\")[-1]
+        exe = image.strip().strip('"').split()[0].replace("/", "\\").split("\\")[-1] if image.strip() else ""
+        return [_ev(1007, fmt, n, user, day, activity="service_install", process=exe,
+                    cmd_line=image[:8192], job_name=data.get("ServiceName", ""),
+                    host=(data.get("Hostname") or data.get("Computer") or "").split(".")[0].lower())]
     if not sysmon and eid == 5156:
         # WFP permitted connection; %%14593 = outbound. No user field.
         if data.get("Direction", "") not in ("%%14593", "Outbound"):
@@ -363,6 +382,16 @@ def _win_event(prov: str, eid: int, day: str, data: dict, n: int, fmt: str) -> l
                         persist_kind="registry_autostart",
                         process=data.get("Image", "").split("\\")[-1])]
         return []
+    if sysmon and eid == 20:
+        # REAL-3 P4: WMI permanent event consumer (Sysmon 20). Command Line
+        # and Script consumers run code when their filter fires (T1546.003);
+        # the built-in log consumer type is not a command or script.
+        kind = (data.get("Type") or "").strip().strip('"').lower()
+        dest = (data.get("Destination") or "").strip().strip('"')
+        if kind not in ("command line", "script") or not dest:
+            return []
+        return [_ev(1007, fmt, n, user, day, activity="wmi_consumer", process="wmiprvse.exe",
+                    cmd_line=dest[:8192], job_name=(data.get("Name") or "").strip().strip('"'))]
     if sysmon and eid == 11:
         fn = data.get("TargetFilename", "")
         return [_ev(1001, fmt, n, user, day, activity="create", file_name=fn,
