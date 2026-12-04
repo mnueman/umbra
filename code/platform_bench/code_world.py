@@ -68,7 +68,7 @@ def _blob(rng, n=360):
 
 
 class World:
-    def __init__(self, seed: int):
+    def __init__(self, seed: int, zig_authors: int = 0):
         self.rng = random.Random(seed)
         self.changes, self.labels, self.twins = [], [], []
         self.sarif = {}
@@ -82,6 +82,14 @@ class World:
             self.authors.append({"name": f"dev{i:02d}", "repo": repo, "lang": rng.choice(langs),
                                  "areas": rng.sample(["src", "lib", "api", "pkg", "internal", "app"], 2),
                                  "start": rng.choice([7, 8, 9, 10, 13]), "span": rng.choice([8, 9, 10])})
+        # PREREG-PLATFORM-P4B: extra zig-only authors (default 0 keeps every
+        # earlier seed identical: no rng draws when 0)
+        self.zig = []
+        for j in range(zig_authors):
+            z = {"name": f"zig{j:02d}", "repo": "core", "lang": "zig", "areas": ["src", "lib"],
+                 "start": 9, "span": 9}
+            self.authors.append(z)
+            self.zig.append(z)
 
     def _ts(self, d, h, m=None):
         dt = date.fromisoformat(BASE_DATE) + timedelta(days=d)
@@ -212,8 +220,11 @@ class World:
         plan = {}
         for i, a in enumerate(victims):
             plan[a["name"]] = (kinds[i % len(kinds)], rng.randint(TRAIN_DAYS + 1, N_DAYS - 2))
-        for z in [a for a in self.authors if a["lang"] == "zig"][:2]:
+        for z in [a for a in self.authors if a["lang"] == "zig" and a not in self.zig][:2]:
             plan[z["name"]] = ("backdoor", rng.randint(TRAIN_DAYS + 1, N_DAYS - 2))
+        zkinds = ["secret_leak", "backdoor", "supply_chain", "insider", "trojan_source"]
+        for j, z in enumerate(self.zig):
+            plan[z["name"]] = (zkinds[j % len(zkinds)], rng.randint(TRAIN_DAYS + 1, N_DAYS - 2))
         for d in range(N_DAYS):
             for a in self.authors:
                 self.normal_day(a, d)
@@ -235,7 +246,7 @@ class World:
         return self
 
 
-def generate(seed: int) -> dict:
-    w = World(seed).build()
+def generate(seed: int, zig_authors: int = 0) -> dict:
+    w = World(seed, zig_authors=zig_authors).build()
     return {"changes": w.changes, "labels": w.labels, "twins": w.twins, "sarif": w.sarif,
             "languages": LANG_CONFIG, "base_date": BASE_DATE}
