@@ -49,6 +49,15 @@ for fixes_file in ("depth4_fixes.py", "depth5_fixes.py"):
     for (key, sub), new_twins in fx["NEW_TWINS"].items():
         tabs[key]["T"][sub] = list(tabs[key]["T"][sub]) + new_twins
 print("regex fixes applied", n_fixed)
+# v14 P-D6PERF (PREREG-v14-ADDENDUM-23): anchor leading lookaheads per line.
+n_anch = 0
+for key in tabs:
+    for sub_, rows in tabs[key]["V"].items():
+        for i, r in enumerate(rows):
+            if r[2].startswith("(?="):
+                rows[i] = (r[0], r[1], "(?m)^" + r[2], r[3])
+                n_anch += 1
+print("anchored leading lookaheads", n_anch)
 blocks = []
 for key, _fn in SOURCES:
     for suffix, k in (("VARIANTS", "V"), ("TWINS", "T"), ("SKIPPED", "S")):
