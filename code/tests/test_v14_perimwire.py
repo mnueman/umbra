@@ -381,3 +381,45 @@ def test_onboarding_profile_names_the_perimeter_feeds():
     assert {"email_gateway", "ct_feed"} <= set(prof["attrs"])
     cap = ocsf.perimeter_capability({int(c) for c in prof["classes"]}, set(prof["attrs"]))
     assert {"P_IMPERSONATE", "P_SMTP_DHA", "P_CT_LOOK"} <= set(cap["detectors"])
+
+
+def test_endpoint_engine_survives_an_input_with_no_scored_days():
+    """v14.1 bug fix: records only in the baseline window (a newly
+    onboarded source) crashed the isolation-forest batch scorer."""
+    from umbra_core.detectors import DetectorBank
+    bank = DetectorBank.__new__(DetectorBank)
+    bank.iforest = object()          # fitted; an empty batch must not reach it
+    assert bank.multi_raw_batch([]) == []
+
+
+# ---------------------------------------------------------------- P-AGNVERDICT
+@pytest.mark.parametrize("case,tickets,expected", [
+    ({"entity": "host:web1", "families": ["rule", "volume"], "anchor": "rule"}, {("web1", 40)},
+     ("benign_explained", "change_ticket")),
+    ({"entity": "host:web1", "families": ["rule", "volume"], "anchor": "rule"}, set(),
+     ("malicious", "rule_corroborated")),
+    ({"entity": "10.0.0.5", "families": ["rule"], "anchor": "rule"}, set(), ("suspicious", "rule_anchor")),
+    ({"entity": "alice", "families": ["novelty", "temporal", "volume"], "anchor": "corroborated"}, set(),
+     ("suspicious", "three_families")),
+    ({"entity": "alice", "families": ["novelty", "volume"], "anchor": "corroborated"}, set(),
+     ("needs_human", "corroborated")),
+])
+def test_agnostic_verdict_decision_table(case, tickets, expected):
+    from umbra_core.agnostic import verdict
+    v = verdict(case, frozenset(tickets), 40)
+    assert (v["verdict"], v["reason"]) == expected
+
+
+def test_agnostic_ticket_only_explains_its_own_host_and_day():
+    from umbra_core.agnostic import verdict
+    c = {"entity": "host:web1", "families": ["rule", "volume"], "anchor": "rule"}
+    assert verdict(c, frozenset({("web1", 41)}), 40)["verdict"] == "malicious"
+    assert verdict(c, frozenset({("web2", 40)}), 40)["verdict"] == "malicious"
+
+
+def test_peer_z_without_any_baseline_is_zero_not_a_crash():
+    from umbra_core.features import Baselines
+    b = Baselines.__new__(Baselines)
+    b.peer, b.org = {}, {}
+    rec = type("R", (), {"team": "t", "failed_logons": 7})()
+    assert b.peer_z(rec, "failed_logons") == 0.0

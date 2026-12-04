@@ -435,7 +435,12 @@ class Baselines:
         return (float(getattr(rec, feature)) - med) / mad
 
     def peer_z(self, rec: DayRecord, feature: str) -> float:
-        stats = self.peer.get((rec.team, feature)) or self.org[feature]
+        stats = self.peer.get((rec.team, feature)) or self.org.get(feature)
+        if stats is None:
+            # v14.1: no baseline-window record anywhere (an input that
+            # starts inside the scored window). No reference, no deviation;
+            # before, a KeyError crashed the run.
+            return 0.0
         med, mad = stats
         return (float(getattr(rec, feature)) - med) / mad
 

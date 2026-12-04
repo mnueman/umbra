@@ -721,6 +721,11 @@ class DetectorBank:
         batch call is what makes the harness runnable."""
         if self.iforest is None:
             return [0.0] * len(records)
+        if not records:
+            # v14.1: a batch with no scored records (an input whose events
+            # all fall in the baseline window, e.g. a newly onboarded
+            # source) used to crash numpy broadcasting here.
+            return []
         X = np.asarray([feature_vector(r) for r in records])
         scores = -self.iforest.score_samples((X - self._mu) / self._sd)
         return [float(s) for s in scores]

@@ -48,7 +48,14 @@ def main(argv: list) -> int:
             if truth == "attack" and v["verdict"] == "benign_explained":
                 benign_on_attack += 1
         per_source[name] = {f"{k[0]}|{k[1]}": n for k, n in sorted(rows.items())}
-        out = detect_events(ev, "2026-11-02", {})
+        # base_date: the Monday at or before (first scored day - train_days),
+        # so the API's scored window (train_days ..) covers the source's
+        # test days (trial 1 used 2026-11-02 and scored nothing).
+        from datetime import date, timedelta
+        from umbra_core.config import DEFAULT
+        b0 = date.fromisoformat(first) - timedelta(days=DEFAULT.train_days)
+        base = (b0 - timedelta(days=b0.weekday())).isoformat()
+        out = detect_events(ev, base, {})
         for c in out.cases:
             if c.engine != "agnostic":
                 continue
