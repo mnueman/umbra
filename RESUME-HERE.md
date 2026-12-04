@@ -22,6 +22,24 @@ that way in everything you write.
 
 ---------------------------------------------------------------------------
 
+## V1.0 FINAL STRETCH (Dec 4 2026, ~04:20 ET): read this first
+
+- Work branch: `final` (= platform + authgraph + runguide + v1.0 work). It
+  becomes `platform` (fast-forward) when the gate passes.
+- Moses asked for a hard stop gate: Claude may not end its turn until 10
+  checks pass (Stop hook in the user's Claude Code settings, scripts in
+  ~/umbra/gate/, NOT in git). The checks: committed + pushed; full suite
+  green; validation twice with one hash (real OpenSSH check included);
+  fuzz incl. CLI on garbage files; determinism across processes AND a Linux
+  container; LANL run recorded; platform == final tree; release built and
+  manifests verified; repo hygiene; docs/VERDICT.md (measured, with limits).
+- Built in this stretch (all in HANDOFF-NOTES.md): bulletproofing for
+  unknown and hostile logs (front-door sanitizers, CLI never tracebacks),
+  one LLM review layer for EVERY engine (can only escalate) + optional
+  Claude adapter, unknown-format onboarding (16 security formats, SRE and
+  network vendor exports), P-SRCNOVEL (first-seen external source as the
+  second evidence family), REAL-CODE-2, LANL tool + amendment.
+
 ## LATEST (Dec 4 2026 UTC, late session): read this before section 0
 
 **END GAME (Moses, Dec 4, ~3 AM ET): "lets do the tests on real public data but
