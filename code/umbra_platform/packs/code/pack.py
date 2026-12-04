@@ -18,7 +18,7 @@ from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 from . import sarif as SARIF
 from . import scanner as S
 
-PACK_VERSION = "code-0.2.0"   # 0.2.0 (dev seeds): egress and supply vs the author's own baseline; behaviour split context/action
+PACK_VERSION = "code-0.3.0"   # 0.2.0 (dev seeds): egress and supply vs the author's own baseline; behaviour split context/action; 0.3.0: fresh_evidence (P4C)
 MIN_HISTORY_DAYS = 5          # behaviour baselines need this many active days
 MASS_DELETE_MIN = 500         # lines, and 10x the author's p90 daily deletions
 ODD_HOUR_WINDOW = 2           # hours either side of any hour seen before
@@ -149,6 +149,7 @@ def pack() -> PackSpec:
                       rule_anchor=True, anchor_family="SECRET",
                       # a committed credential, or supply-chain signals beyond anything the
                       # fleet did in training, is actionable on its own (PREREG-PLATFORM-P4 gate)
-                      anchor_families=("SUPPLY_CHAIN",), anchor_waives_families=True),
+                      anchor_families=("SUPPLY_CHAIN",), anchor_waives_families=True,
+                      fresh_evidence=True),   # P4C: stale evidence cannot resurface a case alone
         scoring=ScoringSpec(daily_budget=8), context=lambda w: {},
         group_of=lambda label: "Code review", verdict=verdict, entity_kinds=("author",))
