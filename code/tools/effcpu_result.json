@@ -1,0 +1,23 @@
+{
+ "prereg": "PREREG-v14-ADDENDUM-15.md (P-EFFCPU)",
+ "idle": {
+  "results_hash": "ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31",
+  "efficiency": 94.6,
+  "overall": 72.7
+ },
+ "loaded": {
+  "results_hash": "ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31",
+  "efficiency": 90.0,
+  "overall": 72.7,
+  "load": "full pytest suite running in parallel",
+  "suite_under_load_passed": 1316
+ },
+ "c1_hash_unchanged": true,
+ "c2_efficiency_within_10": true,
+ "c3_suite_green": true,
+ "before_wall_clock": {
+  "idle_efficiency_overall": 72.7,
+  "loaded_overall": 36.6
+ },
+ "all_pass": true
+}

@@ -646,3 +646,18 @@ determinism is unaffected, but the headline number depends on machine
 load. Fix options are listed in RESUME-HERE.md section 6.6; until one is
 pre-registered, run validations on an idle machine when the overall number
 matters.
+
+## v15 (in progress): P-EFFCPU, Efficiency from CPU time (PREREG-v14-ADDENDUM-15)
+
+Why: on v14.3 Windows run 2 the overall fell to 36.6 (from 72.7) only because
+another job loaded the machine: Efficiency was measured in wall-clock seconds,
+and the weakest category caps the overall. Change: pipeline.score_all times the
+scoring with time.process_time(); validate reports score_cpu_s and
+score_cpu_s_per_10k_records; the scorecard's Efficiency time component reads the
+CPU figure (target 5.0 s per 10k records unchanged); the wall-clock figures stay
+in the results as information and are excluded from the results hash.
+
+Measured (tools/effcpu_result.json): idle run Efficiency 94.6, overall
+72.7; loaded run (full test suite in parallel) Efficiency 90.0,
+overall 72.7; results hash ead365d0... on both (unchanged);
+the suite under load: 1316 passed. All three criteria PASS.
