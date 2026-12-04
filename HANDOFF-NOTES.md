@@ -1029,3 +1029,43 @@ directive: fixed. Regression tests added for each. 876 related tests green.
   same as before the change (merged baseline 72.7); every quality category
   unchanged; efficiency 83.6 (5.98 s vs 5.85 s per 10k events, noise).
   PASS. Criterion 3 (full suite): gate evidence suite.json.
+
+## REAL-LANL-1 result
+
+LANL 2015 enterprise authentication (quiet attacks with history),
+PREREG-REAL-LANL-1 + AMENDMENT (red-team-free month trains, red-team month
+scored, weekday-aligned) + PREREG-P-AUTHGRAPH; run ONCE on Dec 4 (code tree
+e7f6232..., the gate's code tree). 97,905,504 authentication events of 2,098
+users (98 red-team + 2,000 sampled) over 63 days, 93,477 user-day records,
+1,823 s single process. Capability gate: 9 channels present, min_channels 3
+(unchanged).
+
+| | dev users (hex 0-7) | test users (hex 8-f) |
+|---|---|---|
+| red-team users scored | 43 | 55 |
+| with a case on a red-team day or the next | 1 (0.023) | 1 (0.018) |
+| on the watchlist only | 1 | 2 |
+| cases on non-red-team users | 20 (0.67/day) | 24 (0.80/day) |
+
+All cases 53, alerts after the alert layer 13 (about 0.4 per day).
+Detector firings per user: rare_dest_host 13.8 per red-team user vs 6.4
+per other user (about 2x enrichment), multi_entity_day 4.7 vs 0.6 (about
+8x): the evidence is there, but rarely in two independent families on one
+user-day, so the corroboration gate holds it back. Verdict: user recall is
+very low; the false-alert load is very low. This is the measured baseline
+for the next round (any change informed by dev users only, per the
+prereg).
+
+Deviations, stated plainly (not written down before the run):
+- The prereg names api.detect_events (endpoint + event-level engines). The
+  tool streamed into api.detect_records (ENDPOINT engine only): the
+  event-level engine holds all events in memory and 98M events do not fit.
+  So AUTH_SPRAY / NOVEL_SOURCE and other event-level detectors did not run
+  on LANL.
+- Measure 2 (red-team user-day pairs with a case) was not computed by the
+  tool; measures 1, 3 and 4 were.
+- P-AUTHGRAPH criterion 1 (synthetic hash identical to the merged run) was
+  not checked in isolation: the gate validation hash (e4317a02...) differs
+  from the merged run (f82d5a64...) because later changes are in the same
+  tree; every scorecard category value is identical to the merged run.
+Per-user details stay local (runs/, not in git).
