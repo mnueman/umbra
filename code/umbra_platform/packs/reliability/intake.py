@@ -110,10 +110,15 @@ def _role_of_key(k: str) -> list:
     return [r for r, rx in _LEX if rx.match(full) or rx.match(last)]
 
 
+_SCI = re.compile(r"^-?\d+(\.\d+)?[eE][-+]?\d+$")
+
+
 def _typed(v: str) -> set:
     t = I.value_types(v)
     if " " in v.strip():
         t.add("free")
+    if _SCI.match(v.strip()):      # P6: exporters write tiny ratios as 9.59e-07
+        t.add("float")
     return t
 
 

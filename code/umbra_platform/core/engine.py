@@ -155,6 +155,7 @@ def build_cases_and_watchlist(pack: PackSpec, world: dict, findings: dict) -> tu
     cands, near = [], []
     for k in sorted(by_key):
         fs = sorted(by_key[k], key=lambda f: (f.day, f.detector_id))
+        last_cand = None
         for day in sorted({f.day for f in fs if f.day >= train}):
             win = [f for f in fs if day - sc.window_days < f.day <= day]
             score_, fams, chans = risk(pack, win, day)
@@ -172,8 +173,12 @@ def build_cases_and_watchlist(pack: PackSpec, world: dict, findings: dict) -> tu
                         "families": sorted(fams), "channels": sorted(chans),
                         "subs": sorted({f.label for f in win}),
                         "findings": [(f.detector_id, f.label, f.pct, f.day) for f in win]}
-                if len(fams) >= need_fam and len(chans) >= need:
+                fresh_ok = True
+                if g.fresh_evidence and last_cand is not None:
+                    fresh_ok = len({f.family for f in win if f.day > last_cand}) >= need_fam
+                if len(fams) >= need_fam and len(chans) >= need and fresh_ok:
                     cands.append(cand)
+                    last_cand = day
                 else:
                     near.append(cand)
     cases, last = [], {}

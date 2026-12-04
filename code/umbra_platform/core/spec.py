@@ -77,6 +77,10 @@ class GateSpec:
     # min_families rule (default off: security and reliability unchanged)
     anchor_families: tuple = ()
     anchor_waives_families: bool = False
+    # P6 / P4B: after a candidate case on an entity, a later candidate needs
+    # min_families from findings NEWER than that candidate (stale evidence in
+    # the risk window cannot resurface a case on its own). Default off.
+    fresh_evidence: bool = False
 
 
 @dataclass(frozen=True)
