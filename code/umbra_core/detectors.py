@@ -138,6 +138,8 @@ DETECTORS = {
     "rule_impact_cmd": ("RULE", "Impact", "T1561", 1.5),
     # v14 P-DEPTH5 (PREREG-v14-ADDENDUM-8)
     "rule_c2_cmd": ("RULE", "Command and Control", "T1090", 1.5),
+    # v14 P-DEPTH6 (PREREG-v14-ADDENDUM-21)
+    "rule_credaccess_cmd": ("RULE", "Credential Access", "T1552", 1.5),
     # P-MULTIDAY (Day 5 AM, prereg-v13, research D11): cumulative-volume
     # multi-day detectors. TREND family (long-window trend), emitted by
     # DetectorBank.multiday_findings, never by score_day (they read the
@@ -200,6 +202,7 @@ CHANNEL = {
     "rule_collection_cmd": "exec",
     "rule_impact_cmd": "exec",
     "rule_c2_cmd": "exec",
+    "rule_credaccess_cmd": "exec",
     # P-MULTIDAY: each multi-day finding shares its channel with the
     # daily volume finding on the same evidence, so it can never be a
     # second channel (the ancestry rule, research D11). It adds risk
@@ -286,6 +289,7 @@ DETECTOR_ROOT_EVIDENCE = {
     "rule_collection_cmd": frozenset({"cmdline", "process"}),
     "rule_impact_cmd": frozenset({"cmdline", "process"}),
     "rule_c2_cmd": frozenset({"cmdline", "process"}),
+    "rule_credaccess_cmd": frozenset({"cmdline", "process"}),
     # P-MULTIDAY: the multi-day finding shares its root evidence field
     # with the daily volume finding (egress_mb / discovery_queries /
     # file_reads), so the two can never corroborate each other. The
@@ -390,6 +394,7 @@ RULES = {
     "rule_collection_cmd": lambda r: bool(depth4_subs(r, "Collection")),
     "rule_impact_cmd": lambda r: bool(depth4_subs(r, "Impact")),
     "rule_c2_cmd": lambda r: bool(depth4_subs(r, "Command and Control")),
+    "rule_credaccess_cmd": lambda r: bool(depth4_subs(r, "Credential Access")),
 }
 TREND_FEATURE = {"trend_failed_logons": "failed_logons", "trend_egress": "egress_mb"}
 # v3: disagreement detector reads failed_logons (same feature as the ramp).
