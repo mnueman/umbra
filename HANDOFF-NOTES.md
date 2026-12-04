@@ -823,3 +823,25 @@ exports write 2011/08/16 13:51:24.049047, and infer only recognised
 dash-separated dates. Safe (it flagged needs_review instead of guessing)
 but a whole flow source would detect nothing until a human fixed the
 mapping. Fix pre-registered as REAL-NET-2.
+## REAL-3 verdict (PREREG-REAL-3, code 237ac72): FAIL, nothing parsed
+
+Splunk attack_data (120 datasets, 144 files; 2 refused by the local
+antivirus): 0 events from all 118 available datasets. The parser
+recognises the Windows XML format but its namespace stripper only matched
+xmlns="..." (double quotes); Splunk and many shippers write xmlns='...',
+so root.find("System") was None on every line. A whole class of Windows
+exports was invisible. Criterion 1 (Splunk recall >= 0.30) FAIL; the run
+revealed parse counts only (0), no detection result. Fix: REAL-4.
+
+## REAL-4 verdict (PREREG-REAL-4, code 5db697e): criteria 1 and 2 FAIL, 3 PASS
+
+Splunk attack_data with the quote-agnostic XML namespace fix: datasets
+producing events 105/118 = 89.0% (bar 90%: FAIL by one dataset);
+technique recall 0.124 (bar 0.30: FAIL); off-label findings median 0
+(PASS). Hits: T1053, T1003, T1027, T1047, T1036. Misses dominated by T1021
+remote services (23 datasets: lateral movement that looks like normal
+logons; detectable only against history, which these short captures do
+not have), T1036 (17), T1059 (11). This is Moses's point in numbers: most
+real attacks are quiet and need per-entity history; the history-based
+benchmark (LANL) is the priority. Criterion 4 (OTRF test, synthetic,
+suite) before any merge.

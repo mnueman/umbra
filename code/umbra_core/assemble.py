@@ -129,6 +129,7 @@ def canonical_order(events: list) -> list:
     return sorted(events, key=_canon_key)
 
 
+VIEW_ONLY_ACTIVITIES = ("service_install", "wmi_consumer")   # REAL-3 P1 / P4
 MAX_CMD_VIEWS = 2000     # REAL-2 S1: distinct commands kept per entity-day (overflow counted)
 
 
@@ -197,7 +198,11 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
         g = agg.get(f"{ent}|{d}", {})
         ctx = context.context(ent) if context is not None else None
         procs = [e for e in es if e.get("class_uid") == 1007
-                 and e.get("activity") not in ("open",)]
+                 and e.get("activity") not in ("open",) + VIEW_ONLY_ACTIVITIES]
+        # REAL-3: service installs and WMI consumers are rule views only
+        # (they are not executions of the day and never win the pick)
+        extra_views = [e for e in es if e.get("class_uid") == 1007
+                       and e.get("activity") in VIEW_ONLY_ACTIVITIES]
         logon_ev = [e for e in es if e.get("class_uid") == 3002]
         files_w = [e for e in es if e.get("class_uid") == 1001 and e.get("activity") != "read"]
         net = [e for e in es if e.get("class_uid") in (4001, 4002) and e.get("dst_ip")]
@@ -213,8 +218,9 @@ def assemble(events: list, base_date: str, context: ContextSource | None = None,
         cmdline = _pick(cmd_cands, H("cmdline"))
         # REAL-2 S1: keep every distinct command of the day for the rules
         views_all = sorted({(e.get("process", ""), e.get("cmd_line", ""),
-                             "script" if e.get("activity") == "script" else "process")
-                            for e in procs if e.get("cmd_line")})
+                             e.get("activity") if e.get("activity") in ("script",) + VIEW_ONLY_ACTIVITIES
+                             else "process")
+                            for e in procs + extra_views if e.get("cmd_line")})
         cmd_views = tuple(views_all[:MAX_CMD_VIEWS])
         dest_host = _pick([e.get("host", "") for e in logon_ev], H("dest_host"))
         api_name = _pick([e["api_operation"] for e in api], H("api_name"))
