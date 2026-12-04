@@ -87,11 +87,15 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from typing import TYPE_CHECKING
 from datetime import date
 
 from .catseq import _DISCOVERY, sequences
 from .ocsf import aggregate
 from .records import DayRecord
+
+if TYPE_CHECKING:  # annotations only
+    from .adapters import ContextSource
 
 ASSEMBLE_VERSION = "assemble-1.0.0"
 SEQ_CAP = 60
@@ -138,7 +142,8 @@ def _pick(values, history: dict, prefer=None) -> str:
     return min(vals, key=lambda v: (history.get(v, 0), v))
 
 
-def assemble(events: list, base_date: str, context=None, registries: dict | None = None,
+def assemble(events: list, base_date: str, context: ContextSource | None = None,
+             registries: dict | None = None,
              claims: dict | None = None, stream_owner: dict | None = None,
              receipt: dict | None = None,
              health: dict | None = None) -> list[DayRecord]:

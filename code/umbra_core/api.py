@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import re
 from datetime import date, timedelta
+from typing import TYPE_CHECKING, Sequence
 
 from . import __version__
 from .config import DEFAULT, Config
@@ -29,6 +30,13 @@ from .response import RESPONSE_VERSION, propose_actions, select_playbooks
 from .schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, RubricItem,
                       RunManifestV1, RunOutputV1, VerdictV1, content_hash,
                       content_id, sorted_unique)
+
+if TYPE_CHECKING:  # annotations only; nothing imported at runtime
+    from .adapters import ContextSource, LLMProvider
+    from .detectors import Finding
+    from .records import DayRecord
+    from .risk import EntityCase
+    from .triage import Verdict
 
 DEFAULT_BASE_DATE = "2026-11-02"   # day index 0: a Monday, so the core's
 # day % 7 < 5 weekday rule matches calendar weekdays (see assemble.py)
@@ -49,13 +57,13 @@ def date_to_day(iso: str, base_date: str = DEFAULT_BASE_DATE) -> int:
 # --------------------------------------------------------------------------
 # converters: engine objects -> schemas
 # --------------------------------------------------------------------------
-def finding_id(engine: str, f) -> str:
+def finding_id(engine: str, f: Finding) -> str:
     """Deterministic finding id from the finding's identity fields."""
     return content_id("f", engine, f.detector_id, f.user_id, f.day,
                       list(f.evidence_ids), f.sub_technique)
 
 
-def to_finding(f, engine: str = "endpoint", entity_kind: str = "user",
+def to_finding(f: Finding, engine: str = "endpoint", entity_kind: str = "user",
                base_date: str = DEFAULT_BASE_DATE) -> FindingV1:
     """detectors.Finding -> FindingV1."""
     return FindingV1(
@@ -68,7 +76,7 @@ def to_finding(f, engine: str = "endpoint", entity_kind: str = "user",
         evidence_ids=tuple(str(e) for e in f.evidence_ids))
 
 
-def to_verdict(v, explanation: str = "") -> VerdictV1:
+def to_verdict(v: Verdict, explanation: str = "") -> VerdictV1:
     """triage.Verdict -> VerdictV1."""
     rec = v.completion_record.to_dict() if v.completion_record is not None else None
     return VerdictV1(
@@ -83,7 +91,7 @@ def to_verdict(v, explanation: str = "") -> VerdictV1:
         llm_record=rec, explanation=explanation)
 
 
-def surfaced_via(c) -> str:
+def surfaced_via(c: EntityCase) -> str:
     """Which gate let an endpoint case through."""
     if getattr(c, "adjacency", False):
         return "adjacency"
@@ -96,7 +104,7 @@ def surfaced_via(c) -> str:
     return "corroborated"
 
 
-def to_case(c, v=None, base_date: str = DEFAULT_BASE_DATE,
+def to_case(c: EntityCase, v: Verdict | None = None, base_date: str = DEFAULT_BASE_DATE,
             engine: str = "endpoint", entity_kind: str = "user",
             watchlist: bool = False) -> CaseV1:
     """risk.EntityCase (+ triage.Verdict) -> CaseV1 with its playbooks'
@@ -145,12 +153,12 @@ def thresholds_sha256() -> dict:
 # --------------------------------------------------------------------------
 # endpoint engine entry point
 # --------------------------------------------------------------------------
-def detect_records(records, registries: dict, cfg: Config = DEFAULT,
+def detect_records(records: Sequence[DayRecord], registries: dict, cfg: Config = DEFAULT,
                    confirmed_bad: frozenset = frozenset(),
                    base_date: str = DEFAULT_BASE_DATE,
                    train_days: int | None = None,
                    train_start: int | None = None,
-                   llm=None) -> RunOutputV1:
+                   llm: LLMProvider | None = None) -> RunOutputV1:
     """Run the endpoint engine on DayRecords and return versioned output.
 
     records: every DayRecord for the baseline window AND the scored days
@@ -237,9 +245,10 @@ def to_agnostic_finding(f: dict, base_date: str = DEFAULT_BASE_DATE) -> FindingV
 
 
 def detect_events(events: list, base_date: str, registries: dict,
-                  context=None, claims: dict | None = None,
+                  context: ContextSource | None = None, claims: dict | None = None,
                   health: dict | None = None, cfg: Config = DEFAULT,
-                  confirmed_bad: frozenset = frozenset(), llm=None) -> RunOutputV1:
+                  confirmed_bad: frozenset = frozenset(),
+                  llm: LLMProvider | None = None) -> RunOutputV1:
     """The full events path. events: normalised OCSF events covering the
     baseline window and the scored days (day index cfg.train_start to
     cfg.n_days - 1 counted from base_date, a Monday).

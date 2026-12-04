@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import time
 from collections import Counter, defaultdict
+from typing import TYPE_CHECKING, Sequence
 
 from .config import DEFAULT, Config
 from .detectors import DetectorBank
@@ -25,15 +26,19 @@ from .quarantine import build_quarantine
 from .risk import build_cases
 from .triage import triage_case
 
+if TYPE_CHECKING:  # annotations only
+    from .adapters import LLMProvider
+    from .records import DayRecord
+
 AUTO = "auto"  # score_all default: build the window quarantine itself
 
 
-def score_all(records, registries, cfg: Config = DEFAULT,
+def score_all(records: Sequence[DayRecord], registries: dict, cfg: Config = DEFAULT,
               train_days: int | None = None, train_start: int | None = None,
-              prior: Baselines | None = None, quarantine=AUTO,
+              prior: Baselines | None = None, quarantine: object = AUTO,
               warm_start: bool = False,
               confirmed_bad: frozenset = frozenset(),
-              llm=None) -> dict:
+              llm: LLMProvider | None = None) -> dict:
     """Fit baselines + detectors on the train window, score the test window,
     build cases, triage them. Returns everything the harness needs.
     warm_start (v5): only the retrain path passes True, for the challenger

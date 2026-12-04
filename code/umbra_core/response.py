@@ -17,9 +17,15 @@ deterministic, de-duplicated list of ProposedActionV1.
 """
 from __future__ import annotations
 
+from typing import TYPE_CHECKING, Iterable
+
 from .soar import (ACTION_TABLE, PLAYBOOK_VERSION, PLAYBOOKS, gate_allows,
                    idempotency_key)
 from .schemas import EntityRef, ProposedActionV1
+
+if TYPE_CHECKING:  # annotations only
+    from .detectors import Finding
+    from .triage import CompletionRecord
 
 RESPONSE_VERSION = "response-1.0.0"
 
@@ -45,7 +51,7 @@ def _log_clear_technique() -> str:
     return DETECTORS[LOG_CLEAR_DETECTOR][2]
 
 
-def select_playbooks(findings, channels, privileged: bool,
+def select_playbooks(findings: Iterable[Finding], channels: Iterable[str], privileged: bool,
                      verdict: str = "needs_human",
                      auto_clear: str = "not_attempted") -> tuple[str, ...]:
     """Playbook ids for one case, in fixed order (P0 first).
@@ -72,10 +78,11 @@ def select_playbooks(findings, channels, privileged: bool,
     return tuple(out)
 
 
-def propose_actions(case_id: str, playbook_ids, target: EntityRef,
+def propose_actions(case_id: str, playbook_ids: Iterable[str], target: EntityRef,
                     verdict: str = "needs_human",
                     auto_clear: str = "not_attempted",
-                    completion_record=None) -> tuple[ProposedActionV1, ...]:
+                    completion_record: CompletionRecord | None = None
+                    ) -> tuple[ProposedActionV1, ...]:
     """The ordered, de-duplicated actions the selected playbooks propose.
 
     An action shared by two playbooks (enrich_identity in P0 and P1)

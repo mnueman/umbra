@@ -47,6 +47,7 @@ class InMemoryEventSource:
         self._events = {k: list(v) for k, v in events_by_source.items()}
 
     def read(self, source_id: str, start_date: str, end_date: str) -> list[dict]:
+        """Events of source_id dated start_date..end_date (ISO, inclusive)."""
         evs = self._events.get(source_id, [])
         return [e for e in evs if start_date <= str(e.get("day", "")) <= end_date]
 
@@ -88,6 +89,7 @@ class LLMResponse:
     model_id: str = ""
 
     def to_outcome(self) -> dict:
+        """The outcome dict triage.check_triage_conformance reads."""
         return {"verdict": self.verdict,
                 "termination_reason": self.termination_reason,
                 "completion_state": self.completion_state}
@@ -99,6 +101,7 @@ class LLMProvider(Protocol):
     snapshot, run at temperature 0, and use strict structured output."""
 
     def complete(self, request: LLMRequest) -> LLMResponse:
+        """Answer the bounded question in `request` (advisory only)."""
         ...
 
 
@@ -109,6 +112,7 @@ class AbstainingLLM:
     model_id = "abstain-stub"
 
     def complete(self, request: LLMRequest) -> LLMResponse:
+        """Always refuse (the conformance check escalates to a human)."""
         return LLMResponse(verdict="", termination_reason="refused",
                            completion_state="incomplete", model_id=self.model_id)
 
@@ -132,6 +136,8 @@ class RecordReplayLLM:
         self.misses: list[str] = []
 
     def complete(self, request: LLMRequest) -> LLMResponse:
+        """Recorded answer when present; else record (record mode) or fail
+        closed with a refusal (replay mode)."""
         key = request.cache_key
         if key in self.recording:
             return LLMResponse(**self.recording[key])
@@ -160,6 +166,7 @@ class CaseSink(Protocol):
     """Where surfaced cases go (case management, SIEM notable events)."""
 
     def emit(self, case: CaseV1) -> None:
+        """Deliver one validated case to the case system."""
         ...
 
 
@@ -171,6 +178,7 @@ class InMemoryCaseSink:
         self.cases: list[CaseV1] = []
 
     def emit(self, case: CaseV1) -> None:
+        """Validate and keep the case; raise ValueError if invalid."""
         problems = validate_case(case)
         if problems:
             raise ValueError(f"invalid case {case.case_id}: {problems}")
@@ -194,6 +202,7 @@ class ActionExecutor(Protocol):
     Must be idempotent on idempotency_key."""
 
     def execute(self, action: ProposedActionV1) -> ActionResult:
+        """Perform one approved action; idempotent on idempotency_key."""
         ...
 
 
@@ -206,6 +215,8 @@ class DryRunExecutor:
         self._seen: set[str] = set()
 
     def execute(self, action: ProposedActionV1) -> ActionResult:
+        """Record what would run; refuse tier 2; report repeats as
+        already_done."""
         if action.tier >= 2:
             raise PermissionError("tier 2 actions are human-only")
         if action.idempotency_key in self._seen:
@@ -234,6 +245,7 @@ class ContextSource(Protocol):
     """Identity / asset inventory lookups (HR, IdP groups, CMDB)."""
 
     def context(self, entity_id: str) -> EntityContext:
+        """Team, privilege and criticality for one entity."""
         ...
 
 
@@ -245,4 +257,5 @@ class StaticContextSource:
         self._t = dict(table or {})
 
     def context(self, entity_id: str) -> EntityContext:
+        """The table entry, or the default context for unknown entities."""
         return self._t.get(entity_id, EntityContext())

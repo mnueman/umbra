@@ -75,6 +75,6 @@ def cmdline_views(cmd: str, decode: bool = True) -> tuple[str, ...]:
     return tuple(out)
 
 
-def any_view_matches(rx, cmd: str) -> bool:
+def any_view_matches(rx: re.Pattern, cmd: str) -> bool:
     """True when the compiled regex matches any view."""
     return any(rx.search(v) for v in cmdline_views(cmd))
