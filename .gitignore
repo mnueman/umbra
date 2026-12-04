@@ -4,3 +4,8 @@ __pycache__/
 .pytest_cache/
 code/umbra_val/results.json
 code/umbra_val/ui_data.json
+
+# Moses (Dec 4 2026): never push test / run logs
+*.log.txt
+handoff/runs/
+runs/
