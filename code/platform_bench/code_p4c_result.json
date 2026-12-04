@@ -1,0 +1,81 @@
+{
+ "prereg": "PREREG-PLATFORM-P4C.md",
+ "fresh": [
+  {
+   "seed": 20261331,
+   "recall": 0.952,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "false": [],
+   "zig": "4/5"
+  },
+  {
+   "seed": 20261332,
+   "recall": 0.952,
+   "precision": 0.952,
+   "twin_cases": 0,
+   "false": [
+    [
+     "author:dev29",
+     42,
+     [
+      "EGRESS",
+      "OBFUSCATION",
+      "SECRET"
+     ]
+    ]
+   ],
+   "zig": "4/5"
+  },
+  {
+   "seed": 20261333,
+   "recall": 0.857,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "false": [],
+   "zig": "4/5"
+  }
+ ],
+ "p4_test_seeds": [
+  {
+   "seed": 20261311,
+   "recall": 1.0,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "false": [],
+   "zig": "0/0"
+  },
+  {
+   "seed": 20261312,
+   "recall": 0.944,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "false": [],
+   "zig": "0/0"
+  },
+  {
+   "seed": 20261313,
+   "recall": 1.0,
+   "precision": 1.0,
+   "twin_cases": 0,
+   "false": [],
+   "zig": "0/0"
+  }
+ ],
+ "criteria": {
+  "c1_recall": false,
+  "c2_precision_no_twins": true,
+  "c3_zig": true,
+  "zig_recall": 0.8,
+  "c4_p4_test_recall_not_lower": [
+   1.0,
+   0.944,
+   1.0
+  ],
+  "p4_test_recall_before": [
+   1.0,
+   0.944,
+   1.0
+  ]
+ }
+}

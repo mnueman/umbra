@@ -244,3 +244,16 @@ determinism, intake parity exact on 3 layouts x 3 seeds: ALL PASS.
 Caveat, said plainly: a perfect score on a synthetic world I designed
 mostly shows the benchmark is easy; network health still needs a public
 real-data benchmark (to do).
+
+P4C (PREREG-PLATFORM-P4C, code pack 0.3.0 = fresh_evidence; fresh seeds
+20261331-33, zig_authors=5; platform_bench/code_p4c_result.json):
+0 benign look-alike cases (the P4B resurfacing case is gone); precision
+1.0 / 0.952 / 1.0; zig recall 0.80 (Trojan Source in zig missed, as
+predicted); no regression on the P4 test seeds (1.0 / 0.944 / 1.0).
+Recall 0.952 / 0.952 / 0.857: pooled 0.921 passes (P4 was judged pooled),
+per seed one is below 0.90; both reported. Every miss is Trojan Source:
+zig (no profile) and java / rust where the generator's follow-up call
+(system(cmd)) is not idiomatic for those languages, leaving only the
+bidi-character evidence. Next (to pre-register): bidi control characters
+in source are almost never legitimate (GitHub warns on them), so that
+signal should anchor alone like a committed secret.
