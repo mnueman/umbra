@@ -24,6 +24,24 @@ that way in everything you write.
 
 ## LATEST (Dec 4 2026 UTC, late session): read this before section 0
 
+**PRIORITY NOW (Moses, Dec 4): anomaly detection in VAGUE logs.** "Your
+not going to see Mimikatz ... our form of detection is via anomaly ...
+very vague network logs where we see irregular patterns." Real benchmarks:
+- OTRF (loud attacks, rule content): REAL-2 test recall 0.174 -> 0.326
+  (bar 0.35, FAIL narrowly), off-label 5 -> 1. A range-grid re-freeze is
+  pre-registered (PREREG-REAL-2-REFREEZE): only the pinned grid hash moved.
+- CTU-13 (vague flows, branch `realnet`): onboarding now loads Argus
+  flows (slash dates, bytes vocabulary); peer anomaly (P-FLOW, dev only,
+  not merged) finds extreme background hosts, not the moderately unusual
+  lab bots (0/5 infected on dev). Short captures have no history.
+- NEXT: LANL (58 days enterprise logons + labelled red team: per-entity
+  history, Umbra's strength). NEEDS MOSES TO REGISTER at
+  https://csr.lanl.gov/data/cyber1/ and put auth.txt.gz + redteam.txt.gz in
+  ~/umbra/realdata/lanl/ (never in git). CSE-CIC-IDS2018 processed flows
+  drop IPs on 9 of 10 days (unusable per host).
+- Parked: branch `real3` (service installs, PowerShell 4103/800, WMI
+  consumers; unmeasured).
+
 **NEWEST (Dec 4, early morning ET), branch `platform` is THE codebase:**
 - ONE codebase verified: platform tree reproduces the tool's security hash
   62333b3f (overall 72.7), suite 1521 green. `code/tools/build_profile.py
