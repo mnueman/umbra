@@ -1,0 +1,2192 @@
+{
+ "source": "https://github.com/OTRF/Security-Datasets (MIT)",
+ "prereg": "PREREG-REAL-1.md",
+ "recordings": {
+  "053e7474-9f53-400d-89e2-2ae71f6d8baa": {
+   "title": "LSASS Memory - Nanodump",
+   "techniques": [
+    "T1003.001",
+    "T1033",
+    "T1041",
+    "T1082",
+    "T1105",
+    "T1204.002",
+    "T1587.001",
+    "T1608.001"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0006",
+    "TA0007",
+    "TA0010",
+    "TA0011",
+    "TA0042"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/LSASS_campaign_07/metasploit_nanodump_lsass_memory_dump.zip",
+     "name": "metasploit_nanodump_lsass_memory_dump.zip",
+     "sha256": "5335635ef2bce0fb3f8704e17fb04a3be7400ac7c4bcd6ec7c14454632acaaaf",
+     "bytes": 3545590
+    }
+   ]
+  },
+  "17b6c633-1946-4894-b4d8-2ab4503b0707": {
+   "title": "LSASS Memory - comsvcs.dll",
+   "techniques": [
+    "T1003.001",
+    "T1033",
+    "T1041",
+    "T1055.002",
+    "T1057",
+    "T1082",
+    "T1204.002",
+    "T1543.003",
+    "T1587.001",
+    "T1608.001"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0004",
+    "TA0005",
+    "TA0006",
+    "TA0007",
+    "TA0010",
+    "TA0042"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/LSASS_campaign_03/metasploit_comsvcs_lsass_memory_dump.zip",
+     "name": "metasploit_comsvcs_lsass_memory_dump.zip",
+     "sha256": "97a834cd72b0803d544c62cc45a41b18a4cc04a605735096be4bc5dad5e9fe7b",
+     "bytes": 2332754
+    }
+   ]
+  },
+  "34861b31-60d9-4c2a-a25d-df929256004b": {
+   "title": "Log4Shell",
+   "techniques": [
+    "T1190",
+    "T1203"
+   ],
+   "tactics": [
+    "TA0001",
+    "TA0002"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/Log4Shell/securityauditing_log4shell_cve2021_44228_java_serialized_object.zip",
+     "name": "securityauditing_log4shell_cve2021_44228_java_serialized_object.zip",
+     "sha256": "959e1c5c8f84f843710c95889e1b1bd62651c4cc133e75cd54655235039f5c17",
+     "bytes": 5336
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/log4shell/sysmon_log4shell_cve2021_44228_java_serialized_object.zip",
+     "error": "download failed"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/log4shell/syslog_auoms_auditd_log4shell_cve2021_44228_jndi_reference.zip",
+     "error": "download failed"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/log4shell/syslog_sysmon_log4shell_cve2021_44228_jndi_reference.zip",
+     "error": "download failed"
+    }
+   ]
+  },
+  "377d9af5-5009-48d9-ae97-1756a01d7ef8": {
+   "title": "Golden SAML AD FS Mail Access",
+   "techniques": [
+    "T1078.004",
+    "T1098.002",
+    "T1114",
+    "T1552.004",
+    "T1606.002"
+   ],
+   "tactics": [
+    "TA0001",
+    "TA0003",
+    "TA0004",
+    "TA0005",
+    "TA0006",
+    "TA0009"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/GoldenSAMLADFSMailAccess/WindowsEvents.Zip",
+     "name": "WindowsEvents.Zip",
+     "sha256": "d5ed3b0b8040ec2f7406a30d1d6051ee83b37634ec524205dcad0f5dfd5b616a",
+     "bytes": 7544
+    }
+   ]
+  },
+  "89805a26-18b0-4a6a-a54b-d45a4caa09a8": {
+   "title": "LSASS Memory - SharpDump",
+   "techniques": [
+    "T1003.001",
+    "T1012",
+    "T1033",
+    "T1041",
+    "T1082",
+    "T1105",
+    "T1204.002",
+    "T1587.001",
+    "T1608.001"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0006",
+    "TA0007",
+    "TA0010",
+    "TA0011",
+    "TA0042"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/LSASS_campaign_05/metasploit_sharpdump_lsass_memory_dump.zip",
+     "name": "metasploit_sharpdump_lsass_memory_dump.zip",
+     "sha256": "79e347b411beefaf5c7d0c951fdcb9d308fce20f8eabe666c11fa7b6165053b8",
+     "bytes": 3428302
+    }
+   ]
+  },
+  "SDWIN-190301125905": {
+   "title": "Empire Powerview Add-DomainObjectAcl",
+   "techniques": [
+    "T1222.001"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/empire_powerview_ldap_ntsecuritydescriptor.zip",
+     "name": "empire_powerview_ldap_ntsecuritydescriptor.zip",
+     "sha256": "6db5eac7fdab1fd1868047615caf590cb13b64a878e203bf3f253c2527229587",
+     "bytes": 1002782
+    }
+   ]
+  },
+  "SDWIN-190301174830": {
+   "title": "Empire DCSync",
+   "techniques": [
+    "T1003.006"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip",
+     "name": "empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip",
+     "sha256": "fe1fcc96c0ff0cbae8fd4ffaadf85f51e28475441774f6fda3d963d4e2962800",
+     "bytes": 655112
+    }
+   ]
+  },
+  "SDWIN-190319020147": {
+   "title": "Empire Net Local Administrators Group",
+   "techniques": [
+    "T1069.001"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/empire_shell_net_localgroup_administrators.zip",
+     "name": "empire_shell_net_localgroup_administrators.zip",
+     "sha256": "7331af9e09f7cb457e7b5a44494e4b2612a810ae50254c6a2d996914d66fe663",
+     "bytes": 107970
+    }
+   ]
+  },
+  "SDWIN-190319020729": {
+   "title": "Empire Net Local Users",
+   "techniques": [
+    "T1087.001"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/empire_shell_net_local_users.zip",
+     "name": "empire_shell_net_local_users.zip",
+     "sha256": "a2cf8016ad2a134f61aec5133bd0aa54f662aa4165f60b30f4204fd31787576c",
+     "bytes": 222730
+    }
+   ]
+  },
+  "SDWIN-190319021158": {
+   "title": "Empire Net Domain Users",
+   "techniques": [
+    "T1087.002"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/empire_shell_samr_EnumDomainUsers.zip",
+     "name": "empire_shell_samr_EnumDomainUsers.zip",
+     "sha256": "b37c022ce7aa5fed3ad7087e2ec1f37d7b1089ec9bfe7b196f974295d255506b",
+     "bytes": 99564
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/network/empire_shell_samr_EnumDomainUsers.zip",
+     "name": "empire_shell_samr_EnumDomainUsers.zip",
+     "sha256": "b37c022ce7aa5fed3ad7087e2ec1f37d7b1089ec9bfe7b196f974295d255506b",
+     "bytes": 99564
+    }
+   ]
+  },
+  "SDWIN-190319023812": {
+   "title": "Empire Userland Registry Run Keys",
+   "techniques": [
+    "T1547.001"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip",
+     "name": "empire_persistence_registry_modification_run_keys_standard_user.zip",
+     "sha256": "2965f791bcaf5e6ccfc4059985e81fd7e67ec87f17855b6c383edd1b03a19c36",
+     "bytes": 3550216
+    }
+   ]
+  },
+  "SDWIN-190319024742": {
+   "title": "Empire Userland Scheduled Tasks",
+   "techniques": [
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip",
+     "name": "empire_schtasks_creation_standard_user.zip",
+     "sha256": "b073a18420c90394cd2b6ad7589c78d90eba32dc155ed04b12ac824a8fc591b4",
+     "bytes": 263732
+    }
+   ]
+  },
+  "SDWIN-190319131123": {
+   "title": "Empire Over-Pass-The-Hash",
+   "techniques": [
+    "T1550.002"
+   ],
+   "tactics": [
+    "TA0005",
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip",
+     "name": "empire_over_pth_patch_lsass.zip",
+     "sha256": "daee42bbd9f7c6265e5614ce468ec868a399ee03877456dd01ec34e3e06479e7",
+     "bytes": 829257
+    }
+   ]
+  },
+  "SDWIN-190319145126": {
+   "title": "Rubeus Userland ASKTGT PTT",
+   "techniques": [
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_ptt.zip",
+     "name": "empire_shell_rubeus_asktgt_ptt.zip",
+     "sha256": "a2ad97df3783fe2e911844111b3e4dabe0389502f52ea72525bb280b95e5394a",
+     "bytes": 224344
+    }
+   ]
+  },
+  "SDWIN-190403133337": {
+   "title": "IKEEXT Remote Service DLL Hijack",
+   "techniques": [
+    "T1574.001"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip",
+     "name": "empire_shell_dcerpc_smb_service_dll_hijack.zip",
+     "sha256": "59265c906bf2fdac09b876cfa137f6e81e645d85d550c5b4efdebb8f3f491428",
+     "bytes": 865367
+    }
+   ]
+  },
+  "SDWIN-190518182022": {
+   "title": "Empire VBS Execution",
+   "techniques": [
+    "T1059.005"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip",
+     "name": "empire_launcher_vbs.zip",
+     "sha256": "812da270cf8cda6f1948fb6275410f15dc1794d0bd6b623c9c25b2518285019c",
+     "bytes": 313016
+    }
+   ]
+  },
+  "SDWIN-190518184306": {
+   "title": "Empire Elevated WMI Eventing",
+   "techniques": [
+    "T1546.003"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0004"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip",
+     "name": "empire_wmi_local_event_subscriptions_elevated_user.zip",
+     "sha256": "a507f2edd768b592e6b3157e974fd0468965eee00407387d88356ecb8fd20fea",
+     "bytes": 6043932
+    }
+   ]
+  },
+  "SDWIN-190518200432": {
+   "title": "Empire PSInject",
+   "techniques": [
+    "T1055.003"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip",
+     "name": "empire_psinject_PEinjection.zip",
+     "sha256": "ad6297ce8cfb908126e2ec1271d62f6cd8dcdac6006d7b6e5ecd377488b04df0",
+     "bytes": 827949
+    }
+   ]
+  },
+  "SDWIN-190518201207": {
+   "title": "Empire Shell Net Domain Admins",
+   "techniques": [
+    "T1069.002"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/empire_shell_rpc_samr_smb_group_domain_admins_standard_user.zip",
+     "name": "empire_shell_rpc_samr_smb_group_domain_admins_standard_user.zip",
+     "sha256": "aa5c2a87fc3a38e419e3a3885a886a3f4ea3abb0c2b4e219e06f086c9b54eacb",
+     "bytes": 224198
+    }
+   ]
+  },
+  "SDWIN-190518201922": {
+   "title": "Empire WDigest Downgrade",
+   "techniques": [
+    "T1112"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/empire_wdigest_downgrade.tar.gz",
+     "name": "empire_wdigest_downgrade.tar.gz",
+     "sha256": "7135251d3073a059d1a1e7a1dfbf8f1ead74ebe274fc7a07ac61fae11228e164",
+     "bytes": 526548
+    }
+   ]
+  },
+  "SDWIN-190518202151": {
+   "title": "Empire Mimikatz LogonPasswords",
+   "techniques": [
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip",
+     "name": "empire_mimikatz_logonpasswords.zip",
+     "sha256": "bb4c057b62d781be5426e011872ba1a15070c07afbb24848a14458f4b22b06fb",
+     "bytes": 716749
+    }
+   ]
+  },
+  "SDWIN-190518203650": {
+   "title": "Empire Enable RDP",
+   "techniques": [
+    "T1112"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/empire_enable_rdp.tar.gz",
+     "name": "empire_enable_rdp.tar.gz",
+     "sha256": "b10345f3e97c28210757419326b09a3bbb02b4e9491070a4269c557d67c11398",
+     "bytes": 520499
+    }
+   ]
+  },
+  "SDWIN-190518210125": {
+   "title": "Empire Invoke SMBExec",
+   "techniques": [
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip",
+     "name": "empire_smbexec_dcerpc_smb_svcctl.zip",
+     "sha256": "c0fc435c9ce0ecdc7cd57b4055977b949ac6b1cae9d7f4ce7aa0f0e5eae7d7f1",
+     "bytes": 753172
+    }
+   ]
+  },
+  "SDWIN-190518210652": {
+   "title": "Empire Invoke PsExec",
+   "techniques": [
+    "T1021"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip",
+     "name": "empire_psexec_dcerpc_tcp_svcctl.zip",
+     "sha256": "8f40e7fc86bbbf31ebd50b3ba537cf0f4378392ae3e74de84bee00aeb0de1fa5",
+     "bytes": 656179
+    }
+   ]
+  },
+  "SDWIN-190518211052": {
+   "title": "Empire Invoke DCOM ShellWindows",
+   "techniques": [
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip",
+     "name": "empire_dcom_shellwindows_stager.zip",
+     "sha256": "9ec1bcfffc46158565ad99a06b9a0a6bac97a152a513c32686be2084f54065c9",
+     "bytes": 2169218
+    }
+   ]
+  },
+  "SDWIN-190518211456": {
+   "title": "Empire Invoke PSRemoting",
+   "techniques": [
+    "T1021.006"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip",
+     "name": "empire_psremoting_stager.zip",
+     "sha256": "214355730c8cf903f4423c96aa7459fed7b74258e2a6766b794ba316e9d3a46e",
+     "bytes": 409741
+    }
+   ]
+  },
+  "SDWIN-190518213907": {
+   "title": "Empire Invoke Execute MSBuild",
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip",
+     "name": "empire_msbuild_dcerpc_wmi_smb.zip",
+     "sha256": "edbc2fdd9e118da0999d7b941c78501cd4142e2afe9e794aed4349101fb59ca8",
+     "bytes": 653574
+    }
+   ]
+  },
+  "SDWIN-190518221344": {
+   "title": "Empire Invoke DLLInjection",
+   "techniques": [
+    "T1055.001"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip",
+     "name": "empire_dllinjection_LoadLibrary_CreateRemoteThread.zip",
+     "sha256": "98071a478f57f2ca71530c4cb839f2054da0e6bd8b106caaa5d9518d1be0ccc8",
+     "bytes": 1103116
+    }
+   ]
+  },
+  "SDWIN-190518224039": {
+   "title": "Empire Find Local Admin Access",
+   "techniques": [
+    "T1069.001"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/empire_find_localadmin_smb_svcctl_OpenSCManager.zip",
+     "name": "empire_find_localadmin_smb_svcctl_OpenSCManager.zip",
+     "sha256": "b721c16e8463ff33ffed5415a9d3f874455c8b59d3ebd414ad224539d7892aec",
+     "bytes": 719316
+    }
+   ]
+  },
+  "SDWIN-190518230752": {
+   "title": "Empire Mimikatz Extract Kerberos Keys",
+   "techniques": [
+    "T1003.004"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_mimikatz_extract_keys.zip",
+     "name": "empire_mimikatz_extract_keys.zip",
+     "sha256": "5511f426c3712d811b629451b852d3de014ddf3e01465e5ae380f5672968692f",
+     "bytes": 1032818
+    }
+   ]
+  },
+  "SDWIN-190518235535": {
+   "title": "Empire Mimikatz Backup Keys",
+   "techniques": [
+    "T1003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_mimikatz_backupkeys_dcerpc_smb_lsarpc.zip",
+     "name": "empire_mimikatz_backupkeys_dcerpc_smb_lsarpc.zip",
+     "sha256": "63ee26d89071b9026a2381c31cd9d5842435e3859e1c0d84825cdbb01475e4d8",
+     "bytes": 618319
+    }
+   ]
+  },
+  "SDWIN-190519005224": {
+   "title": "Empire Remote Get Session",
+   "techniques": [
+    "T1049"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip",
+     "name": "empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip",
+     "sha256": "43e39d48cbdd2c7c235240b19f7def568968a6abff0d8f355a76deedc7f75659",
+     "bytes": 468097
+    }
+   ]
+  },
+  "SDWIN-190625103712": {
+   "title": "Empire Mimikatz SAM Extract Hashes",
+   "techniques": [
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_mimikatz_sam_access.zip",
+     "name": "empire_mimikatz_sam_access.zip",
+     "sha256": "1ed87bd1286fa8f9e01489ff49e913065e4d1a1956174eb64687c1159648fcad",
+     "bytes": 777887
+    }
+   ]
+  },
+  "SDWIN-190625133822": {
+   "title": "Empire Reg Dump SAM Hive",
+   "techniques": [
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_shell_reg_dump_sam.zip",
+     "name": "empire_shell_reg_dump_sam.zip",
+     "sha256": "5a8ee19860f35da6d4bcadf15178a085b469086c461d3d873d0f4adedba41f0a",
+     "bytes": 138425
+    }
+   ]
+  },
+  "SDWIN-191027055035": {
+   "title": "RDP TaskManager LSASS Dump",
+   "techniques": [
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip",
+     "name": "rdp_interactive_taskmanager_lsass_dump.zip",
+     "sha256": "a7761e64c891162e949afebf367084a6dddd2f3dac7b91bce870fcf9f6206fba",
+     "bytes": 402013
+    }
+   ]
+  },
+  "SDWIN-191027223020": {
+   "title": "Covenant ShellCmd InstallUtil",
+   "techniques": [
+    "T1218.004"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/covenant_installutil.zip",
+     "name": "covenant_installutil.zip",
+     "sha256": "9be5698bd46e2869b34d0a6ef712725d1e611eb32d87d2d29f37c9e34872fabe",
+     "bytes": 111142
+    }
+   ]
+  },
+  "SDWIN-191225045202": {
+   "title": "Empire Invoke InternalMonologue",
+   "techniques": [
+    "T1112"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/empire_monologue_netntlm_downgrade.zip",
+     "name": "empire_monologue_netntlm_downgrade.zip",
+     "sha256": "27d88aaccf5dbe2b917684eebe35afdfcc88953c70b27ee949e46204a23cda21",
+     "bytes": 268217
+    }
+   ]
+  },
+  "SDWIN-200609225055": {
+   "title": "MSF Record Mic",
+   "techniques": [
+    "T1123"
+   ],
+   "tactics": [
+    "TA0009"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/collection/host/msf_record_mic.zip",
+     "name": "msf_record_mic.zip",
+     "sha256": "5ea8ac17aceb7a83273019235fcdee67dd0b21cdce6b5d00b2d7e1665444de9e",
+     "bytes": 468775
+    }
+   ]
+  },
+  "SDWIN-200721232741": {
+   "title": "Empire Regsvr32 Execution",
+   "techniques": [
+    "T1218.010"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip",
+     "name": "empire_launcher_sct_regsvr32.zip",
+     "sha256": "abeb5c52c75286386e5eb999d7423d738a624191f4a95fb62694b471a10b2dab",
+     "bytes": 310095
+    }
+   ]
+  },
+  "SDWIN-200722001847": {
+   "title": "Empire Elevated Registry Run Keys",
+   "techniques": [
+    "T1547.001"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_elevated_user.zip",
+     "name": "empire_persistence_registry_modification_run_keys_elevated_user.zip",
+     "sha256": "2809354d679025859d723be3ceb1e2c9f9e5dde2ebec5bbea7c398e165a9b67d",
+     "bytes": 102384
+    }
+   ]
+  },
+  "SDWIN-200724174200": {
+   "title": "Covenant Remote WMI Eventing ActiveScriptEventConsumers",
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_wmi_remote_event_subscription_ActiveScriptEventConsumers.zip",
+     "name": "covenant_wmi_remote_event_subscription_ActiveScriptEventConsumers.zip",
+     "sha256": "6167815b2f1901a267d965335251dc035b211f2b6e0d2063903d764305b80415",
+     "bytes": 351088
+    }
+   ]
+  },
+  "SDWIN-200805020926": {
+   "title": "Covenant DCSync",
+   "techniques": [
+    "T1003.006"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip",
+     "name": "covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip",
+     "sha256": "ccbb0e91c03fa1d575b3bfccba59f3bba62479860bd9ee8b571a907333eb9082",
+     "bytes": 76924
+    }
+   ]
+  },
+  "SDWIN-200805034820": {
+   "title": "Covenant SC.exe Utility Query",
+   "techniques": [
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_sc_query_dcerpc_smb_svcctl.zip",
+     "name": "covenant_sc_query_dcerpc_smb_svcctl.zip",
+     "sha256": "3975cdac314bbebb53721668229c9b7925206bac8f61447d154abaf0302a7c30",
+     "bytes": 62198
+    }
+   ]
+  },
+  "SDWIN-200806012009": {
+   "title": "Covenant SharpSC Query",
+   "techniques": [
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_query_dcerpc_smb_svcctl.zip",
+     "name": "covenant_sharpsc_query_dcerpc_smb_svcctl.zip",
+     "sha256": "0d39ef84ead00e1d5e3bea173d00fcf7af1268ab64b6b82981301353878e665b",
+     "bytes": 49471
+    }
+   ]
+  },
+  "SDWIN-200806015757": {
+   "title": "Covenant Remote File Copy",
+   "techniques": [
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_copy_smb_CreateRequest.zip",
+     "name": "covenant_copy_smb_CreateRequest.zip",
+     "sha256": "a43e5f20cb412fc068c9e2449e5a7bd0cf8456ebe6a782e69301ea0905590871",
+     "bytes": 25786
+    }
+   ]
+  },
+  "SDWIN-200806022635": {
+   "title": "Covenant SharpSC Create",
+   "techniques": [
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_create_dcerpc_smb_svcctl.zip",
+     "name": "covenant_sharpsc_create_dcerpc_smb_svcctl.zip",
+     "sha256": "77487bbd1fc7954adbc9ba07bfeeeb9d57192b0f0e0f54e1ee5a05c71a5be84a",
+     "bytes": 276984
+    }
+   ]
+  },
+  "SDWIN-200806030120": {
+   "title": "Covenant SharpSC Start",
+   "techniques": [
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_start_dcerpc_smb_svcctl.zip",
+     "name": "covenant_sharpsc_start_dcerpc_smb_svcctl.zip",
+     "sha256": "a6cebf14f42f8f4e4f3ea457d88437ce16f0fce5b184ae70f097fcf48f68692c",
+     "bytes": 368726
+    }
+   ]
+  },
+  "SDWIN-200806031938": {
+   "title": "Covenant SharpSC Stop Service",
+   "techniques": [
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_stop_dcerpc_smb_svcctl.zip",
+     "name": "covenant_sharpsc_stop_dcerpc_smb_svcctl.zip",
+     "sha256": "1b2254fde3573ef97f936070e07ed5167d632ed048c345c550cc743902b57d4c",
+     "bytes": 145689
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/network/covenant_sharpsc_stop_dcerpc_smb_svcctl.zip",
+     "name": "covenant_sharpsc_stop_dcerpc_smb_svcctl.zip",
+     "sha256": "1b2254fde3573ef97f936070e07ed5167d632ed048c345c550cc743902b57d4c",
+     "bytes": 145689
+    }
+   ]
+  },
+  "SDWIN-200806035621": {
+   "title": "Covenant SharpWMI Exec",
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_sharpwmi_create_dcerpc_wmi.zip",
+     "name": "covenant_sharpwmi_create_dcerpc_wmi.zip",
+     "sha256": "6ff5d99660a2ce3691d198e63398ea50d8112472c469c756eeb82b83440ce626",
+     "bytes": 195240
+    }
+   ]
+  },
+  "SDWIN-200806115603": {
+   "title": "Covenant PowerShell Remoting Command",
+   "techniques": [
+    "T1021.006"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip",
+     "name": "covenant_psremoting_command.zip",
+     "sha256": "4a2e0f9688c87a90b17b608ff38fb2230ceb7305ea0368703dcfe53269e3f096",
+     "bytes": 359550
+    }
+   ]
+  },
+  "SDWIN-200806130039": {
+   "title": "Covenant GetDomainGroup Domain Admins",
+   "techniques": [
+    "T1069.002"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/covenant_getdomaingroup_ldap_searchrequest_domain_admins.zip",
+     "name": "covenant_getdomaingroup_ldap_searchrequest_domain_admins.zip",
+     "sha256": "af11d4d2140d8f9099cdeeb1b469af4dcfb94119f2c1072fb4c5f9e70d354876",
+     "bytes": 34808
+    }
+   ]
+  },
+  "SDWIN-200807103913": {
+   "title": "Empire Mimikatz Lsadump LSA Patch",
+   "techniques": [
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip",
+     "name": "empire_mimikatz_lsadump_patch.zip",
+     "sha256": "552d5c8a3a41b8aae3118a855781b7a23cb497ebdc4afaa2127b46240356c132",
+     "bytes": 899075
+    }
+   ]
+  },
+  "SDWIN-200904032946": {
+   "title": "Invoke BypassUAC FodHelper",
+   "techniques": [
+    "T1548.002"
+   ],
+   "tactics": [
+    "TA0004"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip",
+     "name": "empire_uac_shellapi_fodhelper.zip",
+     "sha256": "b8cc7aae826f5e4aea3ea47b2b6db69b062c39201de8de9621d5081622d3c504",
+     "bytes": 712457
+    }
+   ]
+  },
+  "SDWIN-200914080546": {
+   "title": "Empire Remote WMIC Add User",
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip",
+     "name": "empire_wmic_add_user_backdoor.zip",
+     "sha256": "88502d9a8d90f17aa638d7331120d52e7295480ea5fc4a156463399181d1c6e1",
+     "bytes": 1166833
+    }
+   ]
+  },
+  "SDWIN-200916232559": {
+   "title": "Mimikatz Netlogon Unauthenticated NetrServerAuthenticate2",
+   "techniques": [
+    "T1210"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/mimikatz_CVE-2020-1472_Unauthenticated_NetrServerAuthenticate2.zip",
+     "name": "mimikatz_CVE-2020-1472_Unauthenticated_NetrServerAuthenticate2.zip",
+     "sha256": "03b8cefdd0c39bcbb9c4939af6777c8617dcab0a717e04b53a2fe112c3a2eee0",
+     "bytes": 78819
+    }
+   ]
+  },
+  "SDWIN-200917174542": {
+   "title": "DCOM ExecuteExcel4macro",
+   "techniques": [
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip",
+     "name": "covenant_dcom_executeexcel4macro_allowed.zip",
+     "sha256": "4dabf4be2b6103dadf27c29ad5734acf477003b3e1b1922e8e43871da7e0fdef",
+     "bytes": 695021
+    }
+   ]
+  },
+  "SDWIN-200918145959": {
+   "title": "DCOM RegisterXLL",
+   "techniques": [
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_dcom_registerxll.zip",
+     "name": "covenant_dcom_registerxll.zip",
+     "sha256": "a18d37fe9d6d5f7cda35911070c94edbf8ab8876489780c6177d6294cab38b80",
+     "bytes": 369026
+    }
+   ]
+  },
+  "SDWIN-200921001437": {
+   "title": "Empire Invoke WMI",
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip",
+     "name": "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip",
+     "sha256": "96f1dbd9c5b077c8951b6e1f43b7fe01a2620c649889262481f15139a1746d88",
+     "bytes": 675407
+    }
+   ]
+  },
+  "SDWIN-200921175806": {
+   "title": "Empire Elevated Scheduled Tasks",
+   "techniques": [
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip",
+     "name": "empire_schtasks_creation_execution_elevated_user.zip",
+     "sha256": "74662dc5c52f4ac2fc9dcb336bae7fb4e101217169c65adf5784b03015501d3b",
+     "bytes": 4241110
+    }
+   ]
+  },
+  "SDWIN-200921230246": {
+   "title": "Rubeus Elevated ASKTGT CreateNetOnly",
+   "techniques": [
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip",
+     "name": "empire_shell_rubeus_asktgt_createnetonly.zip",
+     "sha256": "3ed7d6d93ccadac94b0022151aa76ab54070c0ff7b977f6642bb4ee2f34b13da",
+     "bytes": 432741
+    }
+   ]
+  },
+  "SDWIN-200922042230": {
+   "title": "Empire Powerdump Extract Hashes",
+   "techniques": [
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_powerdump_sam_access.zip",
+     "name": "empire_powerdump_sam_access.zip",
+     "sha256": "44fdafcbd7393d71936a4b81838b99bea19bfe12b0c2abdf1cd62dda14e4ce09",
+     "bytes": 200413
+    }
+   ]
+  },
+  "SDWIN-201009173318": {
+   "title": "Covenant Remote WMI Wbemcomn DLL Hijacking",
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip",
+     "name": "covenant_wmi_wbemcomn_dll_hijack.zip",
+     "sha256": "66d73cccd7918b12c840a29a2910cc773a7f9d5aeab9636dc219c257fd647874",
+     "bytes": 620355
+    }
+   ]
+  },
+  "SDWIN-201009183000": {
+   "title": "Covenant Remote DCOM Iertutil DLL Hijacking",
+   "techniques": [
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip",
+     "name": "covenant_dcom_iertutil_dll_hijack.zip",
+     "sha256": "e03ad2075a74cc1fc22eb0d25eef740e88e114938e46c3f1c36071b78e18376d",
+     "bytes": 3369148
+    }
+   ]
+  },
+  "SDWIN-201012183248": {
+   "title": "Covenant Wuauclt CreateRemoteThread Execution",
+   "techniques": [
+    "T1218"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/covenant_lolbin_wuauclt_createremotethread.zip",
+     "name": "covenant_lolbin_wuauclt_createremotethread.zip",
+     "sha256": "56b6695152f4de18ed23afbbcab2402b03c1ffbbf7c5fd5f6f4e80ec621843ac",
+     "bytes": 137136
+    }
+   ]
+  },
+  "SDWIN-201017061100": {
+   "title": "WMIC Remote XSL Jscript Execution",
+   "techniques": [
+    "T1220"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/wmic_remote_xsl_jscript.zip",
+     "name": "wmic_remote_xsl_jscript.zip",
+     "sha256": "f5766221059189dafc8b826abeecd46708bb8e5b21a480ecad6aa0a37f382320",
+     "bytes": 132543
+    }
+   ]
+  },
+  "SDWIN-201018195009": {
+   "title": "Lsass Memory Dump via Comsvcs.dll",
+   "techniques": [
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+     "name": "psh_lsass_memory_dump_comsvcs.zip",
+     "sha256": "0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae",
+     "bytes": 17957
+    }
+   ]
+  },
+  "SDWIN-201018225619": {
+   "title": "Lsass Memory Dump via Syscalls",
+   "techniques": [
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip",
+     "name": "cmd_lsass_memory_dumpert_syscalls.zip",
+     "sha256": "a28dbf708685a80edfb0b3d2a00c9bf196dd394fc1d61a933878841f4872a7ed",
+     "bytes": 12915
+    }
+   ]
+  },
+  "SDWIN-201019002900": {
+   "title": "SAM Copy via Esentutl VSS",
+   "techniques": [
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip",
+     "name": "cmd_sam_copy_esentutl.zip",
+     "sha256": "f7a71135778aeff605abcb88a14a076f0814ab5cb136d07103bdf13c45551b64",
+     "bytes": 40653
+    }
+   ]
+  },
+  "SDWIN-201019033054": {
+   "title": "Psexec Reg LSA Secrets Dump",
+   "techniques": [
+    "T1003.004"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip",
+     "name": "cmd_psexec_lsa_secrets_dump.zip",
+     "sha256": "c52e6145fefe37373a5274e2976ccf6d62e4d33e13c55dc1a2ce17f00506d1a6",
+     "bytes": 38086
+    }
+   ]
+  },
+  "SDWIN-201019224718": {
+   "title": "Logon Scripts via UserInitMprLogonScript",
+   "techniques": [
+    "T1037.001"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/cmd_userinitmprlogonscript_batch.zip",
+     "name": "cmd_userinitmprlogonscript_batch.zip",
+     "sha256": "53a01d6976b7567a2464628d850c51cc48b1a91a932cd2b0e110a510bcedf858",
+     "bytes": 12864
+    }
+   ]
+  },
+  "SDWIN-201019232515": {
+   "title": "Mavinject Process DLL Injection",
+   "techniques": [
+    "T1055"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_mavinject_dll_notepad.zip",
+     "name": "psh_mavinject_dll_notepad.zip",
+     "sha256": "262680222316edb2dc0d7dca380dfe75191fb96779b8dacc8aac8a1d8bdc046b",
+     "bytes": 53452
+    }
+   ]
+  },
+  "SDWIN-201020013208": {
+   "title": "UI Prompt For Credentials Function",
+   "techniques": [
+    "T1056.002"
+   ],
+   "tactics": [
+    "TA0006",
+    "TA0009"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/psh_input_capture_promptforcreds.zip",
+     "name": "psh_input_capture_promptforcreds.zip",
+     "sha256": "768e3c32e39f202788f371d98f71b85694d813198f474939ba3e3d1112ebc08e",
+     "bytes": 15631
+    }
+   ]
+  },
+  "SDWIN-201021001911": {
+   "title": "Netsh Open FW Proxy Ports",
+   "techniques": [
+    "T1562.004"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip",
+     "name": "cmd_netsh_fw_mod_open_ports.zip",
+     "sha256": "3d887b38c6a92892f950029f40114fe4598a798ad20453671dbe3d111b9ce4a2",
+     "bytes": 97711
+    }
+   ]
+  },
+  "SDWIN-201021204544": {
+   "title": "Service Modification Fax",
+   "techniques": [
+    "T1543.003"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0004"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/privilege_escalation/host/cmd_service_mod_fax.zip",
+     "name": "cmd_service_mod_fax.zip",
+     "sha256": "4a40cb09c514f1a4c601588cbfa5c81e12a6f8a5ab92fd76bad846c1a4352447",
+     "bytes": 36023
+    }
+   ]
+  },
+  "SDWIN-201021232814": {
+   "title": "Internet Explorer Version Discovery",
+   "techniques": [
+    "T1518"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/cmd_discover_iexplorer_version_registry.zip",
+     "name": "cmd_discover_iexplorer_version_registry.zip",
+     "sha256": "3215b22ff18ea946923431a51edc83e3e0ba5d4b559ff1d6b7d27c16cc5803da",
+     "bytes": 9193
+    }
+   ]
+  },
+  "SDWIN-201022002145": {
+   "title": "HH Execution of Local Compiled HTML Payload",
+   "techniques": [
+    "T1218.001"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_hh_local_html_payload.zip",
+     "name": "psh_hh_local_html_payload.zip",
+     "sha256": "c9967cde50a703fa3d139ca73520401bdb7c184930f7b4fb8305e9732167f764",
+     "bytes": 135975
+    }
+   ]
+  },
+  "SDWIN-201022013121": {
+   "title": "Control Panel Execution",
+   "techniques": [
+    "T1218.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_control_panel_execution.zip",
+     "name": "psh_control_panel_execution.zip",
+     "sha256": "d0c6ab023cb7c9db716dce58f68658d7ab25e7c8ebaaa6fe851a2fa01c55555a",
+     "bytes": 151047
+    }
+   ]
+  },
+  "SDWIN-201022015432": {
+   "title": "CMSTP Proxy Execution",
+   "techniques": [
+    "T1218.003"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_cmstp_execution_bypassuac.zip",
+     "name": "psh_cmstp_execution_bypassuac.zip",
+     "sha256": "a653c698e8f779261ba0b3ac92bd604d4abe3a510cda8ab1f5ccdd421d013d4c",
+     "bytes": 81318
+    }
+   ]
+  },
+  "SDWIN-201022022144": {
+   "title": "Mshta Javascript GetObject Sct",
+   "techniques": [
+    "T1218.005"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip",
+     "name": "cmd_mshta_javascript_getobject_sct.zip",
+     "sha256": "976a705690dcc296ba132b9cd594c004265911e9e40d402c879dd06eddbbc057",
+     "bytes": 125926
+    }
+   ]
+  },
+  "SDWIN-201022025808": {
+   "title": "Mshta VBScript Execute PowerShell",
+   "techniques": [
+    "T1218.005"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip",
+     "name": "cmd_mshta_vbscript_execute_psh.zip",
+     "sha256": "f5f700bc986bbe73edcc209754b28a3e0ad38c56877f7fc5ed6fd04bc036d9f4",
+     "bytes": 88544
+    }
+   ]
+  },
+  "SDWIN-201022035214": {
+   "title": "Mshta HTML Application (HTA) Execution",
+   "techniques": [
+    "T1218.005"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_mshta_html_application_execution.zip",
+     "name": "psh_mshta_html_application_execution.zip",
+     "sha256": "f734cd8d2043da8f9f49d86bea7b5bf35a8c87445aa44975a107936a543ae840",
+     "bytes": 155028
+    }
+   ]
+  },
+  "SDWIN-201022042947": {
+   "title": "PurpleSharp Active Directory Playbook I",
+   "techniques": [
+    "T1021.006",
+    "T1110.003",
+    "T1135",
+    "T1558.003"
+   ],
+   "tactics": [
+    "TA0006",
+    "TA0007",
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip",
+     "name": "purplesharp_ad_playbook_I.zip",
+     "sha256": "2a2d80e7b8d8ee6821a1754118f3ab908b4bac84cf4ed3d018e281f631bd2870",
+     "bytes": 1362498
+    }
+   ]
+  },
+  "SDWIN-201023020513": {
+   "title": "Register-CimProvider Execute Dll",
+   "techniques": [
+    "T1218"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_register_cimprovider_execute_dll.zip",
+     "name": "psh_register_cimprovider_execute_dll.zip",
+     "sha256": "a92085e34164be8ffc504270a9b0c4979a73f4e5c8ee5f717adc8525eb0b0109",
+     "bytes": 129780
+    }
+   ]
+  },
+  "SDWIN-201023023651": {
+   "title": "Bitsadmin Download Malicious File",
+   "techniques": [
+    "T1197"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_bitsadmin_download_psh_script.zip",
+     "name": "cmd_bitsadmin_download_psh_script.zip",
+     "sha256": "8fb7bc9f3d82f672dc39a55e50006137aa540c4a9860acdcc5d08a4fd609b594",
+     "bytes": 51563
+    }
+   ]
+  },
+  "SDWIN-201023031210": {
+   "title": "PurpleSharp PE Injection CreateRemoteThread",
+   "techniques": [
+    "T1055.002"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/purplesharp_pe_injection_createremotethread.zip",
+     "name": "purplesharp_pe_injection_createremotethread.zip",
+     "sha256": "d1cfff7404448fd9ac7558967837a9903bb474957949218c293c09fd56a5ca7a",
+     "bytes": 82238
+    }
+   ]
+  },
+  "SDWIN-201026235835": {
+   "title": "Process Herpaderping Mimikatz",
+   "techniques": [
+    "T1055"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_process_herpaderping_snippingtool.zip",
+     "name": "cmd_process_herpaderping_snippingtool.zip",
+     "sha256": "c3132a3d8f22c27ec57f4ae258f3d70c25a4dc7cc637cdd82de093d6ff50abff",
+     "bytes": 36181
+    }
+   ]
+  },
+  "SDWIN-201028191914": {
+   "title": "Windows Vault Web Credentials",
+   "techniques": [
+    "T1055"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/psh_windows_vault_web_credentials.zip",
+     "name": "psh_windows_vault_web_credentials.zip",
+     "sha256": "09a374a4d434654025b844a721809ba7f6a21afa87e6d07a8168cb31e154228b",
+     "bytes": 10543
+    }
+   ]
+  },
+  "SDWIN-201029001615": {
+   "title": "Python HTTP Server",
+   "techniques": [
+    "T1059"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/execution/host/psh_python_webserver.zip",
+     "name": "psh_python_webserver.zip",
+     "sha256": "58a62e35ee7a78e88cfca86e628e988a7192ec7fb24013b9d3b86766b25c8a17",
+     "bytes": 112642
+    }
+   ]
+  },
+  "SDWIN-201029202324": {
+   "title": "SharpView PCRE.NET",
+   "techniques": [
+    "T1059"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/execution/host/cmd_sharpview_pcre_net.zip",
+     "name": "cmd_sharpview_pcre_net.zip",
+     "sha256": "314b1d08b9038dd327c8769c82564a44fd26fa1ba17ffa79e52b4683e2821dac",
+     "bytes": 28626
+    }
+   ]
+  },
+  "SDWIN-201102041306": {
+   "title": "PowerShell HTTP Listener",
+   "techniques": [
+    "T1059.001"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/execution/host/psh_powershell_httplistener.zip",
+     "name": "psh_powershell_httplistener.zip",
+     "sha256": "506ba862fd76e0f8d43396e705ec6eebb7a01a5a2954bd70c9f47802d32f4843",
+     "bytes": 10491
+    }
+   ]
+  },
+  "SDWIN-201102163918": {
+   "title": "Seatbelt Group User Discovery",
+   "techniques": [
+    "T1012"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/discovery/host/cmd_seatbelt_group_user.zip",
+     "name": "cmd_seatbelt_group_user.zip",
+     "sha256": "d885d5c331641d24594869c62eaae563d1ff0c18a2d3c2ba71f48b10e663b1bc",
+     "bytes": 48537
+    }
+   ]
+  },
+  "SDWIN-201219070027": {
+   "title": "Remote Scheduled Task Creation",
+   "techniques": [
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0003",
+    "TA0004",
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/schtask_create.zip",
+     "name": "schtask_create.zip",
+     "sha256": "74394c64b660d5b229936d00ea8b3ceb900126cd9e261f58fa2be766579ec5de",
+     "bytes": 126281
+    }
+   ]
+  },
+  "SDWIN-201219075059": {
+   "title": "Remote Scheduled Task Modification",
+   "techniques": [
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0003",
+    "TA0004",
+    "TA0008"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/schtask_modification.zip",
+     "name": "schtask_modification.zip",
+     "sha256": "1ad310765981ea51714fad6d651032f54ae24780109135458ecd9ec9df0e70ce",
+     "bytes": 244069
+    }
+   ]
+  },
+  "SDWIN-210314014019": {
+   "title": "Exchange ProxyLogon SSRF RCE Vuln POC",
+   "techniques": [
+    "T1505.003"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0003"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/persistence/host/proxylogon_ssrf_rce_poc.zip",
+     "name": "proxylogon_ssrf_rce_poc.zip",
+     "sha256": "cc6ef822788c25b03b20e4d6cf3fa268ea0277483b31614c5d432fd7a55bd3e2",
+     "bytes": 378892
+    }
+   ]
+  },
+  "SDWIN-210427020247": {
+   "title": "Export ADFS Database Configuration Remotely",
+   "techniques": [
+    "T0000"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/lateral_movement/host/aadinternals_export_adfsdatabaseconfig_remotely.zip",
+     "name": "aadinternals_export_adfsdatabaseconfig_remotely.zip",
+     "sha256": "de1af624eb6cccaf9db82063ff2e27a444b178b1dd45889c50971c6fbf3d062e",
+     "bytes": 38555
+    }
+   ]
+  },
+  "SDWIN-210611210814": {
+   "title": "APT Simulator Cobalt Strike",
+   "techniques": [
+    "T1134.001",
+    "T1134.002"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/other/aptsimulator_cobaltstrike.zip",
+     "name": "aptsimulator_cobaltstrike.zip",
+     "sha256": "e40d119883b3ac097f4011c0d414b306a33b00872c1c235f066a729b9736077c",
+     "bytes": 290153
+    }
+   ]
+  },
+  "SDWIN-220630130349": {
+   "title": "Disabling Windows Event Logging via Audit Policy Modification",
+   "techniques": [
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip",
+     "name": "auditpol_system_user_auditpolicy_modification.zip",
+     "sha256": "5eb1776e7e9f79060a87ed9efcce0eebbab7940f8f51db8b2d67368c64e2187d",
+     "bytes": 611270
+    }
+   ]
+  },
+  "SDWIN-220703123711": {
+   "title": "Disabling Process Command Line Logging via Registry Modification",
+   "techniques": [
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/reg_cmd_process_commandline_logging_disabled.zip",
+     "name": "reg_cmd_process_commandline_logging_disabled.zip",
+     "sha256": "59ba811e1d268916b8ef0b65d0cd8ae3ffde0bb59a680ae72d8740eb36cd9b67",
+     "bytes": 357127
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/reg_meterpreter_process_commandline_logging_disabled.zip",
+     "name": "reg_meterpreter_process_commandline_logging_disabled.zip",
+     "sha256": "592e5214cf4b705051cbed79958a73ef50c9d5e9c71a8ebf84392265bc4cddd4",
+     "bytes": 483159
+    }
+   ]
+  },
+  "SDWIN-220705170038": {
+   "title": "Modifying Security Event Log File Path via Modification of Log Configuration",
+   "techniques": [
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip",
+     "name": "cmd_wevtutil_modify_security_eventlog_path.zip",
+     "sha256": "2ea34cf2d3526e30f9fe004fc4f53f8a04d8e6885e697d77c44102567279ac67",
+     "bytes": 1350260
+    }
+   ]
+  },
+  "SDWIN-220708104215": {
+   "title": "Stopping Event Log Service via Modification of Start Up Type",
+   "techniques": [
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip",
+     "name": "psh_disable_eventlog_service_startuptype_modification.zip",
+     "sha256": "aaf99c001735e37dcf64206d369114087f0bd239f9d5c477a44f6d0d4cbce85a",
+     "bytes": 380571
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/reg_disable_eventlog_service_startuptype_modification_via_registry.zip",
+     "name": "reg_disable_eventlog_service_startuptype_modification_via_registry.zip",
+     "sha256": "d79d5a13fbb1e7957d748955a1be5c68294e58d322b76e41393d6987fe769656",
+     "bytes": 235697
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_disable_eventlog_service_startuptype_modification_via_registry.zip",
+     "name": "cmd_disable_eventlog_service_startuptype_modification_via_registry.zip",
+     "sha256": "4312946d5bb0883e691da3b1130d4179b951a413278b450a75c05d56a2858a1a",
+     "bytes": 367047
+    }
+   ]
+  },
+  "SDWIN-220708104300": {
+   "title": "Stopping Event Log Service after Stopping Depending Services",
+   "techniques": [
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_psh_stop_netprofm_eventlog_before_reboot.zip",
+     "name": "cmd_psh_stop_netprofm_eventlog_before_reboot.zip",
+     "sha256": "9fd41f01ef84415ce3826f89afc25fb16c1966abacc2c24231a760f42b7b0efe",
+     "bytes": 391165
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_psh_stop_netprofm_eventlog_after_reboot.zip",
+     "name": "cmd_psh_stop_netprofm_eventlog_after_reboot.zip",
+     "sha256": "21530be38786064636c130089ae60e15b5b4b76891ec608f9769da278e06e773",
+     "bytes": 726101
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip",
+     "name": "psh_metasploit_stop_netprofm_eventlog_before_reboot.zip",
+     "sha256": "3ce990f0e2299eb21971983c227056f7c3f6fbcb66f3c0ba821dcda0165381fe",
+     "bytes": 1228640
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip",
+     "name": "psh_metasploit_stop_netprofm_eventlog_after_reboot.zip",
+     "sha256": "5cc62675b3aa6ab835002e57be2523366dc7b20c750e088953dde9f20f799d97",
+     "bytes": 632728
+    }
+   ]
+  },
+  "SDWIN-220803205800": {
+   "title": "Stopping Event Logging via Creation of MiniNt Registry Key",
+   "techniques": [
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/reg_stop_event_logging_controlset_minint_key.zip",
+     "name": "reg_stop_event_logging_controlset_minint_key.zip",
+     "sha256": "e741989173a43216843507b25f5e6dbb5993419208801526ea21b61ed22af259",
+     "bytes": 325973
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/reg_stop_event_logging_controlset001_minint_key.zip",
+     "name": "reg_stop_event_logging_controlset001_minint_key.zip",
+     "sha256": "6d3d2f07cc048763d87f9eadc6f75f117ec5feb704ebcb2a5be8aa40f74d85ce",
+     "bytes": 275519
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip",
+     "name": "psh_stop_event_logging_controlset_minint_key.zip",
+     "sha256": "88e1a3618f286d3ee41682dafaea28bd8932d8e053e648db0e016deef7457082",
+     "bytes": 357954
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip",
+     "name": "psh_stop_event_logging_controlset001_minint_key.zip",
+     "sha256": "f7673e1dcf64557e782fa450dd072175767b2d1fa3388e25fabac881abc0821f",
+     "bytes": 460113
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_stop_event_logging_controlset_minint_key.zip",
+     "name": "cmd_stop_event_logging_controlset_minint_key.zip",
+     "sha256": "564715635a46a0eae5985e770e1ef01cf33aac170652aca3b8a388ea9eb27c23",
+     "bytes": 320866
+    },
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/defense_evasion/host/cmd_stop_event_logging_controlset001_minint_key.zip",
+     "name": "cmd_stop_event_logging_controlset001_minint_key.zip",
+     "sha256": "f88a69b334b026412cec371f6b49c35f4a58bb763fd33b9b843507a043e21573",
+     "bytes": 872671
+    }
+   ]
+  },
+  "SDWIN-230718150800": {
+   "title": "Dumping NTDS.dit from Volume Shadow Copy",
+   "techniques": [
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/cmd_copy_ntds_from_volume_shadow_copy.zip",
+     "error": "download failed"
+    }
+   ]
+  },
+  "SDWIN-230718151900": {
+   "title": "Dumping NTDS.dit using NTDSutil",
+   "techniques": [
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip",
+     "name": "cmd_dumping_ntds_dit_file_ntdsutil.zip",
+     "sha256": "4633882ab1e9eadd156b29a89a5a6e24b680ead1b11ee259fdbe0d19ddbf77cf",
+     "bytes": 472024
+    }
+   ]
+  },
+  "SDWIN-230720004300": {
+   "title": "Dumping NTDS.dit using NinjaCopy",
+   "techniques": [
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip",
+     "name": "empire_ninjacopy_dumping_ntds_dit_file.zip",
+     "sha256": "89bf86818a94eb093c8cc22482ea768b2595a807e86f8d557a44ce4c71bbe8c1",
+     "bytes": 950147
+    }
+   ]
+  },
+  "a9a5e353-d77c-4b07-b449-a3f08271d899": {
+   "title": "LSASS Memory - logonpasswords (Mimikatz)",
+   "techniques": [
+    "T1003.001",
+    "T1033",
+    "T1055.002",
+    "T1057",
+    "T1082",
+    "T1134.001",
+    "T1204.002",
+    "T1587.001",
+    "T1608.001"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0004",
+    "TA0005",
+    "TA0006",
+    "TA0007",
+    "TA0042"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/LSASS_campaign_01/metasploit_logonpasswords_lsass_memory_dump.zip",
+     "name": "metasploit_logonpasswords_lsass_memory_dump.zip",
+     "sha256": "79045fcc5a8689efed8db4911cadc11b554ef8b0bed1428ee490bb8c3f2578e6",
+     "bytes": 3405389
+    }
+   ]
+  },
+  "de69b0f3-324c-40bf-95a7-a51dd1abbd77": {
+   "title": "LSASS Memory - Outflank Dumpert",
+   "techniques": [
+    "T1003.001",
+    "T1033",
+    "T1041",
+    "T1082",
+    "T1105",
+    "T1204.002",
+    "T1587.001",
+    "T1608.001"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0006",
+    "TA0007",
+    "TA0010",
+    "TA0011",
+    "TA0042"
+   ],
+   "split": "dev",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/LSASS_campaign_06/metasploit_outflank-dumpert_lsass_memory_dump.zip",
+     "name": "metasploit_outflank-dumpert_lsass_memory_dump.zip",
+     "sha256": "ee996c0ddc32611c572f59a68869f7d4327aaac04a3aeee65916b7221347dc1d",
+     "bytes": 3326923
+    }
+   ]
+  },
+  "e32c5e65-eba9-47fa-81f3-8924d10e7506": {
+   "title": "LSASS Memory - Procdump",
+   "techniques": [
+    "T1003.001",
+    "T1033",
+    "T1041",
+    "T1082",
+    "T1105",
+    "T1204.002",
+    "T1587.001",
+    "T1608.001"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0006",
+    "TA0007",
+    "TA0010",
+    "TA0011",
+    "TA0042"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/LSASS_campaign_02/metasploit_procdump_lsass_memory_dump.zip",
+     "name": "metasploit_procdump_lsass_memory_dump.zip",
+     "sha256": "2b32f11b1465f49df8bb4040652b001e4bb8a92de6ae7e84c2977abe68273f04",
+     "bytes": 2551462
+    }
+   ]
+  },
+  "e60a2995-bdfb-475a-b509-3ef0d0120a39": {
+   "title": "LSASS Memory - Out-Minidump.ps1",
+   "techniques": [
+    "T1003.001",
+    "T1033",
+    "T1041",
+    "T1082",
+    "T1204.002",
+    "T1587.001",
+    "T1608.001"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0006",
+    "TA0007",
+    "TA0010",
+    "TA0042"
+   ],
+   "split": "test",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/compound/LSASS_campaign_04/metasploit_out-minidump_lsass_memory_dump.zip",
+     "name": "metasploit_out-minidump_lsass_memory_dump.zip",
+     "sha256": "d6150eab4013ed0a7fc9c6b7266187214706c543c9dc3a370603f524def5de63",
+     "bytes": 2431111
+    }
+   ]
+  }
+ }
+}

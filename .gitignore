@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 code/umbra_val/results.json
 code/umbra_val/ui_data.json
+# real public datasets live outside git (PREREG-REAL-1); only manifests are committed
+realdata/otrf/data/
