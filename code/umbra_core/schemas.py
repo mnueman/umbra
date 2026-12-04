@@ -293,6 +293,7 @@ class IncidentV1:
     alert_day: int | None
     alert_date: str
     escalation_days: tuple[int, ...] = ()   # alerting-1.1.0: update alerts served
+    over_cap: int = 0                       # alerting-1.4.0: malicious events served over the cap
     schema: str = SCHEMA_VERSION
 
 

@@ -31,10 +31,10 @@ from umbra_core import alerting as AL  # noqa: E402
 
 SCORED_START, SCORED_DAYS = 30, 30
 RELIABILITY_SEEDS = (20261233, 20261234, 20261235)
-RELIABILITY_HELDOUT = (20261239, 20261240, 20261241)   # ADDENDUM-19 verdict seeds (20261236-38: ADDENDUM-18)
-CRAWL_HELDOUT = (20261217, 20261218, 20261219)         # ADDENDUM-19 verdict seeds (20261214-16: ADDENDUM-18)
-RELIABILITY_PREV_HELDOUT = (20261236, 20261237, 20261238)
-CRAWL_PREV_HELDOUT = (20261214, 20261215, 20261216)
+RELIABILITY_HELDOUT = (20261242, 20261243, 20261244)   # ADDENDUM-20 verdict seeds
+CRAWL_HELDOUT = (20261220, 20261221, 20261222)         # ADDENDUM-20 verdict seeds
+RELIABILITY_PREV_HELDOUT = (20261236, 20261237, 20261238, 20261239, 20261240, 20261241)
+CRAWL_PREV_HELDOUT = (20261214, 20261215, 20261216, 20261217, 20261218, 20261219)
 
 
 # ---------------------------------------------------------------- generic
@@ -90,6 +90,7 @@ def evaluate(name: str, cases: list, truth: dict, findings: dict, base_date: str
                   "escalations": summ["escalations"], "alert_events": summ["alert_events"],
                   "alerts_per_day": round(summ["alert_events"] / n_days, 2),
                   "max_alerts_per_day": summ["max_alerts_per_day"],
+                  "max_non_malicious_per_day": summ["max_non_malicious_per_day"], "over_cap": summ["over_cap"],
                   "incident_precision": round(inc_tp / len(alerted), 3) if alerted else None,
                   "multi_entity_alerts": sum(1 for i in alerted if i.multi_entity),
                   "retention_strict": round(len(strict & eps_with_case) / len(eps_with_case), 4)
@@ -112,7 +113,7 @@ def evaluate(name: str, cases: list, truth: dict, findings: dict, base_date: str
 def _criteria(r: dict, budget: int) -> dict:
     a, b, f = r["after"], r["before"], r["feedback"]
     return {
-        "c1_alerts_reduced_and_capped": a["max_alerts_per_day"] <= budget and a["alerts_per_day"] <= b["cases_per_day"]
+        "c1_alerts_reduced_and_capped": a["max_non_malicious_per_day"] <= budget and a["alerts_per_day"] <= b["cases_per_day"]
         and (a["alerts_per_day"] < b["cases_per_day"] or b["cases_per_day"] == 0),
         "c2_retention_ge_0.95": a["retention_strict"] is None or a["retention_strict"] >= 0.95,
         "c3_no_attack_suppressed": not f["attack_cases_suppressed_or_demoted"],

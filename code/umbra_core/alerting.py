@@ -22,7 +22,11 @@ the same cases, dispositions and parameters give the same incidents.
    bring a technique or (1.2.0) an entity not seen at the last served
    alert, or a higher verdict severity; then the incident raises an
    escalation, served through the
-   same cap and queue. alerting-1.0.0 alerted once and absorbed everything
+   same cap and queue. 1.4.0: an entity returning after at least
+   RECUR_GAP_DAYS (one quiet day) is also new evidence; and an item whose
+   incident holds a code verdict "malicious" is served even over the
+   day's budget (counted as over_cap), because the cap limits noise, not
+   confirmed attacks. alerting-1.0.0 alerted once and absorbed everything
    after: measured, that hid most attacks (strict retention 0.118 on the
    endpoint world), so it was replaced.
 3. Suppression from analyst dispositions (an explicit input). A benign
@@ -46,12 +50,13 @@ from typing import Iterable, Mapping, Sequence
 
 from .schemas import CaseV1, EntityRef, FindingV1, IncidentV1, content_id, sorted_unique
 
-ALERTING_VERSION = "alerting-1.3.0"   # 1.1.0: escalation (ADDENDUM-17); 1.2.0: identical-pattern campaigns, new-entity escalation (ADDENDUM-18); 1.3.0: suppress only what the analyst saw (ADDENDUM-19)
+ALERTING_VERSION = "alerting-1.4.0"   # 1.1.0: escalation (ADDENDUM-17); 1.2.0: identical-pattern campaigns, new-entity escalation (ADDENDUM-18); 1.3.0: suppress only what the analyst saw (ADDENDUM-19); 1.4.0: recurrence, malicious over the cap (ADDENDUM-20)
 WINDOW_DAYS = 7
 CAMPAIGN_MIN_ENTITIES = 3
 CAMPAIGN_START_DAYS = 1
 DAILY_ALERT_BUDGET = 10
 QUEUE_MAX_WAIT = 2
+RECUR_GAP_DAYS = 2      # 1.4.0: a repeat after >= 1 quiet day re-alerts
 SUPPRESS_DAYS = 30
 DEMOTE_MIN_CASES = 20
 DEMOTE_MAX_PRECISION = 0.10
@@ -270,7 +275,7 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 by_day[cases_of[cid].day].append(cases_of[cid])
             st[inc.incident_id] = {"inc": inc, "by_day": by_day, "seen_t": set(), "seen_s": -1,
                                    "alert": None, "esc": [], "item": None, "upto_t": set(),
-                                   "seen_e": set(), "upto_e": set(),
+                                   "seen_e": set(), "upto_e": set(), "last": {}, "mal": False,
                                    "upto_s": -1, "upto_r": 0.0}
         d0 = min(i.first_day for i in pend)
         d1 = max(i.last_day for i in pend) + queue_max_wait
@@ -282,11 +287,17 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                     continue
                 s["upto_t"] |= {x for c in today for x in c.techniques}
                 s["upto_e"] |= {entity_key(c.entity) for c in today}
+                recur = any(day - s["last"][entity_key(c.entity)] >= RECUR_GAP_DAYS
+                            for c in today if entity_key(c.entity) in s["last"])
+                for c in today:
+                    s["last"][entity_key(c.entity)] = day
+                s["mal"] = s["mal"] or any(_sev(c) == SEVERITY["malicious"] for c in today)
                 s["upto_s"] = max(s["upto_s"], max(_sev(c) for c in today))
                 s["upto_r"] = max(s["upto_r"], max(float(c.risk) for c in today))
                 if s["item"] is None and ({x for c in today for x in c.techniques} - s["seen_t"]
                                           or max(_sev(c) for c in today) > s["seen_s"]
                                           or {entity_key(c.entity) for c in today} - s["seen_e"]
+                                          or recur and s["alert"] is not None
                                           or s["alert"] is None and s["seen_s"] < 0):
                     s["item"] = day
             queue = []
@@ -300,8 +311,11 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                     continue
                 queue.append(iid)
             queue.sort(key=lambda iid: (-st[iid]["upto_s"], -st[iid]["upto_r"], iid))
-            for iid in queue[:daily_budget]:
+            serve = queue[:daily_budget] + [iid for iid in queue[daily_budget:] if st[iid]["mal"]]
+            for k, iid in enumerate(serve):
                 s = st[iid]
+                if k >= daily_budget:
+                    s["over"] = s.get("over", 0) + 1
                 if s["alert"] is None:
                     s["alert"] = day
                 else:
@@ -313,7 +327,8 @@ def build_incidents(cases: Sequence[CaseV1], base_date: str = "", *,
                 final[iid] = replace(s["inc"], status="expired")
             else:
                 final[iid] = replace(s["inc"], status="alert", alert_day=s["alert"],
-                                     alert_date=_date(base_date, s["alert"]), escalation_days=tuple(s["esc"]))
+                                     alert_date=_date(base_date, s["alert"]), escalation_days=tuple(s["esc"]),
+                                     over_cap=s.get("over", 0))
     return tuple(sorted(final.values(), key=lambda i: (i.first_day, i.incident_id)))
 
 
@@ -322,7 +337,11 @@ def alert_summary(incidents: Sequence[IncidentV1]) -> dict:
     by_status = defaultdict(int)
     per_day = defaultdict(int)
     esc = 0
+    noise_day = defaultdict(int)
     for i in incidents:
+        if i.status == "alert" and i.severity != "malicious":
+            for d in (i.alert_day,) + tuple(i.escalation_days):
+                noise_day[d] += 1
         by_status[i.status] += 1
         if i.status == "alert":
             for d in (i.alert_day,) + tuple(i.escalation_days):
@@ -331,5 +350,7 @@ def alert_summary(incidents: Sequence[IncidentV1]) -> dict:
     return {"by_status": dict(sorted(by_status.items())),
             "alerts": by_status.get("alert", 0), "escalations": esc,
             "alert_events": by_status.get("alert", 0) + esc,
+            "over_cap": sum(i.over_cap for i in incidents),
+            "max_non_malicious_per_day": max(noise_day.values()) if noise_day else 0,
             "max_alerts_per_day": max(per_day.values()) if per_day else 0,
             "days_with_alerts": len(per_day)}

@@ -107,7 +107,7 @@ def test_deterministic_and_order_independent():
 def test_escalation_on_new_technique_or_higher_severity_only():
     """alerting-1.1.0 (ADDENDUM-17): repeats are absorbed, new evidence re-alerts."""
     cs = [case("c1", "alice", 30, tech=("T1078",)),
-          case("rep", "alice", 32, tech=("T1078",)),                      # repeat: absorbed
+          case("rep", "alice", 31, tech=("T1078",)),                      # next-day repeat: absorbed
           case("new", "alice", 34, tech=("T1078", "T1003.001")),          # new technique: escalation
           case("sev", "alice", 36, tech=("T1078",), verdict="malicious")]  # higher severity: escalation
     (i,) = A.build_incidents(cs, BD)
@@ -165,3 +165,21 @@ def test_suppression_never_hides_stronger_or_different_evidence():
     m = by_case(A.build_incidents(later, BD, findings=fs, suppressions=rules))
     assert m["same"].status == "suppressed"
     assert all(m[k].status == "alert" for k in ("riskier", "newdet", "worse"))
+
+
+def test_recurrence_after_quiet_day_escalates():
+    """alerting-1.4.0 (ADDENDUM-20)."""
+    cs = [case("a", "alice", 30), case("b", "alice", 31), case("c", "alice", 33)]
+    (i,) = A.build_incidents(cs, BD)
+    assert i.alert_day == 30 and i.escalation_days == (33,)           # 31 absorbed, 33 is a return
+
+
+def test_malicious_served_over_cap_noise_stays_capped():
+    cs = [case(f"n{k}", f"u{k}", 30, tech=(f"T{k}",), risk=90.0) for k in range(10)] + \
+         [case(f"m{k}", f"v{k}", 30, tech=(f"T5{k}",), risk=1.0, verdict="malicious") for k in range(3)] + \
+         [case(f"s{k}", f"w{k}", 30, tech=(f"T7{k}",), risk=1.0) for k in range(3)]
+    incs = A.build_incidents(cs, BD, daily_budget=10, queue_max_wait=0)
+    s = A.alert_summary(incs)
+    m = by_case(incs)
+    assert all(m[f"m{k}"].status == "alert" and m[f"m{k}"].alert_day == 30 for k in range(3))
+    assert s["max_non_malicious_per_day"] == 7 and s["by_status"]["expired"] == 6   # malicious rank first inside the cap
