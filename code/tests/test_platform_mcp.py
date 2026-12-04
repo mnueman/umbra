@@ -147,3 +147,26 @@ def test_mcp_and_cli_run_the_code_pack(tmp_path):
                  "--sarif", str(tmp_path / "s.json"), "--base-date", g["base_date"], "--out", str(out)]) == 0
     cli = _j.loads(out.read_text(encoding="utf-8"))
     assert [c["case_id"] for c in cli["cases"]] == [c["case_id"] for c in r.structured_content["cases"]]
+
+
+def test_network_pack_via_cli_scan_and_run(tmp_path):
+    """P6 through the CLI: scan-network proposes a mapping, run uses it."""
+    import json as _j
+    from umbra_platform.__main__ import main
+    from platform_bench.net_world import generate
+    from platform_bench import net_render as NR
+    g = generate(20261411)
+    rr = NR.render(g["rows"], "kv")
+    args = []
+    for name in ("telemetry", "events"):
+        raw = tmp_path / f"{name}.log"
+        raw.write_text(rr[name], encoding="utf-8")
+        mp = tmp_path / f"{name}.map.json"
+        assert main(["scan-network", "--source", str(raw), "--name", name, "--out", str(mp)]) == 0
+        args += ["--network-source", f"{raw}={mp}"]
+    (tmp_path / "m.json").write_text(_j.dumps(g["maintenance"]), encoding="utf-8")
+    out = tmp_path / "o.json"
+    assert main(["run", "--pack", "network", *args, "--maintenance", str(tmp_path / "m.json"),
+                 "--base-date", NR.BASE_DATE, "--out", str(out)]) == 0
+    res = _j.loads(out.read_text(encoding="utf-8"))
+    assert len(res["cases"]) == 12 and res["incidents"]

@@ -29,7 +29,7 @@ from typing import Any, Iterable
 SCHEMA_VERSION = "umbra.schema/1.2.0"   # 1.1.0: RunOutputV1.watchlist; 1.2.0: IncidentV1, RunOutputV1.incidents
 FLOAT_DIGITS = 6
 
-ENGINES = ("endpoint", "perimeter", "agnostic", "reliability", "code")  # platform: + reliability, code (additive)
+ENGINES = ("endpoint", "perimeter", "agnostic", "reliability", "code", "network")  # platform packs (additive)
 VERDICTS = ("benign_explained", "needs_human", "suspicious", "malicious")
 AUTO_CLEAR = ("pass", "fail", "not_attempted", "disabled")
 SURFACED_VIA = ("corroborated", "rule_anchor", "gap_exception", "near_miss",

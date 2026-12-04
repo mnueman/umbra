@@ -23,7 +23,7 @@ def perimeter_slice():
 
 def test_list_packs_names_security_reliability_and_code():
     p = api.list_packs()
-    assert [x["id"] for x in p] == ["security", "reliability", "code"]   # P4 adds code
+    assert [x["id"] for x in p] == ["security", "reliability", "code", "network"]   # P4, P6
     assert {x["id"] for x in p[0]["parts"]} == {"endpoint", "agnostic", "security.perimeter"}
     assert p[1]["parts"][0]["detectors"] == 10
     assert p[2]["parts"][0]["detectors"] == 13
@@ -137,3 +137,29 @@ def test_code_pack_through_the_front_door_and_shared_alert_layer():
                  languages=g["languages"], sarif=g["sarif"])
     assert {c.engine for c in both.cases} == {"reliability", "code"}
     assert {e for i in both.incidents for e in i.engines} == {"reliability", "code"}
+
+
+def test_all_four_groups_in_one_run_share_one_alert_layer():
+    """P6: security, reliability, code and network run together; their cases
+    land in ONE incident set under ONE global cap."""
+    from umbra_platform import api as P
+    from umbra_core import alerting
+    from platform_bench.net_world import generate as ngen
+    from platform_bench import net_render as NR
+    from platform_bench.code_world import generate as cgen
+    from platform_bench.reliability_world import generate as rgen
+    g = ngen(20261411)
+    rr = NR.render(g["rows"], "csv")
+    srcs = []
+    for name in ("telemetry", "events"):
+        m = P.scan_network_source(rr[name], name)
+        srcs.append((rr[name], m, m["sha256"]))
+    c = cgen(20261311)
+    out = P.run(["security", "reliability", "code", "network"], [], NR.BASE_DATE, metrics_rows=rgen(20261233)[0],
+                changes=c["changes"], languages=c["languages"], sarif=c["sarif"], network_sources=srcs,
+                maintenance=g["maintenance"])
+    engines = {x.engine for x in out.cases}
+    assert {"reliability", "code", "network"} <= engines
+    s = alerting.alert_summary(out.incidents)
+    assert s["max_non_malicious_per_day"] <= alerting.DAILY_ALERT_BUDGET
+    assert {e for i in out.incidents for e in i.engines} >= {"reliability", "code", "network"}

@@ -122,6 +122,7 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
         limit.check()
         out = _plain(tool_api.onboard_source(sample_text, source_id))
         out["reliability_mapping"] = api.scan_reliability_source(sample_text, source_id)
+        out["network_mapping"] = api.scan_network_source(sample_text, source_id)
         return out
 
     @srv.tool(title="Run detection", annotations=RO)
@@ -133,7 +134,9 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
                       slos: Annotated[dict[str, float] | None, Field(max_length=10_000)] = None,
                       changes: Annotated[list[dict] | None, Field(max_length=MAX_EVENTS)] = None,
                       languages: Annotated[dict[str, list[str]] | None, Field(max_length=1_000)] = None,
-                      sarif: Annotated[dict[str, dict] | None, Field(max_length=10_000)] = None
+                      sarif: Annotated[dict[str, dict] | None, Field(max_length=10_000)] = None,
+                      network_sources: Annotated[list[dict] | None, Field(max_length=16)] = None,
+                      maintenance: Annotated[list[list] | None, Field(max_length=100_000)] = None
                       ) -> dict[str, Any]:
         """Run packs (security on normalised events; reliability on
         metrics_rows, one dict per service per day) over the baseline window
@@ -151,7 +154,16 @@ def build_server(store: Store | None = None, limit: RateLimit | None = None) -> 
                 if len(text) > 2_000_000:
                     raise ValueError("a reliability source text is over 2,000,000 characters")
                 srcs.append((text, s.get("mapping") or {}, str(s.get("approval", ""))))
+        nsrcs = None
+        if network_sources:
+            nsrcs = []
+            for s in network_sources:
+                text = str(s.get("text", ""))
+                if len(text) > 2_000_000:
+                    raise ValueError("a network source text is over 2,000,000 characters")
+                nsrcs.append((text, s.get("mapping") or {}, str(s.get("approval", ""))))
         out = api.run(packs, events, base_date, {}, metrics_rows=metrics_rows,
+                      network_sources=nsrcs, maintenance=[tuple(x) for x in (maintenance or [])],
                       reliability_sources=srcs, slos=slos, changes=changes, languages=languages, sarif=sarif)
         run_id = store.put_run(out)
         return {"run_id": run_id, "schema": out.schema, "engines_run": list(out.manifest.engines_run),

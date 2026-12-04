@@ -24,6 +24,8 @@ from umbra_core.schemas import (SCHEMA_VERSION, CaseV1, EntityRef, FindingV1, Ru
 from . import __version__
 from .core import engine
 from .packs.code import pack as code_pack
+from .packs.network import intake as network_intake
+from .packs.network import pack as network_pack
 from .packs.code import scanner as code_scanner
 from .packs.reliability import pack as reliability_pack
 from .packs.security import perimeter as security_perimeter
@@ -48,7 +50,12 @@ def list_packs() -> list[dict]:
              "parts": [{"id": "code", "engine": "umbra_platform.core", "version": code_pack.PACK_VERSION,
                         "detectors": len(code_pack.DETECTORS)}],
              "input": "changes: commits or PRs as generic JSON (see packs/code/scanner.py); optional "
-                      "languages {repo: [profile, ...]} and sarif {change_id: SARIF 2.1.0}"}]
+                      "languages {repo: [profile, ...]} and sarif {change_id: SARIF 2.1.0}"},
+            {"id": "network", "version": network_pack.PACK_VERSION,
+             "parts": [{"id": "network", "engine": "umbra_platform.core", "version": network_pack.PACK_VERSION,
+                        "detectors": len(network_pack.DETECTORS)}],
+             "input": "network_sources: raw telemetry / device syslog / DNS logs in any format, each with "
+                      "the mapping from scan_network_source and its sha256; optional maintenance [(device, day)]"}]
 
 
 def _code_output(changes: list, base_date: str, cfg: Config, languages=None, sarif=None) -> RunOutputV1:
@@ -96,6 +103,57 @@ def _code_output(changes: list, base_date: str, cfg: Config, languages=None, sar
         input_sha256=content_hash({"changes": changes, "languages": languages or {}, "sarif": sarif or {}}),
         output_sha256=content_hash({"findings": findings, "cases": cases, "watchlist": watch}),
         engines_run=("code",), notes=(f"code records: {len(world['records'])}",))
+    return RunOutputV1(findings=findings, cases=cases, manifest=manifest, watchlist=watch)
+
+
+def scan_network_source(text: str, source_name: str) -> dict:
+    """Propose a field -> network role mapping for one raw source (telemetry,
+    device syslog, DNS logs; any container). PREREG-PLATFORM-P6."""
+    return network_intake.scan(text, source_name)
+
+
+def _network_output(sources: list, base_date: str, cfg: Config, maintenance=()) -> RunOutputV1:
+    """The network health pack (PREREG-PLATFORM-P6) in the tool's schemas."""
+    got = network_intake.apply(list(sources), base_date)
+    if got["refused"]:
+        raise ValueError(f"network sources refused (approval is not the mapping's sha256): {got['refused']}")
+    npk = network_pack.pack()
+    world = network_pack.assemble(got["rows"], maintenance, train_days=cfg.train_days, n_days=cfg.n_days)
+    r = engine.run(npk, world)
+    lo, hi = int(world["train_days"]), int(world["n_days"])
+    referenced = {(t[0], c["key"], t[3], t[1]) for c in r["cases"] + r["watchlist"] for t in c["findings"]}
+    findings = tuple(
+        FindingV1(finding_id=content_id("f", "network", f.detector_id, f.key, f.day, f.label), engine="network",
+                  detector_id=f.detector_id, family=f.family, channel=f.channel, agent=f.group, technique=f.label,
+                  sub_technique="", entity=EntityRef("host", f.key.split(":", 1)[1]), day=int(f.day),
+                  date=tool_api.day_to_date(f.day, base_date), pct=float(f.pct), raw=float(f.raw), weight=float(f.weight))
+        for key in sorted(r["findings"]) for f in r["findings"][key]
+        if lo <= f.day < hi or (f.detector_id, f.key, f.day, f.label) in referenced)
+
+    def to_case(c, v, watch):
+        ent = EntityRef("host", c["key"].split(":", 1)[1])
+        cid = content_id("w" if watch else "c", "network", c["key"], c["day"])
+        verdict = None if v is None else VerdictV1(
+            verdict=v["verdict"], confidence="medium", rubric=(), reason_code=v["severity"], injection_flag=False,
+            residual_risk=float(c["risk"]), auto_clear="disabled", explanation=v["severity"])
+        return CaseV1(case_id=cid, engine="network", entity=ent, day=int(c["day"]),
+                      date=tool_api.day_to_date(c["day"], base_date), risk=float(c["risk"]),
+                      families=sorted_unique(c["families"]), agents=("Network",), channels=sorted_unique(c["channels"]),
+                      techniques=sorted_unique(c["subs"]),
+                      finding_ids=sorted_unique(content_id("f", "network", t[0], c["key"], t[3], t[1]) for t in c["findings"]),
+                      surfaced_via="watchlist" if watch else "corroborated", verdict=verdict,
+                      proposed_actions=() if watch else tool_api.propose_actions(cid, ("P0",), ent, v["verdict"], "disabled"))
+    cases = tuple(to_case(c, v, False) for c, v in zip(r["cases"], r["verdicts"]))
+    watch = tuple(to_case(c, None, True) for c in r["watchlist"])
+    manifest = RunManifestV1(
+        core_version=tool_api.__version__, schema=SCHEMA_VERSION, config_version=cfg.version,
+        config_sha256=tool_api.config_sha256(cfg), thresholds_sha256={"network": content_hash(npk.version)},
+        baseline_version=f"network train window days 0-{lo - 1}",
+        prompt_versions={"network_pack": npk.version, "network_intake": network_intake.INTAKE_VERSION,
+                         "response": tool_api.RESPONSE_VERSION},
+        input_sha256=content_hash({"rows": got["rows"], "maintenance": sorted(map(list, maintenance))}),
+        output_sha256=content_hash({"findings": findings, "cases": cases, "watchlist": watch}),
+        engines_run=("network",), notes=(f"network records: {len(world['records'])}",))
     return RunOutputV1(findings=findings, cases=cases, manifest=manifest, watchlist=watch)
 
 
@@ -257,7 +315,8 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
         perimeter_events=None, metrics_rows: list | None = None,
         suppressions=(), demoted_detectors: frozenset = frozenset(),
         reliability_sources: list | None = None, slos: dict | None = None,
-        changes: list | None = None, languages: dict | None = None, sarif: dict | None = None) -> RunOutputV1:
+        changes: list | None = None, languages: dict | None = None, sarif: dict | None = None,
+        network_sources: list | None = None, maintenance=()) -> RunOutputV1:
     """Run the named packs on one input. "security" = the endpoint and
     agnostic engines on events, plus the perimeter part (on the platform
     core) when PerimeterInputs are given. "reliability" = the SRE pack on
@@ -292,11 +351,16 @@ def run(packs: Iterable[str], events: list, base_date: str, registries: dict | N
         if changes is None:
             raise ValueError("the code pack needs changes (commits or pull requests as JSON)")
         code_out = _code_output(changes, base_date, cfg, languages=languages, sarif=sarif)
+    net_out = None
+    if "network" in packs:
+        if network_sources is None:
+            raise ValueError("the network pack needs network_sources (raw logs with approved mappings)")
+        net_out = _network_output(network_sources, base_date, cfg, maintenance=maintenance)
     parts = []
     if "security" in packs:
         parts.append(_security(events, base_date, registries, context, claims, health, cfg, confirmed_bad, llm,
                                perimeter, perimeter_events))
-    parts += [x for x in (rel, code_out) if x is not None]
+    parts += [x for x in (rel, code_out, net_out) if x is not None]
     out = parts[0]
     for nxt in parts[1:]:
         out = _merge(out, nxt)
