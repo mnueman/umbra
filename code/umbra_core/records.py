@@ -120,6 +120,12 @@ class DayRecord:
     # are scored exactly as before. Command-line RULE detectors run on
     # every view (detectors.DetectorBank.score_day).
     cmd_views: tuple = ()
+    # P-AUTHGRAPH: authentication graph novelty, from 3002 events (records
+    # built directly keep 0 and score as before)
+    dest_hosts: int = 0
+    new_dest_hosts: int = 0
+    new_src_hosts: int = 0
+    new_auth_types: int = 0
     cmd_views_dropped: int = 0
 
     def key(self) -> str:
