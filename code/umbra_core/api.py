@@ -177,12 +177,15 @@ def detect_records(records: Sequence[DayRecord], registries: dict, cfg: Config =
     findings = []
     for key in sorted(run["findings_by_key"]):
         for f in run["findings_by_key"][key]:
-            findings.append(to_finding(f, base_date=base_date))
-    cases = tuple(to_case(c, v, base_date) for c, v in zip(run["cases"], run["verdicts"]))
+            # v14.3: the entity kind from the entity key (host:..., an IP, a
+            # user); before, every endpoint finding and case said "user".
+            findings.append(to_finding(f, entity_kind=entity_kind(f.user_id), base_date=base_date))
+    cases = tuple(to_case(c, v, base_date, entity_kind=entity_kind(c.user_id))
+                  for c, v in zip(run["cases"], run["verdicts"]))
     # schema 1.1.0 watchlist: the near-miss shadow queue (risk over the bar,
     # too few independent channels), never a case, never a playbook.
     case_keys = {(c.user_id, c.day) for c in run["cases"]}
-    watch = tuple(to_case(c, v, base_date, watchlist=True)
+    watch = tuple(to_case(c, v, base_date, entity_kind=entity_kind(c.user_id), watchlist=True)
                   for c, v in zip(run["shadow"], run["shadow_verdicts"])
                   if (c.user_id, c.day) not in case_keys)
     findings_t = tuple(findings)
