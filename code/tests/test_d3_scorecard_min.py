@@ -9,7 +9,7 @@ def _bt(recall_entity=0.836, precision_day=0.603):
     return {"recall_entity": recall_entity, "precision_day": precision_day,
             "cases_per_day": 8.23, "budget": 25, "false_benign": 0,
             "false_benign_rate": 0.0, "llm_calls_per_case": 4.44,
-            "score_s_per_10k_records": 4.0}
+            "score_s_per_10k_records": 4.0, "score_cpu_s_per_10k_records": 4.0}
 
 
 def _perim(recall_campaign=0.651, precision_day=0.889):

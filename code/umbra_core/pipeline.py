@@ -51,6 +51,7 @@ def score_all(records: Sequence[DayRecord], registries: dict, cfg: Config = DEFA
     they seed the quarantine's confirmed source. The core reads no label;
     a deployment passes its case dispositions here."""
     t0 = time.perf_counter()
+    c0 = time.process_time()  # v14 P-EFFCPU: CPU time, independent of other load
     cfg_fit = cfg if train_days is None else _cfg_with_train(
         cfg, train_days, cfg.train_start if train_start is None else train_start)
     # v3: quarantine. AUTO builds the window quarantine (canary only,
@@ -164,8 +165,9 @@ def score_all(records: Sequence[DayRecord], registries: dict, cfg: Config = DEFA
                  if qa_sampled else None,
                  "sample_ids": [f"{o['user_id']}:{o['day']}" for o in qa_sampled]}
     elapsed = time.perf_counter() - t0
+    cpu = time.process_time() - c0
     return {"cases": cases, "verdicts": verdicts, "baselines": baselines,
-            "bank": bank, "elapsed_s": elapsed, "cfg": cfg_fit,
+            "bank": bank, "elapsed_s": elapsed, "cpu_s": cpu, "cfg": cfg_fit,
             "t_surface_tuned": tuned,
             "n_test_records": len(test),
             "gap_model": gap_model, "gap_by_key": gap_by_key,

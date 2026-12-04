@@ -317,7 +317,8 @@ def build_scorecard(backtest: dict, determinism: dict, cfg,
         cats["Case budget"] = score_budget(backtest["cases_per_day"], backtest["budget"])
     cats["Determinism / replay"] = score_determinism(determinism)
     cats["Efficiency"] = score_efficiency(
-        backtest["llm_calls_per_case"], backtest["score_s_per_10k_records"],
+        # v14 P-EFFCPU (PREREG-v14-ADDENDUM-15): CPU seconds, not wall clock
+        backtest["llm_calls_per_case"], backtest["score_cpu_s_per_10k_records"],
         cfg.llm_calls_per_case_cap, 5.0)
     cats["Coverage"] = score_coverage((perimeter or {}).get("claimed", ()),
                                       (depth or {}).get("claims", ()),

@@ -1,0 +1,312 @@
+# Credential Access (TA0006) depth-6 detection content (defensive).
+# Sub-technique IDs from https://attack.mitre.org/tactics/TA0006/ (ATT&CK content v20.1):
+# 50 sub-techniques; T1003.001-.008 are covered elsewhere (exec_cred.py), 42 in scope.
+# Sources: public SigmaHQ process_creation rules, Atomic Red Team test names,
+# MITRE ATT&CK procedure examples, public tool documentation. Sample command
+# lines are inert test strings: hashes and keys are placeholders, network
+# literals are RFC 5737 / 10.x, domains are *.example.
+# Each variant: (variant_id, sample command line, frozen regex (case-insensitive,
+# matched against every command-line view), provenance tag).
+
+PY = r"(?:python[23]?(?:\.exe)?\s+(?:\S*[\\/])?)?"   # optional "python3 path/" prefix
+PS = r"^(?:\S*[\\/])?(?:powershell|pwsh)(?:\.exe)?\b"
+
+VARIANTS = {
+    # ---- T1110 Brute Force
+    "T1110.001": [
+        ("hydra_one_user_wordlist", "hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://10.0.0.20",
+         r"^(?:\S*/)?hydra\b(?=.*\s-l\s+\S+)(?=.*\s-P\s+\S+)", ""),
+        ("medusa_one_user_wordlist", "medusa -h 10.0.0.20 -u admin -P passwords.txt -M ssh",
+         r"^(?:\S*/)?medusa\b(?=.*\s-u\s+\S+)(?=.*\s-P\s+\S+)", ""),
+        ("ncrack_wordlist", "ncrack --user admin -P passwords.txt rdp://10.0.0.20",
+         r"^(?:\S*/)?ncrack\b(?=.*\s-P\s+\S+)", ""),
+    ],
+    "T1110.002": [
+        ("hashcat_mode_wordlist", "hashcat -m 1000 -a 0 hashes.txt rockyou.txt",
+         r"^(?:\S*[\\/])?hashcat(?:\.exe)?\b(?=.*\s-m\s*\d+)", ""),
+        ("john_wordlist_format", "john --wordlist=rockyou.txt --format=NT hashes.txt",
+         r"^(?:\S*/)?john\b(?=.*\s--(?:wordlist|format|incremental)\b)", ""),
+    ],
+    "T1110.003": [
+        ("kerbrute_passwordspray", "kerbrute passwordspray -d corp.example users.txt Winter2026!",
+         r"^(?:\S*[\\/])?kerbrute(?:\.exe)?\b(?=.*\spasswordspray\b)", ""),
+        ("netexec_userlist_one_password", "crackmapexec smb 10.0.0.0/24 -u users.txt -p Winter2026! --continue-on-success",
+         r"^(?:\S*[\\/])?(?:crackmapexec|cme|nxc|netexec)(?:\.exe)?\b(?=.*\s-u\s+\S+\.txt\b)(?=.*\s-p\s+(?!\S+\.txt\b)\S+)", ""),
+        ("invoke_domainpasswordspray", "powershell.exe -c \"Invoke-DomainPasswordSpray -Password Winter2026! -Force\"",
+         PS + r"(?=.*\bInvoke-DomainPasswordSpray\b)", ""),
+    ],
+    "T1110.004": [
+        ("hydra_combo_file", "hydra -C combos.txt 10.0.0.20 ssh",
+         r"^(?:\S*/)?hydra\b(?=.*\s-C\s+\S+)", ""),
+        ("netexec_pairwise_no_bruteforce", "crackmapexec smb 10.0.0.0/24 -u users.txt -p passwords.txt --no-bruteforce",
+         r"^(?:\S*[\\/])?(?:crackmapexec|cme|nxc|netexec)(?:\.exe)?\b(?=.*\s--no-bruteforce\b)", ""),
+    ],
+    # ---- T1555 Credentials from Password Stores
+    "T1555.001": [
+        ("security_dump_keychain_decrypt", "security dump-keychain -d login.keychain",
+         r"^(?:\S*/)?security\b(?=.*\sdump-keychain\b)(?=.*\s-[a-zA-Z]*d\b)", ""),
+        ("security_find_password_print", "security find-generic-password -wa Chrome",
+         r"^(?:\S*/)?security\b(?=.*\sfind-(?:generic|internet)-password\b)(?=.*\s-[a-zA-Z]*w)", ""),
+        ("chainbreaker_dump_all", "python3 chainbreaker.py --dump-all login.keychain-db",
+         r"^(?:\S*/)?" + PY + r"chainbreaker(?:\.py)?\b(?=.*\s--dump-(?:all|generic-passwords|internet-passwords)\b)", ""),
+    ],
+    "T1555.003": [
+        ("copy_chromium_login_data", "cmd.exe /c copy \"%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Login Data\" C:\\Users\\Public\\ld.db",
+         r"(?=.*\b(?:copy|xcopy|robocopy|cp|esentutl)\b)(?=.*(?:Chrome|Edge|Brave-Browser|Chromium)[\\/]User Data[\\/].*Login Data)", ""),
+        ("sqlite3_firefox_key_db", "sqlite3 /home/alice/.mozilla/firefox/abc.default/key4.db \"SELECT * FROM metadata\"",
+         r"^(?:\S*[\\/])?sqlite3(?:\.exe)?\b(?=.*(?:key4\.db|logins\.json|Login Data)\b)", ""),
+        ("lazagne_browsers_module", "laZagne.exe browsers",
+         r"^(?:\S*[\\/])?" + PY + r"lazagne(?:\.exe|\.py)?\b(?=.*\sbrowsers\b)", ""),
+    ],
+    "T1555.004": [
+        ("vaultcmd_listcreds", "vaultcmd.exe /listcreds:\"Windows Credentials\" /all",
+         r"^(?:\S*[\\/])?vaultcmd(?:\.exe)?\b(?=.*\s/listcreds:)", ""),
+        ("rundll32_keymgr_ui", "rundll32.exe keymgr.dll,KRShowKeyMgr",
+         r"^(?:\S*[\\/])?rundll32(?:\.exe)?\b(?=.*\bkeymgr(?:\.dll)?\s*,\s*KRShowKeyMgr\b)", ""),
+        ("lazagne_windows_module", "laZagne.exe windows",
+         r"^(?:\S*[\\/])?" + PY + r"lazagne(?:\.exe|\.py)?\b(?=.*\s(?:windows|credman)\b)", ""),
+    ],
+    "T1555.005": [
+        ("keepass2john_db", "keepass2john Database.kdbx",
+         r"^(?:\S*[\\/])?" + PY + r"keepass2john(?:\.py)?\b", ""),
+        ("keethief_get_database_key", "powershell.exe -c \"Import-Module .\\KeeThief.ps1; Get-KeePassDatabaseKey -Verbose\"",
+         PS + r"(?=.*\bGet-KeePassDatabaseKey\b)", ""),
+        ("keepass_config_trigger", "powershell.exe -c \"Import-Module .\\KeePassConfig.ps1; Add-KeePassConfigTrigger -Verbose\"",
+         PS + r"(?=.*\bAdd-KeePassConfigTrigger\b)", ""),
+    ],
+    "T1555.006": [
+        ("aws_batch_get_secret_value", "aws secretsmanager batch-get-secret-value --filters Key=name,Values=prod",
+         r"^(?:\S*[\\/])?aws(?:\.exe)?\b(?=.*\ssecretsmanager\s+batch-get-secret-value\b)", ""),
+        ("az_keyvault_list_then_show_loop", "bash -c \"for s in $(az keyvault secret list --vault-name kv-prod --query [].name -o tsv); do az keyvault secret show --vault-name kv-prod -n $s; done\"",
+         r"(?=.*\baz\s+keyvault\s+secret\s+list\b)(?=.*\baz\s+keyvault\s+secret\s+show\b)", "SYNTHETIC"),
+        ("gcloud_secrets_list_then_access_loop", "bash -c \"for s in $(gcloud secrets list --format=value(name)); do gcloud secrets versions access latest --secret=$s; done\"",
+         r"(?=.*\bgcloud\s+secrets\s+list\b)(?=.*\bgcloud\s+secrets\s+versions\s+access\b)", "SYNTHETIC"),
+    ],
+    # ---- T1606 Forge Web Credentials
+    "T1606.002": [
+        ("aadinternals_new_saml_token", "powershell.exe -c \"New-AADIntSAMLToken -ImmutableID x -Issuer http://sts.corp.example/adfs/services/trust -PfxFileName adfs.pfx\"",
+         PS + r"(?=.*\bNew-AADIntSAMLToken\b)", ""),
+        ("adfsdump_signing_material", "ADFSDump.exe",
+         r"^(?:\S*[\\/])?ADFSDump(?:\.exe)?\b", ""),
+        ("shimit_forge_assertion", "python3 shimit.py -idp http://adfs.corp.example/adfs/services/trust -pk key.pem -c cert.pem -u admin -r Administrators",
+         r"^(?:\S*/)?" + PY + r"shimit(?:\.py)?\b(?=.*\s-pk\s+\S+)", ""),
+    ],
+    # ---- T1556 Modify Authentication Process
+    "T1556.001": [
+        ("mimikatz_misc_skeleton", "mimikatz.exe \"privilege::debug\" \"misc::skeleton\" exit",
+         r"(?=.*\bmisc::skeleton\b)", ""),
+        ("invoke_mimikatz_skeleton", "powershell.exe -c \"Invoke-Mimikatz -Command '\"misc::skeleton\"'\"",
+         PS + r"(?=.*\bInvoke-Mimikatz\b)(?=.*\bmisc::skeleton\b)", ""),
+    ],
+    "T1556.002": [
+        ("reg_add_lsa_notification_packages", "reg.exe add HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa /v \"Notification Packages\" /t REG_MULTI_SZ /d \"scecli\\0pwfilter\" /f",
+         r"^(?:\S*[\\/])?reg(?:\.exe)?\b(?=.*\sadd\b)(?=.*\\Control\\Lsa\b)(?=.*Notification Packages)", ""),
+        ("ps_set_lsa_notification_packages", "powershell.exe -c \"Set-ItemProperty -Path HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa -Name 'Notification Packages' -Value @('scecli','pwfilter')\"",
+         PS + r"(?=.*\b(?:Set|New)-ItemProperty\b)(?=.*\\Control\\Lsa\b)(?=.*Notification Packages)", ""),
+    ],
+    "T1556.003": [
+        ("append_pam_permit_auth", "bash -c \"echo 'auth sufficient pam_permit.so' >> /etc/pam.d/sshd\"",
+         r"(?=.*\bpam_permit\.so\b)(?=.*/etc/pam\.d/)(?=.*(?:>>|\btee\b|\bsed\s+-i\b))", "SYNTHETIC"),
+        ("replace_pam_module_binary", "cp pam_unix_mod.so /lib/x86_64-linux-gnu/security/pam_unix.so",
+         r"^(?:\S*/)?(?:cp|mv|install)\b(?=.*\.so\b)(?=.*/(?:usr/)?lib(?:64)?/(?:x86_64-linux-gnu/)?security/pam_\w+\.so\b)", ""),
+    ],
+    "T1556.005": [
+        ("set_aduser_reversible_encryption", "powershell.exe -c \"Set-ADUser -Identity alice -AllowReversiblePasswordEncryption $true\"",
+         PS + r"(?=.*\bSet-ADUser\b)(?=.*-AllowReversiblePasswordEncryption\s+\$?true\b)", ""),
+        ("set_domain_policy_reversible", "powershell.exe -c \"Set-ADDefaultDomainPasswordPolicy -Identity corp.example -ReversibleEncryptionEnabled $true\"",
+         PS + r"(?=.*\bSet-AD(?:DefaultDomainPasswordPolicy|FineGrainedPasswordPolicy)\b)(?=.*-ReversibleEncryptionEnabled\s+\$?true\b)", ""),
+    ],
+    "T1556.006": [
+        ("msol_clear_strong_auth", "powershell.exe -c \"Set-MsolUser -UserPrincipalName alice@corp.example -StrongAuthenticationRequirements @()\"",
+         PS + r"(?=.*\bSet-MsolUser\b)(?=.*-StrongAuthenticationRequirements\s+@\(\s*\))", ""),
+        ("aws_deactivate_mfa_device", "aws iam deactivate-mfa-device --user-name alice --serial-number arn:aws:iam::123456789012:mfa/alice",
+         r"^(?:\S*[\\/])?aws(?:\.exe)?\b(?=.*\siam\s+(?:deactivate-mfa-device|delete-virtual-mfa-device)\b)", ""),
+    ],
+    "T1556.007": [
+        ("aadint_install_pta_spy", "powershell.exe -c \"Install-AADIntPTASpy\"",
+         PS + r"(?=.*\bInstall-AADIntPTASpy\b)", ""),
+        ("aadint_register_pta_agent", "powershell.exe -c \"Register-AADIntPTAAgent -MachineName corp-pta01 -FileName pta.pfx\"",
+         PS + r"(?=.*\bRegister-AADIntPTAAgent\b)", ""),
+    ],
+    "T1556.008": [
+        ("reg_add_network_provider_order", "reg.exe add HKLM\\SYSTEM\\CurrentControlSet\\Control\\NetworkProvider\\Order /v ProviderOrder /t REG_SZ /d \"RDPNP,LanmanWorkstation,webclient,npspy\" /f",
+         r"^(?:\S*[\\/])?reg(?:\.exe)?\b(?=.*\sadd\b)(?=.*\\NetworkProvider\\Order\b)(?=.*\bProviderOrder\b)", ""),
+        ("reg_add_provider_dll_path", "reg.exe add HKLM\\SYSTEM\\CurrentControlSet\\Services\\npspy\\NetworkProvider /v ProviderPath /t REG_EXPAND_SZ /d \"%SystemRoot%\\System32\\npspy.dll\" /f",
+         r"^(?:\S*[\\/])?reg(?:\.exe)?\b(?=.*\sadd\b)(?=.*\\Services\\[^\\\s]+\\NetworkProvider\b)(?=.*\bProviderPath\b)", ""),
+    ],
+    "T1556.009": [
+        ("mg_disable_conditional_access_policy", "powershell.exe -c \"Update-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId 1a2b -State disabled\"",
+         PS + r"(?=.*\bUpdate-MgIdentityConditionalAccessPolicy\b)(?=.*-State\s+[\"']?disabled\b)", ""),
+        ("az_rest_patch_ca_policy_disabled", "az rest --method PATCH --uri https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies/1a2b --body {\"state\":\"disabled\"}",
+         r"^(?:\S*[\\/])?az(?:\.cmd|\.exe)?\b(?=.*\srest\b)(?=.*conditionalAccess/policies/)(?=.*state\W+disabled)", "SYNTHETIC"),
+    ],
+    # ---- T1558 Steal or Forge Kerberos Tickets
+    "T1558.001": [
+        ("mimikatz_golden_krbtgt", "mimikatz.exe \"kerberos::golden /user:Administrator /domain:corp.example /sid:S-1-5-21-1-2-3 /krbtgt:0123456789abcdef0123456789abcdef /ptt\" exit",
+         r"(?=.*\bkerberos::golden\b)(?=.*\s/krbtgt:)", ""),
+        ("rubeus_golden", "Rubeus.exe golden /aes256:0123456789abcdef /user:Administrator /domain:corp.example /sid:S-1-5-21-1-2-3 /ptt",
+         r"^(?:\S*[\\/])?rubeus(?:\.exe)?\b(?=.*\sgolden\b)", ""),
+        ("ticketer_golden_no_spn", "python3 ticketer.py -nthash 0123456789abcdef0123456789abcdef -domain-sid S-1-5-21-1-2-3 -domain corp.example Administrator",
+         r"^(?:\S*[\\/])?" + PY + r"ticketer(?:\.py)?\b(?=.*\s-domain-sid\s)(?!.*\s-spn\s)", ""),
+    ],
+    "T1558.002": [
+        ("mimikatz_silver_service", "mimikatz.exe \"kerberos::golden /user:svc /domain:corp.example /sid:S-1-5-21-1-2-3 /target:sql01.corp.example /service:MSSQLSvc /rc4:0123456789abcdef0123456789abcdef /ptt\" exit",
+         r"(?=.*\bkerberos::golden\b)(?=.*\s/service:)(?!.*\s/krbtgt:)", ""),
+        ("ticketer_silver_spn", "python3 ticketer.py -nthash 0123456789abcdef0123456789abcdef -domain-sid S-1-5-21-1-2-3 -domain corp.example -spn cifs/fs01.corp.example alice",
+         r"^(?:\S*[\\/])?" + PY + r"ticketer(?:\.py)?\b(?=.*\s-spn\s+\S+/\S+)", ""),
+        ("rubeus_silver", "Rubeus.exe silver /service:cifs/fs01.corp.example /rc4:0123456789abcdef0123456789abcdef /user:alice /ptt",
+         r"^(?:\S*[\\/])?rubeus(?:\.exe)?\b(?=.*\ssilver\b)", ""),
+    ],
+    "T1558.003": [
+        ("rubeus_kerberoast", "Rubeus.exe kerberoast /outfile:hashes.txt",
+         r"^(?:\S*[\\/])?rubeus(?:\.exe)?\b(?=.*\skerberoast\b)", ""),
+        ("getuserspns_request", "python3 GetUserSPNs.py corp.example/alice:Passw0rd -request -outputfile spn.txt",
+         r"^(?:\S*[\\/])?" + PY + r"GetUserSPNs(?:\.py)?\b(?=.*\s-request\b)", ""),
+        ("invoke_kerberoast", "powershell.exe -c \"Invoke-Kerberoast -OutputFormat Hashcat\"",
+         PS + r"(?=.*\bInvoke-Kerberoast\b)", ""),
+    ],
+    "T1558.004": [
+        ("rubeus_asreproast", "Rubeus.exe asreproast /format:hashcat",
+         r"^(?:\S*[\\/])?rubeus(?:\.exe)?\b(?=.*\sasreproast\b)", ""),
+        ("getnpusers_usersfile", "python3 GetNPUsers.py corp.example/ -usersfile users.txt -format hashcat",
+         r"^(?:\S*[\\/])?" + PY + r"GetNPUsers(?:\.py)?\b(?=.*\s-(?:usersfile|request)\b)", ""),
+    ],
+    "T1558.005": [
+        ("copy_krb5_ccache", "cp /tmp/krb5cc_1000 /dev/shm/.c",
+         r"^(?:\S*/)?(?:cp|scp|cat|tar|base64)\b(?=.*\s/tmp/krb5cc_\w+)", ""),
+        ("krb5ccname_kerberos_no_pass", "bash -c \"export KRB5CCNAME=/dev/shm/.c; python3 psexec.py -k -no-pass corp.example/alice@fs01.corp.example\"",
+         r"(?=.*\bKRB5CCNAME=)(?=.*\s-k\b)(?=.*\s-no-pass\b)", ""),
+    ],
+    # ---- T1552 Unsecured Credentials
+    "T1552.001": [
+        ("findstr_password_in_configs", "findstr /si password *.xml *.ini *.config *.txt",
+         r"^(?:\S*[\\/])?findstr(?:\.exe)?\b(?=.*\s/[a-z]*s[a-z]*\b)(?=.*\b(?:password|passwd|pwd)\b)", ""),
+        ("grep_recursive_password_sysdirs", "grep -rniE \"password\\s*=\" /home /etc /opt --include=*.conf",
+         r"^(?:\S*/)?grep\b(?=.*\s-[a-zA-Z]*r)(?=.*\bpass(?:word|wd)?\b)(?=.*\s/(?:home|etc|opt|var|srv)\b)", ""),
+        ("ps_recursive_select_string_password", "powershell.exe -c \"Get-ChildItem -Recurse C:\\inetpub -Include *.config | Select-String -Pattern password\"",
+         PS + r"(?=.*\bGet-ChildItem\b)(?=.*-Recurse\b)(?=.*\bSelect-String\b)(?=.*\bpass(?:word|wd)\b)", ""),
+    ],
+    "T1552.002": [
+        ("reg_query_password_recursive", "reg.exe query HKLM /f password /t REG_SZ /s",
+         r"^(?:\S*[\\/])?reg(?:\.exe)?\b(?=.*\squery\b)(?=.*\s/f\s+\"?pass)(?=.*\s/s\b)", ""),
+        ("reg_query_winlogon_default_password", "reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\" /v DefaultPassword",
+         r"^(?:\S*[\\/])?reg(?:\.exe)?\b(?=.*\squery\b)(?=.*\\Winlogon\b)(?=.*\bDefaultPassword\b)", ""),
+        ("ps_get_itemproperty_winlogon_password", "powershell.exe -c \"(Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon').DefaultPassword\"",
+         PS + r"(?=.*\bGet-ItemProperty\b)(?=.*\\Winlogon\b)(?=.*DefaultPassword)", ""),
+    ],
+    "T1552.003": [
+        ("grep_secrets_in_shell_history", "grep -iE 'pass|token|secret' /home/alice/.bash_history",
+         r"^(?:\S*/)?grep\b(?=.*\b(?:pass|passwd|password|token|secret)\b)(?=.*\.(?:bash|zsh|sh)_history\b)", ""),
+        ("cat_all_users_histories", "cat /home/*/.bash_history /root/.bash_history",
+         r"^(?:\S*/)?(?:cat|tail|head|less|more)\b(?=.*(?:/home/\*|/root)/\.(?:bash|zsh)_history\b)", ""),
+        ("ps_read_psreadline_history", "powershell.exe -c \"Get-Content (Get-PSReadlineOption).HistorySavePath\"",
+         PS + r"(?=.*\bGet-Content\b)(?=.*\bHistorySavePath\b)", ""),
+    ],
+    "T1552.004": [
+        ("find_private_key_files", "find / -name id_rsa -o -name id_ed25519 -o -name \"*.pem\"",
+         r"^(?:\S*/)?find\b(?=.*\s-i?name\s+[\"']?(?:id_(?:rsa|dsa|ecdsa|ed25519)|\*\.(?:pem|key|pfx|p12|ppk))\b)", ""),
+        ("certutil_export_pfx", "certutil.exe -exportPFX -p Passw0rd my 1a2b3c C:\\Users\\Public\\c.pfx",
+         r"^(?:\S*[\\/])?certutil(?:\.exe)?\b(?=.*\s-exportPFX\b)", ""),
+        ("mimikatz_crypto_export", "mimikatz.exe \"crypto::capi\" \"crypto::certificates /export\" exit",
+         r"(?=.*\bcrypto::(?:certificates|keys)\b)(?=.*/export\b)", ""),
+    ],
+    "T1552.005": [
+        ("curl_aws_imds_role_credentials", "curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/",
+         r"^(?:\S*[\\/])?(?:curl|wget)(?:\.exe)?\b(?=.*169\.254\.169\.254/latest/meta-data/iam/security-credentials)", ""),
+        ("curl_gce_service_account_token", "curl -s -H \"Metadata-Flavor: Google\" http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token",
+         r"^(?:\S*[\\/])?(?:curl|wget)(?:\.exe)?\b(?=.*metadata\.google\.internal/computeMetadata/v1/instance/service-accounts/[^/\s]+/token)", ""),
+        ("ps_azure_identity_token", "powershell.exe -c \"Invoke-RestMethod -Headers @{Metadata='true'} 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01'\"",
+         PS + r"(?=.*169\.254\.169\.254/metadata/identity/oauth2/token)", ""),
+    ],
+    "T1552.006": [
+        ("findstr_cpassword_sysvol", "findstr /S /I cpassword \\\\corp.example\\sysvol\\corp.example\\policies\\*.xml",
+         r"^(?:\S*[\\/])?findstr(?:\.exe)?\b(?=.*\bcpassword\b)(?=.*\\sysvol\\)", ""),
+        ("get_gpppassword", "powershell.exe -c \"Get-GPPPassword -Verbose\"",
+         PS + r"(?=.*\bGet-GPPPassword\b)", ""),
+        ("gpp_decrypt", "gpp-decrypt edBSHOwhZLTjt/QS9FeIcJ83mjWA98gw9guKOhJOdcqh",
+         r"^(?:\S*/)?gpp-decrypt\b", ""),
+    ],
+    "T1552.007": [
+        ("kubectl_all_secrets_yaml", "kubectl get secrets -A -o yaml",
+         r"^(?:\S*[\\/])?kubectl(?:\.exe)?\b(?=.*\sget\s+secrets?\b)(?=.*\s(?:-A|--all-namespaces)\b)(?=.*\s-o\s*(?:yaml|json|jsonpath))", ""),
+        ("curl_k8s_api_secrets_with_sa_token", "curl -sk -H \"Authorization: Bearer $(cat /var/run/secrets/kubernetes.io/serviceaccount/token)\" https://kubernetes.default.svc/api/v1/secrets",
+         r"(?=.*\bcurl\b)(?=.*/var/run/secrets/kubernetes\.io/serviceaccount/token)(?=.*/api/v1/(?:namespaces/[^/\s]+/)?secrets\b)", ""),
+        ("docker_inspect_env_all_containers", "bash -c \"for c in $(docker ps -q); do docker inspect --format '{{.Config.Env}}' $c; done\"",
+         r"(?=.*\bdocker\s+inspect\b)(?=.*\.Config\.Env\b)(?=.*\bdocker\s+ps\s+-q\b)", "SYNTHETIC"),
+    ],
+}
+
+TWINS = {
+    "T1110.001": [("hydra_help", "hydra -h", "tool help text"),
+                  ("ssh_interactive_login", "ssh admin@10.0.0.20", "ordinary interactive login")],
+    "T1110.002": [("hashcat_benchmark", "hashcat -b", "GPU benchmark"),
+                  ("john_test_mode", "john --test", "self-test run")],
+    "T1110.003": [("net_accounts_policy", "net accounts /domain", "admin reading the lockout policy"),
+                  ("netexec_single_credential", "crackmapexec smb 10.0.0.5 -u svc_backup -p Backup2026!",
+                   "admin testing one known credential")],
+    "T1110.004": [("curl_single_login_test", "curl -s -d \"user=alice&pass=test\" https://app.corp.example/login",
+                   "one scripted login test")],
+    "T1555.001": [("security_list_keychains", "security list-keychains", "listing keychains"),
+                  ("security_find_certificate", "security find-certificate -a -p", "certificate inventory")],
+    "T1555.003": [("robocopy_chrome_bookmarks", "robocopy \"C:\\Users\\alice\\AppData\\Local\\Google\\Chrome\\User Data\\Default\" D:\\backup Bookmarks",
+                   "bookmark backup, not the login store"),
+                  ("sqlite3_app_tables", "sqlite3 app.db \".tables\"", "developer inspecting an app database")],
+    "T1555.004": [("cmdkey_list", "cmdkey /list", "user listing their stored credentials"),
+                  ("vaultcmd_listschema", "vaultcmd.exe /listschema", "vault schema listing")],
+    "T1555.005": [("keepass_open_vault", "KeePass.exe C:\\Users\\alice\\Documents\\Database.kdbx", "user opening their own vault")],
+    "T1555.006": [("aws_get_one_secret", "aws secretsmanager get-secret-value --secret-id prod/app/db", "application reading its own secret"),
+                  ("az_keyvault_show_one", "az keyvault secret show --vault-name kv-prod -n app-db", "single secret read")],
+    "T1606.002": [("get_adfs_properties", "powershell.exe -c \"Get-AdfsProperties\"", "ADFS administrator read")],
+    "T1556.001": [("nltest_dsgetdc", "nltest /dsgetdc:corp.example", "domain controller locator test")],
+    "T1556.002": [("reg_query_notification_packages", "reg.exe query HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa /v \"Notification Packages\"",
+                   "audit read of the password filter list")],
+    "T1556.003": [("pam_auth_update_profile", "pam-auth-update --enable mkhomedir", "admin enabling a stock PAM profile"),
+                  ("cat_pam_sshd", "cat /etc/pam.d/sshd", "audit read")],
+    "T1556.005": [("set_aduser_reversible_false", "powershell.exe -c \"Set-ADUser -Identity alice -AllowReversiblePasswordEncryption $false\"",
+                   "hardening: turning reversible encryption off")],
+    "T1556.006": [("aws_list_mfa_devices", "aws iam list-mfa-devices --user-name alice", "MFA audit")],
+    "T1556.007": [("get_adsync_scheduler", "powershell.exe -c \"Get-ADSyncScheduler\"", "sync service administrator check")],
+    "T1556.008": [("reg_query_provider_order", "reg.exe query HKLM\\SYSTEM\\CurrentControlSet\\Control\\NetworkProvider\\Order",
+                   "audit read of the provider order")],
+    "T1556.009": [("mg_get_ca_policy", "powershell.exe -c \"Get-MgIdentityConditionalAccessPolicy\"", "policy audit")],
+    "T1558.001": [("klist_tickets", "klist", "user listing tickets"), ("klist_purge", "klist purge", "ticket purge")],
+    "T1558.002": [("setspn_query", "setspn -Q cifs/*", "SPN audit")],
+    "T1558.003": [("setspn_list_account", "setspn -L svc_sql", "admin listing an account's SPNs"),
+                  ("klist_get_one_service_ticket", "klist get MSSQLSvc/sql01.corp.example", "one service ticket for a real connection")],
+    "T1558.004": [("get_aduser_preauth_audit", "powershell.exe -c \"Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true}\"",
+                   "audit for accounts without pre-authentication")],
+    "T1558.005": [("klist_own_cache", "klist -c /tmp/krb5cc_1000", "user viewing their own ticket cache")],
+    "T1552.001": [("findstr_errors_in_logs", "findstr /si error *.log", "log search"),
+                  ("grep_password_in_readme", "grep -i password README.md", "documentation search, not recursive into system directories")],
+    "T1552.002": [("reg_query_winlogon_shell", "reg.exe query \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\" /v Shell",
+                   "audit read of the logon shell")],
+    "T1552.003": [("history_builtin_tail", "history | tail -20", "user viewing their own recent history"),
+                  ("cat_own_history", "cat ~/.bash_history", "user reading their own history")],
+    "T1552.004": [("find_old_logs", "find /var/log -name \"*.log\" -mtime +7", "log cleanup"),
+                  ("certutil_store_listing", "certutil -store my", "certificate store listing")],
+    "T1552.005": [("curl_imds_instance_id", "curl -s http://169.254.169.254/latest/meta-data/instance-id", "agent reading its instance id")],
+    "T1552.006": [("gpresult_summary", "gpresult /r", "group policy report")],
+    "T1552.007": [("kubectl_secret_names_one_ns", "kubectl get secrets -n app", "names only, one namespace"),
+                  ("docker_inspect_one_status", "docker inspect --format '{{.State.Status}}' web", "status check of one container")],
+}
+
+SKIPPED = {
+    "T1556.004": "network device authentication changes are network-device COMMANDS, already detected by the agnostic engine (DEVICE_CMD_RULES: aaa authentication ... none); no host command line",
+    # Dual-tactic techniques (ATT&CK lists them under Credential Access AND Collection):
+    # the same command lines are already Collection content; a second rule firing on
+    # the same evidence would double-count it. Credited through SHARED_CLAIMS instead.
+    "T1557.001": "dual-tactic: detected by the Collection content for the same sub-technique (no second rule)",
+    "T1557.002": "dual-tactic: detected by the Collection content for the same sub-technique (no second rule)",
+    "T1557.003": "dual-tactic: detected by the Collection content for the same sub-technique (no second rule)",
+    "T1557.004": "dual-tactic: detected by the Collection content for the same sub-technique (no second rule)",
+    "T1056.001": "dual-tactic: detected by the Collection content for the same sub-technique (no second rule)",
+    "T1056.002": "dual-tactic: detected by the Collection content for the same sub-technique (no second rule)",
+    "T1555.002": "securityd memory scraping has one public tool form (keychaindump); below the 2-variant minimum",
+    "T1606.001": "web-cookie forging happens in attacker tooling off-host or in browser memory; no distinctive host command line",
+    "T1056.003": "web portal capture is a server-side page modification; observable in web server content, not a process command line",
+    "T1056.004": "credential API hooking is implemented inside implant code; no distinctive command line",
+    "T1552.008": "credential harvesting from chat messages uses ordinary chat API calls; low-false-positive pattern needs API-level telemetry",
+}
+
+# (tactic, sub) pairs credited when the named other tactic claims the same sub-technique.
+SHARED_CLAIMS = {sub: "Collection" for sub in ("T1557.001", "T1557.002", "T1557.003", "T1557.004", "T1056.001", "T1056.002")}

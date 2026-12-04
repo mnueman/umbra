@@ -9,8 +9,8 @@ this project (a house rule); keep it that way in anything you add.
 It takes normalised OCSF events (plus a little context you supply: who is
 privileged, which assets are critical, change tickets, approved tools,
 threat-intel destinations, source health), turns them into per-entity
-per-day evidence, runs 113 detectors (56 endpoint in 7 families, 39
-perimeter, 18 agnostic) across 15 ATT&CK tactic "agents" in three engines, aggregates per-entity risk, surfaces a
+per-day evidence, runs 115 detectors (56 endpoint in 7 families, 39
+perimeter, 20 agnostic) across 15 ATT&CK tactic "agents" in three engines, aggregates per-entity risk, surfaces a
 case only when independent evidence corroborates (and exports the
 under-corroborated near misses as a separate, lower-priority watchlist),
 triages each case with
@@ -69,7 +69,7 @@ code/
   umbra_core/        THE PRODUCT. Imports nothing from umbra_val (tested).
                      Reads no ground-truth label (tested).
   umbra_val/         Harness: synthetic worlds, measurement, scorecard.
-  tests/             1211 tests; run them all before and after any change.
+  tests/             1307 tests; run them all before and after any change.
   tools/             Measurement and diagnostic scripts (not product code).
   PREREG-*.md        Hash-pinned pre-registrations of every measured change.
 ```
@@ -247,7 +247,7 @@ What is guaranteed, and how it is checked:
    confirmed_bad, Config, LLM recording) give the same `RunOutputV1`
    bytes under `schemas.canonical_json`. Tested by running twice and by
    shuffling event order (`tests/test_v14_assemble.py`).
-2. Platform independence: measured on this release: the full validation (real-log check on) produced the identical results hash 65916fb8272ae3781fd919c333838885f5f0ca6b7da37c67836ea71a79351713 on Windows 11 / Python 3.12.5 (two runs) and on Linux / Python 3.13.18 in a python:3.13-slim container, with numpy 2.5.5 and scikit-learn 1.9.1 on both. Other numpy / scikit-learn versions are untested.
+2. Platform independence: measured on this release: the full validation (real-log check on) produced the identical results hash ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31 on Windows 11 / Python 3.12.5 (two runs) and on Linux / Python 3.13.18 in a python:3.13-slim container, with numpy 2.5.5 and scikit-learn 1.9.1 on both. Other numpy / scikit-learn versions are untested.
 3. Frozen, versioned, hashed configuration: `config.py` constants, the
    range-tuned gate (`RANGE_TUNED`) and its grid hashes, the agnostic
    threshold table hash. Every run manifest carries `config_sha256` and
@@ -465,6 +465,50 @@ Heritrix logs at all (the format has no method or request size).
 Records: code/tools/crawl_bench_trial1_result.json (before),
 code/tools/crawl_bench_result.json (after).
 
+## 5g. The alert economy: what reaches a human (umbra_core/alerting.py)
+
+Engines produce cases; a human should see INCIDENTS. Every `detect_*`
+call returns `RunOutputV1.incidents` (schema 1.2.0, IncidentV1), built by
+`umbra_core.alerting.build_incidents` over all cases of the run, any
+engine and any platform pack. Route `status == "alert"` incidents (and
+their `escalation_days`) to the analyst queue; everything else is kept for
+audit and never pages anyone.
+
+- Deduplication: cases on the same normalised entity within 7 days are one
+  incident, across engines and days ("host:WS-01" and "ws-01" are one
+  entity). Incidents on >= 3 entities with the IDENTICAL technique pattern
+  starting within a day are one campaign.
+- One global daily cap: at most 10 alert events per day (initial alerts
+  plus escalations) for everything without a code verdict "malicious",
+  ranked by severity then risk; unserved items wait 2 days then expire
+  (status "expired", counted). Incidents whose every case is
+  benign_explained by a verified registry are "explained", no budget.
+- Escalation: an alerted incident re-alerts only when new cases bring a
+  technique, an entity or a higher severity the analyst has not seen, or
+  an entity returns after a quiet day. Plain repeats are absorbed.
+- Owner's decision (Moses, Dec 4 2026): the cap is HARD for everything
+  without a code "malicious" verdict. Overflow is never silent: each
+  incident records `expired_days`, `alert_summary()["missed_due_to_cap_by_day"]`
+  counts them, and `alerting.cap_report(incidents, day)` gives the daily
+  digest (send it as one digest, not as pages).
+- Code-confirmed attacks are never dropped by the cap: an incident holding
+  a deterministic "malicious" verdict is served over the cap (counted in
+  `over_cap`). The LLM never sets this.
+- Analyst feedback (an explicit input, never learned silently): pass
+  `suppressions=alerting.suppressions_from(dispositions, incidents, cases,
+  findings)` and `demoted_detectors=alerting.demoted_detectors(...)` to
+  `detect_events`. A benign disposition suppresses later cases on that
+  entity ONLY if techniques, detectors, risk and severity are all within
+  what the analyst saw (30 days). Suppressed and demoted cases stay in the
+  output with their status.
+- Wire `Disposition(incident_id, "benign" | "malicious", day)` from your
+  case tool. Constants are module-level in alerting.py, versioned by
+  ALERTING_VERSION and pinned in `manifest.prompt_versions["alerting"]`.
+
+Measured (synthetic worlds, tools/alert_economy_eval.py, PREREG-v14-
+ADDENDUM-16 to 20): see HANDOFF-NOTES.md, P-ALERTECON, for every version's
+numbers including the four that failed and why.
+
 ## 6. Configuration
 
 `umbra_core/config.py` holds every threshold as a frozen, commented
@@ -535,7 +579,7 @@ Everything below was measured on SYNTHETIC worlds generated by
 number as "the system does what it was designed to do on data shaped like
 the generator's", not as production performance.
 
-Claimed (tactic, sub-technique) pairs: 280/618. Results hash of the run these numbers come from: `65916fb8272ae3781fd919c333838885f5f0ca6b7da37c67836ea71a79351713`.
+Claimed (tactic, sub-technique) pairs: 280/618. Results hash of the run these numbers come from: `ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31`.
 
 Columns: detectors registered per engine (endpoint / perimeter / agnostic; which of them can RUN depends on the source, see api.onboard_source); claimed pairs over the ATT&CK total; scored-world behavioural attack days surfaced as a case the same day (endpoint world); perimeter campaigns recalled; precision_day range of the tactic's endpoint detectors that fired on the scored world.
 
@@ -550,7 +594,7 @@ Columns: detectors registered per engine (endpoint / perimeter / agnostic; which
 | Stealth | 7/0/0 | 38/118 | 9/9 | - | min 0.50, median 1.00 (n=7) |
 | Impair Defenses | 2/0/0 | 12/38 | 12/15 | - | min 1.00, median 1.00 (n=1) |
 | Credential Access | 7/0/4 | 8/50 | 5/14 | - | min 0.45, median 0.86 (n=6) |
-| Discovery | 5/0/2 | 12/15 | 2/2 | - | min 0.00, median 0.93 (n=4) |
+| Discovery | 5/0/4 | 12/15 | 2/2 | - | min 0.00, median 0.93 (n=4) |
 | Lateral Movement | 4/0/0 | 12/14 | 2/5 | - | min 0.46, median 0.56 (n=3) |
 | Collection | 4/0/1 | 20/24 | 1/4 | - | min 0.00, median 0.44 (n=3) |
 | Command and Control | 2/4/2 | 18/27 | - | 9/12 | min 1.00, median 1.00 (n=1) |
@@ -593,12 +637,12 @@ Per-agent limits:
 ```
 cd code
 python -m venv .venv && .venv/bin/pip install numpy==2.5.5 scikit-learn==1.9.1 pytest
-.venv/bin/python -m pytest tests/ -q          # 1211 tests, ~6 min
+.venv/bin/python -m pytest tests/ -q          # 1307 tests, ~9 min
 .venv/bin/python -m umbra_val.run             # full validation, ~12 to 20 min
 ```
 
 Run validation twice; the `results hash (excl. wall clock)` must match.
-The expected hash for this release is `65916fb8272ae3781fd919c333838885f5f0ca6b7da37c67836ea71a79351713`.
+The expected hash for this release is `ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31`.
 
 ## 10. Decisions left to the owner
 

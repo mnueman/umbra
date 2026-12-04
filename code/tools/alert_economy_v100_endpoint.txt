@@ -1,0 +1,2 @@
+endpoint {"before": {"cases": 288, "cases_per_day": 9.6, "case_precision": 0.538, "attack_episodes_total": 165, "attack_episodes_with_case": 136}, "criteria": {"c1_alerts_reduced_and_capped": true, "c2_retention_ge_0.95": false, "c3_no_attack_suppressed": true, "c4_incident_precision_ge_case": true, "c5_deterministic": true}}
+   after {"incidents": 15, "by_status": {"alert": 15}, "alerts": 15, "alerts_per_day": 0.5, "max_alerts_per_day": 2, "incident_precision": 0.8, "multi_entity_alerts": 2, "retention_strict": 0.1176, "retention_lenient": 1.0}

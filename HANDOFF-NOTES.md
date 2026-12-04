@@ -609,3 +609,93 @@ criteria pass; criterion 6 (validation deterministic) is the release runs.
 Predictions held: the new-RSS-feed twin stays a false positive (2 per
 seed), the exponential beacon and the 12 MB drip stay missed, the hex-IP
 host is caught after F7. Tests: tests/test_v14_crawlfix.py (23).
+
+## v14.2 release (Umbra Tool)
+
+Three validations of the release code (UMBRA_REAL_OPENSSH set): two on
+Windows 11 / Python 3.12.5 and one in a Linux / Python 3.13.18 container,
+numpy 2.5.5, scikit-learn 1.9.1: identical results hash
+ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31, overall
+72.7. Versus v14.1 (65916fb8...) the only differences are the expected
+ones: the v12 crawler source now turns on WEB_INTERNAL_FANOUT and
+WEB_CLUSTER_API (onboarding claims Discovery T1046 and T1613 there), and the
+wall-clock Efficiency figure (79.1 and 92.6 on the two runs, excluded from
+the hash). Full suite: 1306 passed, 0 failed.
+
+Two versions from here (Moses, Dec 4): this package is Umbra Tool. Umbra
+Platform is a separate deliverable (docs/PLATFORM-ARCHITECTURE.md), started
+on branch "platform" from this code.
+
+## v14.3 release (Umbra Tool)
+
+One fix since v14.2, found by the Umbra Platform's MCP end-to-end test:
+every endpoint finding, case and watchlist entry was labelled entity kind
+"user", hosts and IPs included (umbra_core/api.py detect_records now passes
+entity_kind(key); regression test in tests/test_v14_perimwire.py). Output
+labels only: the validation hash is unchanged, as predicted.
+
+Validation (UMBRA_REAL_OPENSSH set): Windows run 1, Windows run 2 and the
+Linux / Python 3.13 container all ead365d0c6c8a3e1c6a53fa1cb4537f0047ee323ccd9a36f8b0133461e25fe31.
+Full suite: 1307 passed, 0 failed.
+
+Finding (open, inherited scorecard design): Windows run 2 scored overall
+36.6 instead of 72.7 because it ran while the machine was busy; Efficiency
+is wall-clock based (13.674 s / 10k records vs 5.0 s target) and the
+weakest category caps the overall. The hash excludes wall clock, so
+determinism is unaffected, but the headline number depends on machine
+load. Fix options are listed in RESUME-HERE.md section 6.6; until one is
+pre-registered, run validations on an idle machine when the overall number
+matters.
+
+## v15 (in progress): P-ALERTECON, the alert economy (PREREG-v14-ADDENDUM-16 to 22)
+
+Why (Moses, Dec 4): "make sure for all these no matter what the module
+(security, sre, etc) that we ABSOLUTELY remove FALSE POSITIVE!!! And we
+implement some sort of deduplication. These agents will run through
+billions of logs. It cant produce hundreds of alerts a day. Nobody is there
+to triage them."
+
+What: umbra_core/alerting.py turns all cases of a run (every engine, every
+platform pack) into IncidentV1 (schema 1.2.0, RunOutputV1.incidents);
+INTEGRATION.md 5g documents it. Measured by tools/alert_economy_eval.py on
+the endpoint and perimeter scored worlds, the crawler benchmark (3 seeds x
+3 layouts per seed set) and the reliability world, plus a combined pool on
+one day axis under ONE cap. Retention is strict: an attack episode counts
+only if a human was told about one of its cases (initial alert or
+escalation) within the 2-day queue bound.
+
+Version history, every one measured, failures kept (tools/alert_economy_v1x0_result.json):
+- 1.0.0 (alert once per incident): FAIL. Strict retention 0.118 endpoint,
+  0.019 crawler: dedup without escalation hides attacks.
+- 1.1.0 (+ escalation on new technique / higher severity): endpoint 0.993
+  at 1.3 alerts/day, perimeter 0.957; FAIL crawler 0.25, reliability 0.70:
+  "any shared technique" campaigns chained unrelated entities, even across
+  seeds.
+- 1.2.0 (identical-pattern campaigns, new-entity escalation): perimeter and
+  reliability pass all; FAIL endpoint criterion 3: analyst feedback
+  suppressed 3 attack cases.
+- 1.3.0 (suppress only what the analyst saw: entity, techniques, detectors,
+  risk, severity): endpoint passes all; FAIL crawler 0.83. A harness
+  episode-definition "fix" changed nothing; that diagnosis was wrong.
+- 1.4.0 (recurrence after a quiet day escalates; code-verdict malicious is
+  served over the cap and counted; criterion 1 restated, said plainly):
+  endpoint, perimeter, reliability (12 seeds) retention 1.000; endpoint
+  7.37 alert events/day vs 9.6 cases; FAIL crawler 0.87 to 0.91, combined 0.77.
+- 1.5.0 (novelty per entity: a host's first credential theft re-alerts even
+  if a sibling host in the campaign did it first): see the next entry.
+- 1.5.0 (ADDENDUM-22): FAIL as pre-registered on crawler (0.870; fresh
+  seeds 20261223-25 pooled: 0.897) and combined (0.764). Endpoint,
+  perimeter, reliability (15 seeds): every criterion passes; endpoint 7.37
+  alert events/day vs 9.6 cases with retention 1.000, 0 attack cases ever
+  suppressed by feedback in any version since 1.3.0.
+  POST-HOC (not a pass, analysed after seeing the result,
+  tools/alert_economy_v150_crawler_per_fleet_posthoc.txt): each fresh
+  crawler seed on its own (one fleet, three log layouts) retains 0.956,
+  1.000, 0.971; every remaining miss is a same-entity, same-technique repeat
+  on the next day after a served alert (the intended deduplication). The
+  pooled failures come from stacking many fleets (and the same fleet
+  rendered three times) into one 10-per-day queue: the combined pool has
+  about 50 attack cases a day against a cap of 10.
+  OPEN DECISION for Moses: when real attack volume exceeds the cap, what
+  gives? Now: code-verdict malicious goes over the cap (counted), other
+  attack incidents wait 2 days and expire (counted, never silent).

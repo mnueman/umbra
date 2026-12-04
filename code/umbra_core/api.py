@@ -205,8 +205,8 @@ def detect_records(records: Sequence[DayRecord], registries: dict, cfg: Config =
                          "response": RESPONSE_VERSION},
         input_sha256=in_hash, output_sha256=out_hash,
         engines_run=("endpoint",))
-    return RunOutputV1(findings=findings_t, cases=cases, manifest=manifest,
-                       watchlist=watch)
+    return with_incidents(RunOutputV1(findings=findings_t, cases=cases, manifest=manifest,
+                                      watchlist=watch), base_date)
 
 
 def _empty_endpoint(cfg: Config) -> RunOutputV1:
@@ -338,7 +338,29 @@ def detect_perimeter(events: Iterable[dict] | PerimeterAssembler, base_date: str
         output_sha256=content_hash({"findings": findings_t, "cases": cases_t}),
         engines_run=("perimeter",),
         notes=(f"perimeter records: {len(world['records'])}",))
-    return RunOutputV1(findings=findings_t, cases=cases_t, manifest=manifest, watchlist=())
+    return with_incidents(RunOutputV1(findings=findings_t, cases=cases_t, manifest=manifest,
+                                      watchlist=()), base_date)
+
+
+AGNOSTIC_DAILY_BUDGET = 25   # v14 P-ALERTECON: no engine is uncapped (the endpoint value, not tuned)
+
+
+def with_incidents(out: RunOutputV1, base_date: str = DEFAULT_BASE_DATE, *,
+                   suppressions: Sequence = (), demoted_detectors: frozenset = frozenset()) -> RunOutputV1:
+    """v14 P-ALERTECON (PREREG-v14-ADDENDUM-16): attach the incidents built by
+    umbra_core.alerting over every case of the run (deduplication, one global
+    daily alert cap, suppressions from analyst dispositions, demoted
+    detectors), and re-hash the output so the manifest covers them."""
+    import dataclasses
+    from .alerting import ALERTING_VERSION, build_incidents
+    incidents = build_incidents(out.cases, base_date, findings={f.finding_id: f for f in out.findings},
+                                suppressions=tuple(suppressions), demoted=frozenset(demoted_detectors))
+    m = out.manifest
+    manifest = dataclasses.replace(
+        m, prompt_versions={**m.prompt_versions, "alerting": ALERTING_VERSION},
+        output_sha256=content_hash({"findings": out.findings, "cases": out.cases,
+                                    "watchlist": out.watchlist, "incidents": incidents}))
+    return dataclasses.replace(out, incidents=incidents, manifest=manifest)
 
 
 def _record_view(r) -> dict:
@@ -387,6 +409,7 @@ def detect_events(events: list, base_date: str, registries: dict,
                   confirmed_bad: frozenset = frozenset(),
                   llm: LLMProvider | None = None,
                   perimeter: PerimeterInputs | None = None,
+                  suppressions: Sequence = (), demoted_detectors: frozenset = frozenset(),
                   perimeter_events: Iterable[dict] | PerimeterAssembler | None = None
                   ) -> RunOutputV1:
     """The full events path. events: normalised OCSF events covering the
@@ -448,6 +471,14 @@ def detect_events(events: list, base_date: str, registries: dict,
             finding_ids=sorted_unique(f.finding_id for f in fs),
             surfaced_via="agnostic_rule" if c["anchor"] == "rule" else "agnostic_corroborated",
             verdict=a_verdict, proposed_actions=acts))
+    # v14 P-ALERTECON: agnostic daily case budget (highest risk first)
+    per_day: dict = {}
+    for c in sorted(a_cases, key=lambda c: (c.day, -c.risk, c.case_id)):
+        per_day.setdefault(c.day, []).append(c)
+    kept = [c for d in sorted(per_day) for c in per_day[d][:AGNOSTIC_DAILY_BUDGET]]
+    a_dropped = len(a_cases) - len(kept)
+    keep_ids = {c.case_id for c in kept}
+    a_cases = [c for c in a_cases if c.case_id in keep_ids]
     findings = ep.findings + a_findings
     cases = ep.cases + tuple(a_cases)
     m = ep.manifest
@@ -459,7 +490,8 @@ def detect_events(events: list, base_date: str, registries: dict,
                "agnostic_verdict": agnostic.AGNOSTIC_VERDICT_VERSION}
     thresholds = dict(m.thresholds_sha256)
     engines = (("endpoint",) if records else ()) + ("agnostic",)
-    notes = (f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",)
+    notes = (f"agnostic detectors on: {len(cap['on'])}, off: {len(cap['off'])}",
+             f"agnostic cases over the daily budget ({AGNOSTIC_DAILY_BUDGET}): {a_dropped}")
     if perimeter is not None:
         po = detect_perimeter(events if perimeter_events is None else perimeter_events,
                               base_date, perimeter, cfg)
@@ -479,8 +511,9 @@ def detect_events(events: list, base_date: str, registries: dict,
         output_sha256=content_hash({"findings": findings, "cases": cases,
                                     "watchlist": ep.watchlist}),
         engines_run=engines, notes=notes)
-    return RunOutputV1(findings=findings, cases=cases, manifest=manifest,
-                       watchlist=ep.watchlist)
+    return with_incidents(RunOutputV1(findings=findings, cases=cases, manifest=manifest,
+                                      watchlist=ep.watchlist), base_date,
+                          suppressions=suppressions, demoted_detectors=demoted_detectors)
 
 
 # --------------------------------------------------------------------------

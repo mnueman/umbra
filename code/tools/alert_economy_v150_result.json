@@ -1,0 +1,5890 @@
+{
+ "prereg": "PREREG-v14-ADDENDUM-16.md",
+ "worlds": {
+  "endpoint": {
+   "world": "endpoint",
+   "before": {
+    "cases": 288,
+    "cases_per_day": 9.6,
+    "case_precision": 0.538,
+    "attack_episodes_total": 165,
+    "attack_episodes_with_case": 136
+   },
+   "after": {
+    "incidents": 164,
+    "by_status": {
+     "alert": 164
+    },
+    "alerts": 164,
+    "escalations": 57,
+    "alert_events": 221,
+    "alerts_per_day": 7.37,
+    "max_alerts_per_day": 10,
+    "max_non_malicious_per_day": 9,
+    "over_cap": 0,
+    "incident_precision": 0.829,
+    "multi_entity_alerts": 0,
+    "retention_strict": 1.0,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": []
+   },
+   "feedback": {
+    "dispositioned_incidents": 67,
+    "benign": 6,
+    "suppression_rules": 6,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 132,
+    "second_half_alerts_with_feedback": 132,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.03,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": true,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 10.8
+  },
+  "perimeter": {
+   "world": "perimeter",
+   "before": {
+    "cases": 118,
+    "cases_per_day": 3.93,
+    "case_precision": 0.839,
+    "attack_episodes_total": 111,
+    "attack_episodes_with_case": 92
+   },
+   "after": {
+    "incidents": 109,
+    "by_status": {
+     "alert": 108,
+     "explained": 1
+    },
+    "alerts": 108,
+    "escalations": 3,
+    "alert_events": 111,
+    "alerts_per_day": 3.7,
+    "max_alerts_per_day": 8,
+    "max_non_malicious_per_day": 7,
+    "over_cap": 0,
+    "incident_precision": 0.852,
+    "multi_entity_alerts": 3,
+    "retention_strict": 1.0,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": []
+   },
+   "feedback": {
+    "dispositioned_incidents": 57,
+    "benign": 6,
+    "suppression_rules": 6,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 52,
+    "second_half_alerts_with_feedback": 52,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.01,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": true,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 5.1
+  },
+  "crawler": {
+   "world": "crawler",
+   "before": {
+    "cases": 242,
+    "cases_per_day": 60.5,
+    "case_precision": 0.855,
+    "attack_episodes_total": 222,
+    "attack_episodes_with_case": 207
+   },
+   "after": {
+    "incidents": 38,
+    "by_status": {
+     "alert": 30,
+     "expired": 8
+    },
+    "alerts": 30,
+    "escalations": 26,
+    "alert_events": 56,
+    "alerts_per_day": 14.0,
+    "max_alerts_per_day": 12,
+    "max_non_malicious_per_day": 6,
+    "over_cap": 4,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 10,
+    "retention_strict": 0.8696,
+    "retention_lenient": 0.8889,
+    "episodes_not_alerted": [
+     {
+      "episode": "20261211/csv/11|azure_identity_token|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "30",
+        "(31,)",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/15|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/csv/8|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/heritrix/3|beacon_120s_jit10|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/11|azure_identity_token|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "30",
+        "(31,)",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/15|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/3|beacon_120s_jit10|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "(34,)",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261211/jsonl/8|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/0|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/12|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/18|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/19|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/csv/6|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/0|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/12|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/18|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/19|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261212/jsonl/6|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/16|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/16|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/1|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/csv/23|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/heritrix/16|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/16|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/16|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/1|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261213/jsonl/23|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     }
+    ]
+   },
+   "feedback": {
+    "dispositioned_incidents": 14,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 24,
+    "second_half_alerts_with_feedback": 24,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.01,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": false,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 208.1
+  },
+  "crawler_prev_heldout": {
+   "world": "crawler_prev_heldout",
+   "before": {
+    "cases": 730,
+    "cases_per_day": 182.5,
+    "case_precision": 0.838,
+    "attack_episodes_total": 661,
+    "attack_episodes_with_case": 607
+   },
+   "after": {
+    "incidents": 35,
+    "by_status": {
+     "alert": 22,
+     "expired": 13
+    },
+    "alerts": 22,
+    "escalations": 34,
+    "alert_events": 56,
+    "alerts_per_day": 14.0,
+    "max_alerts_per_day": 13,
+    "max_non_malicious_per_day": 4,
+    "over_cap": 8,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 14,
+    "retention_strict": 0.8072,
+    "retention_lenient": 0.888,
+    "episodes_not_alerted": [
+     {
+      "episode": "20261214/csv/13|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/csv/3|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/csv/3|rare_host_post_60MB|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/csv/4|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/csv/6|beacon_120s_jit10|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/heritrix/3|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/heritrix/6|beacon_120s_jit10|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/jsonl/13|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/jsonl/3|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/jsonl/3|rare_host_post_60MB|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/jsonl/4|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261214/jsonl/6|beacon_120s_jit10|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/csv/12|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/csv/16|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/csv/17|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/csv/21|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/csv/23|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/csv/4|paste_5x2MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/heritrix/12|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/jsonl/12|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/jsonl/16|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/jsonl/17|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/jsonl/21|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/jsonl/23|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261215/jsonl/4|paste_5x2MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/csv/13|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/csv/13|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/csv/21|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/csv/22|beacon_120s_jit10|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/csv/23|paste_5x2MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/csv/9|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/heritrix/22|beacon_120s_jit10|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/heritrix/9|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/jsonl/13|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/jsonl/13|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/jsonl/21|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/jsonl/22|beacon_120s_jit10|2026-12-13",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/jsonl/23|paste_5x2MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261216/jsonl/9|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/csv/18|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/csv/1|beacon_120s_jit10|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/csv/6|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/csv/6|internal_port_sweep|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/csv/8|paste_5x2MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/csv/9|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/heritrix/1|beacon_120s_jit10|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/heritrix/6|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/heritrix/6|internal_port_sweep|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/jsonl/18|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/jsonl/1|beacon_120s_jit10|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/jsonl/6|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/jsonl/6|internal_port_sweep|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/jsonl/8|paste_5x2MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261217/jsonl/9|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/csv/15|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/csv/16|s3_put|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/csv/18|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/csv/20|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/csv/7|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/csv/8|paste_5x2MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/jsonl/15|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/jsonl/16|s3_put|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/jsonl/18|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/jsonl/20|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/jsonl/7|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261218/jsonl/8|paste_5x2MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/csv/18|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/csv/18|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/csv/19|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/csv/19|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/csv/5|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/csv/5|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/heritrix/18|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/jsonl/18|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/jsonl/18|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/jsonl/19|drip_12MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/jsonl/19|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/jsonl/5|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261219/jsonl/5|s3_put|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/csv/13|s3_put|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/csv/22|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/csv/22|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/csv/5|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/csv/6|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/heritrix/22|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/jsonl/13|s3_put|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/jsonl/22|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/jsonl/22|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/jsonl/5|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261220/jsonl/6|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/csv/11|paste_5x2MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/csv/11|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/csv/13|s3_put|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/csv/14|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/csv/16|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/csv/9|paste_5x2MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/csv/9|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/heritrix/16|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/jsonl/11|paste_5x2MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/jsonl/11|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/jsonl/13|s3_put|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/jsonl/14|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/jsonl/16|beacon_120s_jit10|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/jsonl/9|paste_5x2MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261221/jsonl/9|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/csv/1|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/csv/20|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/csv/6|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/csv/7|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/csv/9|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/csv/9|paste_5x2MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/jsonl/1|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/jsonl/20|drip_12MB|2026-12-12",
+      "incidents": [
+       [
+        "alert",
+        "29",
+        "()",
+        "29"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/jsonl/6|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/jsonl/7|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/jsonl/9|drip_12MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     },
+     {
+      "episode": "20261222/jsonl/9|paste_5x2MB|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "31"
+       ]
+      ]
+     }
+    ]
+   },
+   "feedback": {
+    "dispositioned_incidents": 12,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 32,
+    "second_half_alerts_with_feedback": 32,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.03,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": false,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 627.6
+  },
+  "crawler_heldout": {
+   "world": "crawler_heldout",
+   "before": {
+    "cases": 250,
+    "cases_per_day": 62.5,
+    "case_precision": 0.816,
+    "attack_episodes_total": 222,
+    "attack_episodes_with_case": 204
+   },
+   "after": {
+    "incidents": 28,
+    "by_status": {
+     "alert": 20,
+     "expired": 8
+    },
+    "alerts": 20,
+    "escalations": 23,
+    "alert_events": 43,
+    "alerts_per_day": 10.75,
+    "max_alerts_per_day": 12,
+    "max_non_malicious_per_day": 5,
+    "over_cap": 2,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 10,
+    "retention_strict": 0.8971,
+    "retention_lenient": 0.8971,
+    "episodes_not_alerted": [
+     {
+      "episode": "20261223/csv/11|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/csv/1|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/csv/1|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/csv/22|rare_host_post_60MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/jsonl/11|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/jsonl/1|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/jsonl/1|s3_put|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/jsonl/21|s3_put|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261223/jsonl/22|rare_host_post_60MB|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261224/csv/2|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261224/csv/2|paste_5x2MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261224/jsonl/2|drip_12MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261224/jsonl/2|paste_5x2MB|2026-12-12",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/csv/10|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/csv/10|gce_metadata_token|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/csv/10|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/csv/8|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/jsonl/10|beacon_120s_jit10|2026-12-11",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/jsonl/10|gce_metadata_token|2026-12-13",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/jsonl/10|paste_5x2MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     },
+     {
+      "episode": "20261225/jsonl/8|rare_host_post_60MB|2026-12-10",
+      "incidents": [
+       [
+        "expired",
+        "None",
+        "()",
+        "30"
+       ]
+      ]
+     }
+    ]
+   },
+   "feedback": {
+    "dispositioned_incidents": 14,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 17,
+    "second_half_alerts_with_feedback": 17,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.02,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": false,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 202.8
+  },
+  "reliability": {
+   "world": "reliability",
+   "before": {
+    "cases": 42,
+    "cases_per_day": 1.4,
+    "case_precision": 1.0,
+    "attack_episodes_total": 42,
+    "attack_episodes_with_case": 30
+   },
+   "after": {
+    "incidents": 28,
+    "by_status": {
+     "alert": 28
+    },
+    "alerts": 28,
+    "escalations": 13,
+    "alert_events": 41,
+    "alerts_per_day": 1.37,
+    "max_alerts_per_day": 5,
+    "max_non_malicious_per_day": 5,
+    "over_cap": 0,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 1,
+    "retention_strict": 1.0,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": []
+   },
+   "feedback": {
+    "dispositioned_incidents": 21,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 11,
+    "second_half_alerts_with_feedback": 11,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.0,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": true,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 2.0
+  },
+  "reliability_prev_heldout": {
+   "world": "reliability_prev_heldout",
+   "before": {
+    "cases": 126,
+    "cases_per_day": 4.2,
+    "case_precision": 1.0,
+    "attack_episodes_total": 126,
+    "attack_episodes_with_case": 90
+   },
+   "after": {
+    "incidents": 35,
+    "by_status": {
+     "alert": 35
+    },
+    "alerts": 35,
+    "escalations": 50,
+    "alert_events": 85,
+    "alerts_per_day": 2.83,
+    "max_alerts_per_day": 7,
+    "max_non_malicious_per_day": 7,
+    "over_cap": 0,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 14,
+    "retention_strict": 1.0,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": []
+   },
+   "feedback": {
+    "dispositioned_incidents": 28,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 23,
+    "second_half_alerts_with_feedback": 23,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.01,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": true,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 2.9
+  },
+  "reliability_heldout": {
+   "world": "reliability_heldout",
+   "before": {
+    "cases": 42,
+    "cases_per_day": 1.4,
+    "case_precision": 1.0,
+    "attack_episodes_total": 42,
+    "attack_episodes_with_case": 30
+   },
+   "after": {
+    "incidents": 28,
+    "by_status": {
+     "alert": 28
+    },
+    "alerts": 28,
+    "escalations": 13,
+    "alert_events": 41,
+    "alerts_per_day": 1.37,
+    "max_alerts_per_day": 4,
+    "max_non_malicious_per_day": 4,
+    "over_cap": 0,
+    "incident_precision": 1.0,
+    "multi_entity_alerts": 1,
+    "retention_strict": 1.0,
+    "retention_lenient": 1.0,
+    "episodes_not_alerted": []
+   },
+   "feedback": {
+    "dispositioned_incidents": 22,
+    "benign": 0,
+    "suppression_rules": 0,
+    "demoted_detectors": [],
+    "second_half_alerts_without_feedback": 9,
+    "second_half_alerts_with_feedback": 9,
+    "second_half_cases_held": 0,
+    "attack_cases_suppressed_or_demoted": []
+   },
+   "deterministic": true,
+   "seconds": 0.0,
+   "criteria": {
+    "c1_alerts_reduced_and_capped": true,
+    "c2_retention_ge_0.95": true,
+    "c3_no_attack_suppressed": true,
+    "c4_incident_precision_ge_case": true,
+    "c5_deterministic": true
+   },
+   "world_seconds": 1.8
+  }
+ },
+ "combined": {
+  "world": "combined",
+  "before": {
+   "cases": 1838,
+   "cases_per_day": 61.27,
+   "case_precision": 0.809,
+   "attack_episodes_total": 1396,
+   "attack_episodes_with_case": 1396
+  },
+  "after": {
+   "incidents": 331,
+   "by_status": {
+    "alert": 229,
+    "expired": 101,
+    "explained": 1
+   },
+   "alerts": 229,
+   "escalations": 109,
+   "alert_events": 338,
+   "alerts_per_day": 11.27,
+   "max_alerts_per_day": 22,
+   "max_non_malicious_per_day": 10,
+   "over_cap": 32,
+   "incident_precision": 0.926,
+   "multi_entity_alerts": 27,
+   "retention_strict": 0.7643,
+   "retention_lenient": 0.8202,
+   "episodes_not_alerted": [
+    {
+     "episode": "crawler:20261211/csv/15|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/3|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/3|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/csv/8|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/heritrix/3|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/15|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/3|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/3|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261211/jsonl/8|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/0|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/12|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/18|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/19|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/22|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/csv/6|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/0|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/12|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/18|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/19|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/22|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261212/jsonl/6|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/0|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/16|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/16|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/19|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/1|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/23|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/csv/9|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/heritrix/16|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/0|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/16|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/16|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/19|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/1|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/23|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler:20261213/jsonl/9|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/11|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/18|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/1|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/1|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/21|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/22|rare_host_post_60MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/6|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/csv/8|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/heritrix/18|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/11|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/18|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/1|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/1|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/21|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/22|rare_host_post_60MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/6|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261223/jsonl/8|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/csv/14|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/csv/17|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/csv/17|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/csv/20|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/csv/22|paste_5x2MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/csv/2|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/csv/2|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/heritrix/14|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/jsonl/14|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/jsonl/17|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/jsonl/17|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/jsonl/20|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/jsonl/22|paste_5x2MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/jsonl/2|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261224/jsonl/2|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/10|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/10|gce_metadata_token|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/10|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/15|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/2|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/3|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/4|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/csv/8|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/heritrix/2|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/10|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/10|gce_metadata_token|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/10|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/15|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/2|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/3|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/4|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_heldout:20261225/jsonl/8|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/csv/13|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/csv/3|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/csv/3|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/csv/4|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/csv/6|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/heritrix/3|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/heritrix/6|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/jsonl/13|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/jsonl/3|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/jsonl/3|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/jsonl/4|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261214/jsonl/6|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/csv/12|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/csv/16|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/csv/17|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/csv/21|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/csv/23|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/csv/4|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/heritrix/12|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/jsonl/12|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/jsonl/16|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/jsonl/17|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/jsonl/21|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/jsonl/23|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261215/jsonl/4|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/csv/13|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/csv/13|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/csv/19|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/csv/21|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/csv/22|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/csv/23|paste_5x2MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/csv/9|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/heritrix/22|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/heritrix/9|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/jsonl/13|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/jsonl/13|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/jsonl/19|rare_host_post_60MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/jsonl/21|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/jsonl/22|beacon_120s_jit10|2026-12-13",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/jsonl/23|paste_5x2MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261216/jsonl/9|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/18|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/1|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/2|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/2|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/6|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/6|internal_port_sweep|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/8|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/csv/9|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/heritrix/1|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/heritrix/6|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/heritrix/6|internal_port_sweep|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/18|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/1|beacon_120s_jit10|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/2|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/2|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/6|beacon_120s_jit10|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/6|internal_port_sweep|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/8|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261217/jsonl/9|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/csv/10|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/csv/15|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/csv/16|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/csv/18|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/csv/20|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/csv/7|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/csv/8|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/jsonl/10|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/jsonl/15|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/jsonl/16|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/jsonl/18|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/jsonl/20|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/jsonl/7|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261218/jsonl/8|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/csv/18|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/csv/18|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/csv/19|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/csv/19|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/csv/5|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/csv/5|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/heritrix/18|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/jsonl/18|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/jsonl/18|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/jsonl/19|drip_12MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/jsonl/19|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "31"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/jsonl/5|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261219/jsonl/5|s3_put|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/csv/13|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/csv/22|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/csv/22|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/csv/5|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/csv/6|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/heritrix/22|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/jsonl/13|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/jsonl/22|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/jsonl/22|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/jsonl/5|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261220/jsonl/6|drip_12MB|2026-12-10",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/11|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/11|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/13|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/14|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/16|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/5|internal_port_sweep|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/9|paste_5x2MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/csv/9|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/heritrix/16|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/heritrix/5|internal_port_sweep|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/11|paste_5x2MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/11|s3_put|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/13|s3_put|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/14|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/16|beacon_120s_jit10|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/5|internal_port_sweep|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/9|paste_5x2MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261221/jsonl/9|rare_host_post_60MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/csv/1|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/csv/20|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/csv/5|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/csv/6|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/csv/7|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/csv/9|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/csv/9|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/jsonl/1|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/jsonl/20|drip_12MB|2026-12-12",
+     "incidents": [
+      [
+       "alert",
+       "29",
+       "()",
+       "29"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/jsonl/5|rare_host_post_60MB|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/jsonl/6|paste_5x2MB|2026-12-10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/jsonl/7|s3_put|2026-12-12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/jsonl/9|drip_12MB|2026-12-11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "crawler_prev_heldout:20261222/jsonl/9|paste_5x2MB|2026-12-13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "30"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u002|stealth_renum|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "43"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u020|log-full|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "49"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u021|cov_T1556_009|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "45"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u041|phant0m|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u048|stealth_lag|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "50"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u070|rdp|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "44"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u072|stealth_lag|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u076|log-full|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "52"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u085|stealth_renum|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "32"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u097|log-full|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u107|service-stop|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "43"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u114|cov_T1053_007|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "38"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u124|phant0m|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u125|resize-flood|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "47"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u132|resize-flood|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "45"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u138|service-stop|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "39"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u145|phant0m|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "55"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u154|resize-flood|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "endpoint:u186|service-stop|1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "53"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1071.004:loud",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "43"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1071.004:slow",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1102.002:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "55"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1567.002:loud",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "36"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1568.002:loud",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "49"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1568.002:slow",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "40"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1583.001:idn",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "38"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1583.006:fileshare",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "47"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1583.006:form",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "48"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1583.006:paste",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "46"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1585.002:exec_free",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "43"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1585.002:look",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "48"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1585.002:reply_free",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "40"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1586.002:reply_to",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "42"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1587.003:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "50"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1588.004:combo",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1588.004:typo",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "48"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1589.002:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "38"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1589.002:rcpt_harvest",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "35"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1589.002:vrfy",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1590.002:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1590.002:slow_enum",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "35"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1590.005:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1590.005:ptr_scan",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1595.001:sweep_dns",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "45"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1595.003:bucket",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "49"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1608.001:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1608.002:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "36"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1608.004:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "46"
+      ]
+     ]
+    },
+    {
+     "episode": "perimeter:T1608.005:lone",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "52"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/0",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/3",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261233/4",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261234/11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261234/2",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261234/6",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261234/8",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261235/1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261235/11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261235/2",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability:20261235/3",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261245/13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261245/3",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261245/4",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261245/7",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261246/1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261246/10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261246/12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261246/9",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261247/10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261247/12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "38"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261247/6",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261247/8",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_heldout:20261247/9",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261236/1",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261236/12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261236/5",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261236/9",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261237/0",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261237/13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261237/2",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261237/5",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261237/9",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261238/13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261238/2",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261238/5",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261238/6",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261238/9",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "38"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261239/0",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261239/2",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261239/5",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261239/6",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "38"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261239/7",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261240/0",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261240/10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261240/11",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "33"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261240/12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "44"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261241/12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261241/13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261241/7",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261241/8",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261242/0",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261242/10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261242/12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261242/5",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "39"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261243/13",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261243/5",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261243/6",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "46"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261243/7",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261243/9",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261244/10",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261244/12",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "34"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261244/4",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "41"
+      ]
+     ]
+    },
+    {
+     "episode": "reliability_prev_heldout:20261244/8",
+     "incidents": [
+      [
+       "expired",
+       "None",
+       "()",
+       "37"
+      ]
+     ]
+    }
+   ]
+  },
+  "feedback": {
+   "dispositioned_incidents": 109,
+   "benign": 2,
+   "suppression_rules": 2,
+   "demoted_detectors": [],
+   "second_half_alerts_without_feedback": 150,
+   "second_half_alerts_with_feedback": 150,
+   "second_half_cases_held": 0,
+   "attack_cases_suppressed_or_demoted": []
+  },
+  "deterministic": true,
+  "seconds": 0.17,
+  "criteria": {
+   "c1_alerts_reduced_and_capped": true,
+   "c2_retention_ge_0.95": false,
+   "c3_no_attack_suppressed": true,
+   "c4_incident_precision_ge_case": true,
+   "c5_deterministic": true
+  }
+ },
+ "verdict": {
+  "c1_alerts_reduced_and_capped": true,
+  "c2_retention_ge_0.95": false,
+  "c3_no_attack_suppressed": true,
+  "c4_incident_precision_ge_case": true,
+  "c5_deterministic": true
+ },
+ "all_pass": false,
+ "alerting_version": "alerting-1.5.0",
+ "seconds": 1061.5
+}

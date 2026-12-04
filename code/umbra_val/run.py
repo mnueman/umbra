@@ -42,7 +42,7 @@ from umbra_val.validate import (adversarial, adversarial_llm_triage_abort,
                                 retrain_diff, retrain_gate_v3, retrain_gate_v4,
                                 score_all, stability_check, triage_queue_report)
 
-VOLATILE = ("score_wall_s", "score_s_per_10k_records")
+VOLATILE = ("score_wall_s", "score_s_per_10k_records", "score_cpu_s", "score_cpu_s_per_10k_records")
 
 
 def _stable_view(obj):
