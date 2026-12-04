@@ -23,11 +23,15 @@ from statistics import median
 
 from ...core.spec import DetectorSpec, GateSpec, PackSpec, Record, ScoringSpec
 
-PACK_VERSION = "reliability-0.1.0"
+PACK_VERSION = "reliability-0.1.1"
 GROWTH_MIN_PCT = 1.0          # a day counts as memory growth at >= 1% over the previous day
 LEAK_MIN_DAYS = 4             # consecutive growth days before the leak detector reads
 FORECAST_HORIZON_DAYS = 14    # disk forecast reads when full within this many days
 CERT_WARN_DAYS = 7
+# v0.1.1 (dev seed only; PLATFORM-NOTES.md): three causes of false
+# positives found on dev seed 20261220.
+DEPLOY_MIN_DELTA = 1.0        # a deploy regression: the error-ratio change exceeds unchanged peers' by >= 1.0
+NOVELTY_SD = 3.0              # 3-sigma rule for continuous metrics (2 sigma fires on noise)
 
 
 def _slope(ys: list) -> float:
@@ -85,7 +89,14 @@ def assemble(rows: list, train_days: int = 30, n_days: int = 60) -> dict:
             f["disk_used_frac"] = round(1 - r["disk_free_gb"] / max(1e-9, r["disk_size_gb"]), 6)
             f["cert_days_left"] = int(r["cert_days_left"])
             f["deploy"] = int(bool(r["deploys"]))
-            f["deploy_diffdiff"] = round(max(0.0, change[d].get(s, 1.0) - peer_med.get(d, 1.0)), 6) \
+            # deploy-aware restart baseline: a rollout restarts pods by
+            # design, so compare with this service's earlier days of the
+            # same kind (deploy days vs other days), median of each.
+            same = [days[x]["restarts"] for x in sorted(days)
+                    if x < d and bool(days[x]["deploys"]) == bool(r["deploys"])]
+            f["restarts_excess"] = max(0, int(r["restarts"]) - (int(median(same)) if same else 0))
+            f["deploy_diffdiff"] = round(max(0.0, change[d].get(s, 1.0) - peer_med.get(d, 1.0)
+                                             - DEPLOY_MIN_DELTA), 6) \
                 if r["deploys"] and s in change[d] else 0.0
             recs.append(Record(key=f"svc:{s}", kind="service", day=d, f=f))
     recs.sort(key=lambda x: (x.day, x.key))
@@ -106,7 +117,7 @@ DETECTORS = (
          lambda r, c: F(r, "mem_growth_pct_7d") if F(r, "mem_growth_days") >= LEAK_MIN_DAYS else 0.0,
          "memory_leak"),
     _det("R_OOM", "LIFE", "orchestrator", lambda r, c: float(F(r, "oom_kills")), "oom_kill"),
-    _det("R_RESTARTS", "LIFE", "orchestrator", lambda r, c: float(F(r, "restarts")), "crash_loop", novelty=True),
+    _det("R_RESTARTS", "LIFE", "orchestrator", lambda r, c: float(F(r, "restarts_excess")), "crash_loop", novelty=True),
     _det("R_DISK_FORECAST", "CAP", "metrics",
          lambda r, c: max(0.0, (FORECAST_HORIZON_DAYS - F(r, "disk_days_to_full")) / FORECAST_HORIZON_DAYS),
          "disk_fill_forecast"),
@@ -134,5 +145,5 @@ def pack() -> PackSpec:
     return PackSpec(
         id="reliability", version=PACK_VERSION, detectors=DETECTORS,
         gate=GateSpec(t_surface=20.0, min_channels=1, channel_min_pct=0.95, min_families=2),
-        scoring=ScoringSpec(daily_budget=8), context=lambda w: {},
+        scoring=ScoringSpec(daily_budget=8, novelty_sd=NOVELTY_SD), context=lambda w: {},
         group_of=lambda label: "Reliability", verdict=verdict, entity_kinds=("service",))
