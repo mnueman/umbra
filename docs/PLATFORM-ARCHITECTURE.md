@@ -235,6 +235,55 @@ IAM); secrets committed to a repo; changes outside a change window or
 without a change record (the change-ticket registry exists today).
 Inputs: config snapshots and diffs, repo events, change records.
 
+## 6b. The code and config review pack (P4), as decided Dec 4 2026
+
+Moses: the code-review group must be programming-language agnostic; add
+languages as we go, set per repository in configuration; reuse mature
+open-source scanners as signal sources.
+
+Inputs (all optional except the change list; each turns detectors on):
+1. Change list (required): commits or pull requests with author, time,
+   files touched, lines added/removed, binary flags, rename/delete flags
+   (from `git log --numstat` or any VCS / code-host API; a generic JSON
+   shape, so any VCS works).
+2. Diff text (optional): added lines per file, for the built-in scanner.
+3. Scanner findings (optional): SARIF 2.1.0 (OASIS standard) from ANY
+   scanner (semgrep, gitleaks, checkov, trivy, CodeQL, bandit, gosec,
+   eslint...). SARIF is language and vendor neutral, so one adapter
+   covers every scanner that emits it; gitleaks/trufflehog JSON adapters
+   as fallbacks.
+
+Language agnostic by construction:
+- Agnostic core (always on, any language): secrets in public token
+  formats, config weakening on flattened key/value pairs (YAML, JSON,
+  TOML, INI, .env, HCL, XML, k8s), supply-chain files (manifests,
+  lockfiles, CI pipelines, install hooks), obfuscation (entropy, long
+  base64/hex, Trojan Source bidi characters, homoglyphs), and behaviour
+  baselines (per author and per repository: unusual paths, hours, mass
+  deletion, binaries, history rewrites, CODEOWNERS / protection edits,
+  tests deleted with logic changes).
+- Language profiles (data files, set in config per repository):
+  `languages: [python, go, typescript]`. A profile = file extensions,
+  shebangs, comment and string syntax, dangerous-call token lists
+  (dynamic exec, process spawn, unsafe deserialise, network egress), and
+  which scanner rule packs apply. Adding a language = adding one profile
+  file, no code. Unknown languages still get the full agnostic core.
+  Profiles are hashed into the run manifest (determinism).
+- Draft content: platform_bench/p4/code_catalogue.py (68 signals, 15
+  language lexicons, 92 benign twins, checker 0 failures), from public
+  sources (gitleaks, trufflehog, GitHub secret scanning, CWE, Kubernetes
+  Pod Security Standards, Checkov, OWASP, Trojan Source).
+
+Scoring is the platform's: families (SECRET, CONFIG_WEAKEN,
+SUPPLY_CHAIN, OBFUSCATION, DANGEROUS_CALL, SCANNER, BEHAVIOUR), channels
+(content, scanner, behaviour), corroboration of 2 or more families before
+a case (a single high-confidence secret is a rule anchor), entity =
+change (commit or PR) rolled up to author and repository, then the shared
+alert layer (dedup, escalation, one global cap). Benchmark: a synthetic
+repository-history generator with planted risky changes and benign twins
+across many languages, plus public labelled data where it exists
+(pre-registered before measuring).
+
 ## 7. Interfaces
 
 Library: today's `umbra_core.api` grows `run(packs=[...], inputs=...)`.
